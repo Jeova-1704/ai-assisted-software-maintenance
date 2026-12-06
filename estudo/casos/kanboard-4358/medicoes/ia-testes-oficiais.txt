@@ -1,0 +1,27 @@
+### tests/units/Filter/UserNameFilterTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-of/tests/units.estudo.xml
+
+..[41;37mF[0m                                                                 3 / 3 (100%)
+
+Time: 00:00.723, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) KanboardTests\units\Filter\UserNameFilterTest::testFilterDoesNotMatchPartialEmail
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'jdoe',
++]
+
+/w/ia-of/tests/units/Filter/UserNameFilterTest.php:37
+
+[37;41mFAILURES![0m
+[37;41mTests: 3[0m[37;41m, Assertions: 11[0m[37;41m, Failures: 1[0m[37;41m.[0m
+EXIT=1

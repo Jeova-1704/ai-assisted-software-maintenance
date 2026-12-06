@@ -1,0 +1,61 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 5017,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/5017",
+ "titulo": "Task link does not work in comment or task description",
+ "issue_criada": "2022-05-28T23:37:40Z",
+ "issue_editada": "2022-05-28T23:38:07Z",
+ "pr_humano": 5247,
+ "commit_merge": "d3f38d1bf2f445d6cc0812907c05cf288f573bc1",
+ "commit_partida": "e06c6656bc156aad0092ab29e6dad12ff542e880",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Core/Markdown.php",
+  "tests/units/Helper/TextHelperTest.php"
+ ],
+ "testes_humanos": [
+  "tests/units/Helper/TextHelperTest.php"
+ ],
+ "c1_confirmado": true,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1102,
+  "assercoes": 148981,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 8
+ },
+ "testes_humanos_unitarios": [
+  "tests/units/Helper/TextHelperTest.php"
+ ],
+ "fail_to_pass": {
+  "falha_na_partida": true,
+  "passa_no_merge": true
+ },
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:27:28.771367+00:00",
+   "fim": "2026-11-11T05:33:53.792021+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 33,
+   "custo_usd_informado": 0.4818112,
+   "arquivos_alterados": [
+    "app/Core/Markdown.php",
+    "tests/units/Helper/TextHelperTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

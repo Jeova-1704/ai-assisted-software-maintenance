@@ -1,0 +1,480 @@
+{
+    "Minz_Extension": {
+        "name": "Minz_Extension",
+        "interface": false,
+        "abstract": true,
+        "final": false,
+        "methods": [
+            {
+                "name": "__construct",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "install",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "uninstall",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "init",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "enable",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "disable",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "isEnabled",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getConfigureView",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "handleConfigureAction",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getName",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getEntrypoint",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getPath",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getAuthor",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getDescription",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getVersion",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getType",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "setType",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getExtensionUserPath",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "migrateExtensionUserPath",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "hasFile",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "mtimeFile",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getFile",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getFileUrl",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "registerController",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "registerViews",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "registerTranslates",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "registerHook",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "isConfigurationEnabled",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "isExtensionConfigured",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getSystemConfiguration",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getUserConfiguration",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getSystemConfigurationValue",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getUserConfigurationValue",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "setConfiguration",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "setSystemConfiguration",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "setUserConfiguration",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "removeConfiguration",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "removeSystemConfiguration",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "removeUserConfiguration",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "saveFile",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "removeFile",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "amendCsp",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            }
+        ],
+        "nbMethodsIncludingGettersSetters": 42,
+        "nbMethods": 34,
+        "nbMethodsPrivate": 19,
+        "nbMethodsPublic": 15,
+        "nbMethodsGetter": 8,
+        "nbMethodsSetters": 0,
+        "wmc": 77,
+        "ccn": 44,
+        "ccnMethodMax": 6,
+        "externals": [
+            "Minz_ExtensionException",
+            "Minz_User",
+            "Minz_User",
+            "Minz_Url",
+            "Minz_User",
+            "Minz_Url",
+            "Minz_Dispatcher",
+            "Minz_View",
+            "Minz_Translate",
+            "Minz_ExtensionManager",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context"
+        ],
+        "parents": [],
+        "implements": [],
+        "lcom": 4,
+        "length": 419,
+        "vocabulary": 68,
+        "volume": 2550.65,
+        "difficulty": 24.91,
+        "effort": 63546.29,
+        "level": 0.04,
+        "bugs": 0.85,
+        "time": 3530,
+        "intelligentContent": 102.38,
+        "number_operators": 130,
+        "number_operands": 289,
+        "number_operators_unique": 10,
+        "number_operands_unique": 58,
+        "cloc": 108,
+        "loc": 430,
+        "lloc": 322,
+        "mi": 50.56,
+        "mIwoC": 15.52,
+        "commentWeight": 35.04,
+        "kanDefect": 2.8,
+        "relativeStructuralComplexity": 484,
+        "relativeDataComplexity": 1.77,
+        "relativeSystemComplexity": 485.77,
+        "totalStructuralComplexity": 20328,
+        "totalDataComplexity": 74.17,
+        "totalSystemComplexity": 20402.17,
+        "package": "\\",
+        "pageRank": 1,
+        "afferentCoupling": 0,
+        "efferentCoupling": 8,
+        "instability": 1,
+        "violations": {},
+        "_type": "Hal\\Metric\\ClassMetric"
+    },
+    "\\": {
+        "name": "\\",
+        "classes": [
+            "Minz_Extension"
+        ],
+        "abstraction": 1,
+        "dependent_instabilities": [],
+        "violations": {},
+        "_type": "Hal\\Metric\\PackageMetric"
+    },
+    "tree": {
+        "name": "tree",
+        "depthOfInheritanceTree": 1,
+        "violations": {},
+        "_type": "Hal\\Metric\\ProjectMetric"
+    },
+    "composer": {
+        "name": "composer",
+        "packages": {
+            "marienfressinaud\/lib_opml": {
+                "latest": "0.5.1",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "",
+                "description": "A library to read and write OPML in PHP.",
+                "time": "2023-03-10T16:00:07+00:00",
+                "zip": null,
+                "compare": true,
+                "type": "library",
+                "github_stars": null,
+                "github_watchers": null,
+                "github_forks": null,
+                "github_open_issues": null,
+                "download_total": 757,
+                "download_monthly": 10,
+                "download_daily": 0,
+                "favers": 1,
+                "name": "marienfressinaud\/lib_opml",
+                "installed": null,
+                "required": "0.5.1",
+                "status": "unknown"
+            },
+            "phpgt\/cssxpath": {
+                "latest": "1.6.0",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "",
+                "description": "Convert CSS selectors to XPath queries.",
+                "time": "2026-06-29T20:05:51+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/phpgt\/CssXPath\/zipball\/bc6a61aff5ed1dec3a5d8a491ec087c5305cf413",
+                "compare": true,
+                "type": "library",
+                "github_stars": 25,
+                "github_watchers": 2,
+                "github_forks": 11,
+                "github_open_issues": 0,
+                "download_total": 14764332,
+                "download_monthly": 425639,
+                "download_daily": 16150,
+                "favers": 27,
+                "name": "phpgt\/cssxpath",
+                "installed": null,
+                "required": "v1.3.0",
+                "status": "unknown"
+            },
+            "phpmailer\/phpmailer": {
+                "latest": "7.2.0",
+                "license": [
+                    "LGPL-2.1-only"
+                ],
+                "homepage": "",
+                "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
+                "time": "2026-11-07T15:15:17+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/PHPMailer\/PHPMailer\/zipball\/f5eb50148734d03bbbb81825c722c1889636d51a",
+                "compare": true,
+                "type": "library",
+                "github_stars": 22346,
+                "github_watchers": 864,
+                "github_forks": 9765,
+                "github_open_issues": 27,
+                "download_total": 122219077,
+                "download_monthly": 4372009,
+                "download_daily": 169049,
+                "favers": 23260,
+                "name": "phpmailer\/phpmailer",
+                "installed": null,
+                "required": "6.10.0",
+                "status": "unknown"
+            },
+            "simplepie\/simplepie": {
+                "latest": "1.9.0",
+                "license": [
+                    "BSD-3-Clause"
+                ],
+                "homepage": "http:\/\/simplepie.org\/",
+                "description": "A simple Atom\/RSS parsing library for PHP",
+                "time": "2025-09-12T06:34:27+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/simplepie\/simplepie\/zipball\/76cccb1b2c5dcaf44f304c925ab30c0f48643992",
+                "compare": true,
+                "type": "library",
+                "github_stars": 1578,
+                "github_watchers": 56,
+                "github_forks": 399,
+                "github_open_issues": 85,
+                "download_total": 10859952,
+                "download_monthly": 445141,
+                "download_daily": 19489,
+                "favers": 1605,
+                "name": "simplepie\/simplepie",
+                "installed": null,
+                "required": "dev-freshrss#d381ca57e9c57e251a47de2b577846503c3030ce",
+                "status": "unknown"
+            }
+        },
+        "packages-installed": [],
+        "violations": {},
+        "_type": "Hal\\Metric\\ProjectMetric"
+    },
+    "searches": {
+        "name": "searches",
+        "violations": {},
+        "_type": "Hal\\Metric\\SearchMetric"
+    }
+}

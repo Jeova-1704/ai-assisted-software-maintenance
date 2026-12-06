@@ -1,0 +1,17 @@
+### tests/units/Model/TaskTagModelTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+.E...                                                               5 / 5 (100%)
+
+Time: 00:00.452, Memory: 10.00 MB
+
+There was 1 error:
+
+1) TaskTagModelTest::testAddTagsKeepsExistingTags
+Error: Call to undefined method Kanboard\Model\TaskTagModel::add()
+
+/w/oficial-at/tests/units/Model/TaskTagModelTest.php:78
+
+ERRORS!
+Tests: 5, Assertions: 57, Errors: 1.
+EXIT=2

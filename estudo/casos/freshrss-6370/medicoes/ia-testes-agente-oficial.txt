@@ -1,0 +1,207 @@
+### tests/lib/ActualizeLockTest.php
+PHPUnit 10.5.63 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+EEEEF                                                               5 / 5 (100%)
+
+Time: 00:00.008, Memory: 8.00 MB
+
+There were 4 errors:
+
+1) ActualizeLockTest::testLockPathIsInTmpPath
+Error: Call to undefined function actualizeLockPath()
+
+/w/oficial-at/tests/lib/ActualizeLockTest.php:11
+
+2) ActualizeLockTest::testLockPathIsStableForSameInstance
+Error: Call to undefined function actualizeLockPath()
+
+/w/oficial-at/tests/lib/ActualizeLockTest.php:17
+
+3) ActualizeLockTest::testLockPathDiffersBetweenInstances
+Error: Call to undefined function actualizeLockPath()
+
+/w/oficial-at/tests/lib/ActualizeLockTest.php:23
+
+4) ActualizeLockTest::testLockPathDiffersFromLegacySharedPath
+Error: Call to undefined function actualizeLockPath()
+
+/w/oficial-at/tests/lib/ActualizeLockTest.php:30
+
+--
+
+There was 1 failure:
+
+1) ActualizeLockTest::testActualizeScriptUsesInstanceSpecificLock
+Failed asserting that '#!/usr/bin/env php\n
+<?php\n
+declare(strict_types=1);\n
+require dirname(__DIR__) . '/cli/_cli.php';\n
+\n
+session_cache_limiter('');\n
+ob_implicit_flush(false);\n
+ob_start();\n
+\n
+$begin_date = date_create('now');\n
+\n
+// Set the header params ($_GET) to call the FRSS application.\n
+$_GET['c'] = 'feed';\n
+$_GET['a'] = 'actualize';\n
+$_GET['ajax'] = 1;\n
+$_GET['maxFeeds'] = PHP_INT_MAX;\n
+$_SERVER['HTTP_HOST'] = '';\n
+\n
+$app = new FreshRSS();\n
+\n
+FreshRSS_Context::initSystem();\n
+FreshRSS_Context::systemConf()->auth_type = 'none';  // avoid necessity to be logged in (not saved!)\n
+define('SIMPLEPIE_SYSLOG_ENABLED', FreshRSS_Context::systemConf()->simplepie_syslog_enabled);\n
+\n
+/**\n
+ * Writes to FreshRSS admin log, and if it is not already done by default,\n
+ * writes to syslog (only if simplepie_syslog_enabled in FreshRSS configuration) and to STDOUT\n
+ */\n
+function notice(string $message): void {\n
+	Minz_Log::notice($message, ADMIN_LOG);\n
+	if (!COPY_LOG_TO_SYSLOG && SIMPLEPIE_SYSLOG_ENABLED) {\n
+		syslog(LOG_NOTICE, $message);\n
+	}\n
+	if (defined('STDOUT') && !COPY_SYSLOG_TO_STDERR) {\n
+		fwrite(STDOUT, $message . "\n");	//Unbuffered\n
+	}\n
+}\n
+\n
+// <Mutex>\n
+// Avoid having multiple actualization processes at the same time\n
+$mutexFile = actualize_mutex_file(TMP_PATH, DATA_PATH);\n
+$mutexTtl = 900; // seconds (refreshed before each new feed)\n
+if (file_exists($mutexFile) && ((time() - (@filemtime($mutexFile) ?: 0)) > $mutexTtl)) {\n
+	unlink($mutexFile);\n
+}\n
+\n
+if (($handle = @fopen($mutexFile, 'x')) === false) {\n
+	notice('FreshRSS feeds actualization was already running, so aborting new run at ' . $begin_date->format('c'));\n
+	die();\n
+}\n
+fclose($handle);\n
+\n
+register_shutdown_function(static function () use ($mutexFile) {\n
+	unlink($mutexFile);\n
+});\n
+// </Mutex>\n
+\n
+notice('FreshRSS starting feeds actualization at ' . $begin_date->format('c'));\n
+\n
+// make sure the PHP setup of the CLI environment is compatible with FreshRSS as well\n
+echo 'Failed requirements!', "\n";\n
+performRequirementCheck(FreshRSS_Context::systemConf()->db['type'] ?? '');\n
+ob_clean();\n
+\n
+echo 'Results: ', "\n";	//Buffered\n
+\n
+// Create the list of users to actualize.\n
+// Users are processed in a random order but always start with default user\n
+$users = FreshRSS_user_Controller::listUsers();\n
+shuffle($users);\n
+if (FreshRSS_Context::systemConf()->default_user !== '') {\n
+	array_unshift($users, FreshRSS_Context::systemConf()->default_user);\n
+	$users = array_unique($users);\n
+}\n
+\n
+$limits = FreshRSS_Context::systemConf()->limits;\n
+$min_last_activity = time() - $limits['max_inactivity'];\n
+foreach ($users as $user) {\n
+	FreshRSS_Context::initUser($user);\n
+	if (!FreshRSS_Context::hasUserConf()) {\n
+		notice('Invalid user ' . $user);\n
+		continue;\n
+	}\n
+	if (!FreshRSS_Context::userConf()->enabled) {\n
+		notice('FreshRSS skip disabled user ' . $user);\n
+		continue;\n
+	}\n
+	if (($user !== FreshRSS_Context::systemConf()->default_user) &&\n
+			(FreshRSS_UserDAO::mtime($user) < $min_last_activity)) {\n
+		notice('FreshRSS skip inactive user ' . $user);\n
+		continue;\n
+	}\n
+\n
+	FreshRSS_Auth::giveAccess();\n
+\n
+	// NB: Extensions and hooks are reinitialised there\n
+	$app->init();\n
+\n
+	/**\n
+	 * Count new and updated articles per feed, to report them on the output\n
+	 * @var array<int,array{name:string,new:int,updated:int}> $feedStatistics\n
+	 */\n
+	$feedStatistics = [];\n
+\n
+	Minz_ExtensionManager::addHook(Minz_HookType::FeedBeforeActualize, static function (FreshRSS_Feed $feed) use ($mutexFile, &$feedStatistics) {\n
+		touch($mutexFile);\n
+		$feedStatistics[$feed->id()] = [\n
+			'name' => $feed->name() ?: $feed->url(false),\n
+			'new' => 0,\n
+			'updated' => 0,\n
+		];\n
+		return $feed;\n
+	});\n
+	Minz_ExtensionManager::addHook(Minz_HookType::EntryBeforeAdd, static function (FreshRSS_Entry $entry) use (&$feedStatistics) {\n
+		if (isset($feedStatistics[$entry->feedId()])) {\n
+			$feedStatistics[$entry->feedId()]['new'] = $feedStatistics[$entry->feedId()]['new'] + 1;\n
+		}\n
+		return $entry;\n
+	});\n
+	Minz_ExtensionManager::addHook(Minz_HookType::EntryBeforeUpdate, static function (FreshRSS_Entry $entry) use (&$feedStatistics) {\n
+		if (isset($feedStatistics[$entry->feedId()])) {\n
+			$feedStatistics[$entry->feedId()]['updated'] = $feedStatistics[$entry->feedId()]['updated'] + 1;\n
+		}\n
+		return $entry;\n
+	});\n
+\n
+	notice('FreshRSS actualize ' . $user . '…');\n
+	echo $user, ' ';	//Buffered\n
+	$app->run();\n
+\n
+	// Sort by descending total number of articles, then alphabetically by feed name\n
+	usort($feedStatistics, static fn(array $a, array $b): int =>\n
+		(($b['new'] + $b['updated']) <=> ($a['new'] + $a['updated'])) ?: strcasecmp($a['name'], $b['name']));\n
+	foreach ($feedStatistics as $row) {\n
+		$parts = [];\n
+		if ($row['new'] > 0) {\n
+			$parts[] = $row['new'] . ' new';\n
+		}\n
+		if ($row['updated'] > 0) {\n
+			$parts[] = $row['updated'] . ' updated';\n
+		}\n
+		if (!empty($parts)) {\n
+			notice(implode(', ', $parts) . ' article(s) from feed: ' . $row['name']);\n
+		}\n
+	}\n
+\n
+	if (!invalidateHttpCache()) {\n
+		Minz_Log::warning('FreshRSS write access problem in ' . join_path(USERS_PATH, $user, LOG_FILENAME), ADMIN_LOG);\n
+		if (defined('STDERR')) {\n
+			fwrite(STDERR, 'FreshRSS write access problem in ' . join_path(USERS_PATH, $user, LOG_FILENAME) . "\n");\n
+		}\n
+	}\n
+\n
+	gc_collect_cycles();\n
+}\n
+\n
+$end_date = date_create('now');\n
+$duration = date_diff($end_date, $begin_date);\n
+notice('FreshRSS actualization done for ' . count($users) .\n
+	' users, using ' . format_bytes(memory_get_peak_usage(true)) . ' of memory, in ' .\n
+	$duration->format('%a day(s), %h hour(s), %i minute(s) and %s seconds.'));\n
+\n
+echo 'End.', "\n";\n
+ob_end_flush();\n
+' [UTF-8](length: 5423) contains "$mutexFile = actualizeLockPath();" [ASCII](length: 33).
+
+/w/oficial-at/tests/lib/ActualizeLockTest.php:37
+
+ERRORS!
+Tests: 5, Assertions: 3, Errors: 4, Failures: 1.
+EXIT=2

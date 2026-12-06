@@ -1,0 +1,4 @@
+testes_ia: tests/app/Models/FeedDAOTest.php 
+prod_ia: app/Models/FeedDAO.php 
+prod_oficial: app/Models/FeedDAO.php app/Models/FeedDAOPGSQL.php 
+testes_oficiais: 

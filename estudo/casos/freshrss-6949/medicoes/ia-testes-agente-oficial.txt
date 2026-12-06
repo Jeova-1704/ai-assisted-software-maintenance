@@ -1,0 +1,61 @@
+### tests/app/Models/SearchTest.php
+PHPUnit 10.5.36 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+...............................................................  63 / 145 ( 43%)
+............................................................... 126 / 145 ( 86%)
+...........F.FF.F..                                             145 / 145 (100%)
+
+Time: 00:00.077, Memory: 10.00 MB
+
+There were 4 failures:
+
+1) SearchTest::test__regex_sqlite with data set #4 ('#/^a(b|c)$/i', '(REPLACE(REPLACE(e.tags, ' #'...XP ? )', ['/^a(b|c)$/i'])
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'(REPLACE(REPLACE(e.tags, ' #', '#'), '#', '\n
+-') REGEXP ? )'
++'((TRIM(e.tags) || ' #' LIKE ? )) AND (((e.title LIKE ? OR e.content LIKE ?) )) AND (((e.title LIKE ? OR e.content LIKE ?) ))'
+
+/w/oficial-at/tests/app/Models/SearchTest.php:613
+
+2) SearchTest::test__escapeRegexParentheses with data set #1 ('#/a(b)c/i', '#/a\u0028b\u0029c/i')
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'#/a\u0028b\u0029c/i'
++'#/a(b)c/i'
+
+/w/oficial-at/tests/app/Models/SearchTest.php:660
+
+3) SearchTest::test__escapeRegexParentheses with data set #2 ('!#/a(b)c/i', '!#/a\u0028b\u0029c/i')
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'!#/a\u0028b\u0029c/i'
++'!#/a(b)c/i'
+
+/w/oficial-at/tests/app/Models/SearchTest.php:660
+
+4) SearchTest::test__user_queries_with_regex_parentheses with data set #0 ('search:'Art' OR', '((e.title REGEXP ? ) OR (REPL...E ? ))', ['/\bart(ist(s|ic))\b/i', '/\bart(ist(s|ic)?|s)?\b/i', '%AP Photos%'], 'Famous artists at work', 'Something else')
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'((e.title REGEXP ? ) OR (REPLACE(REPLACE(e.tags, ' #', '#'), '#', '
+-') REGEXP ? ) OR (e.title LIKE ? ))'
++'(((e.title REGEXP ? )) OR ((TRIM(e.tags) || ' #' LIKE ? )) AND ((((e.title LIKE ? OR e.content LIKE ?) )) AND (((e.title LIKE ? OR e.content LIKE ?) )) AND (((e.title LIKE ? OR e.content LIKE ?) ))) AND (((e.title LIKE ? OR e.content LIKE ?) )) OR ((e.title LIKE ? )))'
+
+/w/oficial-at/tests/app/Models/SearchTest.php:682
+
+FAILURES!
+Tests: 145, Assertions: 311, Failures: 4.
+EXIT=1
+### tests/app/Models/TmpExploreTest.php
+Class TmpExploreTest cannot be found in /w/oficial-at/tests/app/Models/TmpExploreTest.php
+EXIT=1

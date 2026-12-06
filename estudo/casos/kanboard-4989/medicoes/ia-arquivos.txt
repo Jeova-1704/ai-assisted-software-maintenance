@@ -1,0 +1,4 @@
+testes_ia: tests/units/Api/Procedure/ProjectProcedureTest.php 
+prod_ia: app/Api/Procedure/ProjectProcedure.php 
+prod_oficial: app/Api/Procedure/ProjectProcedure.php app/Model/ProjectModel.php 
+testes_oficiais: 

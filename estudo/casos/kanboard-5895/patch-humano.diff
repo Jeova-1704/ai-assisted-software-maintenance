@@ -1,0 +1,144 @@
+diff --git a/app/Api/Procedure/ProjectFileProcedure.php b/app/Api/Procedure/ProjectFileProcedure.php
+index 232019d6a..9d617715a 100644
+--- a/app/Api/Procedure/ProjectFileProcedure.php
++++ b/app/Api/Procedure/ProjectFileProcedure.php
+@@ -48,12 +48,16 @@ class ProjectFileProcedure extends BaseProcedure
+         return '';
+     }
+ 
+-    public function createProjectFile($project_id, $filename, $blob)
++    public function createProjectFile($project_id, $filename, $blob, $creator_id = 0)
+     {
+         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'createProjectFile', $project_id);
+ 
++        if ($creator_id !== 0 && ! $this->projectPermissionModel->isAssignable($project_id, $creator_id)) {
++            return false;
++        }
++
+         try {
+-            return $this->projectFileModel->uploadContent($project_id, $filename, $blob);
++            return $this->projectFileModel->uploadContent($project_id, $filename, $blob, true, $creator_id);
+         } catch (ObjectStorageException $e) {
+             $this->logger->error(__METHOD__.': '.$e->getMessage());
+             return false;
+diff --git a/app/Api/Procedure/TaskFileProcedure.php b/app/Api/Procedure/TaskFileProcedure.php
+index b8aeac4f2..1c0ae34b9 100644
+--- a/app/Api/Procedure/TaskFileProcedure.php
++++ b/app/Api/Procedure/TaskFileProcedure.php
+@@ -44,7 +44,7 @@ class TaskFileProcedure extends BaseProcedure
+         return '';
+     }
+ 
+-    public function createTaskFile($project_id, $task_id, $filename, $blob)
++    public function createTaskFile($project_id, $task_id, $filename, $blob, $creator_id = 0)
+     {
+         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'createTaskFile', $project_id);
+ 
+@@ -59,8 +59,12 @@ class TaskFileProcedure extends BaseProcedure
+ 
+         TaskAuthorization::getInstance($this->container)->check($this->getClassName(), 'createTaskFile', $task_id);
+ 
++        if ($creator_id !== 0 && ! $this->projectPermissionModel->isAssignable($project_id, $creator_id)) {
++            return false;
++        }
++
+         try {
+-            return $this->taskFileModel->uploadContent($task_id, $filename, $blob);
++            return $this->taskFileModel->uploadContent($task_id, $filename, $blob, true, $creator_id);
+         } catch (ObjectStorageException $e) {
+             $this->logger->error(__METHOD__.': '.$e->getMessage());
+             return false;
+diff --git a/app/Model/FileModel.php b/app/Model/FileModel.php
+index 4b5d54ca6..1d5d77a32 100644
+--- a/app/Model/FileModel.php
++++ b/app/Model/FileModel.php
+@@ -158,9 +158,10 @@ abstract class FileModel extends Base
+      * @param  string  $name           Filename
+      * @param  string  $path           Path on the disk
+      * @param  integer $size           File size
++     * @param  integer $creator_id     Explicit uploader id
+      * @return bool|integer
+      */
+-    public function create($foreign_key_id, $name, $path, $size)
++    public function create($foreign_key_id, $name, $path, $size, $creator_id = 0)
+     {
+         $values = array(
+             $this->getForeignKey() => $foreign_key_id,
+@@ -168,7 +169,7 @@ abstract class FileModel extends Base
+             'path' => $path,
+             'is_image' => $this->isImage($name) ? 1 : 0,
+             'size' => $size,
+-            'user_id' => $this->userSession->getId() ?: 0,
++            'user_id' => $creator_id ?: ($this->userSession->getId() ?: 0),
+             'date' => time(),
+         );
+ 
+@@ -350,9 +351,10 @@ abstract class FileModel extends Base
+      * @param  string  $originalFilename
+      * @param  string  $data
+      * @param  bool    $isEncoded
++     * @param  integer $creator_id
+      * @return bool|int
+      */
+-    public function uploadContent($id, $originalFilename, $data, $isEncoded = true)
++    public function uploadContent($id, $originalFilename, $data, $isEncoded = true, $creator_id = 0)
+     {
+         try {
+             if ($isEncoded) {
+@@ -375,7 +377,8 @@ abstract class FileModel extends Base
+                 $id,
+                 $originalFilename,
+                 $destinationFilename,
+-                strlen($data)
++                strlen($data),
++                $creator_id
+             );
+         } catch (ObjectStorageException $e) {
+             $this->logger->error($e->getMessage());
+diff --git a/tests/integration/ProjectFileProcedureTest.php b/tests/integration/ProjectFileProcedureTest.php
+index 5c8e2b7f9..c93bfcb90 100644
+--- a/tests/integration/ProjectFileProcedureTest.php
++++ b/tests/integration/ProjectFileProcedureTest.php
+@@ -24,6 +24,18 @@ class ProjectFileProcedureTest extends BaseProcedureTest
+         $this->assertNotFalse($this->fileId);
+     }
+ 
++    public function testCreateProjectFileWithCreator()
++    {
++        $this->assertCreateTeamProject();
++        $this->assertTrue($this->app->addProjectUser($this->projectId, $this->userUserId, 'project-member'));
++
++        $fileId = $this->app->createProjectFile($this->projectId, 'My file.txt', base64_encode('plain text file'), $this->userUserId);
++        $this->assertNotFalse($fileId);
++        $this->assertEquals($this->userUserId, $this->app->getProjectFile($this->projectId, $fileId)['user_id']);
++
++        $this->assertFalse($this->app->createProjectFile($this->projectId, 'My file.txt', base64_encode('plain text file'), $this->adminUserId));
++    }
++
+     public function assertGetProjectFile()
+     {
+         $file = $this->app->getProjectFile($this->projectId, $this->fileId);
+diff --git a/tests/integration/TaskFileProcedureTest.php b/tests/integration/TaskFileProcedureTest.php
+index 62a6af854..5dfaa96c4 100644
+--- a/tests/integration/TaskFileProcedureTest.php
++++ b/tests/integration/TaskFileProcedureTest.php
+@@ -25,6 +25,19 @@ class TaskFileProcedureTest extends BaseProcedureTest
+         $this->assertNotFalse($this->fileId);
+     }
+ 
++    public function testCreateTaskFileWithCreator()
++    {
++        $this->assertCreateTeamProject();
++        $this->assertTrue($this->app->addProjectUser($this->projectId, $this->userUserId, 'project-member'));
++        $this->assertCreateTask();
++
++        $fileId = $this->app->createTaskFile($this->projectId, $this->taskId, 'My file', base64_encode('plain text file'), $this->userUserId);
++        $this->assertNotFalse($fileId);
++        $this->assertEquals($this->userUserId, $this->app->getTaskFile($fileId)['user_id']);
++
++        $this->assertFalse($this->app->createTaskFile($this->projectId, $this->taskId, 'My file', base64_encode('plain text file'), $this->adminUserId));
++    }
++
+     public function assertGetTaskFile()
+     {
+         $file = $this->app->getTaskFile($this->fileId);

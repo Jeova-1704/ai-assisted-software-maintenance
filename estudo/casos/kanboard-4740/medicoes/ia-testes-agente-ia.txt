@@ -1,0 +1,9 @@
+### tests/units/Model/TaskStatusModelTest.php
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+....                                                                4 / 4 (100%)
+
+Time: 00:00.777, Memory: 10.00 MB
+
+OK (4 tests, 74 assertions)
+EXIT=0

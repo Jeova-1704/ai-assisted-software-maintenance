@@ -1,0 +1,283 @@
+{
+ "caso": "kanboard-4952",
+ "repeticao": "-r1",
+ "projeto": "kanboard",
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Controller/TaskBulkChangePropertyController.php",
+   "app/Locale/fr_FR/translations.php",
+   "app/Locale/pt_BR/translations.php",
+   "app/Model/TaskTagModel.php",
+   "app/Template/task_bulk_change_property/show.php"
+  ],
+  "arquivos_teste": [
+   "tests/units/Model/TaskTagModelTest.php"
+  ],
+  "linhas_producao": 28,
+  "linhas_teste": 22,
+  "adicionadas": 49,
+  "removidas": 1
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.375,
+  "arquivos_so_do_agente": [
+   "app/Locale/fr_FR/translations.php",
+   "app/Locale/pt_BR/translations.php"
+  ],
+  "arquivos_so_da_oficial": [
+   "app/Locale/de_DE/translations.php",
+   "app/Locale/de_DE_du/translations.php",
+   "app/Model/TaskModificationModel.php"
+  ],
+  "razao_churn_producao": 0.9,
+  "camadas_agente": [
+   "controlador",
+   "modelo",
+   "template"
+  ],
+  "camadas_oficial": [
+   "controlador",
+   "modelo",
+   "template"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 31,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 1110,
+   "assercoes": 157833,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 1111,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "Kanboard\\Controller\\TaskBulkChangePropertyController": {
+    "lines": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 50
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 2
+    }
+   },
+   "Kanboard\\Model\\TaskTagModel": {
+    "branches": {
+     "pct": 92.59,
+     "cobertos": 25,
+     "total": 27
+    },
+    "lines": {
+     "pct": 95.65,
+     "cobertos": 44,
+     "total": 46
+    },
+    "methods": {
+     "pct": 80.0,
+     "cobertos": 8,
+     "total": 10
+    },
+    "paths": {
+     "pct": 57.14,
+     "cobertos": 12,
+     "total": 21
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "nao confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "TaskBulkChangePropertyController::save": {
+     "antes": {
+      "CC": 28,
+      "NPath": 1417177
+     },
+     "depois": {
+      "CC": 31,
+      "NPath": 3779137
+     }
+    },
+    "TaskTagModel::add": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    }
+   },
+   "soma_delta_cc": 4,
+   "max_delta_cc": 3,
+   "soma_delta_npath": 2361961,
+   "max_npath_depois": 3779137,
+   "metodos_novos": 1,
+   "mi_classes": {
+    "Kanboard\\Controller\\TaskBulkChangePropertyController": {
+     "antes": 34.89,
+     "depois": 33.51
+    },
+    "Kanboard\\Model\\TaskModificationModel": {
+     "antes": 84.08,
+     "depois": 84.08
+    },
+    "Kanboard\\Model\\TaskTagModel": {
+     "antes": 86.62,
+     "depois": 85.42
+    }
+   },
+   "media_delta_mi": -0.86,
+   "alertas_phpmd_novos": [
+    [
+     "app/Controller/TaskBulkChangePropertyController.php",
+     "ElseExpression",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [
+    [
+     "app/Controller/TaskBulkChangePropertyController.php",
+     "Parameter #N $task_id of method Kanboard\\Model\\TaskTagModel::add() expects int, string given."
+    ],
+    [
+     "app/Locale/pt_BR/translations.php",
+     "Array has N duplicate keys with value 'Automatically set the due date on task creation' ('Automatically set the due date on task creation', 'Automatically set the due date on task creation')."
+    ],
+    [
+     "app/Template/task_bulk_change_property/show.php",
+     "Variable $this might not be defined."
+    ]
+   ],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 1,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "TaskBulkChangePropertyController::save": {
+     "antes": {
+      "CC": 28,
+      "NPath": 1417177
+     },
+     "depois": {
+      "CC": 30,
+      "NPath": 2361961
+     }
+    },
+    "TaskModificationModel::update": {
+     "antes": {
+      "CC": 3,
+      "NPath": 3
+     },
+     "depois": {
+      "CC": 5,
+      "NPath": 9
+     }
+    },
+    "TaskTagModel::save": {
+     "antes": {
+      "CC": 2,
+      "NPath": 1
+     },
+     "depois": {
+      "CC": 3,
+      "NPath": 2
+     }
+    }
+   },
+   "soma_delta_cc": 5,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 944791,
+   "max_npath_depois": 2361961,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Controller\\TaskBulkChangePropertyController": {
+     "antes": 34.89,
+     "depois": 33.99
+    },
+    "Kanboard\\Model\\TaskModificationModel": {
+     "antes": 84.08,
+     "depois": 82.04
+    },
+    "Kanboard\\Model\\TaskTagModel": {
+     "antes": 86.62,
+     "depois": 85.33
+    }
+   },
+   "media_delta_mi": -1.41,
+   "alertas_phpmd_novos": [
+    [
+     "app/Model/TaskModificationModel.php",
+     "ElseExpression",
+     "",
+     ""
+    ],
+    [
+     "app/Model/TaskModificationModel.php",
+     "BooleanArgumentFlag",
+     "",
+     ""
+    ],
+    [
+     "app/Model/TaskTagModel.php",
+     "BooleanArgumentFlag",
+     "",
+     ""
+    ],
+    [
+     "app/Model/TaskTagModel.php",
+     "ElseExpression",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 4,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": -1,
+   "soma_delta_npath": 1417170,
+   "media_delta_mi": 0.55,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": -3
+  }
+ }
+}

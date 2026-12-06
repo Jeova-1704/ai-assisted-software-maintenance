@@ -1,0 +1,16 @@
+### tests/lib/ActualizeMutexTest.php
+Runtime:       PHP 8.3.14
+
+E                                                                   1 / 1 (100%)
+
+Time: 00:00.009, Memory: 8.00 MB
+
+There was 1 error:
+
+1) ActualizeMutexTest::testMutexFilesAreUniquePerDataPathAndUseTheConfiguredTemporaryPath
+Error: Call to undefined function actualize_mutex_file()
+
+/work/src/tests/lib/ActualizeMutexTest.php:15
+
+ERRORS!
+Tests: 1, Assertions: 0, Errors: 1.

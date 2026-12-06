@@ -1,0 +1,68 @@
+diff --git a/app/Models/EntryDAO.php b/app/Models/EntryDAO.php
+index 0d34df3..3398b5e 100644
+--- a/app/Models/EntryDAO.php
++++ b/app/Models/EntryDAO.php
+@@ -1576,7 +1576,7 @@ SQL;
+ 		$hash = static::sqlHexEncode('hash');
+ 		$repeats = str_repeat('?,', count($ids) - 1) . '?';
+ 		$sql = <<<SQL
+-SELECT id, guid, title, author, link, date, {$hash} AS hash, is_read, is_favorite, id_feed, tags, attributes, {$content}, lastUserModified
++SELECT id, guid, title, author, link, date, {$hash} AS hash, is_read, is_favorite, id_feed, tags, attributes, {$content}, `lastUserModified`
+ FROM `_entry`
+ WHERE id IN ({$repeats})
+ ORDER BY id {$order}
+diff --git a/tests/app/Models/EntryDAOTest.php b/tests/app/Models/EntryDAOTest.php
+new file mode 100644
+index 0000000..afaeaa0
+--- /dev/null
++++ b/tests/app/Models/EntryDAOTest.php
+@@ -0,0 +1,49 @@
++<?php
++declare(strict_types=1);
++
++/**
++ * PDO pretending to be PostgreSQL (same SQL rewriting as Minz_PdoPgsql),
++ * but which only records the final SQL queries instead of executing them.
++ */
++final class EntryDAOTest_RecordingPdoPgsql extends Minz_PdoPgsql {
++	/** @var list<string> */
++	public array $queries = [];
++
++	public function __construct() {
++		// Skip Minz_PdoPgsql constructor, which requires a real PostgreSQL server
++		PDO::__construct('sqlite::memory:');
++	}
++
++	/**
++	 * @param array<int,string> $options
++	 * @phpstan-ignore method.childParameterType
++	 */
++	#[\Override]
++	public function prepare(string $query, array $options = []): PDOStatement|false {
++		$this->queries[] = $this->preSql($query);
++		return false;
++	}
++}
++
++final class EntryDAOTest extends \PHPUnit\Framework\TestCase {
++	/**
++	 * PostgreSQL folds unquoted identifiers to lower case, so mixed-case column names
++	 * such as `lastUserModified` must be quoted, otherwise the query fails.
++	 * Regression test for the Google Reader API `/stream/items/contents` returning empty items with PostgreSQL.
++	 */
++	public static function test_listByIds_quotes_mixed_case_columns_for_pgsql(): void {
++		$pdo = new EntryDAOTest_RecordingPdoPgsql();
++		$entryDAO = new FreshRSS_EntryDAOPGSQL('user', $pdo);
++
++		$entries = iterator_to_array($entryDAO->listByIds(['1760679231329338', '1760679231329337']), false);
++		self::assertSame([], $entries);
++
++		self::assertCount(1, $pdo->queries);
++		$sql = $pdo->queries[0];
++		self::assertStringContainsString('"lastUserModified"', $sql);
++
++		// No unquoted camelCase identifier must remain
++		$unquoted = preg_replace(['/"[^"]*"/', "/'[^']*'/"], '', $sql) ?? '';
++		self::assertDoesNotMatchRegularExpression('/\b[a-z_]+[A-Z]\w*\b/', $unquoted, 'Unquoted mixed-case identifier in: ' . $sql);
++	}
++}

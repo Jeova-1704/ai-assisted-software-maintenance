@@ -1,0 +1,22 @@
+### tests/app/Models/EntryDAOTest.php
+PHPUnit 10.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.019, Memory: 8.00 MB
+
+There was 1 failure:
+
+1) EntryDAOTest::test_listByIds_quotes_mixed_case_columns_for_pgsql
+Failed asserting that 'SELECT id, guid, title, author, link, date, encode(hash, 'hex') AS hash, is_read, is_favorite, id_feed, tags, attributes, content, lastUserModified\n
+FROM "entry"\n
+WHERE id IN (?,?)\n
+ORDER BY id DESC' [ASCII](length: 195) contains ""lastUserModified"" [ASCII](length: 18).
+
+/w/partida-at/tests/app/Models/EntryDAOTest.php:43
+
+FAILURES!
+Tests: 1, Assertions: 3, Failures: 1.
+EXIT=1

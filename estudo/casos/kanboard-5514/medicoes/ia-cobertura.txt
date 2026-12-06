@@ -1,0 +1,175 @@
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+......                                                              6 / 6 (100%)
+
+Time: 00:01.311, Memory: 178.00 MB
+
+OK (6 tests, 16 assertions)
+
+
+Code Coverage Report:      
+  2026-11-11 06:01:12      
+                           
+ Summary:                  
+  Classes:  0.00% (0/78)   
+  Methods:  1.08% (6/554)  
+  Paths:   21.15% (11/52)  
+  Branches:   30.43% (21/69)
+  Lines:    1.22% (45/3702)
+
+Kanboard\Model\ActionModel
+  Methods:   0.00% ( 0/ 9)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 55)
+Kanboard\Model\ActionParameterModel
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 52)
+Kanboard\Model\AvatarFileModel
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 38)
+Kanboard\Model\BoardModel
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 30)
+Kanboard\Model\CategoryModel
+  Methods:   0.00% ( 0/12)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 52)
+Kanboard\Model\ColorModel
+  Methods:   0.00% ( 0/ 8)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 30)
+Kanboard\Model\ColumnModel
+  Methods:   0.00% ( 0/15)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 55)
+Kanboard\Model\ColumnMoveRestrictionModel
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 79)
+Kanboard\Model\ColumnRestrictionModel
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 83)
+Kanboard\Model\CommentModel
+  Methods:   0.00% ( 0/ 8)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 67)
+Kanboard\Model\ConfigModel
+  Methods:   0.00% ( 0/ 8)   Paths:   6.25% (  1/ 16)   Branches:  22.73% (  5/ 22)   Lines:  10.53% (  2/ 19)
+Kanboard\Model\CurrencyModel
+  Methods:  80.00% ( 4/ 5)   Paths:  80.00% (  8/ 10)   Branches:  93.33% ( 14/ 15)   Lines: 100.00% ( 40/ 40)
+Kanboard\Model\CustomFilterModel
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 47)
+Kanboard\Model\FileModel
+  Methods:   0.00% ( 0/16)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/119)
+Kanboard\Model\GroupMemberModel
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 29)
+Kanboard\Model\GroupModel
+  Methods:   0.00% ( 0/10)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 22)
+Kanboard\Model\InviteModel
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 28)
+Kanboard\Model\LanguageModel
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/132)
+Kanboard\Model\LastLoginModel
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 26)
+Kanboard\Model\LinkModel
+  Methods:   0.00% ( 0/ 9)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 41)
+Kanboard\Model\MetadataModel
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 42)
+Kanboard\Model\NotificationModel
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 22)
+Kanboard\Model\NotificationTypeModel
+  Methods:  16.67% ( 1/ 6)   Paths:  14.29% (  1/  7)   Branches:  11.11% (  1/  9)   Lines:  13.33% (  2/ 15)
+Kanboard\Model\PasswordResetModel
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 17)
+Kanboard\Model\PredefinedTaskDescriptionModel
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 14)
+Kanboard\Model\ProjectActivityModel
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 22)
+Kanboard\Model\ProjectDailyColumnStatsModel
+  Methods:   0.00% ( 0/11)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 66)
+Kanboard\Model\ProjectDailyStatsModel
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 22)
+Kanboard\Model\ProjectDuplicationModel
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 71)
+Kanboard\Model\ProjectFileModel
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Model\ProjectGroupRoleModel
+  Methods:   0.00% ( 0/ 9)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 64)
+Kanboard\Model\ProjectMetadataModel
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  6)
+Kanboard\Model\ProjectModel
+  Methods:   0.00% ( 0/31)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/159)
+Kanboard\Model\ProjectNotificationModel
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 14)
+Kanboard\Model\ProjectNotificationTypeModel
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 11)
+Kanboard\Model\ProjectPermissionModel
+  Methods:   0.00% ( 0/10)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 68)
+Kanboard\Model\ProjectRoleModel
+  Methods:   0.00% ( 0/ 8)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/101)
+Kanboard\Model\ProjectRoleRestrictionModel
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 60)
+Kanboard\Model\ProjectTaskDuplicationModel
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Model\ProjectTaskPriorityModel
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 12)
+Kanboard\Model\ProjectUserRoleModel
+  Methods:   0.00% ( 0/12)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 84)
+Kanboard\Model\RememberMeSessionModel
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 49)
+Kanboard\Model\SettingModel
+  Methods:  20.00% ( 1/ 5)   Paths:   6.67% (  1/ 15)   Branches:   5.56% (  1/ 18)   Lines:   3.03% (  1/ 33)
+Kanboard\Model\SubtaskModel
+  Methods:   0.00% ( 0/16)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/100)
+Kanboard\Model\SubtaskPositionModel
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 12)
+Kanboard\Model\SubtaskStatusModel
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 25)
+Kanboard\Model\SubtaskTaskConversionModel
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 21)
+Kanboard\Model\SubtaskTimeTrackingModel
+  Methods:   0.00% ( 0/12)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/114)
+Kanboard\Model\SwimlaneModel
+  Methods:   0.00% ( 0/19)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/157)
+Kanboard\Model\TagDuplicationModel
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 21)
+Kanboard\Model\TagModel
+  Methods:   0.00% ( 0/10)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 56)
+Kanboard\Model\TaskAnalyticModel
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 17)
+Kanboard\Model\TaskCreationModel
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 36)
+Kanboard\Model\TaskDuplicationModel
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 52)
+Kanboard\Model\TaskExternalLinkModel
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 22)
+Kanboard\Model\TaskFileModel
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 12)
+Kanboard\Model\TaskFinderModel
+  Methods:   0.00% ( 0/19)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/189)
+Kanboard\Model\TaskLinkModel
+  Methods:   0.00% ( 0/11)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/118)
+Kanboard\Model\TaskMetadataModel
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  2)
+Kanboard\Model\TaskModel
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 21)
+Kanboard\Model\TaskModificationModel
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 33)
+Kanboard\Model\TaskPositionModel
+  Methods:   0.00% ( 0/ 9)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/132)
+Kanboard\Model\TaskProjectDuplicationModel
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 29)
+Kanboard\Model\TaskProjectMoveModel
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 17)
+Kanboard\Model\TaskRecurrenceModel
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 63)
+Kanboard\Model\TaskReorderModel
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 59)
+Kanboard\Model\TaskStatusModel
+  Methods:   0.00% ( 0/ 8)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 32)
+Kanboard\Model\TaskTagModel
+  Methods:   0.00% ( 0/ 9)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 43)
+Kanboard\Model\ThemeModel
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Model\TimezoneModel
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+Kanboard\Model\TransitionModel
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 57)
+Kanboard\Model\UserLockingModel
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 23)
+Kanboard\Model\UserMetadataModel
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  2)
+Kanboard\Model\UserModel
+  Methods:   0.00% ( 0/25)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/102)
+Kanboard\Model\UserNotificationFilterModel
+  Methods:   0.00% ( 0/11)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 38)
+Kanboard\Model\UserNotificationModel
+  Methods:   0.00% ( 0/ 9)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 53)
+Kanboard\Model\UserNotificationTypeModel
+  Methods:   0.00% ( 0/ 2)   Paths:   0.00% (  0/  4)   Branches:   0.00% (  0/  5)   Lines:   0.00% (  0/  7)
+Kanboard\Model\UserUnreadNotificationModel
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 19)

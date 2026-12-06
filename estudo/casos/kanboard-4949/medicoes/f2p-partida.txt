@@ -1,0 +1,32 @@
+### tests/units/Core/SqliteLikeTest.php
+Configuration: /work/src/tests/units.sqlite.xml
+
+[41;37mF[0m
+
+Time: 00:00.110, Memory: 18.00 MB
+
+There was 1 failure:
+
+1) KanboardTests\units\Core\SqliteLikeTest::testUnicodeCaseInsensitivity
+Failed asserting that 0 is identical to 1.
+
+/work/src/tests/units/Core/SqliteLikeTest.php:20
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 1[0m[37;41m, Failures: 1[0m[37;41m.[0m
+### tests/units/Filter/TaskSearchFilterTest.php
+
+1) KanboardTests\units\Filter\TaskSearchFilterTest::testMatchIsCaseInsensitiveForUnicode
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 1,
+-]
++Array &0 []
+
+/work/src/tests/units/Filter/TaskSearchFilterTest.php:73
+
+[37;41mFAILURES![0m
+[37;41mTests: 3[0m[37;41m, Assertions: 16[0m[37;41m, Failures: 1[0m[37;41m.[0m

@@ -1,0 +1,157 @@
+{
+ "caso": "freshrss-6788",
+ "repeticao": "r0",
+ "projeto": "freshrss",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Models/Entry.php"
+  ],
+  "arquivos_teste": [
+   "tests/app/Models/EntryTest.php"
+  ],
+  "linhas_producao": 12,
+  "linhas_teste": 44,
+  "adicionadas": 55,
+  "removidas": 1
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 1.0,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [],
+  "razao_churn_producao": 3.0,
+  "camadas_agente": [
+   "modelo"
+  ],
+  "camadas_oficial": [
+   "modelo"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 4,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 276,
+   "assercoes": 565,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 281,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "FreshRSS_Entry": {
+    "branches": {
+     "pct": 23.79,
+     "cobertos": 152,
+     "total": 639
+    },
+    "lines": {
+     "pct": 16.24,
+     "cobertos": 95,
+     "total": 585
+    },
+    "methods": {
+     "pct": 11.54,
+     "cobertos": 6,
+     "total": 52
+    },
+    "paths": {
+     "pct": 0.07,
+     "cobertos": 13,
+     "total": 18809
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "nao confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "FreshRSS_Entry::_tags": {
+     "antes": {
+      "CC": 3,
+      "NPath": 3
+     },
+     "depois": {
+      "CC": 6,
+      "NPath": 12
+     }
+    }
+   },
+   "soma_delta_cc": 3,
+   "max_delta_cc": 3,
+   "soma_delta_npath": 9,
+   "max_npath_depois": 12,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "FreshRSS_Entry": {
+     "antes": 28.63,
+     "depois": 28.74
+    }
+   },
+   "media_delta_mi": 0.11,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {},
+   "soma_delta_cc": 0,
+   "max_delta_cc": 0,
+   "soma_delta_npath": 0,
+   "max_npath_depois": 0,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "FreshRSS_Entry": {
+     "antes": 28.63,
+     "depois": 28.58
+    }
+   },
+   "media_delta_mi": -0.05,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 3,
+   "soma_delta_npath": 9,
+   "media_delta_mi": 0.16,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": 0
+  }
+ }
+}

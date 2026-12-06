@@ -1,0 +1,10 @@
+# Configuração fixa do PHPStan (nível de rigor constante nos três estados)
+parameters:
+    level: 5
+    paths:
+        - /app/app
+    # Templates recebem variáveis injetadas em tempo de execução; geram milhares de falsos
+    # "variable.undefined" que esconderiam qualquer diferença entre os estados.
+    excludePaths:
+        - /app/app/Template
+    tmpDir: /tmp/phpstan

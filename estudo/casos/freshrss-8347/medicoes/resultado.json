@@ -1,0 +1,226 @@
+{
+ "caso": "freshrss-8347",
+ "repeticao": "r0",
+ "projeto": "freshrss",
+ "estrato": "dificil",
+ "classificacao": "corretiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "CHANGELOG.md",
+   "app/Models/Category.php",
+   "app/Models/CategoryDAO.php",
+   "p/scripts/main.js"
+  ],
+  "arquivos_teste": [
+   "tests/app/Models/CategoryTest.php"
+  ],
+  "linhas_producao": 22,
+  "linhas_teste": 39,
+  "adicionadas": 55,
+  "removidas": 6
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.4,
+  "arquivos_so_do_agente": [
+   "CHANGELOG.md",
+   "p/scripts/main.js"
+  ],
+  "arquivos_so_da_oficial": [
+   "app/Models/Context.php"
+  ],
+  "razao_churn_producao": 0.37,
+  "camadas_agente": [
+   "modelo"
+  ],
+  "camadas_oficial": [
+   "modelo"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 59,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 411,
+   "assercoes": 874,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 413,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "FreshRSS_Category": {
+    "branches": {
+     "pct": 39.42,
+     "cobertos": 41,
+     "total": 104
+    },
+    "lines": {
+     "pct": 32.26,
+     "cobertos": 40,
+     "total": 124
+    },
+    "methods": {
+     "pct": 19.23,
+     "cobertos": 5,
+     "total": 26
+    },
+    "paths": {
+     "pct": 11.67,
+     "cobertos": 14,
+     "total": 120
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "nao confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "FreshRSS_Category::feedNbNotReadForCategory": {
+     "antes": null,
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    }
+   },
+   "soma_delta_cc": 2,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 2,
+   "max_npath_depois": 2,
+   "metodos_novos": 1,
+   "mi_classes": {
+    "FreshRSS_Category": {
+     "antes": 50.82,
+     "depois": 51.08
+    },
+    "FreshRSS_CategoryDAO": {
+     "antes": 27.39,
+     "depois": 27.37
+    },
+    "FreshRSS_Context": {
+     "antes": 36.34,
+     "depois": 36.34
+    }
+   },
+   "media_delta_mi": 0.08,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 1
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "FreshRSS_Category::__construct": {
+     "antes": {
+      "CC": 4,
+      "NPath": 3
+     },
+     "depois": {
+      "CC": 5,
+      "NPath": 4
+     }
+    },
+    "FreshRSS_Category::countUnread": {
+     "antes": {
+      "CC": 4,
+      "NPath": 4
+     },
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "FreshRSS_Category::feeds": {
+     "antes": {
+      "CC": 4,
+      "NPath": 3
+     },
+     "depois": {
+      "CC": 5,
+      "NPath": 4
+     }
+    },
+    "FreshRSS_Category::nbNotRead": {
+     "antes": {
+      "CC": 2,
+      "NPath": 2
+     },
+     "depois": {
+      "CC": 7,
+      "NPath": 27
+     }
+    }
+   },
+   "soma_delta_cc": 5,
+   "max_delta_cc": 5,
+   "soma_delta_npath": 25,
+   "max_npath_depois": 27,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "FreshRSS_Category": {
+     "antes": 50.82,
+     "depois": 48.82
+    },
+    "FreshRSS_CategoryDAO": {
+     "antes": 27.39,
+     "depois": 27.13
+    },
+    "FreshRSS_Context": {
+     "antes": 36.34,
+     "depois": 36.34
+    }
+   },
+   "media_delta_mi": -0.75,
+   "alertas_phpmd_novos": [
+    [
+     "app/Models/Category.php",
+     "ShortVariable",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 1
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": -3,
+   "soma_delta_npath": -23,
+   "media_delta_mi": 0.83,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 1,
+   "alertas_phpmd_novos": -1
+  }
+ }
+}

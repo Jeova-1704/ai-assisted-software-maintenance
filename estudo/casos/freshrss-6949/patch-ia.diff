@@ -1,0 +1,132 @@
+diff --git a/app/Models/BooleanSearch.php b/app/Models/BooleanSearch.php
+index ede7054..bcc3e06 100644
+--- a/app/Models/BooleanSearch.php
++++ b/app/Models/BooleanSearch.php
+@@ -79,7 +79,8 @@ class FreshRSS_BooleanSearch {
+ 					if (!empty($queries[$name])) {
+ 						$fromS[] = $matches[0][$i];
+ 						if ($allowUserQueries) {
+-							$toS[] = '(' . $queries[$name] . ')';
++							// The input was already escaped before expansion, so escape the expanded user query as well
++							$toS[] = '(' . self::escapeRegexParentheses($queries[$name]) . ')';
+ 						} else {
+ 							$toS[] = '';
+ 						}
+@@ -120,7 +121,8 @@ class FreshRSS_BooleanSearch {
+ 					if (!empty($queries[$id])) {
+ 						$fromS[] = $matches[0][$i];
+ 						if ($allowUserQueries) {
+-							$toS[] = '(' . $queries[$id] . ')';
++							// The input was already escaped before expansion, so escape the expanded user query as well
++							$toS[] = '(' . self::escapeRegexParentheses($queries[$id]) . ')';
+ 						} else {
+ 							$toS[] = '';
+ 						}
+@@ -137,7 +139,7 @@ class FreshRSS_BooleanSearch {
+ 	 * Temporarily escape parentheses used in regex expressions.
+ 	 */
+ 	public static function escapeRegexParentheses(string $input): string {
+-		return preg_replace_callback('#(?<=[\\s(:!-]|^)(?<![\\\\])/.*?(?<!\\\\)/[im]*#',
++		return preg_replace_callback('%(?<=[\\s(:#!-]|^)(?<![\\\\])/.*?(?<!\\\\)/[im]*%',
+ 			fn(array $matches): string => str_replace(['(', ')'], ['\\u0028', '\\u0029'], $matches[0]),
+ 			$input
+ 		) ?? '';
+diff --git a/tests/app/Models/SearchTest.php b/tests/app/Models/SearchTest.php
+index 403c2c9..1e39d38 100644
+--- a/tests/app/Models/SearchTest.php
++++ b/tests/app/Models/SearchTest.php
+@@ -637,6 +637,86 @@ class SearchTest extends PHPUnit\Framework\TestCase {
+ 				'(e.title REGEXP ? )',
+ 				['/^ab\\b/']
+ 			],
++			[
++				'#/^a(b|c)$/i',
++				"(REPLACE(REPLACE(e.tags, ' #', '#'), '#', '\n') REGEXP ? )",
++				['/^a(b|c)$/i']
++			],
++		];
++	}
++
++	/** @return array<array{string,string}> */
++	public static function provideEscapeRegexParentheses(): array {
++		return [
++			['intitle:/a(b)c/', 'intitle:/a\\u0028b\\u0029c/'],
++			['#/a(b)c/i', '#/a\\u0028b\\u0029c/i'],
++			['!#/a(b)c/i', '!#/a\\u0028b\\u0029c/i'],
++			['(ab) OR #cd', '(ab) OR #cd'],
++		];
++	}
++
++	#[DataProvider('provideEscapeRegexParentheses')]
++	public static function test__escapeRegexParentheses(string $input, string $output): void {
++		self::assertSame($output, FreshRSS_BooleanSearch::escapeRegexParentheses($input));
++	}
++
++	/**
++	 * Regression test for https://github.com/FreshRSS/FreshRSS/issues/6949
++	 * Regex parentheses in user queries referenced by `search:` or `S:` must not be interpreted as Boolean parentheses.
++	 * @param array<string> $values
++	 */
++	#[DataProvider('provideUserQueriesWithRegexParentheses')]
++	public function test__user_queries_with_regex_parentheses(string $input, string $sql, array $values,
++		string $matchingTitle, string $nonMatchingTitle): void {
++		$previousUserConf = FreshRSS_Context::$user_conf;
++		try {
++			FreshRSS_Context::$user_conf = FreshRSS_UserConfiguration::init(
++				TMP_PATH . '/non-existing-user-config.php', FRESHRSS_PATH . '/config-user.default.php');
++			FreshRSS_Context::userConf()->queries = [
++				['name' => 'Art', 'search' => 'intitle:/\\bart(ist(s|ic))\\b/i OR #/\\bart(ist(s|ic)?|s)?\\b/i OR intitle:\'AP Photos\''],
++				['name' => 'Financial', 'search' => 'intitle:/\\b(board|chairman) of\\b/i OR intitle:/\\bequity\\b/i OR #finance'],
++			];
++
++			$booleanSearch = new FreshRSS_BooleanSearch($input);
++			[$filterValues, $filterSearch] = FreshRSS_EntryDAOSQLite::sqlBooleanSearch('e.', $booleanSearch);
++			self::assertSame(trim($sql), trim($filterSearch));
++			self::assertSame($values, $filterValues);
++
++			// In-memory matching, as used by filter actions such as mark-as-read
++			$entry = new FreshRSS_Entry(title: $matchingTitle, link: 'https://example.net/');
++			self::assertTrue($entry->matches($booleanSearch), $matchingTitle);
++			$entry = new FreshRSS_Entry(title: $nonMatchingTitle, link: 'https://example.net/');
++			self::assertFalse($entry->matches($booleanSearch), $nonMatchingTitle);
++		} finally {
++			FreshRSS_Context::$user_conf = $previousUserConf;
++		}
++	}
++
++	/** @return array<array{string,string,array<string>,string,string}> */
++	public static function provideUserQueriesWithRegexParentheses(): array {
++		$tagsRegex = "REPLACE(REPLACE(e.tags, ' #', '#'), '#', '\n') REGEXP ?";
++		return [
++			[
++				"search:'Art' OR",
++				"((e.title REGEXP ? ) OR ($tagsRegex ) OR (e.title LIKE ? ))",
++				['/\\bart(ist(s|ic))\\b/i', '/\\bart(ist(s|ic)?|s)?\\b/i', '%AP Photos%'],
++				'Famous artists at work',
++				'Something else',
++			],
++			[
++				"search:'Financial' OR",
++				'((e.title REGEXP ? ) OR (e.title REGEXP ? ) OR (TRIM(e.tags) || \' #\' LIKE ? ))',
++				['/\\b(board|chairman) of\\b/i', '/\\bequity\\b/i', '%finance #%'],
++				'New chairman of the company',
++				'Board games',
++			],
++			[
++				'S:2',
++				'((e.title REGEXP ? ) OR (e.title REGEXP ? ) OR (TRIM(e.tags) || \' #\' LIKE ? ))',
++				['/\\b(board|chairman) of\\b/i', '/\\bequity\\b/i', '%finance #%'],
++				'Private equity',
++				'Board games',
++			],
+ 		];
+ 	}
+ }
+diff --git a/tests/app/Models/TmpExploreTest.php b/tests/app/Models/TmpExploreTest.php
+new file mode 100644
+index 0000000..3b6a93b
+--- /dev/null
++++ b/tests/app/Models/TmpExploreTest.php
+@@ -0,0 +1,2 @@
++<?php
++// Temporary exploration file: to be deleted

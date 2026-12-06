@@ -1,0 +1,55 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 4592,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/4592",
+ "titulo": "No way to assign color_id to a Tag via the API",
+ "issue_criada": "2020-09-04T08:20:34Z",
+ "issue_editada": null,
+ "pr_humano": 5140,
+ "commit_merge": "31408f53aa60dee599949372aa243a3ccf2afe8a",
+ "commit_partida": "d0941ccd4e4e82f2c138a6641323f1d8bd88fd62",
+ "estrato": "facil",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "app/Api/Procedure/TagProcedure.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1096,
+  "assercoes": 148887,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 8
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:16:56.722491+00:00",
+   "fim": "2026-11-11T05:21:33.664758+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 18,
+   "custo_usd_informado": 0.2845122,
+   "arquivos_alterados": [
+    "app/Api/Procedure/TagProcedure.php",
+    "app/Model/TagModel.php",
+    "tests/integration/TagProcedureTest.php",
+    "tests/units/Api/Procedure/TagProcedureTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

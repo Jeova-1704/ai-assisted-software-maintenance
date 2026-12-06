@@ -1,0 +1,165 @@
+{
+ "caso": "freshrss-5928",
+ "repeticao": "r0",
+ "projeto": "freshrss",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Models/Feed.php"
+  ],
+  "arquivos_teste": [
+   "tests/app/Models/FeedLoadEntriesTest.php"
+  ],
+  "linhas_producao": 33,
+  "linhas_teste": 117,
+  "adicionadas": 140,
+  "removidas": 10
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 1.0,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [],
+  "razao_churn_producao": 16.5,
+  "camadas_agente": [
+   "modelo"
+  ],
+  "camadas_oficial": [
+   "modelo"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 2,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 191,
+   "assercoes": 445,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 203,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "FreshRSS_Feed": {
+    "lines": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 605
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 67
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "nao confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "FreshRSS_Feed::authorsToString": {
+     "antes": null,
+     "depois": {
+      "CC": 6,
+      "NPath": 13
+     }
+    },
+    "FreshRSS_Feed::loadEntries": {
+     "antes": {
+      "CC": 34,
+      "NPath": 31549442
+     },
+     "depois": {
+      "CC": 30,
+      "NPath": 5258242
+     }
+    }
+   },
+   "soma_delta_cc": 2,
+   "max_delta_cc": 6,
+   "soma_delta_npath": -26291187,
+   "max_npath_depois": 5258242,
+   "metodos_novos": 1,
+   "mi_classes": {
+    "FreshRSS_Feed": {
+     "antes": 24.79,
+     "depois": 25.12
+    }
+   },
+   "media_delta_mi": 0.33,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 1
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "FreshRSS_Feed::loadEntries": {
+     "antes": {
+      "CC": 34,
+      "NPath": 31549442
+     },
+     "depois": {
+      "CC": 35,
+      "NPath": 63098882
+     }
+    }
+   },
+   "soma_delta_cc": 1,
+   "max_delta_cc": 1,
+   "soma_delta_npath": 31549440,
+   "max_npath_depois": 63098882,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "FreshRSS_Feed": {
+     "antes": 24.79,
+     "depois": 24.79
+    }
+   },
+   "media_delta_mi": 0.0,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 1,
+   "soma_delta_npath": -57840627,
+   "media_delta_mi": 0.33,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 1,
+   "alertas_phpmd_novos": 0
+  }
+ }
+}

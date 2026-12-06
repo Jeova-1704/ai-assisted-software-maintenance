@@ -1,0 +1,24 @@
+### tests/units/Core/SqliteLikeTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-of/tests/units.estudo.xml
+
+....                                                                4 / 4 (100%)
+
+Time: 00:00.682, Memory: 20.00 MB
+
+[30;42mOK (4 tests, 16 assertions)[0m
+EXIT=0
+### tests/units/Filter/TaskSearchFilterTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-of/tests/units.estudo.xml
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:00.597, Memory: 20.00 MB
+
+[30;42mOK (3 tests, 20 assertions)[0m
+EXIT=0

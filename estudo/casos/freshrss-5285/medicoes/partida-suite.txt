@@ -1,0 +1,11 @@
+Warning: The lock file is not up to date with the latest changes in composer.json. You may be getting outdated dependencies. It is recommended that you run `composer update` or `composer update <package name>`.
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+...............................................................  63 / 194 ( 32%)
+............................................................... 126 / 194 ( 64%)
+............................................................... 189 / 194 ( 97%)
+.....                                                           194 / 194 (100%)
+
+Time: 00:00.163, Memory: 18.00 MB
+
+OK (194 tests, 448 assertions)

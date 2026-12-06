@@ -1,0 +1,27 @@
+### tests/units/Model/TaskPositionModelTest.php
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+..........FF                                                      12 / 12 (100%)
+
+Time: 00:02.297, Memory: 12.00 MB
+
+There were 2 failures:
+
+1) TaskPositionModelTest::testEventsWhenMovingToAnotherSwimlaneAndColumn
+Failed asserting that actual size 1 matches expected size 2.
+
+/w/partida-at/tests/units/Model/TaskPositionModelTest.php:635
+
+2) TaskPositionModelTest::testAutomaticActionAssignColorColumnWhenMovingToAnotherSwimlaneAndColumn
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'red'
++'yellow'
+
+/w/partida-at/tests/units/Model/TaskPositionModelTest.php:672
+
+FAILURES!
+Tests: 12, Assertions: 373, Failures: 2.
+EXIT=1

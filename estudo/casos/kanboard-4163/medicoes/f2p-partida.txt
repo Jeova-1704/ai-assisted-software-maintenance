@@ -1,0 +1,8 @@
+### tests/units/Model/TaskPositionModelTest.php
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+..........                                                        10 / 10 (100%)
+
+Time: 00:00.931, Memory: 12.00 MB
+
+OK (10 tests, 351 assertions)

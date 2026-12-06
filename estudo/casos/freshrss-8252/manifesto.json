@@ -1,0 +1,55 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 8252,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/8252",
+ "titulo": "[Bug] New Articles in Frontend not displayed",
+ "issue_criada": "2025-11-26T06:50:07Z",
+ "issue_editada": null,
+ "pr_humano": 8254,
+ "commit_merge": "b3cfc387b8f0583eb652a9d61691dbc6119771ea",
+ "commit_partida": "fbfc5eacadc1fada6a538690e2949ad3c49bde4f",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Models/FeedDAO.php",
+  "app/Models/FeedDAOPGSQL.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 363,
+  "assercoes": 796,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:04:09.301978+00:00",
+   "fim": "2026-11-11T05:14:49.538371+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 104,
+   "custo_usd_informado": 5.510104800000001,
+   "arquivos_alterados": [
+    "CHANGELOG.md",
+    "app/Models/FeedDAO.php",
+    "tests/app/Models/FeedDAOTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

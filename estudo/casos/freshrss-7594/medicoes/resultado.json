@@ -1,0 +1,324 @@
+{
+ "caso": "freshrss-7594",
+ "repeticao": "r0",
+ "projeto": "freshrss",
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "Docker/README.md",
+   "app/Models/DatabaseDAO.php",
+   "app/Models/Feed.php",
+   "app/Models/SimplePieFetch.php",
+   "app/Models/SystemConfiguration.php",
+   "app/Utils/httpUtil.php",
+   "app/actualize_script.php",
+   "config.default.php",
+   "lib/Minz/Log.php"
+  ],
+  "arquivos_teste": [
+   "tests/lib/Minz/LogTest.php"
+  ],
+  "linhas_producao": 122,
+  "linhas_teste": 121,
+  "adicionadas": 221,
+  "removidas": 22
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.167,
+  "arquivos_so_do_agente": [
+   "Docker/README.md",
+   "app/Models/DatabaseDAO.php",
+   "app/Models/Feed.php",
+   "app/Models/SimplePieFetch.php",
+   "app/Models/SystemConfiguration.php",
+   "app/Utils/httpUtil.php",
+   "app/actualize_script.php"
+  ],
+  "arquivos_so_da_oficial": [
+   "docs/en/admins/17_configs_not_ui.md",
+   "docs/en/admins/logs_and_errors.md",
+   "lib/Minz/Configuration.php"
+  ],
+  "razao_churn_producao": 1.58,
+  "camadas_agente": [
+   "biblioteca",
+   "helper",
+   "modelo",
+   "nucleo"
+  ],
+  "camadas_oficial": [
+   "biblioteca",
+   "nucleo"
+  ],
+  "mesma_camada": false,
+  "linhas_producao_oficial": 77,
+  "linhas_teste_oficial": 102
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 669,
+   "assercoes": 1239,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 689,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": true,
+  "testes_oficiais_no_artefato": {
+   "tests/lib/Minz/LogTest.php": {
+    "testes": 5,
+    "falhas": 0,
+    "erros": 0,
+    "passou": true
+   }
+  },
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "Minz_Log": {
+    "branches": {
+     "pct": 73.24,
+     "cobertos": 52,
+     "total": 71
+    },
+    "lines": {
+     "pct": 66.15,
+     "cobertos": 43,
+     "total": 65
+    },
+    "methods": {
+     "pct": 45.45,
+     "cobertos": 5,
+     "total": 11
+    },
+    "paths": {
+     "pct": 20.0,
+     "cobertos": 19,
+     "total": 95
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "Minz_Log::configuredLevel": {
+     "antes": null,
+     "depois": {
+      "CC": 5,
+      "NPath": 8
+     }
+    },
+    "Minz_Log::environment": {
+     "antes": null,
+     "depois": {
+      "CC": 5,
+      "NPath": 8
+     }
+    },
+    "Minz_Log::isLevelEnabled": {
+     "antes": null,
+     "depois": {
+      "CC": 3,
+      "NPath": 4
+     }
+    },
+    "Minz_Log::parseLevel": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    },
+    "Minz_Log::record": {
+     "antes": {
+      "CC": 14,
+      "NPath": 189
+     },
+     "depois": {
+      "CC": 10,
+      "NPath": 61
+     }
+    },
+    "Minz_Log::syslog": {
+     "antes": null,
+     "depois": {
+      "CC": 3,
+      "NPath": 3
+     }
+    }
+   },
+   "soma_delta_cc": 13,
+   "max_delta_cc": 5,
+   "soma_delta_npath": -104,
+   "max_npath_depois": 61,
+   "metodos_novos": 5,
+   "mi_classes": {
+    "FreshRSS_DatabaseDAO": {
+     "antes": 28.35,
+     "depois": 28.35
+    },
+    "FreshRSS_Feed": {
+     "antes": 26.96,
+     "depois": 26.96
+    },
+    "FreshRSS_SimplePieFetch": {
+     "antes": 53.05,
+     "depois": 53.05
+    },
+    "FreshRSS_SystemConfiguration": {
+     "antes": 108.4,
+     "depois": 108.49
+    },
+    "Minz_Configuration": {
+     "antes": 69.38,
+     "depois": 69.38
+    },
+    "Minz_Log": {
+     "antes": 71.74,
+     "depois": 65.92
+    }
+   },
+   "media_delta_mi": -0.96,
+   "alertas_phpmd_novos": [
+    [
+     "app/Models/DatabaseDAO.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Models/DatabaseDAO.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Models/Feed.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Models/SimplePieFetch.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Utils/httpUtil.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Utils/httpUtil.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/actualize_script.php",
+     "StaticAccess",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 7,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 5
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "Minz_Log::record": {
+     "antes": {
+      "CC": 14,
+      "NPath": 189
+     },
+     "depois": {
+      "CC": 13,
+      "NPath": 312
+     }
+    }
+   },
+   "soma_delta_cc": -1,
+   "max_delta_cc": -1,
+   "soma_delta_npath": 123,
+   "max_npath_depois": 312,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "FreshRSS_DatabaseDAO": {
+     "antes": 28.35,
+     "depois": 28.35
+    },
+    "FreshRSS_Feed": {
+     "antes": 26.96,
+     "depois": 26.96
+    },
+    "FreshRSS_SimplePieFetch": {
+     "antes": 53.05,
+     "depois": 53.05
+    },
+    "FreshRSS_SystemConfiguration": {
+     "antes": 108.4,
+     "depois": 108.4
+    },
+    "Minz_Configuration": {
+     "antes": 69.38,
+     "depois": 69.44
+    },
+    "Minz_Log": {
+     "antes": 71.74,
+     "depois": 72.88
+    }
+   },
+   "media_delta_mi": 0.2,
+   "alertas_phpmd_novos": [
+    [
+     "lib/Minz/Log.php",
+     "NPathComplexity",
+     "Minz_Log",
+     "record"
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 1,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 14,
+   "soma_delta_npath": -227,
+   "media_delta_mi": -1.16,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 5,
+   "alertas_phpmd_novos": 6
+  }
+ }
+}

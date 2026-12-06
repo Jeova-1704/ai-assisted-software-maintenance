@@ -1,0 +1,8 @@
+### tests/units/Filter/TaskCategoryFilterTest.php
+PHPUnit 9.6.4 by Sebastian Bergmann and contributors.
+
+....                                                                4 / 4 (100%)
+
+Time: 00:00.398, Memory: 10.00 MB
+
+OK (4 tests, 24 assertions)

@@ -1,0 +1,155 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T06:13:40+00:00",
+    "files": [
+        {
+            "file": "\/w\/oficial\/app\/Model\/FileModel.php",
+            "violations": [
+                {
+                    "beginLine": 16,
+                    "endLine": 420,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "FileModel",
+                    "method": null,
+                    "description": "The class FileModel has an overall complexity of 51 which is very high. The configured complexity threshold is 50.",
+                    "rule": "ExcessiveClassComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveclasscomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 112,
+                    "endLine": 112,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $id. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 128,
+                    "endLine": 128,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $id. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 144,
+                    "endLine": 144,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $id. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 194,
+                    "endLine": 194,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $id. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 278,
+                    "endLine": 278,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $id. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 297,
+                    "endLine": 297,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $id. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 330,
+                    "endLine": 330,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $id. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 341,
+                    "endLine": 343,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method uploadFile uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 357,
+                    "endLine": 357,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method uploadContent has a boolean flag argument $isEncoded, which is a certain sign of a Single Responsibility Principle violation.",
+                    "rule": "BooleanArgumentFlag",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#booleanargumentflag",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 357,
+                    "endLine": 357,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $id. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

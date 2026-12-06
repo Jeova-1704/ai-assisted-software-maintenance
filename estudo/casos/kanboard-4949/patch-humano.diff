@@ -1,0 +1,237 @@
+diff --git a/libs/picodb/lib/PicoDb/Driver/Sqlite.php b/libs/picodb/lib/PicoDb/Driver/Sqlite.php
+index f8ea3727d..23bd67e5e 100644
+--- a/libs/picodb/lib/PicoDb/Driver/Sqlite.php
++++ b/libs/picodb/lib/PicoDb/Driver/Sqlite.php
+@@ -21,6 +21,14 @@ class Sqlite extends Base
+      */
+     protected $requiredAttributes = array('filename');
+ 
++    /**
++     * Compiled regular expressions for the LIKE function
++     *
++     * @access private
++     * @var array
++     */
++    private $likeRegexCache = array();
++
+     /**
+      * Create a new PDO connection
+      *
+@@ -34,7 +42,9 @@ class Sqlite extends Base
+         // Set a default timeout of 30 seconds to reduce "database is locked" errors.
+         $options[PDO::ATTR_TIMEOUT] = (! empty($settings['timeout'])) ? $settings['timeout'] : 30;
+ 
+-        $this->pdo = new PDO('sqlite:'.$settings['filename'], null, null, $options);
++        // The Pdo\Sqlite driver class was introduced in PHP 8.4.0.
++        $dsn = 'sqlite:'.$settings['filename'];
++        $this->pdo = class_exists('Pdo\\Sqlite') ? new \Pdo\Sqlite($dsn, null, null, $options) : new PDO($dsn, null, null, $options);
+ 
+         // Enabling WAL mode by default should also reduce the "database is locked" errors.
+         // Official docs: https://sqlite.org/wal.html
+@@ -45,6 +55,82 @@ class Sqlite extends Base
+         }
+ 
+         $this->enableForeignKeys();
++        $this->registerFunctions();
++    }
++
++    /**
++     * Register custom SQL functions
++     *
++     * The built-in LIKE operator of Sqlite is case-insensitive only for ASCII characters.
++     *
++     * @access protected
++     */
++    protected function registerFunctions()
++    {
++        // PHP 8.5 deprecates PDO::sqliteCreateFunction() in favor of Pdo\Sqlite::createFunction().
++        $method = method_exists($this->pdo, 'createFunction') ? 'createFunction' : 'sqliteCreateFunction';
++        $callback = array($this, 'like');
++
++        $this->pdo->$method('like', $callback, 2);
++        $this->pdo->$method('like', $callback, 3);
++    }
++
++    /**
++     * Unicode case-insensitive implementation of the LIKE operator
++     *
++     * @access public
++     * @param  string|null  $pattern
++     * @param  string|null  $value
++     * @param  string|null  $escape
++     * @return integer|null
++     */
++    public function like($pattern, $value, $escape = null)
++    {
++        if ($pattern === null || $value === null) {
++            return null;
++        }
++
++        $key = $escape."\0".$pattern;
++
++        if (! isset($this->likeRegexCache[$key])) {
++            if (count($this->likeRegexCache) > 100) {
++                $this->likeRegexCache = array();
++            }
++
++            $this->likeRegexCache[$key] = $this->buildLikeRegex((string) $pattern, $escape === null ? null : (string) $escape);
++        }
++
++        return preg_match($this->likeRegexCache[$key], (string) $value) === 1 ? 1 : 0;
++    }
++
++    /**
++     * Convert a LIKE pattern to a regular expression
++     *
++     * @access private
++     * @param  string       $pattern
++     * @param  string|null  $escape
++     * @return string
++     */
++    private function buildLikeRegex($pattern, $escape)
++    {
++        $chars = preg_split('//u', $pattern, -1, PREG_SPLIT_NO_EMPTY) ?: array();
++        $regex = '';
++
++        for ($i = 0, $length = count($chars); $i < $length; $i++) {
++            $char = $chars[$i];
++
++            if ($char === $escape && $i + 1 < $length) {
++                $regex .= preg_quote($chars[++$i], '/');
++            } elseif ($char === '%') {
++                $regex .= '.*';
++            } elseif ($char === '_') {
++                $regex .= '.';
++            } else {
++                $regex .= preg_quote($char, '/');
++            }
++        }
++
++        return '/^'.$regex.'$/uis';
+     }
+ 
+     /**
+diff --git a/libs/picodb/tests/SqliteDriverTest.php b/libs/picodb/tests/SqliteDriverTest.php
+index 053270202..e550ab3aa 100644
+--- a/libs/picodb/tests/SqliteDriverTest.php
++++ b/libs/picodb/tests/SqliteDriverTest.php
+@@ -38,6 +38,15 @@ class SqliteDriverTest extends TestCase
+         $this->assertEquals('', $this->driver->getOperator('FOO'));
+     }
+ 
++    public function testLike()
++    {
++        $this->assertSame(1, $this->driver->like('änderung%', 'Änderung Config'));
++        $this->assertSame(1, $this->driver->like('%ПРИВЕТ%', 'Привет мир'));
++        $this->assertSame(0, $this->driver->like('a.c', 'abc'));
++        $this->assertSame(1, $this->driver->like('50!%', '50%', '!'));
++        $this->assertNull($this->driver->like('x', null));
++    }
++
+     public function testSchemaVersion()
+     {
+         $this->assertEquals(0, $this->driver->getSchemaVersion());
+diff --git a/tests/units/Core/SqliteLikeTest.php b/tests/units/Core/SqliteLikeTest.php
+new file mode 100644
+index 000000000..867997e8a
+--- /dev/null
++++ b/tests/units/Core/SqliteLikeTest.php
+@@ -0,0 +1,55 @@
++<?php
++
++namespace KanboardTests\units\Core;
++
++use KanboardTests\units\Base;
++
++class SqliteLikeTest extends Base
++{
++    protected function setUp(): void
++    {
++        parent::setUp();
++
++        if (DB_DRIVER !== 'sqlite') {
++            $this->markTestSkipped('Sqlite only');
++        }
++    }
++
++    public function testUnicodeCaseInsensitivity()
++    {
++        $this->assertSame(1, $this->query("SELECT 'Änderung' LIKE 'änderung%'"));
++        $this->assertSame(1, $this->query("SELECT 'änderung' LIKE 'ÄNDERUNG'"));
++        $this->assertSame(1, $this->query("SELECT 'Привет мир' LIKE '%ПРИВЕТ%'"));
++        $this->assertSame(1, $this->query("SELECT 'abc' LIKE 'ABC'"));
++        $this->assertSame(0, $this->query("SELECT 'abc' LIKE 'abd'"));
++        $this->assertSame(0, $this->query("SELECT 'x' NOT LIKE 'X'"));
++    }
++
++    public function testWildcards()
++    {
++        $this->assertSame(1, $this->query("SELECT 'ä' LIKE '_'"));
++        $this->assertSame(0, $this->query("SELECT 'äb' LIKE '_'"));
++        $this->assertSame(1, $this->query("SELECT 'line1' || char(10) || 'line2' LIKE '%line2'"));
++        $this->assertSame(0, $this->query("SELECT 'abc' LIKE 'a.c'"));
++        $this->assertSame(0, $this->query("SELECT 'a.c' LIKE 'abc'"));
++        $this->assertSame(1, $this->query("SELECT CAST(123 AS CHAR(8)) LIKE '12%'"));
++    }
++
++    public function testEscape()
++    {
++        $this->assertSame(1, $this->query("SELECT '50%' LIKE '50!%' ESCAPE '!'"));
++        $this->assertSame(0, $this->query("SELECT '50x' LIKE '50!%' ESCAPE '!'"));
++    }
++
++    public function testNull()
++    {
++        $this->assertNull($this->query("SELECT NULL LIKE 'x'"));
++        $this->assertNull($this->query("SELECT 'x' LIKE NULL"));
++    }
++
++    private function query($sql)
++    {
++        $value = $this->container['db']->getConnection()->query($sql)->fetchColumn();
++        return $value === null ? null : (int) $value;
++    }
++}
+diff --git a/tests/units/Filter/TaskSearchFilterTest.php b/tests/units/Filter/TaskSearchFilterTest.php
+index 788c2ca2b..295a94f89 100644
+--- a/tests/units/Filter/TaskSearchFilterTest.php
++++ b/tests/units/Filter/TaskSearchFilterTest.php
+@@ -59,4 +59,38 @@ class TaskSearchFilterTest extends Base
+         $this->assertCount(1, $tasks);
+         $this->assertEquals(2, $tasks[0]['id']);
+     }
++
++    public function testMatchIsCaseInsensitiveForUnicode()
++    {
++        $taskCreation = new TaskCreationModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $taskCreation->create(array('title' => 'Änderung Config', 'project_id' => 1)));
++        $this->assertEquals(2, $taskCreation->create(array('title' => 'Привет мир', 'project_id' => 1)));
++        $this->assertEquals(3, $taskCreation->create(array('title' => 'Other task', 'project_id' => 1)));
++
++        $this->assertSame(array(1), $this->search('änderung'));
++        $this->assertSame(array(1), $this->search('ÄNDERUNG'));
++        $this->assertSame(array(1), $this->search('config'));
++        $this->assertSame(array(2), $this->search('привет'));
++        $this->assertSame(array(2), $this->search('МИР'));
++    }
++
++    private function search($value)
++    {
++        $taskFinder = new TaskFinderModel($this->container);
++        $query = $taskFinder->getExtendedQuery();
++
++        $filter = new TaskSearchFilter();
++        $filter->setDatabase($this->container['db']);
++        $filter->withQuery($query);
++        $filter->withValue($value);
++        $filter->apply();
++
++        $taskIds = array_column($query->findAll(), 'id');
++        sort($taskIds);
++
++        return array_map('intval', $taskIds);
++    }
+ }

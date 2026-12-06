@@ -1,0 +1,123 @@
+PHPUnit 9.6.4 by Sebastian Bergmann and contributors.
+
+....                                                                4 / 4 (100%)
+
+Time: 00:01.703, Memory: 178.00 MB
+
+OK (4 tests, 36 assertions)
+
+
+Code Coverage Report:     
+  2026-11-11 05:38:06     
+                          
+ Summary:                 
+  Classes:  0.00% (0/52)  
+  Methods:  3.28% (4/122) 
+  Paths:   77.78% (7/9)   
+  Branches:   84.62% (11/13)
+  Lines:    4.52% (16/354)
+
+Kanboard\Filter\BaseComparisonFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 13)
+Kanboard\Filter\BaseDateFilter
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 28)
+Kanboard\Filter\BaseDateRangeFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  8)
+Kanboard\Filter\BaseFilter
+  Methods:  75.00% ( 3/ 4)   Paths:  75.00% (  3/  4)   Branches:  75.00% (  3/  4)   Lines:  83.33% (  5/  6)
+Kanboard\Filter\ProjectActivityCreationDateFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\ProjectActivityCreatorFilter
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  9)
+Kanboard\Filter\ProjectActivityProjectIdFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\ProjectActivityProjectIdsFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Filter\ProjectActivityProjectNameFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\ProjectActivityTaskIdFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\ProjectActivityTaskStatusFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  6)
+Kanboard\Filter\ProjectActivityTaskTitleFilter
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  1)
+Kanboard\Filter\ProjectGroupRoleProjectFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\ProjectGroupRoleUsernameFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  6)
+Kanboard\Filter\ProjectIdsFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Filter\ProjectStatusFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+Kanboard\Filter\ProjectTypeFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+Kanboard\Filter\ProjectUserRoleProjectFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\ProjectUserRoleUsernameFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Filter\TaskAssigneeFilter
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 19)
+Kanboard\Filter\TaskCategoryFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  80.00% (  4/  5)   Branches:  88.89% (  8/  9)   Lines:  91.67% ( 11/ 12)
+Kanboard\Filter\TaskColorFilter
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Filter\TaskColumnFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Filter\TaskCommentFilter
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  9)
+Kanboard\Filter\TaskCompletionDateFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskCompletionDateRangeFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskCreationDateFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskCreationDateRangeFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskCreatorFilter
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 19)
+Kanboard\Filter\TaskDescriptionFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskDueDateFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+Kanboard\Filter\TaskDueDateRangeFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  8)
+Kanboard\Filter\TaskIdExclusionFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskIdFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskLinkFilter
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 10)
+Kanboard\Filter\TaskModificationDateFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskModificationDateRangeFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskMovedDateFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskMovedDateRangeFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskPriorityFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskProjectFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Filter\TaskProjectsFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Filter\TaskReferenceFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 12)
+Kanboard\Filter\TaskScoreFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskStartDateFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskStartsWithIdFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskStatusFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  6)
+Kanboard\Filter\TaskSubtaskAssigneeFilter
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 28)
+Kanboard\Filter\TaskSwimlaneFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+Kanboard\Filter\TaskTagFilter
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 18)
+Kanboard\Filter\TaskTitleFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  8)
+Kanboard\Filter\UserNameFilter
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  6)

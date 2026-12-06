@@ -1,0 +1,119 @@
+diff --git a/app/Filter/UserNameFilter.php b/app/Filter/UserNameFilter.php
+index dfb07fd..67c5546 100644
+--- a/app/Filter/UserNameFilter.php
++++ b/app/Filter/UserNameFilter.php
+@@ -28,6 +28,7 @@ class UserNameFilter extends BaseFilter implements FilterInterface
+         $this->query->beginOr()
+             ->ilike('username', '%'.$this->value.'%')
+             ->ilike('name', '%'.$this->value.'%')
++            ->ilike('email', '%'.$this->value.'%')
+             ->closeOr();
+ 
+         return $this;
+diff --git a/app/User/DatabaseBackendUserProvider.php b/app/User/DatabaseBackendUserProvider.php
+index 835d90b..941ac22 100644
+--- a/app/User/DatabaseBackendUserProvider.php
++++ b/app/User/DatabaseBackendUserProvider.php
+@@ -28,7 +28,7 @@ class DatabaseBackendUserProvider extends Base implements UserBackendProviderInt
+ 
+         $users = $this->userQuery->withFilter(new UserNameFilter($input))
+             ->getQuery()
+-            ->columns(UserModel::TABLE.'.id', UserModel::TABLE.'.username', UserModel::TABLE.'.name')
++            ->columns(UserModel::TABLE.'.id', UserModel::TABLE.'.username', UserModel::TABLE.'.name', UserModel::TABLE.'.email')
+             ->eq(UserModel::TABLE.'.is_active', 1)
+             ->asc(UserModel::TABLE.'.name')
+             ->asc(UserModel::TABLE.'.username')
+diff --git a/tests/units/Filter/UserNameFilterTest.php b/tests/units/Filter/UserNameFilterTest.php
+new file mode 100644
+index 0000000..6d4db46
+--- /dev/null
++++ b/tests/units/Filter/UserNameFilterTest.php
+@@ -0,0 +1,45 @@
++<?php
++
++namespace KanboardTests\units\Filter;
++
++use KanboardTests\units\Base;
++use Kanboard\Filter\UserNameFilter;
++use Kanboard\Model\UserModel;
++
++class UserNameFilterTest extends Base
++{
++    private function createUsers()
++    {
++        $userModel = new UserModel($this->container);
++        $this->assertEquals(2, $userModel->create(array('username' => 'foobar', 'name' => 'Foo Bar', 'email' => 'someone@example.org')));
++        $this->assertEquals(3, $userModel->create(array('username' => 'jdoe', 'name' => 'John Doe', 'email' => 'john@other.net')));
++    }
++
++    private function findUsernames($search)
++    {
++        $query = $this->container['db']->table(UserModel::TABLE);
++        $filter = new UserNameFilter($search);
++        $filter->withQuery($query)->apply();
++        return $query->asc('username')->findAllByColumn('username');
++    }
++
++    public function testFilterByUsername()
++    {
++        $this->createUsers();
++        $this->assertEquals(array('foobar'), $this->findUsernames('oba'));
++    }
++
++    public function testFilterByName()
++    {
++        $this->createUsers();
++        $this->assertEquals(array('jdoe'), $this->findUsernames('john d'));
++    }
++
++    public function testFilterByEmail()
++    {
++        $this->createUsers();
++        $this->assertEquals(array('foobar'), $this->findUsernames('someone@example'));
++        $this->assertEquals(array('jdoe'), $this->findUsernames('OTHER.NET'));
++        $this->assertEquals(array(), $this->findUsernames('nobody@example.org'));
++    }
++}
+diff --git a/tests/units/User/DatabaseBackendUserProviderTest.php b/tests/units/User/DatabaseBackendUserProviderTest.php
+new file mode 100644
+index 0000000..fc1067e
+--- /dev/null
++++ b/tests/units/User/DatabaseBackendUserProviderTest.php
+@@ -0,0 +1,37 @@
++<?php
++
++namespace KanboardTests\units\User;
++
++use KanboardTests\units\Base;
++use Kanboard\Model\UserModel;
++use Kanboard\User\DatabaseBackendUserProvider;
++
++class DatabaseBackendUserProviderTest extends Base
++{
++    public function testFindByEmail()
++    {
++        $userModel = new UserModel($this->container);
++        $this->assertEquals(2, $userModel->create(array('username' => 'newcomer', 'email' => 'invited@example.org')));
++        $this->assertEquals(3, $userModel->create(array('username' => 'other', 'email' => 'other@example.com')));
++
++        $provider = new DatabaseBackendUserProvider($this->container);
++        $users = $provider->find('invited@');
++
++        $this->assertCount(1, $users);
++        $this->assertEquals(2, $users[0]->getInternalId());
++        $this->assertEquals('newcomer', $users[0]->getUsername());
++        $this->assertEquals('invited@example.org', $users[0]->getEmail());
++    }
++
++    public function testFindByUsername()
++    {
++        $userModel = new UserModel($this->container);
++        $this->assertEquals(2, $userModel->create(array('username' => 'newcomer', 'email' => 'invited@example.org')));
++
++        $provider = new DatabaseBackendUserProvider($this->container);
++        $users = $provider->find('newcom');
++
++        $this->assertCount(1, $users);
++        $this->assertEquals('newcomer', $users[0]->getUsername());
++    }
++}

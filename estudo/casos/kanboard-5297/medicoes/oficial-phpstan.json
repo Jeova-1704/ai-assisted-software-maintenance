@@ -1,0 +1,1 @@
+{"totals":{"errors":0,"file_errors":1},"files":{"/w/oficial/app/Action/TaskMoveColumnClosed.php":{"errors":1,"messages":[{"message":"Method Kanboard\\Action\\TaskMoveColumnClosed::getEventRequiredParameters() should return array<string> but returns array<int|string, list<string>|string>.","line":60,"ignorable":true,"identifier":"return.type"}]}},"errors":[]}

@@ -1,0 +1,40 @@
+.............................................................  427 / 1229 ( 34%)
+.............................................................  488 / 1229 ( 39%)
+.............................................................  549 / 1229 ( 44%)
+.............................................................  610 / 1229 ( 49%)
+.............................................................  671 / 1229 ( 54%)
+...........................[error] ActionParameter::duplicateParameters => unable to resolve column_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorColumn 2
+..[error] ActionParameter::duplicateParameters => unable to resolve project_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskDuplicateAnotherProject 1
+..[error] ActionParameter::duplicateParameters => unable to resolve user_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+.[error] ActionParameter::duplicateParameters => unable to resolve owner_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+..[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+.[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+..........................  732 / 1229 ( 59%)
+.............................................................  793 / 1229 ( 64%)
+....................................................[error] File not uploaded: 7
+.[error] test
+........  854 / 1229 ( 69%)
+.............................................................  915 / 1229 ( 74%)
+.............................................................  976 / 1229 ( 79%)
+.........................................[error] File not uploaded: 7
+.[error] test
+..[error] test
+...[error] test
+.............. 1037 / 1229 ( 84%)
+............................................................. 1098 / 1229 ( 89%)
+............................................................. 1159 / 1229 ( 94%)
+[info] Blocked webhook request to private network URL: http://192.168.1.1/webhook
+.............[info] Saving user photo from LDAP profile
+................................................ 1220 / 1229 ( 99%)
+.........                                                     1229 / 1229 (100%)
+
+Time: 02:12.719, Memory: 64.00 MB
+
+[30;43mOK, but there were issues![0m
+[30;43mTests: 1229[0m[30;43m, Assertions: 181040[0m[30;43m, Warnings: 1[0m[30;43m.[0m

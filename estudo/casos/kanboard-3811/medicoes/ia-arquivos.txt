@@ -1,0 +1,4 @@
+testes_ia: tests/units/Model/SubtaskModelTest.php 
+prod_ia: app/Model/SubtaskModel.php app/Model/SubtaskTimeTrackingModel.php 
+prod_oficial: app/Model/SubtaskModel.php 
+testes_oficiais: tests/units/Model/SubtaskModelTest.php 

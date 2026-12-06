@@ -1,0 +1,317 @@
+diff --git a/app/i18n/cs/gen.php b/app/i18n/cs/gen.php
+index 811d60360..bea67222d 100644
+--- a/app/i18n/cs/gen.php
++++ b/app/i18n/cs/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/de/gen.php b/app/i18n/de/gen.php
+index ad55bc5df..e56851652 100644
+--- a/app/i18n/de/gen.php
++++ b/app/i18n/de/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/el/gen.php b/app/i18n/el/gen.php
+index 1e2b3c269..db6716680 100644
+--- a/app/i18n/el/gen.php
++++ b/app/i18n/el/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// TODO
+ 		'reddit' => 'Reddit',	// TODO
+ 		'shaarli' => 'Shaarli',	// TODO
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// TODO
+ 		'wallabag' => 'wallabag v1',	// TODO
+ 		'wallabagv2' => 'wallabag v2',	// TODO
+diff --git a/app/i18n/en-us/gen.php b/app/i18n/en-us/gen.php
+index 8f45499bb..da7ce15d4 100644
+--- a/app/i18n/en-us/gen.php
++++ b/app/i18n/en-us/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/en/gen.php b/app/i18n/en/gen.php
+index f63c41e37..e331284f6 100644
+--- a/app/i18n/en/gen.php
++++ b/app/i18n/en/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',
+ 		'reddit' => 'Reddit',
+ 		'shaarli' => 'Shaarli',
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',
+ 		'wallabag' => 'wallabag v1',
+ 		'wallabagv2' => 'wallabag v2',
+diff --git a/app/i18n/es/gen.php b/app/i18n/es/gen.php
+index 7cf0883e3..856fb7133 100644
+--- a/app/i18n/es/gen.php
++++ b/app/i18n/es/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/fa/gen.php b/app/i18n/fa/gen.php
+index 5ad830de0..a0f74c2c1 100644
+--- a/app/i18n/fa/gen.php
++++ b/app/i18n/fa/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => ' Raindrop.io',
+ 		'reddit' => ' Reddit',
+ 		'shaarli' => ' شعرلی',
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => ' توییتر',
+ 		'wallabag' => ' wallabag نسخه 1',
+ 		'wallabagv2' => ' wallabag نسخه 2',
+diff --git a/app/i18n/fr/gen.php b/app/i18n/fr/gen.php
+index 34fe58f50..2468e7127 100644
+--- a/app/i18n/fr/gen.php
++++ b/app/i18n/fr/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/he/gen.php b/app/i18n/he/gen.php
+index 2774e328a..df5f12272 100644
+--- a/app/i18n/he/gen.php
++++ b/app/i18n/he/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/hu/gen.php b/app/i18n/hu/gen.php
+index 3a46e3e92..8ceed27a6 100644
+--- a/app/i18n/hu/gen.php
++++ b/app/i18n/hu/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/id/gen.php b/app/i18n/id/gen.php
+index b00bd6a3c..426089b5b 100644
+--- a/app/i18n/id/gen.php
++++ b/app/i18n/id/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// TODO
+ 		'reddit' => 'Reddit',	// TODO
+ 		'shaarli' => 'Shaarli',	// TODO
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// TODO
+ 		'wallabag' => 'wallabag v1',	// TODO
+ 		'wallabagv2' => 'wallabag v2',	// TODO
+diff --git a/app/i18n/it/gen.php b/app/i18n/it/gen.php
+index 016841dd6..bfa0ca56e 100644
+--- a/app/i18n/it/gen.php
++++ b/app/i18n/it/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/ja/gen.php b/app/i18n/ja/gen.php
+index d774c881c..2822e0f57 100644
+--- a/app/i18n/ja/gen.php
++++ b/app/i18n/ja/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/ko/gen.php b/app/i18n/ko/gen.php
+index bcc492a7a..3dccb3189 100644
+--- a/app/i18n/ko/gen.php
++++ b/app/i18n/ko/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/lv/gen.php b/app/i18n/lv/gen.php
+index cf696d14b..6330f8d85 100644
+--- a/app/i18n/lv/gen.php
++++ b/app/i18n/lv/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/nl/gen.php b/app/i18n/nl/gen.php
+index ce2be396a..a63d50cfb 100644
+--- a/app/i18n/nl/gen.php
++++ b/app/i18n/nl/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/oc/gen.php b/app/i18n/oc/gen.php
+index e7ec0f20f..f3d11ba02 100644
+--- a/app/i18n/oc/gen.php
++++ b/app/i18n/oc/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/pl/gen.php b/app/i18n/pl/gen.php
+index 306b69d60..0f67641be 100644
+--- a/app/i18n/pl/gen.php
++++ b/app/i18n/pl/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/pt-br/gen.php b/app/i18n/pt-br/gen.php
+index 13129802f..cc96ccb85 100644
+--- a/app/i18n/pt-br/gen.php
++++ b/app/i18n/pt-br/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/ru/gen.php b/app/i18n/ru/gen.php
+index 4035579a9..188703457 100644
+--- a/app/i18n/ru/gen.php
++++ b/app/i18n/ru/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/sk/gen.php b/app/i18n/sk/gen.php
+index 8a7659482..e0c94fb0e 100644
+--- a/app/i18n/sk/gen.php
++++ b/app/i18n/sk/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/tr/gen.php b/app/i18n/tr/gen.php
+index f1eff1bfa..34e136096 100644
+--- a/app/i18n/tr/gen.php
++++ b/app/i18n/tr/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'wallabag v2',	// IGNORE
+diff --git a/app/i18n/zh-cn/gen.php b/app/i18n/zh-cn/gen.php
+index 9a69128b9..3377cb6f6 100644
+--- a/app/i18n/zh-cn/gen.php
++++ b/app/i18n/zh-cn/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => 'Twitter',	// IGNORE
+ 		'wallabag' => 'Wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'Wallabag v2',	// IGNORE
+diff --git a/app/i18n/zh-tw/gen.php b/app/i18n/zh-tw/gen.php
+index ca7415cf9..dcc82edba 100644
+--- a/app/i18n/zh-tw/gen.php
++++ b/app/i18n/zh-tw/gen.php
+@@ -228,6 +228,7 @@ return array(
+ 		'raindrop' => 'Raindrop.io',	// IGNORE
+ 		'reddit' => 'Reddit',	// IGNORE
+ 		'shaarli' => 'Shaarli',	// IGNORE
++		'telegram' => 'Telegram',	// IGNORE
+ 		'twitter' => '推特',	// IGNORE
+ 		'wallabag' => 'Wallabag v1',	// IGNORE
+ 		'wallabagv2' => 'Wallabag v2',	// IGNORE
+diff --git a/app/shares.php b/app/shares.php
+index afbfbde54..da2707b30 100644
+--- a/app/shares.php
++++ b/app/shares.php
+@@ -197,6 +197,12 @@ return [
+ 		'form' => 'advanced',
+ 		'method' => 'GET',
+ 	],
++	'telegram' => [
++		'url' => 'https://t.me/share/url?url=~LINK~&text=~TITLE~',
++		'transform' => ['rawurlencode'],
++		'form' => 'simple',
++		'method' => 'GET',
++	],
+ 	'twitter' => [
+ 		'url' => 'https://twitter.com/share?url=~LINK~&amp;text=~TITLE~',
+ 		'transform' => ['rawurlencode'],
+diff --git a/docs/en/users/08_sharing_services.md b/docs/en/users/08_sharing_services.md
+index 96a736eb1..14c507da7 100644
+--- a/docs/en/users/08_sharing_services.md
++++ b/docs/en/users/08_sharing_services.md
+@@ -32,6 +32,7 @@ FreshRSS has the option to share links with a bunch of services.
+ | Raindrop.io       | All-in-one bookmark manager                          | [Website](https://raindrop.io/)| |
+ | Reddit            | A network of communities where people can dive into their interests, hobbies and passions| [Website](https://www.reddit.com/), [Wikipedia](https://en.wikipedia.org/wiki/Reddit)| |
+ | Shaarli           | Self-hosted minimalist bookmark manager and link sharing service | [Website](https://shaarli.readthedocs.io/) | |
++| Telegram          | Social network                         | [Website](https://telegram.org), [Wikipedia](https://en.wikipedia.org/wiki/Telegram_(software)) | |
+ | Twitter           | Microblogging social network                         | [Website](https://twitter.com), [Wikipedia](https://de.wikipedia.org/wiki/Twitter) | |
+ | wallabag          | Save and classify articles. Read them later. Freely  | [Website](https://www.wallabag.org) | Compatible to version 1 and 2 |
+ | Whatsapp          | Instant messaging and voice-over-IP service owned by Meta Platforms| [Website](https://www.whatsapp.com), [Wikipedia](https://en.wikipedia.org/wiki/WhatsApp) | |

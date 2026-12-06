@@ -1,0 +1,1 @@
+{"totals":{"errors":0,"file_errors":1},"files":{"/w/partida/app/Api/Procedure/TaskLinkProcedure.php":{"errors":1,"messages":[{"message":"Method Kanboard\\Api\\Procedure\\TaskLinkProcedure::createTaskLink() should return int but returns false.","line":59,"ignorable":true,"identifier":"return.type"}]}},"errors":[]}

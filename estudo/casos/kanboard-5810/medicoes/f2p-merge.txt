@@ -1,0 +1,44 @@
+### tests/units/Controller/UserModificationControllerTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /work/src/tests/units.sqlite.xml
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.107, Memory: 18.00 MB
+
+[30;42mOK (1 test, 5 assertions)[0m
+### tests/units/Filter/TaskSearchFilterTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /work/src/tests/units.sqlite.xml
+
+..                                                                  2 / 2 (100%)
+
+Time: 00:00.212, Memory: 20.00 MB
+
+[30;42mOK (2 tests, 11 assertions)[0m
+### tests/units/Model/TaskFinderModelTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /work/src/tests/units.sqlite.xml
+
+..........                                                        10 / 10 (100%)
+
+Time: 00:00.926, Memory: 22.00 MB
+
+[30;42mOK (10 tests, 124 assertions)[0m
+### tests/units/Model/UserMetadataTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /work/src/tests/units.sqlite.xml
+
+..                                                                  2 / 2 (100%)
+
+Time: 00:00.191, Memory: 18.00 MB
+
+[30;42mOK (2 tests, 21 assertions)[0m

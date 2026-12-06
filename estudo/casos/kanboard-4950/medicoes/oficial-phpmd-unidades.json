@@ -1,0 +1,142 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:44:36+00:00",
+    "files": [
+        {
+            "file": "\/w\/oficial\/app\/Filter\/TaskTagFilter.php",
+            "violations": [
+                {
+                    "beginLine": 33,
+                    "endLine": 36,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "TaskTagFilter",
+                    "method": "getAttributes",
+                    "description": "The method getAttributes() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 33,
+                    "endLine": 36,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "TaskTagFilter",
+                    "method": "getAttributes",
+                    "description": "The method getAttributes() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 45,
+                    "endLine": 49,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "TaskTagFilter",
+                    "method": "setDatabase",
+                    "description": "The method setDatabase() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 45,
+                    "endLine": 49,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "TaskTagFilter",
+                    "method": "setDatabase",
+                    "description": "The method setDatabase() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 57,
+                    "endLine": 68,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "TaskTagFilter",
+                    "method": "apply",
+                    "description": "The method apply() has a Cyclomatic Complexity of 2. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 57,
+                    "endLine": 68,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "TaskTagFilter",
+                    "method": "apply",
+                    "description": "The method apply() has an NPath complexity of 2. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 70,
+                    "endLine": 77,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "TaskTagFilter",
+                    "method": "getQueryOfTaskIdsWithoutTags",
+                    "description": "The method getQueryOfTaskIdsWithoutTags() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 70,
+                    "endLine": 77,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "TaskTagFilter",
+                    "method": "getQueryOfTaskIdsWithoutTags",
+                    "description": "The method getQueryOfTaskIdsWithoutTags() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 79,
+                    "endLine": 86,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "TaskTagFilter",
+                    "method": "getQueryOfTaskIdsWithGivenTag",
+                    "description": "The method getQueryOfTaskIdsWithGivenTag() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 79,
+                    "endLine": 86,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "TaskTagFilter",
+                    "method": "getQueryOfTaskIdsWithGivenTag",
+                    "description": "The method getQueryOfTaskIdsWithGivenTag() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

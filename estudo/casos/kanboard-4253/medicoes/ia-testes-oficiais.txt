@@ -1,0 +1,63 @@
+### tests/units/Action/TaskDuplicateAnotherProjectTest.php
+PHPUnit 9.6.5 by Sebastian Bergmann and contributors.
+
+..                                                                  2 / 2 (100%)
+
+Time: 00:00.421, Memory: 10.00 MB
+
+OK (2 tests, 10 assertions)
+EXIT=0
+### tests/units/Model/ProjectDuplicationModelTest.php
+PHPUnit 9.6.5 by Sebastian Bergmann and contributors.
+
+........................                                          24 / 24 (100%)
+
+Time: 00:04.294, Memory: 16.00 MB
+
+OK (24 tests, 274 assertions)
+EXIT=0
+### tests/units/Model/TaskFileModelTest.php
+PHPUnit 9.6.5 by Sebastian Bergmann and contributors.
+
+.......W.[error] File not uploaded: 7
+.[error] test
+W.[error] test
+...[error] test
+.WF.                                               19 / 19 (100%)
+
+Time: 00:03.793, Memory: 14.00 MB
+
+There were 3 warnings:
+
+1) TaskFileModelTest::testUploadFiles
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+2) TaskFileModelTest::testUploadFilesWithObjectStorageError
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+3) TaskFileModelTest::testRemoveImage
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+--
+
+There was 1 failure:
+
+1) TaskFileModelTest::testRemoveAll
+Kanboard\Core\ObjectStorage\FileStorage::remove('tmp/foo') was not expected to be called more than once.
+
+/w/ia-of/app/Model/FileModel.php:202
+/w/ia-of/app/Model/FileModel.php:183
+/w/ia-of/tests/units/Model/TaskFileModelTest.php:442
+
+FAILURES!
+Tests: 19, Assertions: 134, Failures: 1, Warnings: 3.
+EXIT=1
+### tests/units/Model/TaskProjectDuplicationModelTest.php
+PHPUnit 9.6.5 by Sebastian Bergmann and contributors.
+
+..........                                                        10 / 10 (100%)
+
+Time: 00:02.562, Memory: 12.00 MB
+
+OK (10 tests, 140 assertions)
+EXIT=0

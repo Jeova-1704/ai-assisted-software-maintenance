@@ -1,0 +1,11 @@
+### tests/lib/ActualizeLockTest.php
+PHPUnit 10.5.63 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+.....                                                               5 / 5 (100%)
+
+Time: 00:00.004, Memory: 8.00 MB
+
+OK (5 tests, 10 assertions)
+EXIT=0

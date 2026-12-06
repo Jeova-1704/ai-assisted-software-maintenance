@@ -1,0 +1,293 @@
+{
+    "Kanboard\\Filter\\TaskCategoryFilter": {
+        "name": "Kanboard\\Filter\\TaskCategoryFilter",
+        "interface": false,
+        "abstract": false,
+        "final": false,
+        "methods": [
+            {
+                "name": "getAttributes",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "apply",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            }
+        ],
+        "nbMethodsIncludingGettersSetters": 2,
+        "nbMethods": 2,
+        "nbMethodsPrivate": 0,
+        "nbMethodsPublic": 2,
+        "nbMethodsGetter": 0,
+        "nbMethodsSetters": 0,
+        "wmc": 5,
+        "ccn": 4,
+        "ccnMethodMax": 4,
+        "externals": [
+            "Kanboard\\Filter\\BaseFilter",
+            "Kanboard\\Core\\Filter\\FilterInterface"
+        ],
+        "parents": [
+            "Kanboard\\Filter\\BaseFilter"
+        ],
+        "implements": [
+            "Kanboard\\Core\\Filter\\FilterInterface"
+        ],
+        "lcom": 2,
+        "length": 24,
+        "vocabulary": 12,
+        "volume": 86.04,
+        "difficulty": 5.71,
+        "effort": 491.65,
+        "level": 0.18,
+        "bugs": 0.03,
+        "time": 27,
+        "intelligentContent": 15.06,
+        "number_operators": 8,
+        "number_operands": 16,
+        "number_operators_unique": 5,
+        "number_operands_unique": 7,
+        "cloc": 18,
+        "loc": 37,
+        "lloc": 19,
+        "mi": 102.13,
+        "mIwoC": 58.02,
+        "commentWeight": 44.11,
+        "kanDefect": 0.22,
+        "relativeStructuralComplexity": 1,
+        "relativeDataComplexity": 1,
+        "relativeSystemComplexity": 2,
+        "totalStructuralComplexity": 2,
+        "totalDataComplexity": 2,
+        "totalSystemComplexity": 4,
+        "package": "filter\\",
+        "pageRank": 1,
+        "afferentCoupling": 0,
+        "efferentCoupling": 2,
+        "instability": 1,
+        "violations": {},
+        "_type": "Hal\\Metric\\ClassMetric"
+    },
+    "filter\\": {
+        "name": "filter\\",
+        "classes": [
+            "Kanboard\\Filter\\TaskCategoryFilter"
+        ],
+        "outgoing_class_dependencies": [
+            "Kanboard\\Filter\\BaseFilter",
+            "Kanboard\\Core\\Filter\\FilterInterface"
+        ],
+        "outgoing_package_dependencies": [
+            "Kanboard\\Filter\\",
+            "Kanboard\\Core\\Filter\\"
+        ],
+        "abstraction": 0,
+        "instability": 1,
+        "dependent_instabilities": [],
+        "distance": 0,
+        "normalized_distance": 0,
+        "violations": {},
+        "_type": "Hal\\Metric\\PackageMetric"
+    },
+    "tree": {
+        "name": "tree",
+        "depthOfInheritanceTree": 2,
+        "violations": {},
+        "_type": "Hal\\Metric\\ProjectMetric"
+    },
+    "composer": {
+        "name": "composer",
+        "packages": {
+            "christian-riesen\/otp": {
+                "latest": "2.7.0",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "https:\/\/github.com\/ChristianRiesen\/otp",
+                "description": "One Time Passwords, hotp and totp according to RFC4226 and RFC6238",
+                "time": "2021-02-23T20:13:30+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/ChristianRiesen\/otp\/zipball\/aab865ae6d356993ad9d51f8a7e8f32b8a54730a",
+                "compare": true,
+                "type": "library",
+                "github_stars": 87,
+                "github_watchers": 3,
+                "github_forks": 28,
+                "github_open_issues": 9,
+                "download_total": 6194738,
+                "download_monthly": 194088,
+                "download_daily": 7930,
+                "favers": 92,
+                "name": "christian-riesen\/otp",
+                "installed": "1.4.3",
+                "required": "1.4.3",
+                "status": "outdated"
+            },
+            "erusev\/parsedown": {
+                "latest": "1.8.0",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "http:\/\/parsedown.org",
+                "description": "Parser for Markdown.",
+                "time": "2026-02-16T11:41:01+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/erusev\/parsedown\/zipball\/96baaad00f71ba04d76e45b4620f54d3beabd6f7",
+                "compare": true,
+                "type": "library",
+                "github_stars": 15050,
+                "github_watchers": 212,
+                "github_forks": 1135,
+                "github_open_issues": 183,
+                "download_total": 165105095,
+                "download_monthly": 2268431,
+                "download_daily": 92083,
+                "favers": 15142,
+                "name": "erusev\/parsedown",
+                "installed": "1.7.4",
+                "required": "1.7.4",
+                "status": "outdated"
+            },
+            "pimple\/pimple": {
+                "latest": "3.6.2",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "https:\/\/pimple.symfony.com",
+                "description": "Pimple, a simple Dependency Injection Container",
+                "time": "2026-02-26T08:23:44+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/silexphp\/Pimple\/zipball\/8cfe7f74ac22a433d303914eba9ea4c2a834edce",
+                "compare": true,
+                "type": "library",
+                "github_stars": 2661,
+                "github_watchers": 94,
+                "github_forks": 299,
+                "github_open_issues": 0,
+                "download_total": 140441598,
+                "download_monthly": 1609733,
+                "download_daily": 64275,
+                "favers": 2766,
+                "name": "pimple\/pimple",
+                "installed": "3.5.0",
+                "required": "3.5.0",
+                "status": "outdated"
+            },
+            "psr\/log": {
+                "latest": "3.0.2",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "https:\/\/github.com\/php-fig\/log",
+                "description": "Common interface for logging libraries",
+                "time": "2024-09-11T13:17:53+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/php-fig\/log\/zipball\/f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
+                "compare": true,
+                "type": "library",
+                "github_stars": 10415,
+                "github_watchers": 58,
+                "github_forks": 194,
+                "github_open_issues": 8,
+                "download_total": 1340683201,
+                "download_monthly": 34483587,
+                "download_daily": 1636093,
+                "favers": 10598,
+                "name": "psr\/log",
+                "installed": "1.1.4",
+                "required": "1.1.4",
+                "status": "outdated"
+            },
+            "symfony\/console": {
+                "latest": "8.1.11",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "https:\/\/symfony.com",
+                "description": "Eases the creation of beautiful and testable command line interfaces",
+                "time": "2026-11-04T07:07:11+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/symfony\/console\/zipball\/5a315b092b81f3e920e9daea1a2ae4c66ed298b9",
+                "compare": true,
+                "type": "library",
+                "github_stars": 9811,
+                "github_watchers": 37,
+                "github_forks": 263,
+                "github_open_issues": 0,
+                "download_total": 1258347317,
+                "download_monthly": 34253535,
+                "download_daily": 1380021,
+                "favers": 9988,
+                "name": "symfony\/console",
+                "installed": "4.4.37",
+                "required": "4.4.37",
+                "status": "outdated"
+            },
+            "symfony\/event-dispatcher": {
+                "latest": "8.1.5",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "https:\/\/symfony.com",
+                "description": "Provides tools that allow your application components to communicate with each other by dispatching events and listening to them",
+                "time": "2026-08-21T17:47:34+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/symfony\/event-dispatcher\/zipball\/7458da64220376b2e0dc2d8451bf43382c1ad297",
+                "compare": true,
+                "type": "library",
+                "github_stars": 8532,
+                "github_watchers": 19,
+                "github_forks": 66,
+                "github_open_issues": 0,
+                "download_total": 1143522821,
+                "download_monthly": 31981646,
+                "download_daily": 1386837,
+                "favers": 8578,
+                "name": "symfony\/event-dispatcher",
+                "installed": "4.4.37",
+                "required": "4.4.37",
+                "status": "outdated"
+            },
+            "symfony\/finder": {
+                "latest": "8.1.11",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "https:\/\/symfony.com",
+                "description": "Finds files and directories via an intuitive fluent interface",
+                "time": "2026-11-02T10:58:30+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/symfony\/finder\/zipball\/a2902e479ba5691d20d51d100a715ea19ad2c837",
+                "compare": true,
+                "type": "library",
+                "github_stars": 8429,
+                "github_watchers": 18,
+                "github_forks": 56,
+                "github_open_issues": 0,
+                "download_total": 1162574356,
+                "download_monthly": 33119137,
+                "download_daily": 1470427,
+                "favers": 8501,
+                "name": "symfony\/finder",
+                "installed": "5.4.19",
+                "required": "5.4.19",
+                "status": "outdated"
+            }
+        },
+        "packages-installed": {
+            "christian-riesen\/otp": "1.4.3",
+            "erusev\/parsedown": "1.7.4",
+            "pimple\/pimple": "3.5.0",
+            "psr\/log": "1.1.4",
+            "symfony\/console": "4.4.37",
+            "symfony\/event-dispatcher": "4.4.37",
+            "symfony\/finder": "5.4.19"
+        },
+        "violations": {},
+        "_type": "Hal\\Metric\\ProjectMetric"
+    },
+    "searches": {
+        "name": "searches",
+        "violations": {},
+        "_type": "Hal\\Metric\\SearchMetric"
+    }
+}

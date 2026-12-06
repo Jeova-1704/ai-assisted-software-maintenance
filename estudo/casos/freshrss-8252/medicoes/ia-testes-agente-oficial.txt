@@ -1,0 +1,28 @@
+### tests/app/Models/FeedDAOTest.php
+PHPUnit 10.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+.EE                                                                 3 / 3 (100%)
+
+Time: 00:00.026, Memory: 8.00 MB
+
+There were 2 errors:
+
+1) FeedDAOTest::test_updateCachedValues_selected_feeds
+PDOException: SQLSTATE[HY000]: General error: 1 near "LEFT": syntax error
+
+/w/oficial-at/tests/app/Models/FeedDAOTest.php:16
+/w/oficial-at/app/Models/FeedDAO.php:505
+/w/oficial-at/tests/app/Models/FeedDAOTest.php:73
+
+2) FeedDAOTest::test_updateCachedValues_all_feeds
+PDOException: SQLSTATE[HY000]: General error: 1 near "LEFT": syntax error
+
+/w/oficial-at/tests/app/Models/FeedDAOTest.php:16
+/w/oficial-at/app/Models/FeedDAO.php:505
+/w/oficial-at/tests/app/Models/FeedDAOTest.php:86
+
+ERRORS!
+Tests: 3, Assertions: 2, Errors: 2.
+EXIT=2

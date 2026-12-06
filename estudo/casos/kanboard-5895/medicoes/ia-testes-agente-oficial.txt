@@ -1,0 +1,28 @@
+### tests/units/Api/Procedure/FileProcedureCreatorTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/oficial-at/tests/units.estudo.xml
+
+......                                                              6 / 6 (100%)
+
+Time: 00:00.862, Memory: 20.00 MB
+
+[30;42mOK (6 tests, 60 assertions)[0m
+EXIT=0
+### tests/units/Model/TaskFileModelTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/oficial-at/tests/units.estudo.xml
+
+............[error] File not uploaded: 7
+.[error] test
+..[error] test
+...[error] test
+....                                            22 / 22 (100%)
+
+Time: 00:03.258, Memory: 26.00 MB
+
+[30;42mOK (22 tests, 168 assertions)[0m
+EXIT=0

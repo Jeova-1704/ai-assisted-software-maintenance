@@ -1,0 +1,45 @@
+diff --git a/app/shares.php b/app/shares.php
+index 490f97a..aa88c4b 100644
+--- a/app/shares.php
++++ b/app/shares.php
+@@ -94,7 +94,7 @@ return array(
+ 		'method' => 'GET',
+ 	),
+ 	'lemmy' => array(
+-		'url' => '~URL~/create_post?url=~LINK~&name=~TITLE~',
++		'url' => '~URL~/create_post?url=~LINK~&title=~TITLE~',
+ 		'transform' => array('rawurlencode'),
+ 		'help' => 'https://join-lemmy.org/',
+ 		'form' => 'advanced',
+diff --git a/tests/app/Models/ShareTest.php b/tests/app/Models/ShareTest.php
+new file mode 100644
+index 0000000..dba8c1f
+--- /dev/null
++++ b/tests/app/Models/ShareTest.php
+@@ -0,0 +1,26 @@
++<?php
++
++class ShareTest extends PHPUnit\Framework\TestCase {
++
++	public static function setUpBeforeClass(): void {
++		Minz_Translate::init('en');
++		FreshRSS_Share::load(APP_PATH . '/shares.php');
++	}
++
++	public function test_lemmy_url_usesTitleParameter() {
++		$share = FreshRSS_Share::get('lemmy');
++		$this->assertNotNull($share);
++		$share->update(array(
++			'id' => '1',
++			'url' => 'https://lemmy.example.net',
++			'link' => 'https://example.net/article?a=1&b=2',
++			'title' => 'Some title & more',
++		));
++
++		$this->assertEquals(
++			'https://lemmy.example.net/create_post?url=https%3A%2F%2Fexample.net%2Farticle%3Fa%3D1%26b%3D2'
++				. '&title=Some%20title%20%26%20more',
++			$share->url()
++		);
++	}
++}

@@ -1,0 +1,38 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:34:08+00:00",
+    "files": [
+        {
+            "file": "\/w\/ia\/app\/Controller\/BoardPopoverController.php",
+            "violations": [
+                {
+                    "beginLine": 33,
+                    "endLine": 36,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method confirmCloseColumnTasks uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 67,
+                    "endLine": 70,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method closeColumnTasks uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                }
+            ]
+        }
+    ]
+}

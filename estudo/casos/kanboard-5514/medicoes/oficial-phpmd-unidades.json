@@ -1,0 +1,142 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T06:07:19+00:00",
+    "files": [
+        {
+            "file": "\/w\/oficial\/app\/Model\/CurrencyModel.php",
+            "violations": [
+                {
+                    "beginLine": 28,
+                    "endLine": 58,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "CurrencyModel",
+                    "method": "getCurrencies",
+                    "description": "The method getCurrencies() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 28,
+                    "endLine": 58,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "CurrencyModel",
+                    "method": "getCurrencies",
+                    "description": "The method getCurrencies() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 66,
+                    "endLine": 69,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "CurrencyModel",
+                    "method": "getAll",
+                    "description": "The method getAll() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 66,
+                    "endLine": 69,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "CurrencyModel",
+                    "method": "getAll",
+                    "description": "The method getAll() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 79,
+                    "endLine": 92,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "CurrencyModel",
+                    "method": "getPrice",
+                    "description": "The method getPrice() has a Cyclomatic Complexity of 4. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 79,
+                    "endLine": 92,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "CurrencyModel",
+                    "method": "getPrice",
+                    "description": "The method getPrice() has an NPath complexity of 5. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 102,
+                    "endLine": 109,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "CurrencyModel",
+                    "method": "create",
+                    "description": "The method create() has a Cyclomatic Complexity of 2. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 102,
+                    "endLine": 109,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "CurrencyModel",
+                    "method": "create",
+                    "description": "The method create() has an NPath complexity of 2. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 119,
+                    "endLine": 122,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "CurrencyModel",
+                    "method": "update",
+                    "description": "The method update() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 119,
+                    "endLine": 122,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "CurrencyModel",
+                    "method": "update",
+                    "description": "The method update() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

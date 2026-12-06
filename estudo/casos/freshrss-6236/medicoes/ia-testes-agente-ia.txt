@@ -1,0 +1,42 @@
+### tests/app/Models/TmpExploreTest.php
+PHPUnit 9.6.17 by Sebastian Bergmann and contributors.
+
+'{"xpath":{"item":"//ul[@class=\\"article-list\\"]/li","itemTitle":"descendant::a","itemTimeFormat":"Y/m/d"},"filters":[{"search":"intitle:\'\\u59d4\\u8a17\\u8005\\u8a3c\\u62e0\\u91d1\'","actions":["read"]}]}'
+array (
+  'xpath' => 
+  array (
+    'item' => '//ul[@class="article-list"]/li',
+    'itemTitle' => 'descendant::a',
+    'itemTimeFormat' => 'Y/m/d',
+  ),
+  'filters' => 
+  array (
+    0 => 
+    array (
+      'search' => 'intitle:\'委託者証拠金\'',
+      'actions' => 
+      array (
+        0 => 'read',
+      ),
+    ),
+  ),
+)
+'{"xpath":{"item":"//ul[@class=\\"article-list\\"]/li","itemTitle":"descendant::a","itemTimeFormat":"Y/m/d"},"filters":[{"search":"intitle:\'\\u59d4\\u8a17\\u8005\\u8a3c\\u62e0\\u91d1\'","actions":["read"]}]}'
+array (
+  0 => 'intitle:\'委託者証拠金\'',
+)
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.011, Memory: 6.00 MB
+
+OK (1 test, 1 assertion)
+EXIT=0
+### tests/lib/Minz/RequestTest.php
+PHPUnit 9.6.17 by Sebastian Bergmann and contributors.
+
+......                                                              6 / 6 (100%)
+
+Time: 00:00.010, Memory: 6.00 MB
+
+OK (6 tests, 19 assertions)
+EXIT=0

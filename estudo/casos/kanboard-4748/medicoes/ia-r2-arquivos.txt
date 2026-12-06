@@ -1,0 +1,4 @@
+testes_ia: tests/units/Model/TaskRecurrenceModelTest.php 
+prod_ia: app/Model/TaskExternalLinkModel.php app/Model/TaskRecurrenceModel.php 
+prod_oficial: app/Model/TaskDuplicationModel.php app/Model/TaskRecurrenceModel.php 
+testes_oficiais: tests/units/Action/TaskDuplicateAnotherProjectTest.php tests/units/Model/ProjectDuplicationModelTest.php tests/units/Model/TaskProjectDuplicationModelTest.php 

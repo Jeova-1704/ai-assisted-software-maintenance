@@ -1,0 +1,338 @@
+diff --git a/app/i18n/cz/gen.php b/app/i18n/cz/gen.php
+index 7eeb20b..b00cfc6 100644
+--- a/app/i18n/cz/gen.php
++++ b/app/i18n/cz/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Schránka',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'E-mail',
+diff --git a/app/i18n/de/gen.php b/app/i18n/de/gen.php
+index bb9573a..ed10ab3 100644
+--- a/app/i18n/de/gen.php
++++ b/app/i18n/de/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Zwischenablage',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'E-Mail',
+diff --git a/app/i18n/el/gen.php b/app/i18n/el/gen.php
+index da0c832..b812de7 100644
+--- a/app/i18n/el/gen.php
++++ b/app/i18n/el/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// TODO
+ 		'blogotext' => 'Blogotext',	// TODO
++		'buffer' => 'Buffer',	// TODO
+ 		'clipboard' => 'Clipboard',	// TODO
+ 		'diaspora' => 'Diaspora*',	// TODO
+ 		'email' => 'Email',	// TODO
+diff --git a/app/i18n/en-us/gen.php b/app/i18n/en-us/gen.php
+index 1fc8367..4f36749 100644
+--- a/app/i18n/en-us/gen.php
++++ b/app/i18n/en-us/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Clipboard',	// IGNORE
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'Email',	// IGNORE
+diff --git a/app/i18n/en/gen.php b/app/i18n/en/gen.php
+index fc84a11..a28488a 100644
+--- a/app/i18n/en/gen.php
++++ b/app/i18n/en/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',
+ 		'archivePH' => 'archive.ph',
+ 		'blogotext' => 'Blogotext',
++		'buffer' => 'Buffer',
+ 		'clipboard' => 'Clipboard',
+ 		'diaspora' => 'Diaspora*',
+ 		'email' => 'Email',
+diff --git a/app/i18n/es/gen.php b/app/i18n/es/gen.php
+index 284ad8b..4376a0f 100644
+--- a/app/i18n/es/gen.php
++++ b/app/i18n/es/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Portapapeles',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'Email',	// IGNORE
+diff --git a/app/i18n/fr/gen.php b/app/i18n/fr/gen.php
+index 0e692e1..e8edaa1 100644
+--- a/app/i18n/fr/gen.php
++++ b/app/i18n/fr/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Presse-papier',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'Courriel',
+diff --git a/app/i18n/he/gen.php b/app/i18n/he/gen.php
+index b5eae43..093faf6 100644
+--- a/app/i18n/he/gen.php
++++ b/app/i18n/he/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Clipboard',	// TODO
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'דואר אלקטרוני',
+diff --git a/app/i18n/id/gen.php b/app/i18n/id/gen.php
+index 35245fe..823ea4e 100644
+--- a/app/i18n/id/gen.php
++++ b/app/i18n/id/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// TODO
+ 		'blogotext' => 'Blogotext',	// TODO
++		'buffer' => 'Buffer',	// TODO
+ 		'clipboard' => 'Clipboard',	// TODO
+ 		'diaspora' => 'Diaspora*',	// TODO
+ 		'email' => 'Email',	// TODO
+diff --git a/app/i18n/it/gen.php b/app/i18n/it/gen.php
+index 64518cd..18a89cf 100644
+--- a/app/i18n/it/gen.php
++++ b/app/i18n/it/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Appunti',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'Email',	// IGNORE
+diff --git a/app/i18n/ja/gen.php b/app/i18n/ja/gen.php
+index 0e35589..4bdaad2 100644
+--- a/app/i18n/ja/gen.php
++++ b/app/i18n/ja/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'クリップボード',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'Eメール',
+diff --git a/app/i18n/ko/gen.php b/app/i18n/ko/gen.php
+index e28b4d0..2d000f5 100644
+--- a/app/i18n/ko/gen.php
++++ b/app/i18n/ko/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => '클립보드',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => '메일',
+diff --git a/app/i18n/lv/gen.php b/app/i18n/lv/gen.php
+index d579ce6..61dbc08 100644
+--- a/app/i18n/lv/gen.php
++++ b/app/i18n/lv/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Starpliktuve',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'E-pasts',
+diff --git a/app/i18n/nl/gen.php b/app/i18n/nl/gen.php
+index 63050c1..506a85c 100644
+--- a/app/i18n/nl/gen.php
++++ b/app/i18n/nl/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Klembord',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'Email',	// IGNORE
+diff --git a/app/i18n/oc/gen.php b/app/i18n/oc/gen.php
+index 0b449f7..16d7981 100644
+--- a/app/i18n/oc/gen.php
++++ b/app/i18n/oc/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Quicha-papiers.',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'Corrièl',
+diff --git a/app/i18n/pl/gen.php b/app/i18n/pl/gen.php
+index 69901c8..08cee6a 100644
+--- a/app/i18n/pl/gen.php
++++ b/app/i18n/pl/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Schowek',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'E-mail',
+diff --git a/app/i18n/pt-br/gen.php b/app/i18n/pt-br/gen.php
+index 9ede603..6c8959d 100644
+--- a/app/i18n/pt-br/gen.php
++++ b/app/i18n/pt-br/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Área de transferência',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'E-mail',
+diff --git a/app/i18n/ru/gen.php b/app/i18n/ru/gen.php
+index 652729a..831d604 100644
+--- a/app/i18n/ru/gen.php
++++ b/app/i18n/ru/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Буфер обмена',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'Электронная почта',
+diff --git a/app/i18n/sk/gen.php b/app/i18n/sk/gen.php
+index 4525ba0..07c4468 100644
+--- a/app/i18n/sk/gen.php
++++ b/app/i18n/sk/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Schránka',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'E-mail',	// IGNORE
+diff --git a/app/i18n/tr/gen.php b/app/i18n/tr/gen.php
+index 02d9db3..278ef88 100644
+--- a/app/i18n/tr/gen.php
++++ b/app/i18n/tr/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => 'Kopyala',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'Email',	// IGNORE
+diff --git a/app/i18n/zh-cn/gen.php b/app/i18n/zh-cn/gen.php
+index f6c5f12..abfd2b4 100644
+--- a/app/i18n/zh-cn/gen.php
++++ b/app/i18n/zh-cn/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => '剪贴板',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => 'Email',	// IGNORE
+diff --git a/app/i18n/zh-tw/gen.php b/app/i18n/zh-tw/gen.php
+index 4d7e585..19a1de0 100644
+--- a/app/i18n/zh-tw/gen.php
++++ b/app/i18n/zh-tw/gen.php
+@@ -196,6 +196,7 @@ return array(
+ 		'archiveORG' => 'archive.org',	// IGNORE
+ 		'archivePH' => 'archive.ph',	// IGNORE
+ 		'blogotext' => 'Blogotext',	// IGNORE
++		'buffer' => 'Buffer',	// IGNORE
+ 		'clipboard' => '剪貼板',
+ 		'diaspora' => 'Diaspora*',	// IGNORE
+ 		'email' => '郵箱',	// IGNORE
+diff --git a/app/shares.php b/app/shares.php
+index 426971b..170efb8 100644
+--- a/app/shares.php
++++ b/app/shares.php
+@@ -50,6 +50,13 @@ return array(
+ 		'form' => 'advanced',
+ 		'method' => 'GET',
+ 	),
++	'buffer' => array(
++		'url' => 'https://publish.buffer.com/compose?url=~LINK~&text=~TITLE~',
++		'transform' => array('rawurlencode'),
++		'help' => 'https://buffer.com/',
++		'form' => 'simple',
++		'method' => 'GET',
++	),
+ 	'clipboard' => array(
+ 		'HTMLtag' => 'button',
+ 		'url' => '~LINK~',
+diff --git a/docs/en/users/08_sharing_services.md b/docs/en/users/08_sharing_services.md
+index e2df45f..17d52a0 100644
+--- a/docs/en/users/08_sharing_services.md
++++ b/docs/en/users/08_sharing_services.md
+@@ -15,6 +15,7 @@ FreshRSS has the option to share links with a bunch of services.
+ | Service           | Short description                                    | Links                                            | Notes                                                         |
+ |:------------------|:-----------------------------------------------------|:-------------------------------------------------|:--------------------------------------------------------------|
+ | Blogotext         | A little more than a lightweight SQLite Blog-Engine. | [GitHub](https://github.com/BlogoText/blogotext) | Deprecated since FreshRSS V1.20.0 (2022). Will be deleted in 2023 (scheduled to FreshRSS V1.22.0) |
++| Buffer            | Plan and publish content for social networks         | [Website](https://buffer.com/) | |
+ | Diaspora*         | The online social world where you are in control     | [Website](https://diasporafoundation.org/), [Wikipedia](https://en.wikipedia.org/wiki/Diaspora_(social_network)) |  |
+ | Facebook          | Worldwide social network (by Meta Platforms)         | [Website](https://facebook.com), [Wikipedia](https://en.wikipedia.org/wiki/Facebook)
+ | GNU social        | Social communication software for both public and private communications | [Website](https://gnu.io/social/) | |
+diff --git a/tests/app/Models/ShareTest.php b/tests/app/Models/ShareTest.php
+new file mode 100644
+index 0000000..a882e1c
+--- /dev/null
++++ b/tests/app/Models/ShareTest.php
+@@ -0,0 +1,38 @@
++<?php
++
++class ShareTest extends PHPUnit\Framework\TestCase {
++
++	public static function setUpBeforeClass(): void {
++		Minz_Translate::init('en');
++		FreshRSS_Share::load(APP_PATH . '/shares.php');
++	}
++
++	public function testBufferShareIsRegistered(): void {
++		$share = FreshRSS_Share::get('buffer');
++		$this->assertInstanceOf(FreshRSS_Share::class, $share);
++		$this->assertEquals('simple', $share->formType());
++		$this->assertEquals('GET', $share->method());
++	}
++
++	/** @see https://github.com/FreshRSS/FreshRSS/issues/5285 */
++	public function testBufferShareUrl(): void {
++		$share = clone FreshRSS_Share::get('buffer');
++		$share->update([
++			'id' => '1',
++			'link' => 'https://www.macrumors.com/2023/04/10/app-store-developer-site-outage/',
++			'title' => "Apple's App Store, Developer Site · MacRumors",
++		]);
++		$this->assertEquals(
++			'https://publish.buffer.com/compose?url=https%3A%2F%2Fwww.macrumors.com%2F2023%2F04%2F10%2Fapp-store-developer-site-outage%2F'
++				. '&text=Apple%27s%20App%20Store%2C%20Developer%20Site%20%C2%B7%20MacRumors',
++			$share->url()
++		);
++	}
++
++	public function testBufferShareHasTranslatedName(): void {
++		foreach (glob(APP_PATH . '/i18n/*/gen.php') ?: [] as $file) {
++			$gen = include $file;
++			$this->assertArrayHasKey('buffer', $gen['share'], $file);
++		}
++	}
++}

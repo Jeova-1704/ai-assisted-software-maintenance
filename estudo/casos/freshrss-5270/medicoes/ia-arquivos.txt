@@ -1,0 +1,4 @@
+testes_ia: tests/lib/Minz/UrlTest.php 
+prod_ia: lib/Minz/Url.php 
+prod_oficial: app/Controllers/feedController.php lib/Minz/Request.php lib/Minz/Url.php 
+testes_oficiais: 

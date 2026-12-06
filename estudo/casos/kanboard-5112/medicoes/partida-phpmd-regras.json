@@ -1,0 +1,173 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:54:55+00:00",
+    "files": [
+        {
+            "file": "\/w\/partida\/app\/Core\/DateParser.php",
+            "violations": [
+                {
+                    "beginLine": 72,
+                    "endLine": 72,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method getDateFormats has a boolean flag argument $iso, which is a certain sign of a Single Responsibility Principle violation.",
+                    "rule": "BooleanArgumentFlag",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#booleanargumentflag",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 92,
+                    "endLine": 94,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method getDateFormats uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 106,
+                    "endLine": 106,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method getDateTimeFormats has a boolean flag argument $iso, which is a certain sign of a Single Responsibility Principle violation.",
+                    "rule": "BooleanArgumentFlag",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#booleanargumentflag",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 128,
+                    "endLine": 128,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method getAllDateFormats has a boolean flag argument $iso, which is a certain sign of a Single Responsibility Principle violation.",
+                    "rule": "BooleanArgumentFlag",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#booleanargumentflag",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 203,
+                    "endLine": 203,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid using static access to class \u0027\\DateTime\u0027 in method \u0027getValidDate\u0027.",
+                    "rule": "StaticAccess",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#staticaccess",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 206,
+                    "endLine": 206,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid using static access to class \u0027\\DateTime\u0027 in method \u0027getValidDate\u0027.",
+                    "rule": "StaticAccess",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#staticaccess",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 239,
+                    "endLine": 239,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $d1. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 239,
+                    "endLine": 239,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $d2. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 297,
+                    "endLine": 299,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method format uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 314,
+                    "endLine": 314,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method convert has a boolean flag argument $keep_time, which is a certain sign of a Single Responsibility Principle violation.",
+                    "rule": "BooleanArgumentFlag",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#booleanargumentflag",
+                    "priority": 1
+                }
+            ]
+        },
+        {
+            "file": "\/w\/partida\/libs\/SimpleValidator\/Validators\/Date.php",
+            "violations": [
+                {
+                    "beginLine": 34,
+                    "endLine": 34,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid using static access to class \u0027\\DateTime\u0027 in method \u0027isValidDate\u0027.",
+                    "rule": "StaticAccess",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#staticaccess",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 37,
+                    "endLine": 37,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid using static access to class \u0027\\DateTime\u0027 in method \u0027isValidDate\u0027.",
+                    "rule": "StaticAccess",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#staticaccess",
+                    "priority": 1
+                }
+            ]
+        }
+    ]
+}

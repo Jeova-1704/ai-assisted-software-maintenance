@@ -1,0 +1,4 @@
+testes_ia: tests/units/Api/Procedure/FileProcedureCreatorTest.php tests/units/Model/TaskFileModelTest.php 
+prod_ia: app/Api/Procedure/ProjectFileProcedure.php app/Api/Procedure/TaskFileProcedure.php app/Model/FileModel.php 
+prod_oficial: app/Api/Procedure/ProjectFileProcedure.php app/Api/Procedure/TaskFileProcedure.php app/Model/FileModel.php 
+testes_oficiais: 

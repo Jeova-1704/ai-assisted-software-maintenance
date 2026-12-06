@@ -1,0 +1,170 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T06:10:23+00:00",
+    "files": [
+        {
+            "file": "\/w\/oficial\/app\/Controller\/ConfigController.php",
+            "violations": [
+                {
+                    "beginLine": 11,
+                    "endLine": 254,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "ConfigController",
+                    "method": null,
+                    "description": "The class ConfigController has 14 public methods. Consider refactoring ConfigController to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 70,
+                    "endLine": 72,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method save uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 232,
+                    "endLine": 234,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method saveUploadedDb uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                }
+            ]
+        },
+        {
+            "file": "\/w\/oficial\/app\/Controller\/UserModificationController.php",
+            "violations": [
+                {
+                    "beginLine": 48,
+                    "endLine": 86,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "UserModificationController",
+                    "method": "save",
+                    "description": "The method save() has a Cyclomatic Complexity of 13. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 48,
+                    "endLine": 86,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "UserModificationController",
+                    "method": "save",
+                    "description": "The method save() has an NPath complexity of 1032. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 52,
+                    "endLine": 52,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid excessively long variable names like $taskSearchAllFieldsFormKey. Keep variable name length under 20.",
+                    "rule": "LongVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#longvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 79,
+                    "endLine": 81,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method save uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                }
+            ]
+        },
+        {
+            "file": "\/w\/oficial\/app\/Filter\/TaskSearchFilter.php",
+            "violations": [
+                {
+                    "beginLine": 24,
+                    "endLine": 24,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $db. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 44,
+                    "endLine": 44,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $db. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/w\/oficial\/app\/ServiceProvider\/FilterProvider.php",
+            "violations": [
+                {
+                    "beginLine": 55,
+                    "endLine": 239,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "FilterProvider",
+                    "method": null,
+                    "description": "The class FilterProvider has a coupling between objects value of 42. Consider to reduce the number of dependencies under 13.",
+                    "rule": "CouplingBetweenObjects",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#couplingbetweenobjects",
+                    "priority": 2
+                },
+                {
+                    "beginLine": 133,
+                    "endLine": 238,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "FilterProvider",
+                    "method": "createTaskFilter",
+                    "description": "The method createTaskFilter() has 106 lines of code. Current threshold is set to 100. Avoid really long methods.",
+                    "rule": "ExcessiveMethodLength",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessivemethodlength",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,53 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 5018,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/5018",
+ "titulo": "[BUG] Lemmy share produce an incorrect url",
+ "issue_criada": "2023-01-18T09:14:48Z",
+ "issue_editada": null,
+ "pr_humano": 5020,
+ "commit_merge": "f31c310a6dff79eab182c669f2886e06a235993d",
+ "commit_partida": "75a203fff233901b0276beccdf2f64c34ef53f40",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/shares.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 193,
+  "assercoes": 440,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:37:31.245511+00:00",
+   "fim": "2026-11-11T04:38:34.009546+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 18,
+   "custo_usd_informado": 0.2228644,
+   "arquivos_alterados": [
+    "app/shares.php",
+    "tests/app/Models/ShareTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

@@ -1,0 +1,91 @@
+diff --git a/app/Api/Procedure/TaskProcedure.php b/app/Api/Procedure/TaskProcedure.php
+index 92a5927..6436022 100644
+--- a/app/Api/Procedure/TaskProcedure.php
++++ b/app/Api/Procedure/TaskProcedure.php
+@@ -101,7 +101,7 @@ class TaskProcedure extends BaseProcedure
+             return false;
+         }
+ 
+-        if ($this->userSession->isLogged()) {
++        if (empty($creator_id) && $this->userSession->isLogged()) {
+             $creator_id = $this->userSession->getId();
+         }
+ 
+diff --git a/tests/units/Api/Procedure/TaskProcedureTest.php b/tests/units/Api/Procedure/TaskProcedureTest.php
+new file mode 100644
+index 0000000..2d32b60
+--- /dev/null
++++ b/tests/units/Api/Procedure/TaskProcedureTest.php
+@@ -0,0 +1,72 @@
++<?php
++
++use Kanboard\Api\Procedure\TaskProcedure;
++use Kanboard\Core\Security\Role;
++use Kanboard\Model\ProjectModel;
++use Kanboard\Model\ProjectUserRoleModel;
++use Kanboard\Model\TaskFinderModel;
++use Kanboard\Model\UserModel;
++
++require_once __DIR__.'/../../Base.php';
++
++class TaskProcedureTest extends Base
++{
++    private function createProjectWithMembers()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
++        $userModel = new UserModel($this->container);
++
++        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
++        $this->assertEquals(3, $userModel->create(array('username' => 'user2')));
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
++        $this->assertTrue($projectUserRoleModel->addUser(1, 3, Role::PROJECT_MEMBER));
++    }
++
++    public function testCreateTaskWithCreatorIdAsLoggedUser()
++    {
++        $this->createProjectWithMembers();
++
++        $_SESSION['user'] = array('id' => 2, 'role' => Role::APP_USER);
++
++        $taskProcedure = new TaskProcedure($this->container);
++        $taskFinderModel = new TaskFinderModel($this->container);
++
++        $task_id = $taskProcedure->createTask('Task', 1, '', 0, 0, 3);
++        $this->assertEquals(1, $task_id);
++
++        $task = $taskFinderModel->getById($task_id);
++        $this->assertEquals(3, $task['creator_id']);
++    }
++
++    public function testCreateTaskWithoutCreatorIdAsLoggedUser()
++    {
++        $this->createProjectWithMembers();
++
++        $_SESSION['user'] = array('id' => 2, 'role' => Role::APP_USER);
++
++        $taskProcedure = new TaskProcedure($this->container);
++        $taskFinderModel = new TaskFinderModel($this->container);
++
++        $task_id = $taskProcedure->createTask('Task', 1);
++        $this->assertEquals(1, $task_id);
++
++        $task = $taskFinderModel->getById($task_id);
++        $this->assertEquals(2, $task['creator_id']);
++    }
++
++    public function testCreateTaskWithCreatorIdWithoutUserSession()
++    {
++        $this->createProjectWithMembers();
++
++        $taskProcedure = new TaskProcedure($this->container);
++        $taskFinderModel = new TaskFinderModel($this->container);
++
++        $task_id = $taskProcedure->createTask('Task', 1, '', 0, 0, 3);
++        $this->assertEquals(1, $task_id);
++
++        $task = $taskFinderModel->getById($task_id);
++        $this->assertEquals(3, $task['creator_id']);
++    }
++}

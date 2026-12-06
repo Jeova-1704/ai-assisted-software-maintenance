@@ -1,0 +1,166 @@
+{
+ "caso": "freshrss-5227",
+ "repeticao": "r0",
+ "projeto": "freshrss",
+ "estrato": "dificil",
+ "classificacao": "corretiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Controllers/statsController.php"
+  ],
+  "arquivos_teste": [
+   "tests/app/Controllers/statsControllerTest.php"
+  ],
+  "linhas_producao": 8,
+  "linhas_teste": 93,
+  "adicionadas": 99,
+  "removidas": 2
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.25,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [
+   "app/Models/StatsDAO.php",
+   "app/Models/StatsDAOPGSQL.php",
+   "app/Models/StatsDAOSQLite.php"
+  ],
+  "razao_churn_producao": 0.06,
+  "camadas_agente": [
+   "controlador"
+  ],
+  "camadas_oficial": [
+   "controlador",
+   "modelo"
+  ],
+  "mesma_camada": false,
+  "linhas_producao_oficial": 135,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 193,
+   "assercoes": 440,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 196,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": true,
+  "teste_agente_valido": true,
+  "cobertura": {},
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "consistente",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "FreshRSS_stats_Controller::repartitionAction": {
+     "antes": {
+      "CC": 2,
+      "NPath": 2
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 8
+     }
+    }
+   },
+   "soma_delta_cc": 2,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 6,
+   "max_npath_depois": 8,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "FreshRSS_StatsDAO": {
+     "antes": 63.23,
+     "depois": 63.23
+    },
+    "FreshRSS_StatsDAOPGSQL": {
+     "antes": 82.74,
+     "depois": 82.74
+    },
+    "FreshRSS_StatsDAOSQLite": {
+     "antes": 45.64,
+     "depois": 45.64
+    }
+   },
+   "media_delta_mi": 0.0,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "FreshRSS_stats_Controller::repartitionAction": {
+     "antes": {
+      "CC": 2,
+      "NPath": 2
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 8
+     }
+    }
+   },
+   "soma_delta_cc": 2,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 6,
+   "max_npath_depois": 8,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "FreshRSS_StatsDAO": {
+     "antes": 63.23,
+     "depois": 60.39
+    },
+    "FreshRSS_StatsDAOPGSQL": {
+     "antes": 82.74,
+     "depois": 80.05
+    },
+    "FreshRSS_StatsDAOSQLite": {
+     "antes": 45.64,
+     "depois": 64.71
+    }
+   },
+   "media_delta_mi": 4.51,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 0,
+   "soma_delta_npath": 0,
+   "media_delta_mi": -4.51,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": 0
+  }
+ }
+}

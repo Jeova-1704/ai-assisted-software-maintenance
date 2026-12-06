@@ -1,0 +1,116 @@
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14 with Xdebug 3.3.2
+Configuration: /w/ia/tests/units.estudo.xml
+
+......                                                              6 / 6 (100%)
+
+Time: 00:03.733, Memory: 320.00 MB
+
+OK (6 tests, 57 assertions)
+
+
+Code Coverage Report:
+  2026-11-11 06:09:11
+
+ Summary:
+  Classes:  7.56% (13/172)
+  Methods: 10.64% (65/611)
+  Paths:   30.86% (75/243)
+  Branches:   43.21% (121/280)
+  Lines:    9.26% (511/5520)
+
+Kanboard\Filter\BaseDateFilter
+  Methods:  25.00% ( 1/ 4)   Paths:   8.33% (  1/ 12)   Branches:   4.76% (  1/ 21)   Lines:   7.14% (  2/ 28)
+Kanboard\Filter\BaseDateRangeFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  33.33% (  1/  3)   Branches:  25.00% (  1/  4)   Lines:  25.00% (  2/  8)
+Kanboard\Filter\BaseFilter
+  Methods: 100.00% ( 4/ 4)   Paths: 100.00% (  4/  4)   Branches: 100.00% (  4/  4)   Lines: 100.00% (  6/  6)
+Kanboard\Filter\TaskAssigneeFilter
+  Methods:  66.67% ( 2/ 3)   Paths:  16.67% (  2/ 12)   Branches:  12.50% (  2/ 16)   Lines:  15.00% (  3/ 20)
+Kanboard\Filter\TaskCategoryFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  14.29% (  1/  7)   Branches:  11.11% (  1/  9)   Lines:  10.00% (  1/ 10)
+Kanboard\Filter\TaskColorFilter
+  Methods:  66.67% ( 2/ 3)   Paths:  66.67% (  2/  3)   Branches:  66.67% (  2/  3)   Lines:  60.00% (  3/  5)
+Kanboard\Filter\TaskColumnFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  20.00% (  1/  5)   Branches:  14.29% (  1/  7)   Lines:  20.00% (  1/  5)
+Kanboard\Filter\TaskCommentFilter
+  Methods:  50.00% ( 2/ 4)   Paths:  50.00% (  2/  4)   Branches:  50.00% (  2/  4)   Lines:  33.33% (  3/  9)
+Kanboard\Filter\TaskCompletionDateFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskCompletionDateRangeFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskCreationDateFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskCreationDateRangeFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskCreatorFilter
+  Methods:  66.67% ( 2/ 3)   Paths:  16.67% (  2/ 12)   Branches:  12.50% (  2/ 16)   Lines:  15.00% (  3/ 20)
+Kanboard\Filter\TaskDescriptionFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskDueDateFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  33.33% (  1/  3)   Branches:  20.00% (  1/  5)   Lines:  14.29% (  1/  7)
+Kanboard\Filter\TaskIdFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskLinkFilter
+  Methods:  50.00% ( 2/ 4)   Paths:  50.00% (  2/  4)   Branches:  50.00% (  2/  4)   Lines:  27.27% (  3/ 11)
+Kanboard\Filter\TaskModificationDateFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskModificationDateRangeFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskMovedDateFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskMovedDateRangeFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskPriorityFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskProjectFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  28.57% (  2/  7)   Branches:  77.78% (  7/  9)   Lines:  80.00% (  4/  5)
+Kanboard\Filter\TaskReferenceFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  25.00% (  1/  4)   Branches:  16.67% (  1/  6)   Lines:   8.33% (  1/ 12)
+Kanboard\Filter\TaskScoreFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskStartDateFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskStatusFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  15.38% (  2/ 13)   Branches:  53.85% (  7/ 13)   Lines:  66.67% (  4/  6)
+Kanboard\Filter\TaskSubtaskAssigneeFilter
+  Methods:  50.00% ( 3/ 6)   Paths:  20.00% (  3/ 15)   Branches:  15.79% (  3/ 19)   Lines:  17.24% (  5/ 29)
+Kanboard\Filter\TaskSwimlaneFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Filter\TaskTagFilter
+  Methods:  40.00% ( 2/ 5)   Paths:  33.33% (  2/  6)   Branches:  25.00% (  2/  8)   Lines:  16.67% (  3/ 18)
+Kanboard\Filter\TaskTextFilter
+  Methods: 100.00% ( 4/ 4)   Paths:  38.46% (  5/ 13)   Branches: 100.00% ( 12/ 12)   Lines: 100.00% ( 17/ 17)
+Kanboard\Filter\TaskTitleFilter
+  Methods:  50.00% ( 1/ 2)   Paths:  18.18% (  2/ 11)   Branches:  81.82% (  9/ 11)   Lines:  50.00% (  4/  8)
+Kanboard\ServiceProvider\ActionProvider
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines: 100.00% ( 51/ 51)
+Kanboard\ServiceProvider\AuthenticationProvider
+  Methods:  80.00% ( 4/ 5)   Paths:  25.00% (  5/ 20)   Branches:  76.92% ( 10/ 13)   Lines:  98.60% (141/143)
+Kanboard\ServiceProvider\AvatarProvider
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines: 100.00% (  4/  4)
+Kanboard\ServiceProvider\CacheProvider
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines:  40.54% ( 15/ 37)
+Kanboard\ServiceProvider\ClassProvider
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines:  81.25% ( 13/ 16)
+Kanboard\ServiceProvider\DatabaseProvider
+  Methods:  12.50% ( 1/ 8)   Paths:  22.22% (  4/ 18)   Branches:  35.71% ( 10/ 28)   Lines:  22.08% ( 17/ 77)
+Kanboard\ServiceProvider\ExternalTaskProvider
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines: 100.00% (  2/  2)
+Kanboard\ServiceProvider\FilterProvider
+  Methods: 100.00% ( 4/ 4)   Paths: 100.00% (  4/  4)   Branches: 100.00% (  4/  4)   Lines:  77.03% (114/148)
+Kanboard\ServiceProvider\FormatterProvider
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines: 100.00% (  2/  2)
+Kanboard\ServiceProvider\HelperProvider
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines: 100.00% ( 24/ 24)
+Kanboard\ServiceProvider\JobProvider
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines:  78.57% ( 22/ 28)
+Kanboard\ServiceProvider\LoggingProvider
+  Methods:   0.00% ( 0/ 1)   Paths:   5.56% (  1/ 18)   Branches:  68.75% ( 11/ 16)   Lines:  65.22% ( 15/ 23)
+Kanboard\ServiceProvider\NotificationProvider
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines:  38.46% (  5/ 13)
+Kanboard\ServiceProvider\QueueProvider
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  1/  1)   Branches: 100.00% (  1/  1)   Lines: 100.00% (  2/  2)
+Kanboard\ServiceProvider\RouteProvider
+  Methods:   0.00% ( 0/ 1)   Paths:  50.00% (  1/  2)   Branches:  66.67% (  2/  3)   Lines:   2.01% (  4/199)

@@ -1,0 +1,211 @@
+diff --git a/libs/picodb/lib/PicoDb/Driver/Sqlite.php b/libs/picodb/lib/PicoDb/Driver/Sqlite.php
+index f8ea372..1b4c97d 100644
+--- a/libs/picodb/lib/PicoDb/Driver/Sqlite.php
++++ b/libs/picodb/lib/PicoDb/Driver/Sqlite.php
+@@ -45,6 +45,94 @@ class Sqlite extends Base
+         }
+ 
+         $this->enableForeignKeys();
++        $this->registerUnicodeLikeFunction();
++    }
++
++    /**
++     * Override the built-in LIKE operator with a Unicode-aware implementation
++     *
++     * The native SQLite LIKE operator is case-insensitive only for ASCII characters,
++     * so "Ä" does not match "ä". This replacement is case-insensitive for all characters.
++     *
++     * @access protected
++     */
++    protected function registerUnicodeLikeFunction()
++    {
++        $callback = array(__CLASS__, 'unicodeLike');
++        $flags = defined('PDO::SQLITE_DETERMINISTIC') ? PDO::SQLITE_DETERMINISTIC : 0;
++
++        if (class_exists('Pdo\Sqlite') && $this->pdo instanceof \Pdo\Sqlite) {
++            $this->pdo->createFunction('like', $callback, 2, $flags);
++            $this->pdo->createFunction('like', $callback, 3, $flags);
++        } elseif (method_exists($this->pdo, 'sqliteCreateFunction')) {
++            $this->pdo->sqliteCreateFunction('like', $callback, 2, $flags);
++            $this->pdo->sqliteCreateFunction('like', $callback, 3, $flags);
++        }
++    }
++
++    /**
++     * Unicode case-insensitive LIKE implementation
++     *
++     * SQLite calls like(pattern, value[, escape]) for "value LIKE pattern [ESCAPE escape]".
++     *
++     * @static
++     * @access public
++     * @param  mixed  $pattern
++     * @param  mixed  $value
++     * @param  mixed  $escape
++     * @return integer|null
++     */
++    public static function unicodeLike($pattern, $value, $escape = null)
++    {
++        static $cache = array();
++
++        if ($pattern === null || $value === null) {
++            return null;
++        }
++
++        $pattern = (string) $pattern;
++        $escape = $escape === null ? '' : (string) $escape;
++        $key = $escape."\0".$pattern;
++
++        if (! isset($cache[$key])) {
++            if (count($cache) > 1000) {
++                $cache = array();
++            }
++
++            $characters = preg_split('//u', $pattern, -1, PREG_SPLIT_NO_EMPTY);
++
++            if ($characters === false) {
++                $characters = str_split($pattern);
++            }
++
++            $regex = '';
++            $count = count($characters);
++
++            for ($i = 0; $i < $count; $i++) {
++                $character = $characters[$i];
++
++                if ($escape !== '' && $character === $escape && $i + 1 < $count) {
++                    $regex .= preg_quote($characters[++$i], '/');
++                } elseif ($character === '%') {
++                    $regex .= '.*';
++                } elseif ($character === '_') {
++                    $regex .= '.';
++                } else {
++                    $regex .= preg_quote($character, '/');
++                }
++            }
++
++            $cache[$key] = '/^'.$regex.'$/isu';
++        }
++
++        $result = @preg_match($cache[$key], (string) $value);
++
++        if ($result === false) {
++            // Invalid UTF-8 input: fallback to a byte-based comparison
++            $result = preg_match(substr($cache[$key], 0, -1), (string) $value);
++        }
++
++        return $result ? 1 : 0;
+     }
+ 
+     /**
+diff --git a/tests/units/Core/SqliteLikeTest.php b/tests/units/Core/SqliteLikeTest.php
+new file mode 100644
+index 0000000..211546a
+--- /dev/null
++++ b/tests/units/Core/SqliteLikeTest.php
+@@ -0,0 +1,58 @@
++<?php
++
++namespace KanboardTests\units\Core;
++
++use KanboardTests\units\Base;
++use Kanboard\Model\ProjectModel;
++
++class SqliteLikeTest extends Base
++{
++    protected function setUp(): void
++    {
++        parent::setUp();
++
++        if (DB_DRIVER !== 'sqlite') {
++            $this->markTestSkipped('SQLite only');
++        }
++    }
++
++    private function like($value, $pattern, $escape = null)
++    {
++        $sql = 'SELECT ? LIKE ?'.($escape !== null ? ' ESCAPE ?' : '');
++        $params = $escape !== null ? array($value, $pattern, $escape) : array($value, $pattern);
++
++        return $this->container['db']->execute($sql, $params)->fetchColumn();
++    }
++
++    public function testLikeIsCaseInsensitiveForUnicodeCharacters()
++    {
++        $this->assertEquals(1, $this->like('Änderung Config', '%änderung%'));
++        $this->assertEquals(1, $this->like('änderung', 'ÄNDERUNG'));
++        $this->assertEquals(1, $this->like('Über', 'über'));
++        $this->assertEquals(1, $this->like('ПРИВЕТ', 'привет'));
++        $this->assertEquals(0, $this->like('Änderung', 'anderung'));
++    }
++
++    public function testLikeKeepsStandardSemantics()
++    {
++        $this->assertEquals(1, $this->like('abc', 'a_c'));
++        $this->assertEquals(1, $this->like('äbc', '_BC'));
++        $this->assertEquals(0, $this->like('abbc', 'a_c'));
++        $this->assertEquals(1, $this->like("line1\nline2", '%LINE2'));
++        $this->assertEquals(0, $this->like('abc', 'ab'));
++        $this->assertEquals(1, $this->like('a.c', 'a.c'));
++        $this->assertEquals(0, $this->like('abc', 'a.c'));
++        $this->assertEquals(1, $this->like('100%', '100!%', '!'));
++        $this->assertEquals(0, $this->like('1000', '100!%', '!'));
++        $this->assertNull($this->like(null, '%'));
++    }
++
++    public function testIlikeQueryBuilderWithUnicode()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Größenänderung')));
++
++        $this->assertEquals(1, $this->container['db']->table(ProjectModel::TABLE)->ilike('name', 'GRÖ%')->count());
++        $this->assertEquals(1, $this->container['db']->table(ProjectModel::TABLE)->ilike('name', '%ÄNDERUNG')->count());
++    }
++}
+diff --git a/tests/units/Filter/TaskSearchFilterTest.php b/tests/units/Filter/TaskSearchFilterTest.php
+index 788c2ca..1145c0e 100644
+--- a/tests/units/Filter/TaskSearchFilterTest.php
++++ b/tests/units/Filter/TaskSearchFilterTest.php
+@@ -37,6 +37,43 @@ class TaskSearchFilterTest extends Base
+         $this->assertSame(array(1, 2, 3), $taskIds);
+     }
+ 
++    public function testSearchIsCaseInsensitiveForNonAsciiCharacters()
++    {
++        $taskFinder = new TaskFinderModel($this->container);
++        $taskCreation = new TaskCreationModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $taskCreation->create(array('title' => 'Änderung Config', 'project_id' => 1)));
++        $this->assertEquals(2, $taskCreation->create(array('title' => 'Other task', 'description' => "Line 1\nGRÖSSE über", 'project_id' => 1)));
++
++        $expectations = array(
++            'Änderung' => array(1),
++            'änderung' => array(1),
++            'ÄNDERUNG' => array(1),
++            'config' => array(1),
++            'Config' => array(1),
++            'grösse' => array(2),
++            'ÜBER' => array(2),
++            'missing' => array(),
++        );
++
++        foreach ($expectations as $search => $expectedIds) {
++            $query = $taskFinder->getExtendedQuery();
++
++            $filter = new TaskSearchFilter();
++            $filter->setDatabase($this->container['db']);
++            $filter->withQuery($query);
++            $filter->withValue($search);
++            $filter->apply();
++
++            $taskIds = array_column($query->findAll(), 'id');
++            sort($taskIds);
++
++            $this->assertEquals($expectedIds, $taskIds, 'Search: '.$search);
++        }
++    }
++
+     public function testMatchTaskId()
+     {
+         $taskFinder = new TaskFinderModel($this->container);

@@ -1,0 +1,365 @@
+{
+    "FreshRSS_http_Util": {
+        "name": "FreshRSS_http_Util",
+        "interface": false,
+        "abstract": false,
+        "final": true,
+        "methods": [
+            {
+                "name": "getRetryAfterFile",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "cleanRetryAfters",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getRetryAfter",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "setRetryAfter",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "sanitizeCurlParams",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "idn_to_puny",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "checkUrl",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "stripHtmlMetaCharset",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "enforceHttpEncoding",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "enforceHtmlBase",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "compareURLOrigins",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "compareUrlIgnoringHttps",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getCurlResolveInfo",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "httpGet",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "ipToBits",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "checkCIDR",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "checkTrustedIP",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "httpAuthUser",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            }
+        ],
+        "nbMethodsIncludingGettersSetters": 18,
+        "nbMethods": 18,
+        "nbMethodsPrivate": 8,
+        "nbMethodsPublic": 10,
+        "nbMethodsGetter": 0,
+        "nbMethodsSetters": 0,
+        "wmc": 279,
+        "ccn": 262,
+        "ccnMethodMax": 107,
+        "externals": [
+            "Minz_Request",
+            "FreshRSS_Context",
+            "SimplePie\\Misc",
+            "Minz_Log",
+            "SimplePie\\Misc",
+            "SimplePie\\Misc",
+            "DOMDocument",
+            "DOMXPath",
+            "FreshRSS_Context",
+            "SimplePie\\Misc",
+            "Minz_Log",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "SimplePie\\Misc",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_http_Util",
+            "SimplePie\\Misc",
+            "Minz_Log",
+            "FreshRSS_Context",
+            "SimplePie\\Misc",
+            "FreshRSS_Context",
+            "SimplePie\\Misc",
+            "Minz_Log",
+            "SimplePie\\Misc",
+            "SimplePie\\Misc",
+            "Minz_Log",
+            "FreshRSS_Context",
+            "SimplePie\\HTTP\\Parser",
+            "SimplePie\\HTTP\\Parser",
+            "SimplePie\\Misc",
+            "SimplePie\\Misc",
+            "Minz_Log",
+            "SimplePie\\Misc",
+            "Minz_Log",
+            "Minz_Log",
+            "FreshRSS_http_Util",
+            "SimplePie\\Misc",
+            "SimplePie\\Misc",
+            "Minz_Log",
+            "FreshRSS_Context",
+            "Minz_Request",
+            "FreshRSS_Context",
+            "Minz_Log"
+        ],
+        "parents": [],
+        "implements": [],
+        "lcom": 18,
+        "length": 1814,
+        "vocabulary": 279,
+        "volume": 14737.16,
+        "difficulty": 56.38,
+        "effort": 830828.85,
+        "level": 0.02,
+        "bugs": 4.91,
+        "time": 46157,
+        "intelligentContent": 261.41,
+        "number_operators": 616,
+        "number_operands": 1198,
+        "number_operators_unique": 24,
+        "number_operands_unique": 255,
+        "cloc": 303,
+        "loc": 825,
+        "lloc": 525,
+        "mi": 40.34,
+        "mIwoC": 0,
+        "commentWeight": 40.34,
+        "kanDefect": 11.49,
+        "relativeStructuralComplexity": 225,
+        "relativeDataComplexity": 4.67,
+        "relativeSystemComplexity": 229.67,
+        "totalStructuralComplexity": 4050,
+        "totalDataComplexity": 84.06,
+        "totalSystemComplexity": 4134.06,
+        "package": "\\",
+        "pageRank": 1,
+        "afferentCoupling": 2,
+        "efferentCoupling": 9,
+        "instability": 0.82,
+        "violations": {},
+        "_type": "Hal\\Metric\\ClassMetric"
+    },
+    "\\": {
+        "name": "\\",
+        "classes": [
+            "FreshRSS_http_Util"
+        ],
+        "outgoing_class_dependencies": [
+            "SimplePie\\Misc",
+            "SimplePie\\HTTP\\Parser"
+        ],
+        "outgoing_package_dependencies": [
+            "SimplePie\\",
+            "SimplePie\\HTTP\\"
+        ],
+        "abstraction": 0,
+        "instability": 1,
+        "dependent_instabilities": [],
+        "distance": 0,
+        "normalized_distance": 0,
+        "violations": {},
+        "_type": "Hal\\Metric\\PackageMetric"
+    },
+    "tree": {
+        "name": "tree",
+        "depthOfInheritanceTree": 1,
+        "violations": {},
+        "_type": "Hal\\Metric\\ProjectMetric"
+    },
+    "composer": {
+        "name": "composer",
+        "packages": {
+            "marienfressinaud\/lib_opml": {
+                "latest": "0.5.1",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "",
+                "description": "A library to read and write OPML in PHP.",
+                "time": "2023-03-10T16:00:07+00:00",
+                "zip": null,
+                "compare": true,
+                "type": "library",
+                "github_stars": null,
+                "github_watchers": null,
+                "github_forks": null,
+                "github_open_issues": null,
+                "download_total": 757,
+                "download_monthly": 10,
+                "download_daily": 0,
+                "favers": 1,
+                "name": "marienfressinaud\/lib_opml",
+                "installed": null,
+                "required": "dev-main#f0e850b6394af90b898daf0e65fcc7363457b844",
+                "status": "unknown"
+            },
+            "phpgt\/cssxpath": {
+                "latest": "1.6.0",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "",
+                "description": "Convert CSS selectors to XPath queries.",
+                "time": "2026-06-29T20:05:51+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/phpgt\/CssXPath\/zipball\/bc6a61aff5ed1dec3a5d8a491ec087c5305cf413",
+                "compare": true,
+                "type": "library",
+                "github_stars": 25,
+                "github_watchers": 2,
+                "github_forks": 11,
+                "github_open_issues": 0,
+                "download_total": 14764332,
+                "download_monthly": 425639,
+                "download_daily": 16150,
+                "favers": 27,
+                "name": "phpgt\/cssxpath",
+                "installed": null,
+                "required": "v1.5.0",
+                "status": "unknown"
+            },
+            "phpmailer\/phpmailer": {
+                "latest": "7.2.0",
+                "license": [
+                    "LGPL-2.1-only"
+                ],
+                "homepage": "",
+                "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
+                "time": "2026-11-07T15:15:17+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/PHPMailer\/PHPMailer\/zipball\/f5eb50148734d03bbbb81825c722c1889636d51a",
+                "compare": true,
+                "type": "library",
+                "github_stars": 22346,
+                "github_watchers": 864,
+                "github_forks": 9765,
+                "github_open_issues": 27,
+                "download_total": 122219077,
+                "download_monthly": 4372009,
+                "download_daily": 169049,
+                "favers": 23260,
+                "name": "phpmailer\/phpmailer",
+                "installed": null,
+                "required": "7.1.1",
+                "status": "unknown"
+            },
+            "simplepie\/simplepie": {
+                "latest": "1.9.0",
+                "license": [
+                    "BSD-3-Clause"
+                ],
+                "homepage": "http:\/\/simplepie.org\/",
+                "description": "A simple Atom\/RSS parsing library for PHP",
+                "time": "2025-09-12T06:34:27+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/simplepie\/simplepie\/zipball\/76cccb1b2c5dcaf44f304c925ab30c0f48643992",
+                "compare": true,
+                "type": "library",
+                "github_stars": 1578,
+                "github_watchers": 56,
+                "github_forks": 399,
+                "github_open_issues": 85,
+                "download_total": 10859952,
+                "download_monthly": 445141,
+                "download_daily": 19489,
+                "favers": 1605,
+                "name": "simplepie\/simplepie",
+                "installed": null,
+                "required": "dev-freshrss#0b0908c4c05462a781e029119c8bf3f98e9b8b80",
+                "status": "unknown"
+            }
+        },
+        "packages-installed": [],
+        "violations": {},
+        "_type": "Hal\\Metric\\ProjectMetric"
+    },
+    "searches": {
+        "name": "searches",
+        "violations": {},
+        "_type": "Hal\\Metric\\SearchMetric"
+    }
+}

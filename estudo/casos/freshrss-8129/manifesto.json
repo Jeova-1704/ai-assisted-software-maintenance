@@ -1,0 +1,53 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 8129,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/8129",
+ "titulo": "[Bug] Google Reader API POST `/stream/items/contents` returns empty items in 1.27.2-dev",
+ "issue_criada": "2025-10-17T06:14:48Z",
+ "issue_editada": "2025-10-17T06:16:09Z",
+ "pr_humano": 8130,
+ "commit_merge": "fbbb5a5e204755a3835383316fdd87ecdfd98d2b",
+ "commit_partida": "cb23abc7b5bd9e67dee69a349b2f479e53f91cd6",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Models/EntryDAO.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 360,
+  "assercoes": 788,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:04:01.974008+00:00",
+   "fim": "2026-11-11T05:06:51.228857+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 28,
+   "custo_usd_informado": 0.6038560000000001,
+   "arquivos_alterados": [
+    "app/Models/EntryDAO.php",
+    "tests/app/Models/EntryDAOTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

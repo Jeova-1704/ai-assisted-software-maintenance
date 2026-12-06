@@ -1,0 +1,64 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:51:11+00:00",
+    "files": [
+        {
+            "file": "\/w\/oficial\/libs\/picodb\/lib\/PicoDb\/Driver\/Sqlite.php",
+            "violations": [
+                {
+                    "beginLine": 47,
+                    "endLine": 47,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Missing class import via use statement (line \u002747\u0027, column \u002756\u0027).",
+                    "rule": "MissingImport",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "http:\/\/phpmd.org\/rules\/cleancode.html#MissingImport",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 128,
+                    "endLine": 130,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method buildLikeRegex uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 215,
+                    "endLine": 215,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $rq. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 256,
+                    "endLine": 256,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $rq. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

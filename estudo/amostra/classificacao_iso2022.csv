@@ -1,0 +1,18 @@
+caso,classificacao_original,classificacao_iso2022,justificativa
+kanboard-4952,perfectiva,perfectiva,altera o comportamento existente da ação em lote (adicionar em vez de substituir etiquetas)
+kanboard-5393,perfectiva,aditiva,novo parâmetro creator_id no procedimento de API de criação de tarefa
+kanboard-4253,perfectiva,perfectiva,duplicação de projeto já existente passa a copiar dados que antes eram perdidos
+kanboard-4989,perfectiva,aditiva,novos parâmetros de prioridade no procedimento de API createProject
+kanboard-4358,perfectiva,aditiva,nova opção de busca de usuário por e-mail
+kanboard-4592,perfectiva,aditiva,nova possibilidade de atribuir color_id a etiqueta pela API
+kanboard-5810,perfectiva,perfectiva,melhora a busca textual existente de tarefas
+kanboard-5514,perfectiva,aditiva,nova moeda (Peru)
+kanboard-5645,perfectiva,aditiva,novo procedimento de API para obter o link público do quadro
+kanboard-5895,perfectiva,aditiva,nova opção para definir o autor do upload nos procedimentos de API de arquivos
+freshrss-5432,perfectiva,perfectiva,melhora o compartilhamento Linkding existente (envia o título)
+freshrss-6905,perfectiva,perfectiva,melhora a apresentação de estatística existente (indicar o período)
+freshrss-6837,perfectiva,aditiva,novo serviço de compartilhamento (Telegram)
+freshrss-6331,perfectiva,perfectiva,estende a regra existente de marcar como lido a artigos atualizados
+freshrss-8053,perfectiva,aditiva,novo serviço de compartilhamento (Nextcloud Bookmarks)
+freshrss-7594,perfectiva,aditiva,nova configuração de nível de log
+freshrss-7110,perfectiva,aditiva,nova funcionalidade de prioridade de hooks de extensões

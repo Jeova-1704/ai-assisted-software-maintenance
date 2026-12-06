@@ -1,0 +1,57 @@
+### tests/app/Controllers/configureControllerTest.php
+PHPUnit 9.6.13 by Sebastian Bergmann and contributors.
+
+EEEEEEEEE                                                           9 / 9 (100%)
+
+Time: 00:00.012, Memory: 4.00 MB
+
+There were 9 errors:
+
+1) configureControllerTest::test_keepPeriodToVolatile_whenDisabled_returnsDefaults with data set #0 (false)
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:17
+
+2) configureControllerTest::test_keepPeriodToVolatile_whenDisabled_returnsDefaults with data set #1 (null)
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:17
+
+3) configureControllerTest::test_keepPeriodToVolatile_whenDisabled_returnsDefaults with data set #2 ('')
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:17
+
+4) configureControllerTest::test_keepPeriodToVolatile_whenDisabled_returnsDefaults with data set #3 ('invalid')
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:17
+
+5) configureControllerTest::test_keepPeriodToVolatile_whenValid_returnsParsedValues with data set #0 ('P3M', '3', 'P1M')
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:38
+
+6) configureControllerTest::test_keepPeriodToVolatile_whenValid_returnsParsedValues with data set #1 ('P1Y', '1', 'P1Y')
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:38
+
+7) configureControllerTest::test_keepPeriodToVolatile_whenValid_returnsParsedValues with data set #2 ('P2W', '2', 'P1W')
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:38
+
+8) configureControllerTest::test_keepPeriodToVolatile_whenValid_returnsParsedValues with data set #3 ('P10D', '10', 'P1D')
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:38
+
+9) configureControllerTest::test_keepPeriodToVolatile_whenValid_returnsParsedValues with data set #4 ('PT12H', '12', 'PT1H')
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:38
+
+ERRORS!
+Tests: 9, Assertions: 0, Errors: 9.
+EXIT=2

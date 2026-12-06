@@ -1,0 +1,4 @@
+*.diff -text
+*.jsonl -text
+*.txt -text
+*.sh text eol=lf

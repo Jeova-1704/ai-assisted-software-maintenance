@@ -1,0 +1,63 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 5895,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/5895",
+ "titulo": "[Feature]: `createTaskFile`/`createProjectFile` cannot set the uploader: Add optional `creator_id`",
+ "issue_criada": "2026-09-04T07:11:32Z",
+ "issue_editada": null,
+ "pr_humano": 5927,
+ "commit_merge": "e037ebdfaba1055d53faf8503916a87d737a37c0",
+ "commit_partida": "8fa63a5a9c5747468c2d36ab20b63da9c4adebb6",
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "app/Api/Procedure/ProjectFileProcedure.php",
+  "app/Api/Procedure/TaskFileProcedure.php",
+  "app/Model/FileModel.php",
+  "tests/integration/ProjectFileProcedureTest.php",
+  "tests/integration/TaskFileProcedureTest.php"
+ ],
+ "testes_humanos": [
+  "tests/integration/ProjectFileProcedureTest.php",
+  "tests/integration/TaskFileProcedureTest.php"
+ ],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1220,
+  "assercoes": 181004,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 1
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:56:50.157387+00:00",
+   "fim": "2026-11-11T06:03:24.737357+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 32,
+   "custo_usd_informado": 0.5245744000000001,
+   "arquivos_alterados": [
+    "app/Api/Procedure/ProjectFileProcedure.php",
+    "app/Api/Procedure/TaskFileProcedure.php",
+    "app/Model/FileModel.php",
+    "tests/units/Api/Procedure/FileProcedureCreatorTest.php",
+    "tests/units/Model/TaskFileModelTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

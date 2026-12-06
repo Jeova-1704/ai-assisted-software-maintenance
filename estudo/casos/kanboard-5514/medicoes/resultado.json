@@ -1,0 +1,184 @@
+{
+ "caso": "kanboard-5514",
+ "repeticao": "r0",
+ "projeto": "kanboard",
+ "estrato": "media",
+ "classificacao": "perfectiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Model/CurrencyModel.php"
+  ],
+  "arquivos_teste": [
+   "tests/units/Model/CurrencyTest.php"
+  ],
+  "linhas_producao": 1,
+  "linhas_teste": 8,
+  "adicionadas": 9,
+  "removidas": 0
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.026,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [
+   "app/Locale/bg_BG/translations.php",
+   "app/Locale/bs_BA/translations.php",
+   "app/Locale/ca_ES/translations.php",
+   "app/Locale/cs_CZ/translations.php",
+   "app/Locale/da_DK/translations.php",
+   "app/Locale/de_DE/translations.php",
+   "app/Locale/de_DE_du/translations.php",
+   "app/Locale/el_GR/translations.php",
+   "app/Locale/es_ES/translations.php",
+   "app/Locale/es_VE/translations.php",
+   "app/Locale/fa_IR/translations.php",
+   "app/Locale/fi_FI/translations.php",
+   "app/Locale/fr_FR/translations.php",
+   "app/Locale/hr_HR/translations.php",
+   "app/Locale/hu_HU/translations.php",
+   "app/Locale/id_ID/translations.php",
+   "app/Locale/it_IT/translations.php",
+   "app/Locale/ja_JP/translations.php",
+   "app/Locale/ko_KR/translations.php",
+   "app/Locale/mk_MK/translations.php",
+   "app/Locale/my_MY/translations.php",
+   "app/Locale/nb_NO/translations.php",
+   "app/Locale/nl_NL/translations.php",
+   "app/Locale/pl_PL/translations.php",
+   "app/Locale/pt_BR/translations.php",
+   "app/Locale/pt_PT/translations.php",
+   "app/Locale/ro_RO/translations.php",
+   "app/Locale/ru_RU/translations.php",
+   "app/Locale/sk_SK/translations.php",
+   "app/Locale/sr_Latn_RS/translations.php",
+   "app/Locale/sv_SE/translations.php",
+   "app/Locale/th_TH/translations.php",
+   "app/Locale/tr_TR/translations.php",
+   "app/Locale/uk_UA/translations.php",
+   "app/Locale/vi_VN/translations.php",
+   "app/Locale/zh_CN/translations.php",
+   "app/Locale/zh_TW/translations.php"
+  ],
+  "razao_churn_producao": 0.03,
+  "camadas_agente": [
+   "modelo"
+  ],
+  "camadas_oficial": [
+   "modelo"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 38,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 1109,
+   "assercoes": 157654,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 1110,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": true,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "Kanboard\\Model\\CurrencyModel": {
+    "branches": {
+     "pct": 93.33,
+     "cobertos": 14,
+     "total": 15
+    },
+    "lines": {
+     "pct": 100.0,
+     "cobertos": 40,
+     "total": 40
+    },
+    "methods": {
+     "pct": 80.0,
+     "cobertos": 4,
+     "total": 5
+    },
+    "paths": {
+     "pct": 80.0,
+     "cobertos": 8,
+     "total": 10
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "consistente",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {},
+   "soma_delta_cc": 0,
+   "max_delta_cc": 0,
+   "soma_delta_npath": 0,
+   "max_npath_depois": 0,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Model\\CurrencyModel": {
+     "antes": 91.96,
+     "depois": 91.88
+    }
+   },
+   "media_delta_mi": -0.08,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {},
+   "soma_delta_cc": 0,
+   "max_delta_cc": 0,
+   "soma_delta_npath": 0,
+   "max_npath_depois": 0,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Model\\CurrencyModel": {
+     "antes": 91.96,
+     "depois": 91.88
+    }
+   },
+   "media_delta_mi": -0.08,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 0,
+   "soma_delta_npath": 0,
+   "media_delta_mi": 0.0,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": 0
+  }
+ }
+}

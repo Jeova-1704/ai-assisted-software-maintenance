@@ -1,0 +1,4 @@
+testes_ia: tests/units/Model/TaskRecurrenceModelTest.php 
+prod_ia: app/Model/TaskRecurrenceModel.php 
+prod_oficial: 
+testes_oficiais: 

@@ -1,0 +1,26 @@
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14 with Xdebug 3.3.2
+Configuration: /w/ia/tests/units.estudo.xml
+
+......                                                              6 / 6 (100%)
+
+Time: 00:03.964, Memory: 314.00 MB
+
+OK (6 tests, 40 assertions)
+
+
+Code Coverage Report:
+  2026-11-11 05:50:41
+
+ Summary:
+  Classes:  0.00% (0/5)
+  Methods: 14.04% (8/57)
+  Paths:    1.55% (18/1159)
+  Branches:   64.89% (61/94)
+  Lines:   21.85% (59/270)
+
+PicoDb\Driver\Base
+  Methods:  28.57% ( 2/ 7)   Paths:  18.75% (  3/ 16)   Branches:  30.43% (  7/ 23)   Lines:  31.03% (  9/ 29)
+PicoDb\Driver\Sqlite
+  Methods:  42.86% ( 6/14)   Paths:   1.31% ( 15/1143)   Branches:  76.06% ( 54/ 71)   Lines:  67.57% ( 50/ 74)

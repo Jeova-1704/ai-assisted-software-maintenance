@@ -1,0 +1,154 @@
+diff --git a/libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php b/libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php
+index c0fc776..5520873 100644
+--- a/libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php
++++ b/libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php
+@@ -2,6 +2,10 @@
+ 
+ namespace JsonRPC\Request;
+ 
++use Exception;
++use JsonRPC\Exception\AccessDeniedException;
++use JsonRPC\Response\ResponseBuilder;
++
+ /**
+  * Class BatchRequestParser
+  *
+@@ -21,18 +25,44 @@ class BatchRequestParser extends RequestParser
+         $responses = array();
+ 
+         foreach ($this->payload as $payload) {
+-            $responses[] = RequestParser::create()
+-                ->withPayload($payload)
+-                ->withProcedureHandler($this->procedureHandler)
+-                ->withMiddlewareHandler($this->middlewareHandler)
+-                ->withLocalException($this->localExceptions)
+-                ->parse();
++            try {
++                $responses[] = RequestParser::create()
++                    ->withPayload($payload)
++                    ->withProcedureHandler($this->procedureHandler)
++                    ->withMiddlewareHandler($this->middlewareHandler)
++                    ->withLocalException($this->localExceptions)
++                    ->parse();
++            } catch (AccessDeniedException $e) {
++                // A permission error on one request must not abort the whole batch:
++                // return an error response for this request only (JSON-RPC 2.0 spec).
++                $responses[] = $this->buildErrorResponse($payload, $e);
++            }
+         }
+ 
+         $responses = array_filter($responses);
+         return empty($responses) ? '' : '['.implode(',', $responses).']';
+     }
+ 
++    /**
++     * Build an error response for a single request of the batch
++     *
++     * @access protected
++     * @param  mixed      $payload
++     * @param  Exception  $e
++     * @return string
++     */
++    protected function buildErrorResponse($payload, Exception $e)
++    {
++        if (! is_array($payload) || ! isset($payload['id'])) {
++            return '';
++        }
++
++        return ResponseBuilder::create()
++            ->withId($payload['id'])
++            ->withException($e)
++            ->build();
++    }
++
+     /**
+      * Return true if we have a batch request
+      *
+diff --git a/tests/units/Core/JsonRpcBatchTest.php b/tests/units/Core/JsonRpcBatchTest.php
+new file mode 100644
+index 0000000..cd1cc99
+--- /dev/null
++++ b/tests/units/Core/JsonRpcBatchTest.php
+@@ -0,0 +1,82 @@
++<?php
++
++namespace KanboardTests\units\Core;
++
++use JsonRPC\Exception\AccessDeniedException;
++use JsonRPC\Exception\AuthenticationFailureException;
++use JsonRPC\Server;
++use KanboardTests\units\Base;
++
++class JsonRpcBatchTest extends Base
++{
++    private function createServer($payload)
++    {
++        $server = new Server($payload);
++        $server->getProcedureHandler()
++            ->withCallback('getVersion', function () {
++                return '1.2.3';
++            })
++            ->withCallback('getProjectById', function ($project_id) {
++                throw new AccessDeniedException('Project Not Found');
++            })
++            ->withCallback('authFailure', function () {
++                throw new AuthenticationFailureException('Bad credentials');
++            });
++
++        return $server;
++    }
++
++    public function testBatchReturnsArrayWhenOneRequestIsForbidden()
++    {
++        $server = $this->createServer('[
++            {"jsonrpc": "2.0", "id": 1, "method": "getVersion"},
++            {"jsonrpc": "2.0", "id": 2, "method": "getProjectById", "params": {"project_id": "7"}}
++        ]');
++
++        $this->assertEquals(
++            array(
++                array('jsonrpc' => '2.0', 'result' => '1.2.3', 'id' => 1),
++                array('jsonrpc' => '2.0', 'error' => array('code' => 403, 'message' => 'Forbidden'), 'id' => 2),
++            ),
++            json_decode(@$server->execute(), true)
++        );
++    }
++
++    public function testBatchIgnoresForbiddenNotification()
++    {
++        $server = $this->createServer('[
++            {"jsonrpc": "2.0", "id": 1, "method": "getVersion"},
++            {"jsonrpc": "2.0", "method": "getProjectById", "params": {"project_id": "7"}}
++        ]');
++
++        $this->assertEquals(
++            array(
++                array('jsonrpc' => '2.0', 'result' => '1.2.3', 'id' => 1),
++            ),
++            json_decode(@$server->execute(), true)
++        );
++    }
++
++    public function testSingleForbiddenRequestStillReturnsSingleError()
++    {
++        $server = $this->createServer('{"jsonrpc": "2.0", "id": 2, "method": "getProjectById", "params": {"project_id": "7"}}');
++
++        $this->assertEquals(
++            array('jsonrpc' => '2.0', 'error' => array('code' => 403, 'message' => 'Forbidden'), 'id' => null),
++            json_decode(@$server->execute(), true)
++        );
++    }
++
++    public function testBatchAuthenticationFailureIsStillGlobal()
++    {
++        $server = $this->createServer('[
++            {"jsonrpc": "2.0", "id": 1, "method": "getVersion"},
++            {"jsonrpc": "2.0", "id": 2, "method": "authFailure"}
++        ]');
++
++        $this->assertEquals(
++            array('jsonrpc' => '2.0', 'error' => array('code' => 401, 'message' => 'Unauthorized'), 'id' => null),
++            json_decode(@$server->execute(), true)
++        );
++    }
++}

@@ -1,0 +1,25 @@
+PHPUnit 10.5.60 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14 with Xdebug 3.3.2
+
+..........                                                        10 / 10 (100%)
+
+Time: 00:01.555, Memory: 128.00 MB
+
+OK (10 tests, 21 assertions)
+
+
+Code Coverage Report:
+  2026-11-11 05:12:24
+
+ Summary:
+  Classes:  0.00% (0/44)
+  Methods:  1.62% (11/681)
+  Paths:    0.07% (25/34441)
+  Branches:    4.57% (63/1380)
+  Lines:    0.82% (54/6585)
+
+FreshRSS_Category
+  Methods:  19.23% ( 5/26)   Paths:  11.67% ( 14/120)   Branches:  39.42% ( 41/104)   Lines:  32.26% ( 40/124)
+FreshRSS_Feed
+  Methods:   8.11% ( 6/74)   Paths:   0.04% ( 11/26352)   Branches:   3.02% ( 22/728)   Lines:   1.84% ( 14/759)

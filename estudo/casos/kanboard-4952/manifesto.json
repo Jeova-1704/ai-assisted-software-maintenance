@@ -1,0 +1,102 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 4952,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/4952",
+ "titulo": "Bulk _add_ tags to tasks, instead of replacing all tags",
+ "issue_criada": "2022-02-11T08:53:47Z",
+ "issue_editada": null,
+ "pr_humano": 5632,
+ "commit_merge": "ce713fedcca032b48a81ea9065bb110cdbbbcf2d",
+ "commit_partida": "77d53e98bacefc19e3d20848d1445f314f099e56",
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "app/Controller/TaskBulkChangePropertyController.php",
+  "app/Locale/de_DE/translations.php",
+  "app/Locale/de_DE_du/translations.php",
+  "app/Model/TaskModificationModel.php",
+  "app/Model/TaskTagModel.php",
+  "app/Template/task_bulk_change_property/show.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1110,
+  "assercoes": 157833,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:25:32.810281+00:00",
+   "fim": "2026-11-11T05:31:49.317229+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 19,
+   "custo_usd_informado": 0.26615,
+   "arquivos_alterados": [
+    "app/Controller/TaskBulkChangePropertyController.php",
+    "app/Model/TaskTagModel.php",
+    "app/Template/task_bulk_change_property/show.php",
+    "tests/units/Model/TaskTagModelTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  },
+  "2": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T06:19:51.522957+00:00",
+   "fim": "2026-11-11T06:25:02.896366+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 18,
+   "custo_usd_informado": 0.3209332,
+   "arquivos_alterados": [
+    "app/Controller/TaskBulkChangePropertyController.php",
+    "app/Model/TaskTagModel.php",
+    "app/Template/task_bulk_change_property/show.php",
+    "tests/units/Model/TaskTagModelTest.php"
+   ],
+   "log": "sessao-r2.jsonl",
+   "patch": "patch-ia-r2.diff"
+  },
+  "1": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T06:19:48.044415+00:00",
+   "fim": "2026-11-11T06:25:03.676830+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 23,
+   "custo_usd_informado": 0.36482880000000006,
+   "arquivos_alterados": [
+    "app/Controller/TaskBulkChangePropertyController.php",
+    "app/Locale/fr_FR/translations.php",
+    "app/Locale/pt_BR/translations.php",
+    "app/Model/TaskTagModel.php",
+    "app/Template/task_bulk_change_property/show.php",
+    "tests/units/Model/TaskTagModelTest.php"
+   ],
+   "log": "sessao-r1.jsonl",
+   "patch": "patch-ia-r1.diff"
+  }
+ }
+}

@@ -1,0 +1,49 @@
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:00.035, Memory: 6.00 MB
+
+OK (3 tests, 7 assertions)
+
+
+Code Coverage Report:     
+  2026-11-11 05:06:46     
+                          
+ Summary:                 
+  Classes:  0.00% (0/16)  
+  Methods:  0.00% (0/125) 
+  Lines:    0.00% (0/2784)
+
+FreshRSS_api_Controller
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 24)
+FreshRSS_auth_Controller
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/124)
+FreshRSS_category_Controller
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/119)
+FreshRSS_configure_Controller
+  Methods:   0.00% ( 0/11)   Lines:   0.00% (  0/229)
+FreshRSS_entry_Controller
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/104)
+FreshRSS_error_Controller
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/ 43)
+FreshRSS_extension_Controller
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/102)
+FreshRSS_feed_Controller
+  Methods:   0.00% ( 0/14)   Lines:   0.00% (  0/510)
+FreshRSS_importExport_Controller
+  Methods:   0.00% ( 0/12)   Lines:   0.00% (  0/379)
+FreshRSS_index_Controller
+  Methods:   0.00% ( 0/10)   Lines:   0.00% (  0/176)
+FreshRSS_javascript_Controller
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 34)
+FreshRSS_stats_Controller
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/127)
+FreshRSS_subscription_Controller
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/210)
+FreshRSS_tag_Controller
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 72)
+FreshRSS_update_Controller
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/171)
+FreshRSS_user_Controller
+  Methods:   0.00% ( 0/20)   Lines:   0.00% (  0/360)

@@ -1,0 +1,4 @@
+testes_ia: tests/app/Models/StatsDAOTest.php 
+prod_ia: app/Controllers/statsController.php app/Models/StatsDAO.php app/Models/StatsDAOPGSQL.php app/Models/StatsDAOSQLite.php app/Models/ViewStats.php app/i18n/cs/admin.php app/i18n/de/admin.php app/i18n/el/admin.php app/i18n/en-US/admin.php app/i18n/en/admin.php app/i18n/es/admin.php app/i18n/fa/admin.php app/i18n/fi/admin.php app/i18n/fr/admin.php app/i18n/he/admin.php app/i18n/hu/admin.php app/i18n/id/admin.php app/i18n/it/admin.php app/i18n/ja/admin.php app/i18n/ko/admin.php app/i18n/lv/admin.php app/i18n/nl/admin.php app/i18n/oc/admin.php app/i18n/pl/admin.php app/i18n/pt-BR/admin.php app/i18n/pt-PT/admin.php app/i18n/ru/admin.php app/i18n/sk/admin.php app/i18n/tr/admin.php app/i18n/uk/admin.php app/i18n/zh-CN/admin.php app/i18n/zh-TW/admin.php 
+prod_oficial: app/Controllers/statsController.php app/Models/StatsDAO.php 
+testes_oficiais: tests/app/Models/StatsDAOTest.php 

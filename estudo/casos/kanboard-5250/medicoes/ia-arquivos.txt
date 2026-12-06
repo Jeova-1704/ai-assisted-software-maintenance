@@ -1,0 +1,4 @@
+testes_ia: tests/units/Core/Http/RouteTest.php 
+prod_ia: app/Core/Http/Route.php 
+prod_oficial: app/ServiceProvider/RouteProvider.php 
+testes_oficiais: 

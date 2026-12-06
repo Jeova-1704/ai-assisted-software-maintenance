@@ -1,0 +1,13 @@
+diff --git a/app/shares.php b/app/shares.php
+index 3717d48e3..bf9b1ef0f 100644
+--- a/app/shares.php
++++ b/app/shares.php
+@@ -125,7 +125,7 @@ return [
+ 	'linkding' => [
+ 		'url' => '~URL~/bookmarks/new?url=~LINK~&amp;title=~TITLE~&amp;auto_close',
+ 		'transform' => ['rawurlencode'],
+-		'help' => 'https://github.com/sissbruecker/linkding/blob/master/docs/how-to.md',
++		'help' => 'https://linkding.link/how-to/',
+ 		'form' => 'advanced',
+ 		'method' => 'GET',
+ 	],

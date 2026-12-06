@@ -1,0 +1,53 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 5393,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/5393",
+ "titulo": "Use creator_id param in task api procedure - creation",
+ "issue_criada": "2023-12-20T16:05:22Z",
+ "issue_editada": null,
+ "pr_humano": 5652,
+ "commit_merge": "f8c9ebd672efe19aa407793bb5b12965564df31f",
+ "commit_partida": "4ed723007add51ea295e8a31ba79e7636dfefef5",
+ "estrato": "facil",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "app/Api/Procedure/TaskProcedure.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1110,
+  "assercoes": 159039,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:46:25.155533+00:00",
+   "fim": "2026-11-11T05:53:39.962171+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 16,
+   "custo_usd_informado": 0.3161718,
+   "arquivos_alterados": [
+    "app/Api/Procedure/TaskProcedure.php",
+    "tests/units/Api/Procedure/TaskProcedureTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

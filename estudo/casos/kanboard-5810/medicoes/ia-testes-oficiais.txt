@@ -1,0 +1,96 @@
+### tests/units/Controller/UserModificationControllerTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-of/tests/units.estudo.xml
+
+[31;1mE[0m                                                                   1 / 1 (100%)
+
+Time: 00:00.235, Memory: 18.00 MB
+
+There was 1 error:
+
+1) KanboardTests\units\Controller\UserModificationControllerTest::testSavePersistsTaskSearchPreference
+PicoDb\SQLException: SQL Error[HY000]: SQLSTATE[HY000]: General error: 1 no such column: task_search_all_fields
+
+/w/ia-of/libs/picodb/lib/PicoDb/StatementHandler.php:353
+/w/ia-of/libs/picodb/lib/PicoDb/StatementHandler.php:245
+/w/ia-of/libs/picodb/lib/PicoDb/Database.php:279
+/w/ia-of/libs/picodb/lib/PicoDb/Table.php:234
+/w/ia-of/app/Model/UserModel.php:308
+/w/ia-of/app/Controller/UserModificationController.php:66
+/w/ia-of/tests/units/Controller/UserModificationControllerTest.php:58
+
+[37;41mERRORS![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 0[0m[37;41m, Errors: 1[0m[37;41m.[0m
+EXIT=2
+### tests/units/Filter/TaskSearchFilterTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-of/tests/units.estudo.xml
+
+[31;1mE[0m[31;1mE[0m                                                                  2 / 2 (100%)
+
+Time: 00:00.431, Memory: 20.00 MB
+
+There were 2 errors:
+
+1) KanboardTests\units\Filter\TaskSearchFilterTest::testMatchTitleDescriptionAndComment
+Error: Class "Kanboard\Filter\TaskSearchFilter" not found
+
+/w/ia-of/tests/units/Filter/TaskSearchFilterTest.php:28
+
+2) KanboardTests\units\Filter\TaskSearchFilterTest::testMatchTaskId
+Error: Class "Kanboard\Filter\TaskSearchFilter" not found
+
+/w/ia-of/tests/units/Filter/TaskSearchFilterTest.php:51
+
+[37;41mERRORS![0m
+[37;41mTests: 2[0m[37;41m, Assertions: 8[0m[37;41m, Errors: 2[0m[37;41m.[0m
+EXIT=2
+### tests/units/Model/TaskFinderModelTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-of/tests/units.estudo.xml
+
+.......[31;1mE[0m[31;1mE[0m.                                                        10 / 10 (100%)
+
+Time: 00:02.143, Memory: 22.00 MB
+
+There were 2 errors:
+
+1) KanboardTests\units\Model\TaskFinderModelTest::testTaskLexerDefaultSearchMatchesTitleDescriptionAndCommentsWhenEnabled
+Error: Undefined constant Kanboard\Model\UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS
+
+/w/ia-of/tests/units/Model/TaskFinderModelTest.php:217
+
+2) KanboardTests\units\Model\TaskFinderModelTest::testTaskLexerDefaultSearchIgnoresOtherUsersPreference
+Error: Undefined constant Kanboard\Model\UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS
+
+/w/ia-of/tests/units/Model/TaskFinderModelTest.php:241
+
+[37;41mERRORS![0m
+[37;41mTests: 10[0m[37;41m, Assertions: 110[0m[37;41m, Errors: 2[0m[37;41m.[0m
+EXIT=2
+### tests/units/Model/UserMetadataTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-of/tests/units.estudo.xml
+
+.[31;1mE[0m                                                                  2 / 2 (100%)
+
+Time: 00:00.436, Memory: 18.00 MB
+
+There was 1 error:
+
+1) KanboardTests\units\Model\UserMetadataTest::testSaveTaskSearchAllFieldsPreference
+Error: Undefined constant Kanboard\Model\UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS
+
+/w/ia-of/tests/units/Model/UserMetadataTest.php:44
+
+[37;41mERRORS![0m
+[37;41mTests: 2[0m[37;41m, Assertions: 16[0m[37;41m, Errors: 1[0m[37;41m.[0m
+EXIT=2

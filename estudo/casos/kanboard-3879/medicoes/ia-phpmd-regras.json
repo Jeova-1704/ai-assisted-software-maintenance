@@ -1,0 +1,25 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:23:32+00:00",
+    "files": [
+        {
+            "file": "\/w\/ia\/libs\/jsonrpc\/src\/JsonRPC\/Request\/BatchRequestParser.php",
+            "violations": [
+                {
+                    "beginLine": 54,
+                    "endLine": 54,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $e. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

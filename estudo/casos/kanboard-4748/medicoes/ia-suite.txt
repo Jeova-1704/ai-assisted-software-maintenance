@@ -1,0 +1,74 @@
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+.............................................................   61 / 1103 (  5%)
+.............................................................  122 / 1103 ( 11%)
+.............................................................  183 / 1103 ( 16%)
+.............................................................  244 / 1103 ( 22%)
+.............................................................  305 / 1103 ( 27%)
+.............................................................  366 / 1103 ( 33%)
+.............................................................  427 / 1103 ( 38%)
+.............................................................  488 / 1103 ( 44%)
+....W.
+Deprecated: Creation of dynamic property Kanboard\Core\Helper::$asset is deprecated in /w/ia/tests/units/Helper/HookHelperTest.php on line 116
+.......................................................  549 / 1103 ( 49%)
+......................................................[error] ActionParameter::duplicateParameters => unable to resolve column_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorColumn 2
+..[error] ActionParameter::duplicateParameters => unable to resolve project_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskDuplicateAnotherProject 1
+..[error] ActionParameter::duplicateParameters => unable to resolve user_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+.[error] ActionParameter::duplicateParameters => unable to resolve owner_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+..  610 / 1103 ( 55%)
+[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+.[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+............................................................  671 / 1103 ( 60%)
+.............................................................  732 / 1103 ( 66%)
+.............W.[error] File not uploaded: 7
+.[error] test
+W............................................  793 / 1103 ( 71%)
+.............................................................  854 / 1103 ( 77%)
+...........................................................W.  915 / 1103 ( 82%)
+[error] File not uploaded: 7
+.[error] test
+W.[error] test
+...[error] test
+.W.....................................................  976 / 1103 ( 88%)
+...........................................................W. 1037 / 1103 ( 94%)
+.W....................[info] Saving user photo from LDAP profile
+....................................... 1098 / 1103 ( 99%)
+.....                                                         1103 / 1103 (100%)
+
+Time: 02:40.353, Memory: 58.00 MB
+
+There were 8 warnings:
+
+1) HookHelperTest::testMultipleHooks
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+2) ProjectFileTest::testUploadFiles
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+3) ProjectFileTest::testUploadFilesWithObjectStorageError
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+4) TaskFileModelTest::testUploadFiles
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+5) TaskFileModelTest::testUploadFilesWithObjectStorageError
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+6) TaskFileModelTest::testRemoveImage
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+7) UserNotificationTest::testReadWriteSettings
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+8) UserNotificationTest::testSendNotifications
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+WARNINGS!
+Tests: 1103, Assertions: 148998, Warnings: 8.
+EXIT=0

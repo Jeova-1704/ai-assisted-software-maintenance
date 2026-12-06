@@ -1,0 +1,57 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 5087,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/5087",
+ "titulo": "Translations will be lost when notifying users in a notification plugin",
+ "issue_criada": "2022-11-02T09:53:45Z",
+ "issue_editada": "2022-11-02T14:28:13Z",
+ "pr_humano": 5242,
+ "commit_merge": "0b1c2011ed88d5b0b1a319112bd08a944ae876aa",
+ "commit_partida": "ae7bc0b74d782df5e7442b91f6975d15d8e0c8ea",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Core/Translator.php",
+  "app/Model/UserNotificationModel.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1102,
+  "assercoes": 148981,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 8
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:36:10.210314+00:00",
+   "fim": "2026-11-11T05:42:55.467471+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 26,
+   "custo_usd_informado": 0.4304402,
+   "arquivos_alterados": [
+    "app/Core/Translator.php",
+    "tests/units/Base.php",
+    "tests/units/Core/TranslatorTest.php",
+    "tests/units/Model/UserNotificationTest.php",
+    "tests/units/fixtures/Locale/fr_FR/translations.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

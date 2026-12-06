@@ -1,0 +1,189 @@
+{
+ "caso": "kanboard-3879",
+ "repeticao": "r0",
+ "projeto": "kanboard",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php"
+  ],
+  "arquivos_teste": [
+   "tests/units/Core/JsonRpcBatchTest.php"
+  ],
+  "linhas_producao": 42,
+  "linhas_teste": 82,
+  "adicionadas": 118,
+  "removidas": 6
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 1.0,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [],
+  "razao_churn_producao": 1.75,
+  "camadas_agente": [
+   "biblioteca"
+  ],
+  "camadas_oficial": [
+   "biblioteca"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 24,
+  "linhas_teste_oficial": 58
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 1205,
+   "assercoes": 180940,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 1
+  },
+  "suite_agente": {
+   "testes": 1209,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": true,
+  "testes_oficiais_no_artefato": {
+   "tests/units/Api/BatchRequestTest.php": {
+    "testes": 2,
+    "falhas": 0,
+    "erros": 0,
+    "passou": true
+   }
+  },
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "JsonRPC\\Request\\BatchRequestParser": {
+    "branches": {
+     "pct": 93.75,
+     "cobertos": 15,
+     "total": 16
+    },
+    "lines": {
+     "pct": 100.0,
+     "cobertos": 19,
+     "total": 19
+    },
+    "methods": {
+     "pct": 66.67,
+     "cobertos": 2,
+     "total": 3
+    },
+    "paths": {
+     "pct": 21.43,
+     "cobertos": 3,
+     "total": 14
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "BatchRequestParser::buildErrorResponse": {
+     "antes": null,
+     "depois": {
+      "CC": 3,
+      "NPath": 3
+     }
+    },
+    "BatchRequestParser::parse": {
+     "antes": {
+      "CC": 3,
+      "NPath": 4
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 6
+     }
+    }
+   },
+   "soma_delta_cc": 4,
+   "max_delta_cc": 3,
+   "soma_delta_npath": 5,
+   "max_npath_depois": 6,
+   "metodos_novos": 1,
+   "mi_classes": {
+    "JsonRPC\\Request\\BatchRequestParser": {
+     "antes": 105.19,
+     "depois": 97.34
+    }
+   },
+   "media_delta_mi": -7.85,
+   "alertas_phpmd_novos": [
+    [
+     "libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php",
+     "ShortVariable",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 1
+   },
+   "delta_acoplamento_eferente": 2,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "BatchRequestParser::parse": {
+     "antes": {
+      "CC": 3,
+      "NPath": 4
+     },
+     "depois": {
+      "CC": 5,
+      "NPath": 8
+     }
+    }
+   },
+   "soma_delta_cc": 2,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 4,
+   "max_npath_depois": 8,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "JsonRPC\\Request\\BatchRequestParser": {
+     "antes": 105.19,
+     "depois": 101.29
+    }
+   },
+   "media_delta_mi": -3.9,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 1,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 2,
+   "soma_delta_npath": 1,
+   "media_delta_mi": -3.95,
+   "delta_acoplamento_eferente": 1,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": 1
+  }
+ }
+}

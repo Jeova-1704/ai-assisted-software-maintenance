@@ -1,0 +1,32 @@
+### tests/units/Helper/TextHelperTest.php
+PHPUnit 9.6.7 by Sebastian Bergmann and contributors.
+
+..FF....                                                            8 / 8 (100%)
+
+Time: 00:01.311, Memory: 12.00 MB
+
+There were 2 failures:
+
+1) TextHelperTest::testMarkdownTaskLinkAtBeginningOfLine
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'<p><a href="?controller=TaskViewController&amp;action=show&amp;task_id=123">#123</a></p>'
++'<a href="?controller=TaskViewController&amp;action=show&amp;task_id=123">#123</a>'
+
+/w/oficial-at/tests/units/Helper/TextHelperTest.php:66
+
+2) TextHelperTest::testMarkdownTaskLinkDoesNotUseLaterHash
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'<p>Tag #abc and <a href="?controller=TaskViewController&amp;action=show&amp;task_id=12">#12</a></p>'
++'<p>Tag <a href="?controller=TaskViewController&amp;action=show&amp;task_id=12">#12</a>c and <a href="?controller=TaskViewController&amp;action=show&amp;task_id=12">#12</a></p>'
+
+/w/oficial-at/tests/units/Helper/TextHelperTest.php:91
+
+FAILURES!
+Tests: 8, Assertions: 30, Failures: 2.
+EXIT=1

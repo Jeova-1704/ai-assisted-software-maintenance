@@ -1,0 +1,400 @@
+diff --git a/app/i18n/cs/gen.php b/app/i18n/cs/gen.php
+index eab8f48..d065bd3 100644
+--- a/app/i18n/cs/gen.php
++++ b/app/i18n/cs/gen.php
+@@ -311,6 +311,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/de/gen.php b/app/i18n/de/gen.php
+index 7003536..cfbfd69 100644
+--- a/app/i18n/de/gen.php
++++ b/app/i18n/de/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/el/gen.php b/app/i18n/el/gen.php
+index f62c63f..a9e63b8 100644
+--- a/app/i18n/el/gen.php
++++ b/app/i18n/el/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/en-US/gen.php b/app/i18n/en-US/gen.php
+index 45a7e33..0463a92 100644
+--- a/app/i18n/en-US/gen.php
++++ b/app/i18n/en-US/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/en/gen.php b/app/i18n/en/gen.php
+index 803d562..00215c3 100644
+--- a/app/i18n/en/gen.php
++++ b/app/i18n/en/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',
+ 		'mastodon' => 'Mastodon',
+ 		'movim' => 'Movim',
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',
+ 		'omnivore' => 'Omnivore',
+ 		'pinboard' => 'Pinboard',
+ 		'pinterest' => 'Pinterest',
+diff --git a/app/i18n/es/gen.php b/app/i18n/es/gen.php
+index 27483f5..1885d41 100644
+--- a/app/i18n/es/gen.php
++++ b/app/i18n/es/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/fa/gen.php b/app/i18n/fa/gen.php
+index 5069260..8f54452 100644
+--- a/app/i18n/fa/gen.php
++++ b/app/i18n/fa/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => ' لینکدین',
+ 		'mastodon' => ' ماستودون',
+ 		'movim' => ' Movim',
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => ' همه چیزخوار',
+ 		'pinboard' => ' پینبرد',
+ 		'pinterest' => ' پینترست',
+diff --git a/app/i18n/fi/gen.php b/app/i18n/fi/gen.php
+index d8f4cd4..f3e87fa 100644
+--- a/app/i18n/fi/gen.php
++++ b/app/i18n/fi/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/fr/gen.php b/app/i18n/fr/gen.php
+index 8a457b2..6a80c29 100644
+--- a/app/i18n/fr/gen.php
++++ b/app/i18n/fr/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/he/gen.php b/app/i18n/he/gen.php
+index 889a847..4349d9c 100644
+--- a/app/i18n/he/gen.php
++++ b/app/i18n/he/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/hu/gen.php b/app/i18n/hu/gen.php
+index bbda78c..0f3be53 100644
+--- a/app/i18n/hu/gen.php
++++ b/app/i18n/hu/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/id/gen.php b/app/i18n/id/gen.php
+index a75e35a..addd24c 100644
+--- a/app/i18n/id/gen.php
++++ b/app/i18n/id/gen.php
+@@ -295,6 +295,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/it/gen.php b/app/i18n/it/gen.php
+index 22db04a..bc72da9 100644
+--- a/app/i18n/it/gen.php
++++ b/app/i18n/it/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/ja/gen.php b/app/i18n/ja/gen.php
+index 4d646dc..83e78f8 100644
+--- a/app/i18n/ja/gen.php
++++ b/app/i18n/ja/gen.php
+@@ -295,6 +295,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/ko/gen.php b/app/i18n/ko/gen.php
+index ab4176b..03a728e 100644
+--- a/app/i18n/ko/gen.php
++++ b/app/i18n/ko/gen.php
+@@ -295,6 +295,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/lv/gen.php b/app/i18n/lv/gen.php
+index 83adce8..92e3093 100644
+--- a/app/i18n/lv/gen.php
++++ b/app/i18n/lv/gen.php
+@@ -311,6 +311,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/nl/gen.php b/app/i18n/nl/gen.php
+index 9161e0e..e654cab 100644
+--- a/app/i18n/nl/gen.php
++++ b/app/i18n/nl/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/oc/gen.php b/app/i18n/oc/gen.php
+index 4cdcf1d..7bb41f6 100644
+--- a/app/i18n/oc/gen.php
++++ b/app/i18n/oc/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/pl/gen.php b/app/i18n/pl/gen.php
+index a7533fa..4286211 100644
+--- a/app/i18n/pl/gen.php
++++ b/app/i18n/pl/gen.php
+@@ -311,6 +311,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/pt-BR/gen.php b/app/i18n/pt-BR/gen.php
+index 049ad5b..c02e235 100644
+--- a/app/i18n/pt-BR/gen.php
++++ b/app/i18n/pt-BR/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/pt-PT/gen.php b/app/i18n/pt-PT/gen.php
+index b48f789..6e9a6e0 100644
+--- a/app/i18n/pt-PT/gen.php
++++ b/app/i18n/pt-PT/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/ru/gen.php b/app/i18n/ru/gen.php
+index b6d8db7..a7cfcc4 100644
+--- a/app/i18n/ru/gen.php
++++ b/app/i18n/ru/gen.php
+@@ -311,6 +311,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/sk/gen.php b/app/i18n/sk/gen.php
+index 9ea05d1..bd0e868 100644
+--- a/app/i18n/sk/gen.php
++++ b/app/i18n/sk/gen.php
+@@ -311,6 +311,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/tr/gen.php b/app/i18n/tr/gen.php
+index 7d6cac5..0edf365 100644
+--- a/app/i18n/tr/gen.php
++++ b/app/i18n/tr/gen.php
+@@ -303,6 +303,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/uk/gen.php b/app/i18n/uk/gen.php
+index 817b715..76daa6d 100644
+--- a/app/i18n/uk/gen.php
++++ b/app/i18n/uk/gen.php
+@@ -311,6 +311,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/zh-CN/gen.php b/app/i18n/zh-CN/gen.php
+index 6e94e62..11b56c0 100644
+--- a/app/i18n/zh-CN/gen.php
++++ b/app/i18n/zh-CN/gen.php
+@@ -295,6 +295,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/i18n/zh-TW/gen.php b/app/i18n/zh-TW/gen.php
+index 4a57925..509190d 100644
+--- a/app/i18n/zh-TW/gen.php
++++ b/app/i18n/zh-TW/gen.php
+@@ -297,6 +297,7 @@ return array(
+ 		'linkedin' => 'LinkedIn',	// IGNORE
+ 		'mastodon' => 'Mastodon',	// IGNORE
+ 		'movim' => 'Movim',	// IGNORE
++		'nextcloud-bookmarks' => 'Nextcloud Bookmarks',	// IGNORE
+ 		'omnivore' => 'Omnivore',	// IGNORE
+ 		'pinboard' => 'Pinboard',	// IGNORE
+ 		'pinterest' => 'Pinterest',	// IGNORE
+diff --git a/app/shares.php b/app/shares.php
+index b2602f9..59c2c35 100644
+--- a/app/shares.php
++++ b/app/shares.php
+@@ -156,6 +156,13 @@ return [
+ 		'form' => 'advanced',
+ 		'method' => 'GET',
+ 	],
++	'nextcloud-bookmarks' => [
++		'url' => '~URL~/index.php/apps/bookmarks/bookmarklet?url=~LINK~&amp;title=~TITLE~',
++		'transform' => ['rawurlencode'],
++		'help' => 'https://apps.nextcloud.com/apps/bookmarks',
++		'form' => 'advanced',
++		'method' => 'GET',
++	],
+ 	'omnivore' => [
+ 		'url' => '~URL~/api/save?url=~LINK~',
+ 		'transform' => ['urlencode'],
+diff --git a/docs/en/users/08_sharing_services.md b/docs/en/users/08_sharing_services.md
+index 1b762ad..e11733d 100644
+--- a/docs/en/users/08_sharing_services.md
++++ b/docs/en/users/08_sharing_services.md
+@@ -26,6 +26,7 @@ FreshRSS has the option to share links with a bunch of services.
+ | LinkedIn          | Business and employment-oriented online service      | [Website](https://www.linkedin.com/), [Wikipedia](https://en.wikipedia.org/wiki/LinkedIn)| |
+ | Mastodon          | Self-hosted social networking & microblogging services | [Website](https://joinmastodon.org/), [Wikipedia](https://en.wikipedia.org/wiki/Mastodon_(software)) | |
+ | Movim             | A powerful web frontend for XMPP                     | [Website](https://movim.eu/) | |
++| Nextcloud Bookmarks | Bookmark manager for Nextcloud                     | [Website](https://apps.nextcloud.com/apps/bookmarks) | Use the root URL of your Nextcloud instance |
+ | Omnivore          | A complete, open source read-it-later solution for people who love to read. | [Website](https://omnivore.app/) | |
+ | Pinboard          | Social Bookmarking for Introverts                    | [Website](https://pinboard.in/) | |
+ | Pinterest         | Is an image sharing and social media service designed to enable saving and discovery of information| [Website](https://pinterest.com/), [Wikipedia](https://en.wikipedia.org/wiki/Pinterest) | |
+diff --git a/tests/app/Models/ShareTest.php b/tests/app/Models/ShareTest.php
+new file mode 100644
+index 0000000..0282494
+--- /dev/null
++++ b/tests/app/Models/ShareTest.php
+@@ -0,0 +1,40 @@
++<?php
++declare(strict_types=1);
++
++final class ShareTest extends \PHPUnit\Framework\TestCase {
++	public static function setUpBeforeClass(): void {
++		Minz_Translate::init('en');
++		FreshRSS_Share::load(APP_PATH . '/shares.php');
++	}
++
++	public function testNextcloudBookmarksIsAvailable(): void {
++		$share = FreshRSS_Share::get('nextcloud-bookmarks');
++		self::assertInstanceOf(FreshRSS_Share::class, $share);
++		self::assertSame('advanced', $share->formType());
++		self::assertSame('GET', $share->method());
++		self::assertSame('Nextcloud Bookmarks', $share->name());
++		self::assertNotSame('', $share->help());
++	}
++
++	public function testNextcloudBookmarksUrl(): void {
++		$share = FreshRSS_Share::get('nextcloud-bookmarks');
++		self::assertInstanceOf(FreshRSS_Share::class, $share);
++		$share = clone $share;
++		$share->update([
++			'url' => 'https://cloud.example.net',
++			'link' => 'https://example.org/article?a=1&b=2',
++			'title' => 'Hello world & co',
++		]);
++		self::assertSame(
++			'https://cloud.example.net/index.php/apps/bookmarks/bookmarklet' .
++				'?url=https%3A%2F%2Fexample.org%2Farticle%3Fa%3D1%26b%3D2&amp;title=Hello%20world%20%26%20co',
++			$share->url()
++		);
++	}
++
++	public function testAllSharesHaveTranslatedName(): void {
++		foreach (FreshRSS_Share::enum() as $type => $share) {
++			self::assertNotSame('gen.share.' . $type, $share->name(true), 'Missing translation for share ' . $type);
++		}
++	}
++}

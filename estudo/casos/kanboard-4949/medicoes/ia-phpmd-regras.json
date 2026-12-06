@@ -1,0 +1,90 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:50:57+00:00",
+    "files": [
+        {
+            "file": "\/w\/ia\/libs\/picodb\/lib\/PicoDb\/Driver\/Sqlite.php",
+            "violations": [
+                {
+                    "beginLine": 85,
+                    "endLine": 136,
+                    "package": "PicoDb\\Driver",
+                    "function": null,
+                    "class": "Sqlite",
+                    "method": "unicodeLike",
+                    "description": "Remove error control operator \u0027@\u0027 on line 128.",
+                    "rule": "ErrorControlOperator",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "http:\/\/phpmd.org\/rules\/cleancode.html#errorcontroloperator",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 85,
+                    "endLine": 136,
+                    "package": "PicoDb\\Driver",
+                    "function": null,
+                    "class": "Sqlite",
+                    "method": "unicodeLike",
+                    "description": "The method unicodeLike() has a Cyclomatic Complexity of 15. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 85,
+                    "endLine": 136,
+                    "package": "PicoDb\\Driver",
+                    "function": null,
+                    "class": "Sqlite",
+                    "method": "unicodeLike",
+                    "description": "The method unicodeLike() has an NPath complexity of 696. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 120,
+                    "endLine": 122,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method unicodeLike uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 217,
+                    "endLine": 217,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $rq. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 258,
+                    "endLine": 258,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $rq. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

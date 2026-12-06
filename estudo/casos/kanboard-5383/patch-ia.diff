@@ -1,0 +1,125 @@
+diff --git a/app/Api/Procedure/ProjectProcedure.php b/app/Api/Procedure/ProjectProcedure.php
+index b6b9bcb..4bc2339 100644
+--- a/app/Api/Procedure/ProjectProcedure.php
++++ b/app/Api/Procedure/ProjectProcedure.php
+@@ -22,21 +22,21 @@ class ProjectProcedure extends BaseProcedure
+     public function getProjectByName($name)
+     {
+         $project = $this->projectModel->getByName($name);
+-        ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'getProjectByName', $project['id']);
++        ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'getProjectByName', isset($project['id']) ? $project['id'] : null);
+         return $this->projectApiFormatter->withProject($project)->format();
+     }
+ 
+     public function getProjectByIdentifier($identifier)
+     {
+         $project = $this->projectModel->getByIdentifier($identifier);
+-        ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'getProjectByIdentifier', $project['id']);
++        ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'getProjectByIdentifier', isset($project['id']) ? $project['id'] : null);
+         return $this->projectApiFormatter->withProject($project)->format();
+     }
+ 
+     public function getProjectByEmail($email)
+     {
+         $project = $this->projectModel->getByEmail($email);
+-        ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'getProjectByEmail', $project['id']);
++        ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'getProjectByEmail', isset($project['id']) ? $project['id'] : null);
+         return $this->projectApiFormatter->withProject($project)->format();
+     }
+ 
+diff --git a/app/Api/Procedure/SwimlaneProcedure.php b/app/Api/Procedure/SwimlaneProcedure.php
+index edc1e00..a484b89 100644
+--- a/app/Api/Procedure/SwimlaneProcedure.php
++++ b/app/Api/Procedure/SwimlaneProcedure.php
+@@ -28,7 +28,7 @@ class SwimlaneProcedure extends BaseProcedure
+     public function getSwimlaneById($swimlane_id)
+     {
+         $swimlane = $this->swimlaneModel->getById($swimlane_id);
+-        ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'getSwimlaneById', $swimlane['project_id']);
++        ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'getSwimlaneById', isset($swimlane['project_id']) ? $swimlane['project_id'] : null);
+         return $swimlane;
+     }
+ 
+diff --git a/app/Api/Procedure/TaskLinkProcedure.php b/app/Api/Procedure/TaskLinkProcedure.php
+index e794f2b..9ada0a8 100644
+--- a/app/Api/Procedure/TaskLinkProcedure.php
++++ b/app/Api/Procedure/TaskLinkProcedure.php
+@@ -55,7 +55,7 @@ class TaskLinkProcedure extends BaseProcedure
+         if ($this->userSession->isLogged()) {
+             $opposite_task = $this->taskFinderModel->getById($opposite_task_id);
+ 
+-            if (! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
++            if (empty($opposite_task) || ! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
+                 return false;
+             }
+         }
+@@ -80,7 +80,7 @@ class TaskLinkProcedure extends BaseProcedure
+         if ($this->userSession->isLogged()) {
+             $opposite_task = $this->taskFinderModel->getById($opposite_task_id);
+ 
+-            if (! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
++            if (empty($opposite_task) || ! $this->projectPermissionModel->isUserAllowed($opposite_task['project_id'], $this->userSession->getId())) {
+                 return false;
+             }
+         }
+diff --git a/tests/units/Api/Procedure/ProjectProcedureTest.php b/tests/units/Api/Procedure/ProjectProcedureTest.php
+new file mode 100644
+index 0000000..f90f958
+--- /dev/null
++++ b/tests/units/Api/Procedure/ProjectProcedureTest.php
+@@ -0,0 +1,55 @@
++<?php
++
++use JsonRPC\Exception\AccessDeniedException;
++use Kanboard\Api\Procedure\ProjectProcedure;
++use Kanboard\Api\Procedure\SwimlaneProcedure;
++use Kanboard\Model\ProjectModel;
++
++require_once __DIR__.'/../../Base.php';
++
++class ProjectProcedureTest extends Base
++{
++    public function testGetProjectByNameWhenProjectDoesNotExist()
++    {
++        $procedure = new ProjectProcedure($this->container);
++        $this->assertNull($procedure->getProjectByName('not found'));
++    }
++
++    public function testGetProjectByIdentifierWhenProjectDoesNotExist()
++    {
++        $procedure = new ProjectProcedure($this->container);
++        $this->assertNull($procedure->getProjectByIdentifier('NOTFOUND'));
++    }
++
++    public function testGetProjectByEmailWhenProjectDoesNotExist()
++    {
++        $procedure = new ProjectProcedure($this->container);
++        $this->assertNull($procedure->getProjectByEmail('notfound@localhost'));
++    }
++
++    public function testGetProjectByNameWhenProjectExists()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $this->assertEquals(1, $projectModel->create(array('name' => 'My project')));
++
++        $procedure = new ProjectProcedure($this->container);
++        $project = $procedure->getProjectByName('My project');
++        $this->assertEquals(1, $project['id']);
++        $this->assertArrayHasKey('url', $project);
++    }
++
++    public function testGetProjectByNameWhenProjectDoesNotExistWithUserSession()
++    {
++        $_SESSION['user'] = array('id' => 1, 'role' => 'app-admin');
++
++        $procedure = new ProjectProcedure($this->container);
++        $this->expectException(AccessDeniedException::class);
++        $procedure->getProjectByName('not found');
++    }
++
++    public function testGetSwimlaneByIdWhenSwimlaneDoesNotExist()
++    {
++        $procedure = new SwimlaneProcedure($this->container);
++        $this->assertFalse((bool) $procedure->getSwimlaneById(999));
++    }
++}

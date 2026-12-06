@@ -1,0 +1,78 @@
+diff --git a/app/Models/Entry.php b/app/Models/Entry.php
+index 190b435..20d1f61 100644
+--- a/app/Models/Entry.php
++++ b/app/Models/Entry.php
+@@ -482,7 +482,18 @@ HTML;
+ 	public function hash(): string {
+ 		if ($this->hash === '') {
+ 			//Do not include $this->date because it may be automatically generated when lacking
+-			$this->hash = md5($this->link . $this->title . $this->authors(true) . $this->originalContent() . $this->tags(true));
++			$hashInput = $this->link . $this->title . $this->authors(true) . $this->originalContent() . $this->tags(true);
++			// Include enclosures (and thumbnail) so that upstream changes (e.g. new URLs) are detected and saved.
++			// Only when present, to keep the same hash as before for entries without enclosures.
++			$enclosures = $this->attributeArray('enclosures');
++			if (!empty($enclosures)) {
++				$hashInput .= json_encode($enclosures, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
++			}
++			$thumbnail = $this->attributeArray('thumbnail');
++			if (!empty($thumbnail)) {
++				$hashInput .= json_encode($thumbnail, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
++			}
++			$this->hash = md5($hashInput);
+ 		}
+ 		return $this->hash;
+ 	}
+diff --git a/tests/app/Models/EntryTest.php b/tests/app/Models/EntryTest.php
+new file mode 100644
+index 0000000..75d0f38
+--- /dev/null
++++ b/tests/app/Models/EntryTest.php
+@@ -0,0 +1,48 @@
++<?php
++declare(strict_types=1);
++
++class EntryTest extends PHPUnit\Framework\TestCase {
++
++	/** @param list<array<string,mixed>>|null $enclosures */
++	private static function makeEntry(?array $enclosures): FreshRSS_Entry {
++		$entry = new FreshRSS_Entry(1, 'guid-1', 'Title', 'Author', '<p>Content</p>', 'https://example.net/item', 1700000000);
++		if ($enclosures !== null) {
++			$entry->_attribute('enclosures', $enclosures);
++		}
++		return $entry;
++	}
++
++	public static function test_hash_changesWhenEnclosureUrlChanges(): void {
++		$old = self::makeEntry([['url' => 'https://example.net/media.mp3?token=old', 'type' => 'audio/mpeg']]);
++		$new = self::makeEntry([['url' => 'https://example.net/media.mp3?token=new', 'type' => 'audio/mpeg']]);
++		self::assertNotSame($old->hash(), $new->hash());
++	}
++
++	public static function test_hash_changesWhenEnclosureAdded(): void {
++		$old = self::makeEntry([['url' => 'https://example.net/a.mp3']]);
++		$new = self::makeEntry([['url' => 'https://example.net/a.mp3'], ['url' => 'https://example.net/b.mp3']]);
++		self::assertNotSame($old->hash(), $new->hash());
++	}
++
++	public static function test_hash_changesWhenEnclosurePropertyChanges(): void {
++		$old = self::makeEntry([['url' => 'https://example.net/a.mp3', 'length' => 100]]);
++		$new = self::makeEntry([['url' => 'https://example.net/a.mp3', 'length' => 200]]);
++		self::assertNotSame($old->hash(), $new->hash());
++	}
++
++	public static function test_hash_stableForIdenticalEnclosures(): void {
++		$a = self::makeEntry([['url' => 'https://example.net/a.mp3', 'type' => 'audio/mpeg']]);
++		$b = self::makeEntry([['url' => 'https://example.net/a.mp3', 'type' => 'audio/mpeg']]);
++		self::assertSame($a->hash(), $b->hash());
++	}
++
++	public static function test_hash_unchangedForEntriesWithoutEnclosures(): void {
++		$withoutAttribute = self::makeEntry(null);
++		$withEmptyList = self::makeEntry([]);
++		// Same formula as before enclosures were taken into account, so existing entries are not needlessly updated
++		$legacyHash = md5($withoutAttribute->link() . $withoutAttribute->title() . $withoutAttribute->authors(true) .
++			$withoutAttribute->originalContent() . $withoutAttribute->tags(true));
++		self::assertSame($legacyHash, $withoutAttribute->hash());
++		self::assertSame($legacyHash, $withEmptyList->hash());
++	}
++}

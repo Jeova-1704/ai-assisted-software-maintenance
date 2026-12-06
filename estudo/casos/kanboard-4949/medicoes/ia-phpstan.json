@@ -1,0 +1,1 @@
+{"totals":{"errors":0,"file_errors":1},"files":{"/w/ia/libs/picodb/lib/PicoDb/Driver/Sqlite.php":{"errors":1,"messages":[{"message":"Method PicoDb\\Driver\\Sqlite::getLastId() should return int but returns string|false.","line":206,"ignorable":true,"identifier":"return.type"}]}},"errors":[]}

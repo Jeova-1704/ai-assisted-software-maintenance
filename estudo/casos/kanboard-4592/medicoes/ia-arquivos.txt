@@ -1,0 +1,4 @@
+testes_ia: tests/integration/TagProcedureTest.php tests/units/Api/Procedure/TagProcedureTest.php 
+prod_ia: app/Api/Procedure/TagProcedure.php app/Model/TagModel.php 
+prod_oficial: app/Api/Procedure/TagProcedure.php 
+testes_oficiais: 

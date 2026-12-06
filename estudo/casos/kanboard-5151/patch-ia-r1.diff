@@ -1,0 +1,76 @@
+diff --git a/app/Api/Procedure/TaskProcedure.php b/app/Api/Procedure/TaskProcedure.php
+index 25caa91..92a5927 100644
+--- a/app/Api/Procedure/TaskProcedure.php
++++ b/app/Api/Procedure/TaskProcedure.php
+@@ -74,7 +74,7 @@ class TaskProcedure extends BaseProcedure
+     public function moveTaskPosition($project_id, $task_id, $column_id, $position, $swimlane_id)
+     {
+         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'moveTaskPosition', $project_id);
+-        return $this->taskPositionModel->movePosition($project_id, $task_id, $column_id, $position, $swimlane_id);
++        return $this->taskPositionModel->movePosition($project_id, $task_id, $column_id, $position, $swimlane_id, true, false);
+     }
+ 
+     public function moveTaskToProject($task_id, $project_id, $swimlane_id = null, $column_id = null, $category_id = null, $owner_id = null)
+diff --git a/tests/units/Api/TaskProcedureTest.php b/tests/units/Api/TaskProcedureTest.php
+new file mode 100644
+index 0000000..0ae0219
+--- /dev/null
++++ b/tests/units/Api/TaskProcedureTest.php
+@@ -0,0 +1,57 @@
++<?php
++
++require_once __DIR__.'/../Base.php';
++
++use Kanboard\Api\Procedure\TaskProcedure;
++use Kanboard\Model\ProjectModel;
++use Kanboard\Model\SwimlaneModel;
++use Kanboard\Model\TaskCreationModel;
++use Kanboard\Model\TaskFinderModel;
++use Kanboard\Model\TaskStatusModel;
++
++class TaskProcedureTest extends Base
++{
++    public function testMoveClosedTaskPositionToAnotherSwimlane()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $swimlaneModel = new SwimlaneModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $taskFinderModel = new TaskFinderModel($this->container);
++        $taskStatusModel = new TaskStatusModel($this->container);
++        $taskProcedure = new TaskProcedure($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
++        $this->assertEquals(2, $swimlaneModel->create(1, 'Swimlane #2'));
++
++        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1, 'swimlane_id' => 1)));
++        $this->assertTrue($taskStatusModel->close(1));
++
++        $this->assertTrue($taskProcedure->moveTaskPosition(1, 1, 4, 1, 2));
++
++        $task = $taskFinderModel->getById(1);
++        $this->assertEquals(4, $task['column_id']);
++        $this->assertEquals(2, $task['swimlane_id']);
++        $this->assertEquals(1, $task['position']);
++        $this->assertEquals(0, $task['is_active']);
++    }
++
++    public function testMoveClosedTaskPositionToAnotherColumn()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $taskFinderModel = new TaskFinderModel($this->container);
++        $taskStatusModel = new TaskStatusModel($this->container);
++        $taskProcedure = new TaskProcedure($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
++        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'Task #1', 'project_id' => 1, 'column_id' => 1)));
++        $this->assertTrue($taskStatusModel->close(1));
++
++        $this->assertTrue($taskProcedure->moveTaskPosition(1, 1, 3, 1, 1));
++
++        $task = $taskFinderModel->getById(1);
++        $this->assertEquals(3, $task['column_id']);
++        $this->assertEquals(1, $task['swimlane_id']);
++        $this->assertEquals(0, $task['is_active']);
++    }
++}

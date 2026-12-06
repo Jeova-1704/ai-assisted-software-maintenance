@@ -1,0 +1,215 @@
+{
+ "caso": "freshrss-6331",
+ "repeticao": "r0",
+ "projeto": "freshrss",
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Controllers/feedController.php",
+   "app/Models/Entry.php"
+  ],
+  "arquivos_teste": [
+   "tests/app/Models/EntryFilterActionsTest.php"
+  ],
+  "linhas_producao": 15,
+  "linhas_teste": 68,
+  "adicionadas": 83,
+  "removidas": 0
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.667,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [
+   "app/Models/FilterActionsTrait.php"
+  ],
+  "razao_churn_producao": 0.5,
+  "camadas_agente": [
+   "controlador",
+   "modelo"
+  ],
+  "camadas_oficial": [
+   "controlador",
+   "modelo"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 30,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 221,
+   "assercoes": 476,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 225,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "FreshRSS_Entry": {
+    "lines": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 518
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 51
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "nao confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "FreshRSS_Entry::applyCustomFilterActions": {
+     "antes": null,
+     "depois": {
+      "CC": 3,
+      "NPath": 4
+     }
+    },
+    "FreshRSS_Entry::applyFilterActions": {
+     "antes": {
+      "CC": 8,
+      "NPath": 36
+     },
+     "depois": {
+      "CC": 7,
+      "NPath": 18
+     }
+    }
+   },
+   "soma_delta_cc": 2,
+   "max_delta_cc": 3,
+   "soma_delta_npath": -14,
+   "max_npath_depois": 18,
+   "metodos_novos": 1,
+   "mi_classes": {
+    "FreshRSS_Entry": {
+     "antes": 25.76,
+     "depois": 26.02
+    },
+    "FreshRSS_FilterActionsTrait": {
+     "antes": 57.74,
+     "depois": 57.74
+    }
+   },
+   "media_delta_mi": 0.13,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "FreshRSS_Entry::_isUpdated": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    },
+    "FreshRSS_Entry::isUpdated": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    },
+    "FreshRSS_FilterActionsTrait::applyFilterActions": {
+     "antes": {
+      "CC": 8,
+      "NPath": 7
+     },
+     "depois": {
+      "CC": 10,
+      "NPath": 9
+     }
+    },
+    "FreshRSS_feed_Controller::actualizeFeeds": {
+     "antes": {
+      "CC": 97,
+      "NPath": 53312790292071804
+     },
+     "depois": {
+      "CC": 98,
+      "NPath": 82918157569230204
+     }
+    }
+   },
+   "soma_delta_cc": 5,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 29605367277158404,
+   "max_npath_depois": 82918157569230204,
+   "metodos_novos": 2,
+   "mi_classes": {
+    "FreshRSS_Entry": {
+     "antes": 25.76,
+     "depois": 26.01
+    },
+    "FreshRSS_FilterActionsTrait": {
+     "antes": 57.74,
+     "depois": 57.66
+    }
+   },
+   "media_delta_mi": 0.08,
+   "alertas_phpmd_novos": [
+    [
+     "app/Models/Entry.php",
+     "TooManyFields",
+     "FreshRSS_Entry",
+     ""
+    ],
+    [
+     "app/Models/FilterActionsTrait.php",
+     "CyclomaticComplexity",
+     "FreshRSS_FilterActionsTrait",
+     "applyFilterActions"
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 1,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": -3,
+   "soma_delta_npath": -29605367277158418,
+   "media_delta_mi": 0.05,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": -2
+  }
+ }
+}

@@ -1,0 +1,28 @@
+### tests/app/Controllers/statsControllerTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+E.E                                                                 3 / 3 (100%)
+
+Time: 00:00.033, Memory: 6.00 MB
+
+There were 2 errors:
+
+1) statsControllerTest::testRepartitionWithoutFeedId
+TypeError: FreshRSS_FeedDAO::searchById(): Argument #1 ($id) must be of type int, null given, called in /w/partida-at/app/Controllers/statsController.php on line 208
+
+/w/partida-at/app/Models/FeedDAO.php:287
+/w/partida-at/app/Controllers/statsController.php:208
+/w/partida-at/tests/app/Controllers/statsControllerTest.php:69
+/w/partida-at/tests/app/Controllers/statsControllerTest.php:74
+
+2) statsControllerTest::testRepartitionWithInvalidFeedId
+TypeError: FreshRSS_FeedDAO::searchById(): Argument #1 ($id) must be of type int, string given, called in /w/partida-at/app/Controllers/statsController.php on line 208
+
+/w/partida-at/app/Models/FeedDAO.php:287
+/w/partida-at/app/Controllers/statsController.php:208
+/w/partida-at/tests/app/Controllers/statsControllerTest.php:69
+/w/partida-at/tests/app/Controllers/statsControllerTest.php:89
+
+ERRORS!
+Tests: 3, Assertions: 3, Errors: 2.
+EXIT=2

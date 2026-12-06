@@ -1,0 +1,13 @@
+diff --git a/app/Filter/TaskTagFilter.php b/app/Filter/TaskTagFilter.php
+index 793fa692a..ea76717f4 100644
+--- a/app/Filter/TaskTagFilter.php
++++ b/app/Filter/TaskTagFilter.php
+@@ -81,7 +81,7 @@ class TaskTagFilter extends BaseFilter implements FilterInterface
+         return $this->db
+             ->table(TagModel::TABLE)
+             ->columns(TaskTagModel::TABLE.'.task_id')
+-            ->ilike(TagModel::TABLE.'.name', $this->value)
++            ->ilike(TagModel::TABLE.'.name', '%'.$this->value.'%')
+             ->join(TaskTagModel::TABLE, 'tag_id', 'id');
+     }
+ }

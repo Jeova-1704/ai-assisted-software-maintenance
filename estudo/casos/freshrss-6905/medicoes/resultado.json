@@ -1,0 +1,362 @@
+{
+ "caso": "freshrss-6905",
+ "repeticao": "r0",
+ "projeto": "freshrss",
+ "estrato": "media",
+ "classificacao": "perfectiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Controllers/statsController.php",
+   "app/Models/StatsDAO.php",
+   "app/Models/StatsDAOPGSQL.php",
+   "app/Models/StatsDAOSQLite.php",
+   "app/Models/ViewStats.php",
+   "app/i18n/cs/admin.php",
+   "app/i18n/de/admin.php",
+   "app/i18n/el/admin.php",
+   "app/i18n/en-US/admin.php",
+   "app/i18n/en/admin.php",
+   "app/i18n/es/admin.php",
+   "app/i18n/fa/admin.php",
+   "app/i18n/fi/admin.php",
+   "app/i18n/fr/admin.php",
+   "app/i18n/he/admin.php",
+   "app/i18n/hu/admin.php",
+   "app/i18n/id/admin.php",
+   "app/i18n/it/admin.php",
+   "app/i18n/ja/admin.php",
+   "app/i18n/ko/admin.php",
+   "app/i18n/lv/admin.php",
+   "app/i18n/nl/admin.php",
+   "app/i18n/oc/admin.php",
+   "app/i18n/pl/admin.php",
+   "app/i18n/pt-BR/admin.php",
+   "app/i18n/pt-PT/admin.php",
+   "app/i18n/ru/admin.php",
+   "app/i18n/sk/admin.php",
+   "app/i18n/tr/admin.php",
+   "app/i18n/uk/admin.php",
+   "app/i18n/zh-CN/admin.php",
+   "app/i18n/zh-TW/admin.php",
+   "app/views/stats/repartition.phtml"
+  ],
+  "arquivos_teste": [
+   "tests/app/Models/StatsDAOTest.php"
+  ],
+  "linhas_producao": 286,
+  "linhas_teste": 114,
+  "adicionadas": 343,
+  "removidas": 57
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.061,
+  "arquivos_so_do_agente": [
+   "app/Models/StatsDAOPGSQL.php",
+   "app/Models/StatsDAOSQLite.php",
+   "app/Models/ViewStats.php",
+   "app/i18n/cs/admin.php",
+   "app/i18n/de/admin.php",
+   "app/i18n/el/admin.php",
+   "app/i18n/en-US/admin.php",
+   "app/i18n/en/admin.php",
+   "app/i18n/es/admin.php",
+   "app/i18n/fa/admin.php",
+   "app/i18n/fi/admin.php",
+   "app/i18n/fr/admin.php",
+   "app/i18n/he/admin.php",
+   "app/i18n/hu/admin.php",
+   "app/i18n/id/admin.php",
+   "app/i18n/it/admin.php",
+   "app/i18n/ja/admin.php",
+   "app/i18n/ko/admin.php",
+   "app/i18n/lv/admin.php",
+   "app/i18n/nl/admin.php",
+   "app/i18n/oc/admin.php",
+   "app/i18n/pl/admin.php",
+   "app/i18n/pt-BR/admin.php",
+   "app/i18n/pt-PT/admin.php",
+   "app/i18n/ru/admin.php",
+   "app/i18n/sk/admin.php",
+   "app/i18n/tr/admin.php",
+   "app/i18n/uk/admin.php",
+   "app/i18n/zh-CN/admin.php",
+   "app/i18n/zh-TW/admin.php",
+   "app/views/stats/repartition.phtml"
+  ],
+  "arquivos_so_da_oficial": [],
+  "razao_churn_producao": 14.3,
+  "camadas_agente": [
+   "controlador",
+   "modelo",
+   "template"
+  ],
+  "camadas_oficial": [
+   "controlador",
+   "modelo"
+  ],
+  "mesma_camada": false,
+  "linhas_producao_oficial": 20,
+  "linhas_teste_oficial": 18
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 638,
+   "assercoes": 1192,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 644,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": true,
+  "testes_oficiais_no_artefato": {
+   "tests/app/Models/StatsDAOTest.php": {
+    "testes": 3,
+    "falhas": 0,
+    "erros": 3,
+    "passou": false
+   }
+  },
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "FreshRSS_StatsDAO": {
+    "branches": {
+     "pct": 38.32,
+     "cobertos": 41,
+     "total": 107
+    },
+    "lines": {
+     "pct": 36.97,
+     "cobertos": 61,
+     "total": 165
+    },
+    "methods": {
+     "pct": 30.77,
+     "cobertos": 8,
+     "total": 26
+    },
+    "paths": {
+     "pct": 9.77,
+     "cobertos": 21,
+     "total": 215
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": true
+ },
+ "corretude": "nao confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "FreshRSS_StatsDAO::calculateEntryAveragePerFeedPerPeriod": {
+     "antes": {
+      "CC": 5,
+      "NPath": 12
+     },
+     "depois": {
+      "CC": 3,
+      "NPath": 4
+     }
+    },
+    "FreshRSS_StatsDAO::calculateEntryDateRange": {
+     "antes": null,
+     "depois": {
+      "CC": 6,
+      "NPath": 10
+     }
+    },
+    "FreshRSS_StatsDAO::calculateEntryRepartitionPerFeedPerPeriod": {
+     "antes": {
+      "CC": 4,
+      "NPath": 8
+     },
+     "depois": {
+      "CC": 3,
+      "NPath": 4
+     }
+    },
+    "FreshRSS_StatsDAO::sqlEntryRestriction": {
+     "antes": null,
+     "depois": {
+      "CC": 5,
+      "NPath": 16
+     }
+    },
+    "FreshRSS_StatsDAOPGSQL::calculateEntryRepartitionPerFeedPerPeriod": {
+     "antes": {
+      "CC": 4,
+      "NPath": 8
+     },
+     "depois": {
+      "CC": 3,
+      "NPath": 4
+     }
+    },
+    "FreshRSS_StatsDAOSQLite::calculateEntryRepartitionPerFeedPerPeriod": {
+     "antes": {
+      "CC": 4,
+      "NPath": 8
+     },
+     "depois": {
+      "CC": 3,
+      "NPath": 4
+     }
+    },
+    "FreshRSS_stats_Controller::parseDateParam": {
+     "antes": null,
+     "depois": {
+      "CC": 6,
+      "NPath": 18
+     }
+    },
+    "FreshRSS_stats_Controller::repartitionAction": {
+     "antes": {
+      "CC": 4,
+      "NPath": 8
+     },
+     "depois": {
+      "CC": 9,
+      "NPath": 128
+     }
+    }
+   },
+   "soma_delta_cc": 17,
+   "max_delta_cc": 6,
+   "soma_delta_npath": 144,
+   "max_npath_depois": 128,
+   "metodos_novos": 3,
+   "mi_classes": {
+    "FreshRSS_StatsDAO": {
+     "antes": 56.27,
+     "depois": 53.99
+    },
+    "FreshRSS_StatsDAOPGSQL": {
+     "antes": 78.11,
+     "depois": 79
+    },
+    "FreshRSS_StatsDAOSQLite": {
+     "antes": 66.36,
+     "depois": 68.1
+    },
+    "FreshRSS_ViewStats": {
+     "antes": 212.22,
+     "depois": 212.65
+    }
+   },
+   "media_delta_mi": 0.2,
+   "alertas_phpmd_novos": [
+    [
+     "app/Controllers/statsController.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Controllers/statsController.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Controllers/statsController.php",
+     "StaticAccess",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 3,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "FreshRSS_StatsDAO::calculateEntryAverageFromRepartition": {
+     "antes": null,
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    }
+   },
+   "soma_delta_cc": 2,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 2,
+   "max_npath_depois": 2,
+   "metodos_novos": 1,
+   "mi_classes": {
+    "FreshRSS_StatsDAO": {
+     "antes": 56.27,
+     "depois": 56.15
+    },
+    "FreshRSS_StatsDAOPGSQL": {
+     "antes": 78.11,
+     "depois": 78.11
+    },
+    "FreshRSS_StatsDAOSQLite": {
+     "antes": 66.36,
+     "depois": 66.36
+    },
+    "FreshRSS_ViewStats": {
+     "antes": 212.22,
+     "depois": 212.22
+    }
+   },
+   "media_delta_mi": -0.03,
+   "alertas_phpmd_novos": [
+    [
+     "app/Controllers/statsController.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Controllers/statsController.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Controllers/statsController.php",
+     "StaticAccess",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 3,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 1
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 15,
+   "soma_delta_npath": 142,
+   "media_delta_mi": 0.23,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": -1,
+   "alertas_phpmd_novos": 0
+  }
+ }
+}

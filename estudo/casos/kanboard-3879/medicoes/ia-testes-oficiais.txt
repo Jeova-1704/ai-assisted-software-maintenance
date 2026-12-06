@@ -1,0 +1,12 @@
+### tests/units/Api/BatchRequestTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-of/tests/units.estudo.xml
+
+..                                                                  2 / 2 (100%)
+
+Time: 00:00.008, Memory: 16.00 MB
+
+[30;42mOK (2 tests, 2 assertions)[0m
+EXIT=0

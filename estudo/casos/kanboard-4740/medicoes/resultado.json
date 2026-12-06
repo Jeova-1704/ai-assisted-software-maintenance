@@ -1,0 +1,277 @@
+{
+ "caso": "kanboard-4740",
+ "repeticao": "r0",
+ "projeto": "kanboard",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Controller/BoardPopoverController.php",
+   "app/Locale/fr_FR/translations.php",
+   "app/Locale/pt_BR/translations.php",
+   "app/Model/TaskStatusModel.php",
+   "app/Template/board/table_column.php",
+   "app/Template/board_popover/close_all_tasks_column.php"
+  ],
+  "arquivos_teste": [
+   "tests/units/Model/TaskStatusModelTest.php"
+  ],
+  "linhas_producao": 88,
+  "linhas_teste": 42,
+  "adicionadas": 123,
+  "removidas": 7
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.075,
+  "arquivos_so_do_agente": [
+   "app/Controller/BoardPopoverController.php",
+   "app/Model/TaskStatusModel.php",
+   "app/Template/board_popover/close_all_tasks_column.php"
+  ],
+  "arquivos_so_da_oficial": [
+   "app/Locale/bs_BA/translations.php",
+   "app/Locale/ca_ES/translations.php",
+   "app/Locale/cs_CZ/translations.php",
+   "app/Locale/da_DK/translations.php",
+   "app/Locale/de_DE/translations.php",
+   "app/Locale/de_DE_du/translations.php",
+   "app/Locale/el_GR/translations.php",
+   "app/Locale/es_ES/translations.php",
+   "app/Locale/es_VE/translations.php",
+   "app/Locale/fa_IR/translations.php",
+   "app/Locale/fi_FI/translations.php",
+   "app/Locale/hr_HR/translations.php",
+   "app/Locale/hu_HU/translations.php",
+   "app/Locale/id_ID/translations.php",
+   "app/Locale/it_IT/translations.php",
+   "app/Locale/ja_JP/translations.php",
+   "app/Locale/ko_KR/translations.php",
+   "app/Locale/mk_MK/translations.php",
+   "app/Locale/my_MY/translations.php",
+   "app/Locale/nb_NO/translations.php",
+   "app/Locale/nl_NL/translations.php",
+   "app/Locale/pl_PL/translations.php",
+   "app/Locale/pt_PT/translations.php",
+   "app/Locale/ro_RO/translations.php",
+   "app/Locale/ru_RU/translations.php",
+   "app/Locale/sk_SK/translations.php",
+   "app/Locale/sr_Latn_RS/translations.php",
+   "app/Locale/sv_SE/translations.php",
+   "app/Locale/th_TH/translations.php",
+   "app/Locale/tr_TR/translations.php",
+   "app/Locale/uk_UA/translations.php",
+   "app/Locale/vi_VN/translations.php",
+   "app/Locale/zh_CN/translations.php",
+   "app/Locale/zh_TW/translations.php"
+  ],
+  "razao_churn_producao": 1.19,
+  "camadas_agente": [
+   "controlador",
+   "modelo",
+   "template"
+  ],
+  "camadas_oficial": [
+   "template"
+  ],
+  "mesma_camada": false,
+  "linhas_producao_oficial": 74,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 1102,
+   "assercoes": 148981,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 8
+  },
+  "suite_agente": {
+   "testes": 1103,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "Kanboard\\Controller\\BoardPopoverController": {
+    "lines": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 30
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 3
+    }
+   },
+   "Kanboard\\Model\\TaskStatusModel": {
+    "branches": {
+     "pct": 93.75,
+     "cobertos": 15,
+     "total": 16
+    },
+    "lines": {
+     "pct": 97.37,
+     "cobertos": 37,
+     "total": 38
+    },
+    "methods": {
+     "pct": 88.89,
+     "cobertos": 8,
+     "total": 9
+    },
+    "paths": {
+     "pct": 69.23,
+     "cobertos": 9,
+     "total": 13
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "nao confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "BoardPopoverController::checkColumnBelongsToProject": {
+     "antes": null,
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "BoardPopoverController::closeColumnTasks": {
+     "antes": {
+      "CC": 1,
+      "NPath": 1
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 8
+     }
+    },
+    "BoardPopoverController::confirmCloseColumnTasks": {
+     "antes": {
+      "CC": 1,
+      "NPath": 1
+     },
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "TaskStatusModel::closeTasksByColumn": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    }
+   },
+   "soma_delta_cc": 7,
+   "max_delta_cc": 3,
+   "soma_delta_npath": 11,
+   "max_npath_depois": 8,
+   "metodos_novos": 2,
+   "mi_classes": {
+    "Kanboard\\Controller\\BoardPopoverController": {
+     "antes": 98.73,
+     "depois": 86.23
+    },
+    "Kanboard\\Model\\TaskStatusModel": {
+     "antes": 91.87,
+     "depois": 90.42
+    }
+   },
+   "media_delta_mi": -6.98,
+   "alertas_phpmd_novos": [
+    [
+     "app/Controller/BoardPopoverController.php",
+     "ElseExpression",
+     "",
+     ""
+    ],
+    [
+     "app/Controller/BoardPopoverController.php",
+     "ElseExpression",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [
+    [
+     "app/Template/board/table_column.php",
+     "Variable $swimlane might not be defined."
+    ],
+    [
+     "app/Template/board/table_column.php",
+     "Variable $this might not be defined."
+    ],
+    [
+     "app/Template/board_popover/close_all_tasks_column.php",
+     "Variable $column might not be defined."
+    ],
+    [
+     "app/Template/board_popover/close_all_tasks_column.php",
+     "Variable $nb_tasks might not be defined."
+    ]
+   ],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 2,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 1,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {},
+   "soma_delta_cc": 0,
+   "max_delta_cc": 0,
+   "soma_delta_npath": 0,
+   "max_npath_depois": 0,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Controller\\BoardPopoverController": {
+     "antes": 98.73,
+     "depois": 98.73
+    },
+    "Kanboard\\Model\\TaskStatusModel": {
+     "antes": 91.87,
+     "depois": 91.87
+    }
+   },
+   "media_delta_mi": 0.0,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 7,
+   "soma_delta_npath": 11,
+   "media_delta_mi": -6.98,
+   "delta_acoplamento_eferente": 1,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": 2
+  }
+ }
+}

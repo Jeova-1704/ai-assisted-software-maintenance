@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Cópia de tests/units.sqlite.xml do Kanboard, com duas diferenças necessárias à medição:
+     stopOnFailure/stopOnError=false (contar todos os resultados) e <source> (relatório de cobertura). -->
+<phpunit bootstrap="../vendor/autoload.php" stopOnError="false" stopOnFailure="false" colors="false"
+         cacheDirectory="/tmp/phpunit-cache">
+    <testsuites>
+        <testsuite name="Kanboard">
+            <directory>units</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory suffix=".php">../app</directory>
+        </include>
+    </source>
+    <php>
+        <const name="DB_DRIVER" value="sqlite" />
+        <const name="DB_FILENAME" value=":memory:" />
+    </php>
+</phpunit>

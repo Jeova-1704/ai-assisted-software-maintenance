@@ -1,0 +1,120 @@
+diff --git a/app/Controllers/statsController.php b/app/Controllers/statsController.php
+index d2548dd..c2d9866 100644
+--- a/app/Controllers/statsController.php
++++ b/app/Controllers/statsController.php
+@@ -202,10 +202,14 @@ class FreshRSS_stats_Controller extends FreshRSS_ActionController {
+ 
+ 		FreshRSS_View::appendScript(Minz_Url::display('/scripts/vendor/chart.min.js?' . @filemtime(PUBLIC_PATH . '/scripts/vendor/chart.min.js')));
+ 
+-		$id = Minz_Request::param('id', null);
++		// No feed selected (or invalid ID) means statistics for all feeds
++		$id = (int)Minz_Request::param('id', 0);
++		if ($id <= 0) {
++			$id = null;
++		}
+ 
+ 		$this->view->categories 	= $categoryDAO->listCategories();
+-		$this->view->feed 			= $feedDAO->searchById($id);
++		$this->view->feed 			= $id === null ? null : $feedDAO->searchById($id);
+ 		$this->view->days 			= $statsDAO->getDays();
+ 		$this->view->months 		= $statsDAO->getMonths();
+ 
+diff --git a/tests/app/Controllers/statsControllerTest.php b/tests/app/Controllers/statsControllerTest.php
+new file mode 100644
+index 0000000..001ab8c
+--- /dev/null
++++ b/tests/app/Controllers/statsControllerTest.php
+@@ -0,0 +1,93 @@
++<?php
++
++/**
++ * Regression tests for https://github.com/FreshRSS/FreshRSS/issues/5227
++ * `FreshRSS_FeedDAO::searchById(): Argument #1 ($id) must be of type int, null given`
++ * when opening the “Articles repartition” statistics page without a selected feed.
++ *
++ * Uses an in-memory SQLite database injected as the shared PDO connection.
++ */
++class statsControllerTest extends PHPUnit\Framework\TestCase {
++
++	/** @var FreshRSS_SystemConfiguration|null */
++	private $previousSystemConf;
++
++	public static function setUpBeforeClass(): void {
++		require_once(APP_PATH . '/SQL/install.sql.sqlite.php');
++		require_once(LIB_PATH . '/Minz/Translate.php');	// Defines _t()
++	}
++
++	public function setUp(): void {
++		$this->previousSystemConf = FreshRSS_Context::$system_conf;
++
++		// Minimal system configuration telling the factory to use SQLite
++		$systemConf = (new ReflectionClass(FreshRSS_SystemConfiguration::class))->newInstanceWithoutConstructor();
++		$data = new ReflectionProperty(Minz_Configuration::class, 'data');
++		$data->setAccessible(true);
++		$data->setValue($systemConf, ['db' => ['type' => 'sqlite']]);
++		FreshRSS_Context::$system_conf = $systemConf;
++
++		// Volatile session: no cookie nor session storage
++		Minz_Session::init('FreshRSS', true);
++		Minz_Session::_param(Minz_User::CURRENT_USER, 'statstest');
++
++		$pdo = new Minz_PdoSqlite('sqlite::memory:');
++		$pdo->setPrefix('');
++		$pdo->exec($GLOBALS['SQL_CREATE_TABLES']);
++		$pdo->exec("INSERT INTO `feed` (id, url, category, name) VALUES (5, 'https://example.net/feed.xml', 1, 'Example feed')");
++		$pdo->exec("INSERT INTO `entry` (id, guid, title, link, date, id_feed) VALUES (1, 'guid-1', 'Title', 'https://example.net/1', 1679800000, 5)");
++
++		self::setSharedPdo($pdo, 'statstest');
++
++		Minz_Request::_params([]);
++	}
++
++	public function tearDown(): void {
++		self::setSharedPdo(null, null);
++		Minz_Session::_param(Minz_User::CURRENT_USER);
++		Minz_Request::_params([]);
++		FreshRSS_Context::$system_conf = $this->previousSystemConf;
++	}
++
++	private static function setSharedPdo(?Minz_Pdo $pdo, ?string $user): void {
++		$sharedPdo = new ReflectionProperty(Minz_ModelPdo::class, 'sharedPdo');
++		$sharedPdo->setAccessible(true);
++		$sharedPdo->setValue(null, $pdo);
++		$sharedCurrentUser = new ReflectionProperty(Minz_ModelPdo::class, 'sharedCurrentUser');
++		$sharedCurrentUser->setAccessible(true);
++		$sharedCurrentUser->setValue(null, $user);
++	}
++
++	private static function runRepartition(): FreshRSS_View {
++		$controller = (new ReflectionClass(FreshRSS_stats_Controller::class))->newInstanceWithoutConstructor();
++		/** @var FreshRSS_View $view */
++		$view = (new ReflectionClass(FreshRSS_View::class))->newInstanceWithoutConstructor();
++		$viewProperty = new ReflectionProperty(Minz_ActionController::class, 'view');
++		$viewProperty->setAccessible(true);
++		$viewProperty->setValue($controller, $view);
++
++		$controller->repartitionAction();
++		return $view;
++	}
++
++	public function testRepartitionWithoutFeedId(): void {
++		$view = self::runRepartition();
++		self::assertNull($view->feed);
++		self::assertEquals(1, $view->repartition['total']);
++	}
++
++	public function testRepartitionWithFeedId(): void {
++		Minz_Request::_param('id', '5');
++		$view = self::runRepartition();
++		self::assertInstanceOf(FreshRSS_Feed::class, $view->feed);
++		self::assertSame(5, $view->feed->id());
++		self::assertEquals(1, $view->repartition['total']);
++	}
++
++	public function testRepartitionWithInvalidFeedId(): void {
++		Minz_Request::_param('id', 'abc');
++		$view = self::runRepartition();
++		self::assertNull($view->feed);
++		self::assertEquals(1, $view->repartition['total']);
++	}
++}

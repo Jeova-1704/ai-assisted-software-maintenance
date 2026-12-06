@@ -1,0 +1,293 @@
+{
+ "caso": "kanboard-5383",
+ "repeticao": "r0",
+ "projeto": "kanboard",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Api/Procedure/ProjectProcedure.php",
+   "app/Api/Procedure/SwimlaneProcedure.php",
+   "app/Api/Procedure/TaskLinkProcedure.php"
+  ],
+  "arquivos_teste": [
+   "tests/units/Api/Procedure/ProjectProcedureTest.php"
+  ],
+  "linhas_producao": 12,
+  "linhas_teste": 55,
+  "adicionadas": 61,
+  "removidas": 6
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.333,
+  "arquivos_so_do_agente": [
+   "app/Api/Procedure/SwimlaneProcedure.php",
+   "app/Api/Procedure/TaskLinkProcedure.php"
+  ],
+  "arquivos_so_da_oficial": [],
+  "razao_churn_producao": 0.8,
+  "camadas_agente": [
+   "api"
+  ],
+  "camadas_oficial": [
+   "api"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 15,
+  "linhas_teste_oficial": 7
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 1102,
+   "assercoes": 153473,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 1108,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "Kanboard\\Api\\Procedure\\ProjectProcedure": {
+    "branches": {
+     "pct": 32.26,
+     "cobertos": 10,
+     "total": 31
+    },
+    "lines": {
+     "pct": 18.0,
+     "cobertos": 9,
+     "total": 50
+    },
+    "methods": {
+     "pct": 7.14,
+     "cobertos": 1,
+     "total": 14
+    },
+    "paths": {
+     "pct": 19.05,
+     "cobertos": 4,
+     "total": 21
+    }
+   },
+   "Kanboard\\Api\\Procedure\\SwimlaneProcedure": {
+    "branches": {
+     "pct": 16.67,
+     "cobertos": 3,
+     "total": 18
+    },
+    "lines": {
+     "pct": 9.09,
+     "cobertos": 3,
+     "total": 33
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 11
+    },
+    "paths": {
+     "pct": 6.67,
+     "cobertos": 1,
+     "total": 15
+    }
+   },
+   "Kanboard\\Api\\Procedure\\TaskLinkProcedure": {
+    "lines": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 18
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 5
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "nao confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "ProjectProcedure::getProjectByEmail": {
+     "antes": {
+      "CC": 1,
+      "NPath": 1
+     },
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "ProjectProcedure::getProjectByIdentifier": {
+     "antes": {
+      "CC": 1,
+      "NPath": 1
+     },
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "ProjectProcedure::getProjectByName": {
+     "antes": {
+      "CC": 1,
+      "NPath": 1
+     },
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "SwimlaneProcedure::getSwimlaneById": {
+     "antes": {
+      "CC": 1,
+      "NPath": 1
+     },
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "TaskLinkProcedure::createTaskLink": {
+     "antes": {
+      "CC": 3,
+      "NPath": 3
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 4
+     }
+    },
+    "TaskLinkProcedure::updateTaskLink": {
+     "antes": {
+      "CC": 3,
+      "NPath": 3
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 4
+     }
+    }
+   },
+   "soma_delta_cc": 6,
+   "max_delta_cc": 1,
+   "soma_delta_npath": 6,
+   "max_npath_depois": 4,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Api\\Procedure\\ProjectProcedure": {
+     "antes": 56.78,
+     "depois": 56.28
+    },
+    "Kanboard\\Api\\Procedure\\SwimlaneProcedure": {
+     "antes": 61.23,
+     "depois": 61.06
+    },
+    "Kanboard\\Api\\Procedure\\TaskLinkProcedure": {
+     "antes": 92.06,
+     "depois": 91.56
+    }
+   },
+   "media_delta_mi": -0.39,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "ProjectProcedure::getProjectByEmail": {
+     "antes": {
+      "CC": 1,
+      "NPath": 1
+     },
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "ProjectProcedure::getProjectByIdentifier": {
+     "antes": {
+      "CC": 1,
+      "NPath": 1
+     },
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "ProjectProcedure::getProjectByName": {
+     "antes": {
+      "CC": 1,
+      "NPath": 1
+     },
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    }
+   },
+   "soma_delta_cc": 3,
+   "max_delta_cc": 1,
+   "soma_delta_npath": 3,
+   "max_npath_depois": 2,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Api\\Procedure\\ProjectProcedure": {
+     "antes": 56.78,
+     "depois": 54.33
+    },
+    "Kanboard\\Api\\Procedure\\SwimlaneProcedure": {
+     "antes": 61.23,
+     "depois": 61.23
+    },
+    "Kanboard\\Api\\Procedure\\TaskLinkProcedure": {
+     "antes": 92.06,
+     "depois": 92.06
+    }
+   },
+   "media_delta_mi": -0.82,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 3,
+   "soma_delta_npath": 3,
+   "media_delta_mi": 0.43,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": 0
+  }
+ }
+}

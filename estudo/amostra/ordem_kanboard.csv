@@ -1,0 +1,50 @@
+ordem,projeto,issue,pr,estrato,papel,tem_teste_humano,arquivos_producao,linhas,commit_base,commit_merge,fechada,titulo
+1,kanboard,4913,5135,dificil,titular,nao,3,12,1e304f4ad6e3c9f55f1c766a2d2e1614201e4a64,5e4d506b284bb3405662d29a47cc34c234271b70,2023-02-11,`Access Forbidden` while drag/dropping tasks.  Server says `SQL Error: SQLSTATE[HY000]: General error: 5 database is locked`
+2,kanboard,4952,5632,dificil,titular,nao,4,31,77d53e98bacefc19e3d20848d1445f314f099e56,ce713fedcca032b48a81ea9065bb110cdbbbcf2d,2025-03-05,"Bulk _add_ tags to tasks, instead of replacing all tags"
+3,kanboard,4748,5234,media,titular,sim,2,66,9c5f5a5854c320704f9c239a8369ab0c91110a87,38e82fe5e5443a9724b0e8df22213e6f0eb3cb43,2023-04-07,"Recurring task: All external links are automatically removed, when a new recurring task is generated"
+4,kanboard,5151,5235,facil,titular,nao,1,2,9c5f5a5854c320704f9c239a8369ab0c91110a87,77a32cb1b5df1d66d0e13df63ec5360a42d0c586,2023-04-07,moveTaskPosition does not move closed task
+5,kanboard,5918,5921,media,titular,sim,1,44,73836338ee45d3df19183566440db98baac7dbc4,ec3398d0d2b31d5051e2a077f475e286b5dd1228,2026-10-12,[Bug]: API: saveProjectMetadata and removeProjectMetadata are allowed for any project member (not only project managers)
+6,kanboard,4789,5158,media,titular,sim,1,108,b138a99ce30fe6b2f483d65a885e0a3c6409e731,18ed87cbd3ce7c10e777d727785e0c2ea6791d2f,2023-03-04,Filtering by Category does not show results when the category name is a number
+7,kanboard,5297,5310,facil,titular,nao,1,2,f5d0555ebd8b88a252c40af1b0283b59b68f7aa6,e00e2e37894b68e1eb8a24018b15466e81a93eb5,2023-07-08,"Automatic action ""TaskMoveColumnClosed"" does not log column movement"
+8,kanboard,4163,5237,facil,titular,sim,1,15,77a32cb1b5df1d66d0e13df63ec5360a42d0c586,d3948e89a9fa6ea65df66672d0b74028193d7d18,2023-04-07,"AUTO-ACTION ""AssignColor ..."" ignored when moving between column and swim lane at once"
+9,kanboard,5250,5252,facil,titular,nao,1,2,463dfbf4fe4286a46c220612debf5f181e98f7b7,d8819db5f3df76b9dd31dd9b79a8e58bfb9f09ff,2023-04-21,"""My activity stream"" modal displays contents of Overview instead"
+10,kanboard,5383,5384,facil,titular,sim,1,22,61144fd66cd4d38327ad0174c5c137def6707287,fe5044c1be320a289f97f31b1cdc854d2cb3873b,2023-12-02,Malformed API response
+11,kanboard,5486,5487,facil,titular,nao,1,22,0a292c1dca3b7aa01c12a185b931c34c45de025c,616893832c11edfa72676953f35661deb1e9c3a4,2024-06-12,"""Send by email"" broken since 1.2.36"
+12,kanboard,3811,5139,media,titular,sim,1,38,277357277fc3781e6b1818a5b37efb5c5e9c9961,d0941ccd4e4e82f2c138a6641323f1d8bd88fd62,2023-02-14,Tasks do not update time spent-extimated when removing subtasks
+13,kanboard,5367,5900,media,titular,sim,1,52,cf53b54597b67b60140586c09c2fe6132ead013c,69ce6fe26df664d11d6d9b04eaabc2f94789fe17,2026-10-02,Windows IIS: Logging in for the first time fails to redirect to dashboard upon sucessful login
+14,kanboard,5931,5932,dificil,titular,nao,5,36,e197e71af4ff9f371b931ab0338b2b41827e6394,c50f1c645a58bf963e8433a23505fadc3f443700,2026-10-23,[Bug]: docker kanboard:v1.2.55 shows picodb deprecation message
+15,kanboard,3879,5899,media,titular,sim,1,82,9ce6a5edc5b646ef15780cb445bc6d2c39d9898f,cf53b54597b67b60140586c09c2fe6132ead013c,2026-09-11,JSON-RPC: batch returns wrong result on error
+16,kanboard,4079,5228,media,titular,nao,1,78,887c1a959c0f6f08343fe7e04dbf0ac4b711340f,e2ad014cde932c8145296afe8669ab7b6c3dbcd3,2023-04-03,URL Rewrite does not rewrite everything
+17,kanboard,5393,5652,facil,titular,nao,1,4,4b9cad82c932975a5515573398bb65b879178f46,f8c9ebd672efe19aa407793bb5b12965564df31f,2025-05-11,Use creator_id param in task api procedure - creation
+18,kanboard,5463,5464,facil,titular,nao,1,21,644ad39125b205b1432755d3b614a79068590d2c,50b5362c7890751e588cc1179aceec4d4974a172,2024-05-03,[v1.2.36] Commenting buggy
+19,kanboard,5526,5534,facil,titular,nao,1,5,19013defc8448a2c90a30e969746259e7bf0154c,41382f6ff8316e7c80b21a8b4f3eb3e1b85089ca,2024-08-16,Error uploading avatar in PNG format
+20,kanboard,4253,5173,media,titular,sim,2,66,ce3e8ca6bb28c6e4ceaee1a5425c2940f71b2443,59a4c7f73bd32e6646cf32331546dd1f6e0c4ead,2023-03-25,Duplicating / Cloning project loses some data out of tasks
+21,kanboard,4989,5653,media,titular,nao,2,24,4ed723007add51ea295e8a31ba79e7636dfefef5,ee4e59079d5c53acfd817452395e1cc8542d1e33,2025-05-11,"Add ""low priority"" and ""high priority"" parameters to the API request ""createProject"""
+22,kanboard,4950,5111,facil,reserva,nao,1,2,7c0a239ec399124207b86fcd6b22ade38c5c7574,8902c1448d5dc05604628438368569aafd3cc2f2,2023-01-06,Wildcard-Search not working properly
+23,kanboard,5087,5242,media,titular,nao,2,7,ae7bc0b74d782df5e7442b91f6975d15d8e0c8ea,0b1c2011ed88d5b0b1a319112bd08a944ae876aa,2023-04-12,Translations will be lost when notifying users in a notification plugin
+24,kanboard,5017,5247,media,reserva,sim,1,32,e06c6656bc156aad0092ab29e6dad12ff542e880,d3f38d1bf2f445d6cc0812907c05cf288f573bc1,2023-04-19,Task link does not work in comment or task description
+25,kanboard,4358,5940,media,reserva,sim,1,64,81f9ab1d84ac0d723c22ec5d0b957ce528380d43,1fcd9f697b88e1681fc142f79f9e454a7a16dd54,2026-10-28,"When searching for user, give option to search by email"
+26,kanboard,4592,5140,facil,reserva,nao,1,8,d0941ccd4e4e82f2c138a6641323f1d8bd88fd62,31408f53aa60dee599949372aa243a3ccf2afe8a,2023-02-15,No way to assign color_id to a Tag via the API
+27,kanboard,5779,5822,facil,reserva,nao,1,2,6695d6c6f89f57a651659e7d16287f1befa322fa,6dd262d9783c03d4f138da41767c3fc79d5891a1,2026-05-25,Undefined variable in /app/Template/project_view/show.php on line 49
+28,kanboard,5167,5259,media,reserva,nao,2,4,89821c759e93431671d80b4293d21c82704e04e9,65a5f0f47de11021c24a987bd5d8a246362513d2,2023-05-08,Broken 'Hide this column' operation on a column in main Board view
+29,kanboard,5642,5692,media,reserva,nao,2,6,15f04fa70fc8dd6d96a2164380e68afd42e43247,8a564309abf8f7821447a138b51f953096ab7cbb,2025-07-19,[Bug]: login fails with warning about array offset on null
+30,kanboard,5265,5266,facil,reserva,nao,1,10,dfd3b4899bfb760190ee1d8819da0aa86f899bf3,4121940ff1466b0c06fdebc35cc8dbd1f9c9213e,2023-05-25,Warning: filemtime() in AssetHelper.php
+31,kanboard,5112,5122,media,reserva,nao,2,6,3824e6e9aa29017e96caae10670546db85dd9ed7,32667285a8942a5c147ce308a8635fcdc84ce6b9,2023-01-13,"Getting ""Invalid date"" when running on PHP version 8.2"
+32,kanboard,4740,5224,media,,nao,1,74,82ea26f82726cd4f78ea477bb23785216fa6d5fa,de7c1bf16b1db46cce885019202ac84575ab10e3,2023-03-29,"""Close all tasks of this column"" does not apply for all swimlanes"
+33,kanboard,5164,5561,facil,reserva,nao,1,4,8de45f5ee7adabbe0da52f110ca3bc344e492a79,d9304a57cdee7fca9615385b8040f246d4e13a9b,2024-09-27,Wrong column name refered as id - schema version 90
+34,kanboard,5810,5814,dificil,titular,sim,5,320,a12dbfe2bc2598a3dd03e5c274f41663eda784af,15563982be7ab8d941881530bb2c8ab0ab1187a8,2026-05-14,"[Feature]: Improve task text search across title, description, and comments"
+35,kanboard,5401,5630,media,,nao,1,84,f3b364d7301817dd764505ac5513d4d785ab24ec,88acc30a2a956866637b4623a6fdf644674cb414,2025-03-01,Internally linked task cards with long titles have incorrectly wrapping text
+36,kanboard,5514,5586,media,,nao,1,38,f69164b1b23e4aae0d73890c34e532d05278cce5,a7c060bb4989f88a6fe1837acabfdb32592f74d3,2024-11-02,Add new currency for Peru
+37,kanboard,4949,5945,dificil,titular,sim,1,186,5bd2adb459208ded59fdc4ec652f4f6b3cef8d57,a6c924fad3c8dada54be43ba43e2b8596e7d928d,2026-10-30,"Case-Sensitivity in Search for Special Characters (ä, ü, ö, etc.)"
+38,kanboard,5645,5724,facil,,nao,1,7,e68a104f8e84825212d0662ce704306b3b77e6ec,cea06f9cca9f9d169e3a7980b94fc52c318d994d,2025-10-18,[Feature]: Retrieve board public readonly link via API
+39,kanboard,5436,5535,facil,,nao,1,4,41382f6ff8316e7c80b21a8b4f3eb3e1b85089ca,6bce773fa4084f6a7ff0a9e2d174436d0c83dd10,2024-08-16,"Remote administrator changes username, resulting in loss of project data"
+40,kanboard,5895,5927,dificil,titular,sim,3,52,ba3422107ddd7d0ce465872565a85dfcca14aaaa,e037ebdfaba1055d53faf8503916a87d737a37c0,2026-10-20,[Feature]: `createTaskFile`/`createProjectFile` cannot set the uploader: Add optional `creator_id`
+41,kanboard,5026,5227,media,,nao,2,76,6ca955de1fd286db9a8243bc763c6dd3c39c1461,887c1a959c0f6f08343fe7e04dbf0ac4b711340f,2023-03-31,Incomplete heading for bulk action dialog
+42,kanboard,5621,5622,media,,nao,2,27,d65a57ac658570dd0bbd6f60393937b0b90bea8d,f3b364d7301817dd764505ac5513d4d785ab24ec,2025-01-17,"Add color preview for Color column in ""Project tags"" view"
+43,kanboard,5345,5349,media,,sim,1,35,4d9e108f45a0e383fdb71d80f1ccc24d0ebfa4e8,b02133982ab5a7520e546f7fe226c2b15bc10a8b,2023-09-23,"import of tasks with different ""Creator Name"" than the Project Manager"
+44,kanboard,5701,5702,facil,,nao,1,4,7148ac092e5db6b33e0fc35e04bca328d96c1f6f,b2e35ac520add67cff792aab960b3c002c48e3d0,2025-08-05,[Bug]: Additional fputcsv warnings lines are added when exporting CSV file
+45,kanboard,5657,5658,media,,nao,1,40,873dbdb5b0579294a5c1121cf9ded36cb445c1ad,915113a526c1d5ab1ad38e7a6615ddd95418314f,2025-05-11,"[Bug]: ""General error: 1 table tasks has no column named screenshot"" on task creation with existing categories"
+46,kanboard,5456,5656,media,,sim,1,78,8a272520aaad553823dc92bc57061a5137c18a9f,873dbdb5b0579294a5c1121cf9ded36cb445c1ad,2025-05-11,Add a task name to the web notifications list (instead of just a #id - as it is now)
+47,kanboard,4845,5136,facil,,nao,1,4,5e4d506b284bb3405662d29a47cc34c234271b70,5f3225bddcd83ee307c8fee435b8120336cff246,2023-02-13,"Internal Error: SQL Error: SQLSTATE[22003]: Numeric value out of range: 7 ERROR: value ""4504409153"" is out of range for type integer"
+48,kanboard,5550,5552,media,,nao,2,75,a299f643dadb85cc2391d996f6fbc4a7217c141d,50f031268051cde41bae9194b5616afe70fb1453,2024-09-07,Fatal error: Uncaught TypeError: Kanboard\Helper\FormHelper
+49,kanboard,5021,5120,facil,,nao,1,2,32667285a8942a5c147ce308a8635fcdc84ce6b9,bb5e45ef69560d8879e94a530e57da5aba45ce5f,2023-01-13,Automatic actions do not fire events

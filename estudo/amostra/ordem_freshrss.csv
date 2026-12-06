@@ -1,0 +1,155 @@
+ordem,projeto,issue,pr,estrato,papel,tem_teste_humano,arquivos_producao,linhas,commit_base,commit_merge,fechada,titulo
+1,freshrss,7880,8195,media,titular,nao,2,64,e6f4fe048114143fb93c02bb105eedbba777f664,947a8c015af1b93f6860fd0631299ddefe5bbd23,2025-11-13,"[Feature] Improve ""Retry-After"" feature to give users more control, especially for RSSHub 改进“Retry-After”功能以给予用户更多控制权，特别是针对RSSHub用户"
+2,freshrss,7368,7610,facil,titular,nao,1,15,ee7538d4e9e3cba743020b03abf6cfbac05a7661,80c9623f8fdbbd3ee4eb3df2c1d7e69d12aa464a,2025-05-31,[Bug] GReader API: default category duplication
+3,freshrss,6491,6492,dificil,titular,nao,4,5,3e7054bddd57805b265b91f89ef6dc2ba2a1eaea,3cd90a2b1f1ad4f55b494de2019d2ed915bb79c6,2024-05-25,[Bug] 1.24.0 broke cookie transmission
+4,freshrss,7718,7719,facil,titular,nao,1,5,fbcf0b00fa5400bf31b227d172167f4d1070393e,fe9ef3b5063b89ffe9f18e7a729007be484c398d,2025-07-26,[Bug] Enclosures are not updated in item attributes
+5,freshrss,7652,7730,facil,titular,nao,1,2,8385eadf49ddb5e6f46fc34155aec66005d9350b,a7e29fa2587e97f026a6f894d8c9e5917ee99148,2025-07-14,[Bug] Favicon doesn't display in user query with a single feed
+6,freshrss,8367,8368,facil,titular,nao,1,2,7c0370b4eacdd62c06c7324a39f092361e84a2bc,579f945af7e22315e6aea7b1000ce146f078db10,2025-12-29,[Bug] Label Management Filter Actions get replaced
+7,freshrss,5934,5935,media,titular,nao,2,18,803fa8fdb50c8b98efed2b89a7adf3eb6df189d9,b46ea88c3580bea1b303e02602b9ec94d5303776,2023-12-10,[BUG] Cannot open `archiving settings` page.
+8,freshrss,9188,9190,facil,titular,nao,1,2,c7b43285a3edfc44c2b3a5a092b1381030995f3a,ae672979c2157032254e0231109c8d8098eee81c,2026-08-09,[Bug] can not add more than 2 user queries
+9,freshrss,9485,9486,media,titular,nao,2,14,bf0bedae1c0362cec26ed12b8a753054bba2e3ed,f436b43c82e6b9ddf680989cb1ac2e024ca28de9,2026-10-22,[Bug] BIGINT considered as string on a 32-bit platform
+10,freshrss,6088,6450,media,titular,nao,2,21,fa731db2861fef5cd0911a1566bed4328a12ab78,e0cc121c7a556126b6c4968cb9efac47ee1382b5,2024-05-12,[BUG] Not working after update to 1.23.1
+11,freshrss,6788,6790,facil,titular,nao,1,4,af37d88d859b4301018c4a0351574d485903bd32,af0498fe679fe00f4b0ea07bb55c15e6deca8840,2024-09-09,[Bug] Mark as read not working on tag generated from scraped content
+12,freshrss,6949,6950,facil,titular,nao,1,6,af5d8b8b481521c112fed801b1c8aae3b205edf7,493b8d5ce202c1276ca0968ea80e41a666add36c,2024-10-29,[Bug] Some User Query searches in mark-as-read not being marked as read
+13,freshrss,8347,8357,dificil,titular,nao,3,59,40533684bb255264fec76296aed3ea4d35cd5317,7c0370b4eacdd62c06c7324a39f092361e84a2bc,2025-12-27,[Bug] Counting of category feeds is incorrect in the sidebar
+14,freshrss,8441,8443,dificil,titular,nao,3,8,307b527279aa3d3911a5bf411433df4be2093022,db16450b93e300c22867823a27fa5c02f59f03db,2026-01-17,[Bug] Some feeds break the article list
+15,freshrss,5209,5214,media,titular,nao,2,3,73b4fd74a4dd1259e2cefb06b41e86658f98ee5f,9b424a8fd89975c54a5bb458cad73d8dc96afa70,2023-03-19,[BUG] Images in enclosure in the Fever API
+16,freshrss,7604,7606,facil,titular,nao,1,10,648eddaf130d53a4908f573ccb08c4a1dd0518e9,5f45df3168d7733c401c13d12f97ff8030211f0a,2025-05-23,[Bug] Feeds don't render html/css correctly
+17,freshrss,8364,26,media,titular,nao,2,91,1559ef13bf6950e1d6db5c21b37ff55619e871ed,89e43274e0b52a6e98a25f404e5fc6fdfe9c1f19,2025-12-29,[Bug] No update avaiable for 1.27.1
+18,freshrss,5053,5054,facil,titular,nao,1,26,4f316b2ed397bb331ef89f2cd2d8ce92a725ccba,4ad66c24bfd96a5f5a71eec895e9d3085d67f4a0,2023-01-30,openlog error after update to php 8.1
+19,freshrss,5432,5433,facil,reserva,nao,1,2,1c47483da7b787cccb9430c7288863111404d56e,df865d7900eb1a142a81df857f840b9b261e5e68,2023-05-30,[Feature] Update Linkding sharing to pass title
+20,freshrss,5018,5020,facil,reserva,nao,1,2,daaa391e33c5d92e3dd91bb0b81ac420abed7097,f31c310a6dff79eab182c669f2886e06a235993d,2023-01-20,[BUG] Lemmy share produce an incorrect url
+21,freshrss,5982,5988,facil,reserva,nao,1,9,8b090ee4a3c43b69eaa789b62a9f582bd2d99fe3,65c6c2d5cb62111b4c95b0b4370edc176ee4d959,2023-12-28,[BUG]Export/Import always times out after update
+22,freshrss,8650,8655,media,titular,nao,2,21,1a337ecdfbfa0b634951047e72fdb7ff7225b330,bca9a5586e8e5be9a0d0c186ee23016490b06c7b,2026-04-02,[Feature] Have a hook to modify the order in which feeds are updated
+23,freshrss,7681,7682,facil,reserva,nao,1,13,a6948218fb1c66fe146c7651555e5a1f791c8112,bea9ca12adf58896a95959c4a1fbb48f4bbc144b,2025-06-21,[Bug] User config save seems to be unsafe
+24,freshrss,5227,5228,dificil,titular,nao,4,135,59c1405c7d4d014ff693ef6f44400ea06318dc69,1ee2a3d72d97df34b5531ae6787f996ac8d62a2b,2023-03-26,[BUG] Fatal error:  Uncaught TypeError: FreshRSS_FeedDAO::searchById(): Argument
+25,freshrss,6905,8996,media,titular,sim,2,38,310bcb5e902e5dea757fd8ea86c6d3e5cb87a19d,271257be42cb0c13e28958d63e90120645509a5c,2026-07-07,Statistics: `Articles repartition` should specify date or else it is misleading
+26,freshrss,5252,5253,facil,reserva,nao,1,2,0f5e321c0b2e368adf493e1e466bec0ff900dcbd,4e2bbf820aa905100aa0c14c7276b491c92b1971,2023-04-03,[BUG] Subscription to feeds not possible anymore
+27,freshrss,6360,6421,facil,,nao,1,22,c9307e4324a3c9c48410fa0c0f77401b7391e042,617f9a7fa63675986daab70b161664f24091291e,2024-05-02,[Bug] User Queries: different displays - depends on selecting main stream or not
+28,freshrss,6236,6247,media,titular,nao,2,6,9d48121e052183bbb93aca7dead4cb5cf0629428,1fb0cdfd069c480b0910aba7b95b47c62adae55a,2024-03-31,[BUG] Setting the filter action breaks the feed source settings
+29,freshrss,7013,7017,media,reserva,nao,1,54,278181572e56283827aac10a66bb554f4b57b0a1,a466e945cdc1d266118b592831a73b09b9e34344,2024-11-23,[Bug] GReader API: adding multiple feeds w/ categories
+30,freshrss,8291,8948,media,reserva,nao,1,41,13c2b688063abf13612a14246329a69e3fc85004,c90e48fd62f1c903a159fc6c58f33ba9813c43c5,2026-07-04,[Feature] Fetched articles count on actualize_script output
+31,freshrss,6837,6838,media,reserva,nao,1,31,ec9f9a43ed0521b23ab9e3d78da4678e5942b268,292f34a5aaebb1def9d3267fcf5613670afa424c,2024-09-29,Add sharing service for Telegram
+32,freshrss,5976,5979,facil,,nao,1,2,ec7fd382e5a42da63c891aa2a059f9762648119d,bf1eda8c05c3005ddced182a59c371c26fa0d1b7,2023-12-26,[BUG] Not working after update to 1.23.0
+33,freshrss,8671,9007,facil,,nao,1,9,143cb0941845c7f3b0467921ec97f05f0bd364b6,ad78838ffc01059c2d1f20bf8204b21070e925bf,2026-07-09,[Bug] Mark all as read clears search filter / state
+34,freshrss,7737,7738,dificil,titular,nao,3,81,5f61e426dc90b7b697a46da009af2fc88eed3ad0,01eae00ca2a5532b18682dfc55c83fce8725ee30,2025-07-19,"[Bug] Feeds with Websub forcibly update the feed URL, breaking flaresolverr (not sure if this is a bug or FR)"
+35,freshrss,8892,8893,facil,,nao,1,13,159894f9f6b1777c23475f451cd0b072ee021412,ff2add14a20a790c4db3f46298fe68e45d13f2e0,2026-05-26,"SimplePie\Enclosure::__construct(): Argument #20 ($player) must be of type ?string, array given"
+36,freshrss,5310,5311,facil,,nao,1,4,8cc8127c3c8ed1b99135b21424134eabec30f150,687d0b40a89bfaa5fcf99e76b3094c7c4e744f73,2023-04-17,[BUG] Latest ARM-Edge Docker No Longer AutoUpdates Feeds
+37,freshrss,6584,27,facil,,nao,1,16,25f90e79acb9cbf9df1e68ea4b6614b19e5df13b,4f67586fe8ada3f1fcc3decb7e1b3514184948f1,2026-04-30,[Bug] Webupdater deletes /p/i/.htaccess file
+38,freshrss,5928,5929,facil,,nao,1,2,8bff77c45ef87322fce0854e6f189f76604f5b93,803fa8fdb50c8b98efed2b89a7adf3eb6df189d9,2023-12-06,[BUG] Uncaught TypeError in app/Models/Feed.php
+39,freshrss,6744,6767,facil,,nao,1,4,462b0f8b2dce523fbc71f4cdfbf32ad8ff5a67d6,4f29b715efee506a1204d2a62548071486fb3410,2024-09-06,[Bug] Unable to load extension list over IPv6
+40,freshrss,7984,7985,facil,,nao,1,2,d670bf1e72d92c3bbeeca874f6a042f4e3a74007,caecc5decf427a29ff2b947ded420ff0ecc21731,2025-09-20,[Bug] Linkding sharing has broken link
+41,freshrss,8026,8980,facil,,nao,1,6,c90e48fd62f1c903a159fc6c58f33ba9813c43c5,6351a7193863c4f2d85594fd67bc669e0950515b,2026-07-04,[Feature] cli/health.php needs some error output
+42,freshrss,5081,5082,media,reserva,nao,2,4,e899e4edd97c296a29b2a8da2c2e3b598622c36e,64d68a691c031a235631589e8af2f3dc6c7eddf3,2023-02-08,[Feature] Allow to disable global proxy in specific feeds
+43,freshrss,6512,6513,facil,,nao,1,2,848c8195ddfbe72c7d87a7c151a8db4356946bd8,aa2be914d7fa61052711798846da0ff74ec8ee18,2024-05-29,The update process has encountered an error: Git error: Error 129 git not found: Please update manually!
+44,freshrss,8129,8130,facil,,nao,1,4,cb23abc7b5bd9e67dee69a349b2f479e53f91cd6,fbbb5a5e204755a3835383316fdd87ecdfd98d2b,2025-10-17,[Bug] Google Reader API POST `/stream/items/contents` returns empty items in 1.27.2-dev
+45,freshrss,6090,6091,facil,,nao,1,9,06570b30f0af1b4e4b4f1723bbb2ad0a4b83db6c,2989470e881a48fd1176ca0587bdd2d4678e4424,2024-02-15,Would it be possible to apply labels only after the scraping process ended?
+46,freshrss,7006,7007,media,reserva,nao,2,22,0f4bcdad9b3bde1cf7724069e774eff198a7169c,278181572e56283827aac10a66bb554f4b57b0a1,2024-11-21,[Feature] Extension events for post feed data fetch
+47,freshrss,6370,9045,media,,sim,2,47,cf298e2680ee75f6b916c91f5ceb2f88448b6ea4,c15171efb549ea5c91471760f9fc0a391540c69b,2026-07-18,[Bug]  Actualize lock files in a multi instance environment share the same path
+48,freshrss,9214,9264,facil,,nao,1,2,e5f99067814471cd6b1e0990f01a280a569a5300,148c140843619f5edf4b18301d3372b28161554e,2026-09-06,[Bug] Mark as Read from search filter doesn't
+49,freshrss,6483,6496,facil,,nao,1,27,b7cc8142380ccf95d2ec886706e897dcfa9c946c,7593e0815bc4e1cf3ca7cc078cc480794aa8b87b,2024-05-26,Update process git error
+50,freshrss,7210,7212,facil,,nao,1,6,4d7584312af83f1dbb2a56515a871fa51d0ea604,a8ef1c3c10f95f98c4a8425f18224a0cbf31f118,2025-01-11,stats page broken
+51,freshrss,5651,5653,facil,,nao,1,6,f5aba79d147532990cbf321e311e06e3f7bea0d1,db53d2655b1771bd32fe2eb2c042b6b89f981c74,2023-09-14,[BUG]item tags (static string) are not available in HTML + XPath mode
+52,freshrss,5479,5480,facil,,nao,1,7,8bf362838e9ef991452afc2ae3ae2e91d915d600,de59076ae1e17397e3e0a50f31566e21626d8e9d,2023-06-20,"Error log: ""cURL error 22: The requested URL returned error: 503"" [https://domain.tld/.rss] "
+53,freshrss,5170,5806,facil,,nao,1,14,0795d47d82391b6679605390d809b2dbe6bfc127,8b2f7848eb1054ee26048e3ffe76855410286407,2023-11-01,[BUG] Preview images from YouTube feeds no longer working after updating to 1.21
+54,freshrss,9281,9282,dificil,titular,nao,4,26,a1e96a4f69bda96b022e97e766f665a2c9cfaf2d,2cabd29d1b207cd0d2c5611e7b258b4a6b2e1d54,2026-09-10,[Bug] ERR_TOO_MANY_REDIRECTS with 1.30.0
+55,freshrss,5797,5798,facil,,nao,1,2,0234f4e40b961b85d6d79afad1b9ccd78c4c4ce8,a5748ad74f1c13eda0efd82e6b9f8392bbe3770b,2023-10-31,[BUG] Minz/Translate.cpp regression: lang_name unset
+56,freshrss,6433,6435,media,,nao,2,5,fd7157e40ca32fb1bcda51f1aaf484cbb7988bdd,ea2bcf3a5d879286350c6ad60872f94f46c6fffb,2024-05-07,[Bug] opml/xml export does not contain css selector
+57,freshrss,3636,8740,media,,nao,1,48,26a311f8fc7c598de07bf0d1fd2e20d479539490,bb9349f4e976058080d7a64701dbc415220e843c,2026-05-01,Automatic clean up
+58,freshrss,5285,5286,media,,nao,1,32,594d118bc4a812b8a39c775b516c62b3112a2436,5f33ca921a2a7f3c07670406c290a9987eaa1c6f,2023-04-11,share for buffer app has url with superfluous text [BUG]
+59,freshrss,6331,6334,dificil,titular,nao,3,30,c47b7852353086a3fcb04db9d3bbc28e2ad1e52c,5ca0b893b987c2b251666adc09f1d188fc3b0017,2024-04-26,Apply *mark as read* to updated articles too
+60,freshrss,4914,9055,facil,,nao,1,12,cf298e2680ee75f6b916c91f5ceb2f88448b6ea4,f4fc0149732109c5b356f684c598ea22131291d6,2026-07-18,[BUG] Could not fetch available extension from GitHub
+61,freshrss,8206,8207,dificil,reserva,nao,3,46,e69f9a2cd5a5b984b9d5f68be7a38ac97ddcbf51,45471871ddc4bae6c1c36f2daa9091b85e458e8c,2025-11-15,[Bug] Long update times due to cache counter
+62,freshrss,5838,5839,media,,nao,1,63,d918ab8bc80a31f31ac0e7102096e251d4fd5144,57f46922e856e80c2974dd8e35e60318577fccdc,2023-11-10,[BUG] Sites with non-absolute paths to favicons don't load
+63,freshrss,5331,5332,facil,,nao,1,2,115724622fa32e1b7981e378e87ccfb770450cb1,cc03cee746c158eb38e13758e378b2d1ace20629,2023-04-24,[BUG] PHP Fatal error:  Uncaught TypeError: FreshRSS_Entry::__construct() ...
+64,freshrss,6582,6593,media,,nao,2,29,7a9a24a0d0f2e5cc674995ce3174116803acde09,74deec6fb2aefa0bdaf6bb427f34d56ac3544cc3,2024-06-29,[Feature] Hide progress option to `cli/db-backup.php`
+65,freshrss,3970,6285,dificil,reserva,nao,3,24,b37404cce7a73d1ca52405a70dbe8929135584a3,90fbb524ce5a8c5a87d808278289b013300b0aba,2024-04-21,[BUG] errors on page: delete my user account
+66,freshrss,4338,5038,dificil,reserva,nao,4,20,1aab0459fa4080ad16e8bb872b117c24bc7f3318,2f027545226eca238a6a80021cb3ac0e60b51696,2023-01-26,[BUG] Long Feed URLs get truncated 
+67,freshrss,8570,8576,media,,nao,2,40,366a5d0a15d5435e311fbcd89f48a21b29197c81,1c6c3deda22776603eac98273d195cb9e59e1931,2026-03-07,"Feeds always showing ""There are no articles to show."""
+68,freshrss,8053,9032,media,,nao,1,35,8e8c8d26b8be9036e164a168c982518da77ae023,44c6de6492c5784fa4660e9e28255e4574012769,2026-07-18,[Feature] Sharing links with Nextcloud bookmarks
+69,freshrss,8455,8460,facil,,nao,1,5,bb579956cb38258b1264adaba94e53e14b2b1004,3097abfab6e1cb2e22e9acf9145a8394c2d19123,2026-01-24,[Bug] Favorites extremely slow to load
+70,freshrss,8516,8894,facil,,nao,1,5,ff2add14a20a790c4db3f46298fe68e45d13f2e0,a499778e12a69fc85d1f23276dedd27cd0330cc6,2026-05-26,[Feed problem] projectzero.google XML error: No memory at line ...
+71,freshrss,7038,7670,media,,nao,2,7,67c42b0e7c4250d7befe61e35994d8f6e439ca7a,b418b83bd4d064d2ecef3f072bffe8615f3e0ffa,2025-06-15,[Bug] Not all Client requests properly propagate the http code of the response
+72,freshrss,1868,7583,dificil,reserva,nao,3,55,14fc3e9b6467254c59781c14cc533ddc804d9414,1ef354a63e7a9de98f90961acb7d45f1d9aa893e,2025-10-17,[Feature Request] FeedMe: Show only the main feed
+73,freshrss,8857,8863,media,,nao,2,25,02edc05035de19844dba75342174c41b05fe820d,c3fa374f252b72b4ed545fbcdec159324268ca38,2026-05-19,[Bug] User queries broken if no articles currenlty match on 1.29.0
+74,freshrss,2770,7056,facil,,nao,1,2,01f232585061a086a711b7a4c4f2e4b33f06398f,b5bf5760bffc60a8e071e85604e0fcfe994710ef,2024-12-05,[1.15.3] Slashes in author name are UTF-8 encoded in Search byline
+75,freshrss,6109,6117,dificil,reserva,nao,5,59,84d88d4b5dbd12130344a02fa8dd2cfb2b55b96a,bfd277065c7bfd28779c585549dd9e9e577eabdf,2024-02-26,"Equal Filters in ""user queries"" and ""my labels"" do not reliably produce the same results"
+76,freshrss,5273,5274,facil,,nao,1,2,2882f44179cc03f4c193d5b7528e9c7a884ff131,b2ee8a660f719ee3e523988bf536197d4bbe46a1,2023-04-08,[BUG] Change Visibility in latest Docker EDGE version not working
+77,freshrss,6991,7654,dificil,,nao,5,67,a6948218fb1c66fe146c7651555e5a1f791c8112,18b5c8ec6da64da90706643ffa52736a85a2ca59,2025-06-21,[Bug] FreshRSS body scraper does not properly handle relative links
+78,freshrss,5233,9046,dificil,,sim,2,172,9567dfc86571698cc2462703bc4023a439ca2f91,124dec5ef1721c44277c00bf0812372c38305ccb,2026-07-18,[BUG]error exporting favs - php-gmp extension needed for 32bit
+79,freshrss,8252,8254,media,,nao,2,55,fbfc5eacadc1fada6a538690e2949ad3c49bde4f,b3cfc387b8f0583eb652a9d61691dbc6119771ea,2025-11-26,[Bug] New Articles in Frontend not displayed
+80,freshrss,7885,7907,dificil,,nao,5,54,e8a5e4e50f75f9044a1062e2023734514caaf942,858616f075e5a66a5e0973af421a9f300b3b9ce1,2025-09-05,[Bug] no-cache.txt causes undefined function errors
+81,freshrss,5419,5426,facil,,nao,1,13,df80913747795e330af5c90e6d1b782b3d6d8f07,eeefbdf9c720790b83cc82fd981929bf4d699120,2023-05-28,[BUG] Code tags in extensions options/buttons
+82,freshrss,5276,5278,facil,,nao,1,4,743ca371bbd8c412c2cd4ded6a5a44544abc5a65,6c07489466bf01d61de64329a9c31e5f12b2bd57,2023-04-08,[BUG] Impossible to change 'Thumbnail' option in 'Display'
+83,freshrss,8581,8582,media,,nao,2,6,a4bcdf1a801d1d59f55c94401e3ed62e10ea95b6,77372239b0b8aece6d7e657b04157da56d38b19a,2026-03-09,[Bug] This page does not redirect correctly
+84,freshrss,8795,9006,media,,nao,2,14,143cb0941845c7f3b0467921ec97f05f0bd364b6,f7c4fbeeedf78f52d511ff4b45f0bbb351a64fac,2026-07-09,[Bug] Erratic Custom CSS Behavior
+85,freshrss,5734,5752,facil,,nao,1,3,619d3f54a3faaff1b9adf172e090f36faea408c7,506fe3f44c280c8b42b9a7735e52360f5d2ee4aa,2023-10-27,[BUG] Language kept englisch when changing to german
+86,freshrss,7841,24,media,,nao,2,95,8e58bede608063e2f972ac8e6a9ed531f28d1e91,a21d06bc0dd13dc57fe0447073e6befeaca29bda,2025-08-19,[Bug] 1.27.0 not being offered via web update
+87,freshrss,2997,9026,dificil,,nao,3,8,ad78838ffc01059c2d1f20bf8204b21070e925bf,5f94330503c264162241ad810d2dd7dce84ed779,2026-07-12,smtp mailer and SMTPAutoTLS
+88,freshrss,7050,7051,facil,,nao,1,17,7b1563696e0996499d4e6129d49f43b077051ee5,594ef04df21c76e0771314e1203bd478232c73b9,2024-12-03,[Bug] OAPEN feed doesn't find link
+89,freshrss,5632,5633,media,,sim,2,12,1c7c1016f4a5147003ed1c438b8a386a63a53cab,2e1d45a88d2cfd439f4f9e7d92ca9c8cbdb39466,2023-09-05,"[BUG] Mark as read... does not work with the ""+"" character in the search text"
+90,freshrss,6669,6671,facil,,nao,1,2,6e01866845b31d8d78c3a11bccde1594ce0119a2,666e7b27ce4f9c8254e76373572f220ddfb2fd37,2024-07-31,[Bug] deactivated feed (désactivé in FR) is not honored in 1.24.1
+91,freshrss,8345,8346,media,,nao,2,29,ae2ab45266d7d580879755ac94fc0cbc0ffb4732,6fb5263633ce318432cf3d177539cbd574e0fce2,2025-12-25,[Bug] Can't mark entry as read from API with 1.28.0 (regression)
+92,freshrss,7594,9185,dificil,,sim,3,179,acef1de21f1011451c1d4fff039a9c9c03fc1633,03e871e5be9c2eac395a2c09d713f668914f9a97,2026-08-25,[Feature] adjust loglevel
+93,freshrss,8374,8376,dificil,,nao,4,18,f0769d6e557320c6af93f7f589f9dbf05a96ca47,b07ec816b023c911f76c4149d00a2ffbdcab1d16,2026-01-03,[Bug] Handling of feeds with invalid Content-Encoding is broken
+94,freshrss,5183,5185,media,,nao,1,44,fc7d3d4b5e9230692e84c05a7c0a4b963cafc9c1,989bfc69bbc05b8dda1f3d289dfb3897337a74ec,2023-03-09,[BUG] fever does not work as intended
+95,freshrss,5707,6957,dificil,,nao,3,79,419a1978b6d8052f88783a4624cd17602422030a,deb7633c4932d1838cb0a67aebdab5e37aae7206,2025-11-17,[BUG]: Recurring 504 Timeouts and High Resource Usage with MariaDB Operations
+96,freshrss,6266,6423,facil,,nao,1,4,617f9a7fa63675986daab70b161664f24091291e,0e6f56bb4c0e749f632f9537bfb0abdbb0f2a078,2024-05-02,[Bug] Preview of CSS selector uses the one saved and not the one entered
+97,freshrss,7374,7375,dificil,,nao,4,32,943049890a53212b635004189dba874b96637031,5f6ef05ffc72fe5ce8e8fdd49aca30313e6f36d3,2025-02-26,[Bug] Unable to login after update to version 1.26.0 docker on armv7.
+98,freshrss,8022,8220,facil,,nao,1,14,9050598b08fd426aafe1a27ccea0ba445134a7ea,cf4d8043d2076ba346e9890a41984d458e94c8dc,2025-11-16,[Bug] config.php gets overwritten with 0 bytes
+99,freshrss,5195,5199,facil,,nao,1,2,b22ea9d3d71272acdad9413344dd0bc77d985d46,edee27ff0f3067e675bd535b7c55d1a86114b0b1,2023-03-13,[BUG] Update SimplePie dependency for PHP 8.1 / 8.2 compatibility
+100,freshrss,5844,5859,facil,,nao,1,11,641b89197243c67f90e8853ad2187c831050fbe7,b1d568697ad031a42b478ea6a3316558deaaa7c3,2023-11-13,[BUG] YouTube description formatting not maintained in external RSS Readers
+101,freshrss,5514,5515,facil,,nao,1,6,6f4c6f89938d625eb70a11765d99290e1f6d6243,db5d458cb24436bf6d2ab203c58b26a162ab3e74,2023-07-10,[BUG] Editing user queries deletes the feed information
+102,freshrss,7870,7875,media,,nao,2,31,5cb49094b83582093c2cb06eeb7d2fbd4bcba080,2b02ca59c6af1cfe087ec7e6ea9773cffd48fd50,2025-08-30,[Bug] 1.27: Domain-wide `Retry-After` on 503/429 blocks all feeds on the same host (RSSHub use-case). Please add per-feed scope or a toggle
+103,freshrss,3087,9005,media,,sim,2,53,0b018adfc21a05146da42368cadc0f6abe48f269,7744f1fed97dd93cea08009deaaa3d2f5aef8b7a,2026-07-09,Ignore http/https mismatch in feed URL
+104,freshrss,8729,8742,facil,,nao,1,4,268d49e37333539e07c46d18fba17e5307400d51,8f317a0c3c374d032feae6fc9fec757eff2a574e,2026-05-02,[Bug] PHP Fatal error Uncaught TypeError simplepie
+105,freshrss,8540,8986,media,,nao,2,8,56d31c53def6f7a27faec0b578005d811eb23066,241c7fb425206b9e8d8c3b2e48335647019be6f3,2026-07-06,[Bug] SimplePie logs too verbose in syslog
+106,freshrss,7647,7651,dificil,,nao,3,32,2b94cffeab0dfd66fcef15b6295efba24319b555,f620f16e2b62cc12e8b2a155d8f764dd8bafefe8,2025-06-06,[Bug] Installation Step 4 error when creating default user.
+107,freshrss,6811,6822,facil,,nao,1,4,e9398f3f8cb703ec68422509ff50c97beae83c4d,7b2e87fd33e6c1ddc052c88c5f95ba9672e5e74b,2024-09-21,[Bug] FreshRSS is sending a referrer when there is none
+108,freshrss,8342,8352,facil,,nao,1,7,6fb5263633ce318432cf3d177539cbd574e0fce2,b8c955583caed9e603cff11179f4c712cae86821,2025-12-26,[Bug] Long wait fetching more articles due to tag unread count
+109,freshrss,6106,6112,facil,,nao,1,28,53d40ea3bba2becb5ed19a09ca9e87dbde2d46e0,7d6a64a52243838e37ed47289b73574cfcd3b356,2024-02-18,[BUG] HTTP+XPATH scraping retrieves garbled feeds from non UTF-8 contents
+110,freshrss,6152,6270,media,,nao,2,74,e3c86a164d9903a99f10affae095f350e4075287,6e1278182155c6b1e8cef274368bd35510a2a14e,2024-04-08,[BUG] XPath URL uses thumbnail's hostname
+111,freshrss,6438,6439,facil,,nao,1,2,ea2bcf3a5d879286350c6ad60872f94f46c6fffb,fa731db2861fef5cd0911a1566bed4328a12ab78,2024-05-08,[Bug] Export Import OPML file: PROXY_TYPE is not imported
+112,freshrss,5293,5294,facil,,nao,1,2,6e7fa07a39e2ff73c3e5e11d38a61d1f2231c859,61550b1d2d995896a6bf2ee854e19b6210026674,2023-04-13,[BUG] Shortcut not saved in current edge version
+113,freshrss,4987,4989,facil,,sim,1,17,b5a418ec1618cb1a058aee3dd47baa63562c9194,3fb8ab8eb5c88042320bbe006825b21f5a8f21de,2023-01-09,[BUG] Unable to use parentheses in search/queries
+114,freshrss,9353,9354,facil,,nao,1,2,0a5c0ca14800de9a1bb16a87334bde0528a42b00,b0ccfe8b24f00e25a12c07239ab2803f59d2a7be,2026-09-26,[Bug] Anonymous feed refresh shows login prompt instead of working and saying 'OK'
+115,freshrss,6204,6205,dificil,,nao,3,20,c0db581f2b8cf7bcf8aa43b5a51599a56544d864,cf29ca19c029f6af8dc413f7001bd104ca17999d,2024-03-14,[BUG] Install process PHP fatal error
+116,freshrss,5363,5366,media,,nao,2,14,ffacdaa57a4725d9aad15c621eda7179e18dcaa4,53808c6c05a90ad487d770c65e69bc99a2144bae,2023-05-01,API regression for user/-/state/com.google/starred
+117,freshrss,9408,9409,facil,,nao,1,4,522c560922478a8fc1b0b171eeeea1198c7d0098,da9dc448c6582eb98df79aea1c49934c41d3ce5b,2026-10-05,[Bug] GReader API shows original favicons for feeds even when a custom favicon is set
+118,freshrss,5936,5937,facil,,nao,1,4,ea6b8b7c6f2eb84c60a3e5f36d0581f54da08b80,6a04503c7e6e6f249748df58d5d112750b856879,2023-12-10,"[BUG] Number of articles in ""if an identical title already exists in the top n newest articles"" resets to 1"
+119,freshrss,7570,7573,media,,nao,2,4,4968ff7cccdb2b7fc6f8678fe42883fb63e87a6c,c6f09e1ae46421a5089ec2626b49148dc457cfd9,2025-05-09,[Bug] Wrong iconURL returned in GReader API in v1.26.2
+120,freshrss,7110,8038,dificil,,nao,3,140,72884813e13596d211471482ffdc6d723ed678c9,dac275ce3a3529494af1b86b803f140a1a55424e,2025-10-01,[Feature] Implement priority for hooks
+121,freshrss,5270,5271,dificil,,nao,3,15,dbbae15a8458679db0f4540dacdbdcff9c02ec8c,b6ac505f8fa0012fa48d2442dd98cabdaf122269,2023-04-07,The authentication form does not appear
+122,freshrss,4982,5675,dificil,,nao,4,28,89a3d36c3e680bcbaf361ff60ca96b3e79f42968,b82c41f6b99be467dab5c561deefbe01eee50b8d,2023-09-27,[BUG] PHP 8 disabled function behavior has changed
+123,freshrss,4051,8995,dificil,,sim,3,44,cb13091b3722566e5cacf1592816f6552df408ae,310bcb5e902e5dea757fd8ea86c6d3e5cb87a19d,2026-07-07,Add support for read and bookmark
+124,freshrss,6211,9023,facil,,nao,1,4,ad78838ffc01059c2d1f20bf8204b21070e925bf,e24ac6f21c088f308cfc6da645c8a237cdf144d4,2026-07-11,[BUG] Label management
+125,freshrss,8300,8985,dificil,,nao,5,33,310bcb5e902e5dea757fd8ea86c6d3e5cb87a19d,f201061345fdacd8492e853053a63adb5686cd59,2026-07-07,"[Bug] Order of feeds, both tree and by title"
+126,freshrss,8525,8526,dificil,,nao,4,83,d64a6c2751aff3ecc480637f6fc48a55ea30c3e5,41031fc6d3dc1bb43d88566cafb53181c01af234,2026-02-27,[Bug] PHP 8.5 MySQL deprecations: PDO::MYSQL_ATTR_INIT_COMMAND and PDO::MYSQL_ATTR_USE_BUFFERED_QUERY
+127,freshrss,4951,5421,facil,,nao,1,15,445cc23abdda5767b622d70cf7b5eb5310dcf908,df80913747795e330af5c90e6d1b782b3d6d8f07,2023-05-25,[BUG] Favicon retrieval doesn't respect curl_options
+128,freshrss,5179,5188,facil,,nao,1,10,989bfc69bbc05b8dda1f3d289dfb3897337a74ec,165a6b7347ea453b3244ddedd34fbbcc6acd6d7a,2023-03-10,"Feeds do not update, error when running feeds actualization"
+129,freshrss,6407,6408,facil,,nao,1,4,c9307e4324a3c9c48410fa0c0f77401b7391e042,cd8fc428cb22825a3fc8e8c1d3d82135567560cd,2024-05-01,[Bug] Muted feeds
+130,freshrss,8531,8543,dificil,,sim,2,197,cf631b6f874d36def4000c2fb2c9432a314db298,b68b80e5de1e6a77f35b3209574b8312335f5012,2026-03-01,"[Bug] User Queries in ""mark as read"" filters incorrectly split on spaces"
+131,freshrss,5749,5750,facil,,nao,1,1,c479d9291cbbbccec6018d2af52f67442e229805,619d3f54a3faaff1b9adf172e090f36faea408c7,2023-10-26,[BUG] Thumbnails don't show in the feed listing when Jetpack is enabled in Wordpress
+132,freshrss,6015,6016,media,,nao,2,24,77108ea19e725022e6168753d19037d781b4f8fe,1e5f5078ed029640f69bdcc5ba51dd4dc69574ca,2024-01-03,[BUG]xExtension-Copy2Clipboard - Fatal error for version number
+133,freshrss,8424,8425,dificil,,nao,4,39,6b46e70f5a7218943b5178939ed3335a96b22dfc,b0a5f063abcc021644ecaf4d5cefbd2c7dd276ec,2026-01-10,[Bug] Label management tags are expanded with wildcards
+134,freshrss,9413,9435,dificil,,nao,4,23,f800a4304d42d3bbc8d1d089929bc1d4d9b52bf8,f617083328670f424af6e4509cda933e14c98564,2026-10-15,[Bug] 404 error when performing some actions
+135,freshrss,6111,6115,facil,,nao,1,3,7d6a64a52243838e37ed47289b73574cfcd3b356,84d88d4b5dbd12130344a02fa8dd2cfb2b55b96a,2024-02-21,Muted feeds cannot be altered
+136,freshrss,7686,7890,facil,,nao,1,15,c44bb029c015ab91808b06b8eb691240b7fc575d,b2a82b64b5714c66f9e0e291b967bcaa536bf041,2025-09-01,[Bug] can't add labels
+137,freshrss,8125,8127,facil,,nao,1,6,4d420c4b4d89eaf6e1ef1848841046c7839408bc,ca091fbef4823159060275a293eaa4e65ecaf1c0,2025-10-16,Remove Pocket sharing
+138,freshrss,7105,8126,facil,,nao,1,2,470e1a79b83a006d94eedfd712c8bf0294e08cd0,4d420c4b4d89eaf6e1ef1848841046c7839408bc,2025-10-16,"Remove Omnivore from the ""Share"" List."
+139,freshrss,5579,5580,facil,,nao,1,4,6d8a5429cbcd8ba1142bf365785cd351f762f81a,54592fa1fdb80b4865c76b530135aaa0eac438c7,2023-08-10,"[BUG] The option ""Show all articles"" acts as ""Show only unread"""
+140,freshrss,9052,9066,facil,,nao,1,16,7c7fc8b35d61b38ef63623730b11039a6fc23480,bffd20ba019917f9dc034985a149ed9295b92d6d,2026-07-19,[Feed problem] Merriam-Webster's Word of the Day
+141,freshrss,7690,7691,facil,,nao,1,13,42aeecb5ed6f7e89c795dca0f96ba6497f3e349e,7c57f38008136202ba7b38e3154ac87be4eefb68,2025-06-25,"[Bug] Unable to subscribe to HIBP breaches feed – “invalid XML, mismatched tag” error"
+142,freshrss,8701,8702,facil,,nao,1,10,075101fa66c71c06f2164a62a69b1b6bf3ad2774,3d4dca5f5b32c007aab14050f33457d90e06935c,2026-04-17,[Bug] PHP Fatal error:  Uncaught TypeError: SimplePie\Enclosure
+143,freshrss,8614,8634,facil,,nao,1,4,ed18aba73387a49a1a8d38f4eca4be929201e5ea,04c750defd353668af8bdbe30cc812561b6df5b2,2026-03-25,"PHP Warning:  Undefined array key """""
+144,freshrss,8941,8942,facil,,nao,1,5,69eff07d92df1227aeaa61dcd57dd74580c07636,a8a4264af29146b680eefed71a367a3f3da5124e,2026-07-24,[Feature] Add remote IP address upon login failure in form login
+145,freshrss,6129,6130,facil,,nao,1,4,bdf899164b6ba127edd42352e85dc37ab445966a,358e6e05ca8c505c559b214a664c83b018510a26,2024-02-27,[BUG] app/Mailers/UserMailer: PHP Deprecated:  Creation of dynamic property
+146,freshrss,6927,6961,facil,,nao,1,10,643a31558cf926ff8d2601f779be3a56b9e40192,df86cbb361e480dbe50b1dc52025c880f170f6b2,2024-11-01,[Bug] Issue with updating favicon when website changes
+147,freshrss,8869,8873,dificil,,sim,2,289,c222a8463cc0550b6b5f683d2c9c8d96ffe35ec2,5bddc6bed5c6eb2eb285b9af7aa7144c71b3ca22,2026-05-24,Add a CLI command to read/write per-user configuration attributes
+148,freshrss,5866,5868,media,,nao,2,19,b1d568697ad031a42b478ea6a3316558deaaa7c3,9eba8726ac08d75730a9ed5fd26047f502007dfd,2023-11-14,"[BUG] Greader API, newly created feed not correctly named."
+149,freshrss,6867,6886,media,,nao,2,95,d9a82e6b9e92276122c75843183d3e42f3e17559,24a4fcb5c3a001ee9810d7140f107160472fc1d5,2024-10-17,Allow Mark as read to move to the next peer on Labels
+150,freshrss,7377,7945,media,,nao,1,49,c2009b50903e9d74c05833b20ee555cdc413ea0f,c8da217e875c2371a8d1d13a678e2a811d906922,2025-09-11,[Bug] Docker automatic Healthcheck seems to be missing
+151,freshrss,8328,8340,facil,,nao,1,7,00c61cf34c3f9a59b4dc16a4accd7cf85945a5a6,ae2ab45266d7d580879755ac94fc0cbc0ffb4732,2025-12-24,[Feature/Bug] Poor handling of pre-formatted plain text articles
+152,freshrss,8875,9077,facil,,nao,1,7,8c5bd58808fec14853e5f1b2582b14db3cdb563a,5b988957a2c9dfa834cc4a2aa4dbada3654e4de1,2026-07-23,[Feature] log errors fpr content retrievals based on CSS
+153,freshrss,5840,5842,facil,,nao,1,7,68aa9f335e9b8fd5d322f219e50fdc741b827cca,d918ab8bc80a31f31ac0e7102096e251d4fd5144,2023-11-09,[BUG] Renaming Label with error
+154,freshrss,6698,9024,media,,nao,1,39,9f90d4f4011ca7f7bb420f8904219dd6c3f60d9e,d2ee8f3d79e41de7cf54d98d3460d7cdbb8dc8af,2026-07-18,[Feature] Add LinkAce as a Sharing Service

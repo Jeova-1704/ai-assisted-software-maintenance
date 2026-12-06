@@ -1,0 +1,68 @@
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14 with Xdebug 3.3.2
+Configuration: /w/ia/tests/units.estudo.xml
+
+..................[error] File not uploaded: 7
+.[error] test
+..[error] test
+...[error] test
+....                                      28 / 28 (100%)
+
+Time: 00:09.221, Memory: 320.00 MB
+
+OK (28 tests, 228 assertions)
+
+
+Code Coverage Report:
+  2026-11-11 06:13:09
+
+ Summary:
+  Classes:  0.95% (1/105)
+  Methods:  6.03% (44/730)
+  Paths:   11.28% (81/718)
+  Branches:   25.85% (175/677)
+  Lines:    6.86% (309/4507)
+
+Kanboard\Api\Procedure\BaseProcedure
+  Methods:  20.00% ( 1/ 5)   Paths:  10.00% (  1/ 10)   Branches:   6.25% (  1/ 16)   Lines:  20.00% (  2/ 10)
+Kanboard\Api\Procedure\ProjectFileProcedure
+  Methods:   0.00% ( 0/ 6)   Paths:  15.00% (  3/ 20)   Branches:  18.52% (  5/ 27)   Lines:  17.24% (  5/ 29)
+Kanboard\Api\Procedure\TaskFileProcedure
+  Methods:   0.00% ( 0/ 6)   Paths:  18.75% (  3/ 16)   Branches:  33.33% (  7/ 21)   Lines:  31.03% (  9/ 29)
+Kanboard\Model\BoardModel
+  Methods:  50.00% ( 2/ 4)   Paths:  33.33% (  3/  9)   Branches:  83.33% ( 10/ 12)   Lines:  76.67% ( 23/ 30)
+Kanboard\Model\CategoryModel
+  Methods:   0.00% ( 0/12)   Paths:   4.76% (  1/ 21)   Branches:  11.54% (  3/ 26)   Lines:   7.69% (  4/ 52)
+Kanboard\Model\ColorModel
+  Methods:  12.50% ( 1/ 8)   Paths:   5.00% (  1/ 20)   Branches:   3.85% (  1/ 26)   Lines:   3.33% (  1/ 30)
+Kanboard\Model\ColumnModel
+  Methods:   6.67% ( 1/15)   Paths:   4.00% (  1/ 25)   Branches:   3.70% (  1/ 27)   Lines:   1.82% (  1/ 55)
+Kanboard\Model\ConfigModel
+  Methods:  12.50% ( 1/ 8)   Paths:  18.75% (  3/ 16)   Branches:  27.27% (  6/ 22)   Lines:  10.53% (  2/ 19)
+Kanboard\Model\FileModel
+  Methods:  68.75% (11/16)   Paths:  50.00% ( 29/ 58)   Branches:  92.00% ( 69/ 75)   Lines:  89.68% (113/126)
+Kanboard\Model\NotificationTypeModel
+  Methods:  16.67% ( 1/ 6)   Paths:  14.29% (  1/  7)   Branches:  11.11% (  1/  9)   Lines:  13.33% (  2/ 15)
+Kanboard\Model\ProjectFileModel
+  Methods:  80.00% ( 4/ 5)   Paths:  80.00% (  4/  5)   Branches:  80.00% (  4/  5)   Lines:  80.00% (  4/  5)
+Kanboard\Model\ProjectGroupRoleModel
+  Methods:  11.11% ( 1/ 9)   Paths:   8.33% (  1/ 12)   Branches:   7.14% (  1/ 14)   Lines:   9.52% (  6/ 63)
+Kanboard\Model\ProjectModel
+  Methods:   6.45% ( 2/31)   Paths:   1.60% (  3/187)   Branches:  12.87% ( 13/101)   Lines:  11.32% ( 18/159)
+Kanboard\Model\ProjectPermissionModel
+  Methods:  10.00% ( 1/10)   Paths:  18.75% (  3/ 16)   Branches:  22.73% (  5/ 22)   Lines:   5.88% (  4/ 68)
+Kanboard\Model\ProjectUserRoleModel
+  Methods:  16.67% ( 2/12)   Paths:  10.34% (  3/ 29)   Branches:  15.15% (  5/ 33)   Lines:  13.25% ( 11/ 83)
+Kanboard\Model\SettingModel
+  Methods:  20.00% ( 1/ 5)   Paths:   6.67% (  1/ 15)   Branches:   5.56% (  1/ 18)   Lines:   3.03% (  1/ 33)
+Kanboard\Model\SwimlaneModel
+  Methods:  10.53% ( 2/19)   Paths:   6.25% (  3/ 48)   Branches:   6.25% (  4/ 64)   Lines:  12.18% ( 19/156)
+Kanboard\Model\TaskCreationModel
+  Methods:   0.00% ( 0/ 2)   Paths:   3.00% (  3/100)   Branches:  75.00% ( 21/ 28)   Lines:  86.11% ( 31/ 36)
+Kanboard\Model\TaskFileModel
+  Methods: 100.00% ( 7/ 7)   Paths: 100.00% (  7/  7)   Branches: 100.00% (  7/  7)   Lines: 100.00% ( 12/ 12)
+Kanboard\Model\TaskFinderModel
+  Methods:  20.00% ( 4/20)   Paths:  15.38% (  4/ 26)   Branches:  12.12% (  4/ 33)   Lines:  15.50% ( 31/200)
+Kanboard\Model\UserModel
+  Methods:   7.69% ( 2/26)   Paths:   6.25% (  3/ 48)   Branches:   9.68% (  6/ 62)   Lines:   8.13% ( 10/123)

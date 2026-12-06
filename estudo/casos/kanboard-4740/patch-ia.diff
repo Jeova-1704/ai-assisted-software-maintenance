@@ -1,0 +1,236 @@
+diff --git a/app/Controller/BoardPopoverController.php b/app/Controller/BoardPopoverController.php
+index bbbe815..9853eb1 100644
+--- a/app/Controller/BoardPopoverController.php
++++ b/app/Controller/BoardPopoverController.php
+@@ -2,6 +2,8 @@
+ 
+ namespace Kanboard\Controller;
+ 
++use Kanboard\Core\Controller\AccessForbiddenException;
++
+ /**
+  * Board Popover Controller
+  *
+@@ -13,6 +15,8 @@ class BoardPopoverController extends BaseController
+     /**
+      * Confirmation before to close all column tasks
+      *
++     * When no swimlane is provided, all tasks of the column are closed across all swimlanes.
++     *
+      * @access public
+      */
+     public function confirmCloseColumnTasks()
+@@ -21,11 +25,21 @@ class BoardPopoverController extends BaseController
+         $column_id = $this->request->getIntegerParam('column_id');
+         $swimlane_id = $this->request->getIntegerParam('swimlane_id');
+ 
++        $this->checkColumnBelongsToProject($project['id'], $column_id);
++
++        if ($swimlane_id > 0) {
++            $nb_tasks = $this->taskFinderModel->countByColumnAndSwimlaneId($project['id'], $column_id, $swimlane_id);
++            $swimlane = $this->swimlaneModel->getNameById($swimlane_id);
++        } else {
++            $nb_tasks = $this->taskFinderModel->countByColumnId($project['id'], $column_id);
++            $swimlane = '';
++        }
++
+         $this->response->html($this->template->render('board_popover/close_all_tasks_column', array(
+             'project' => $project,
+-            'nb_tasks' => $this->taskFinderModel->countByColumnAndSwimlaneId($project['id'], $column_id, $swimlane_id),
++            'nb_tasks' => $nb_tasks,
+             'column' => $this->columnModel->getColumnTitleById($column_id),
+-            'swimlane' => $this->swimlaneModel->getNameById($swimlane_id),
++            'swimlane' => $swimlane,
+             'values' => array('column_id' => $column_id, 'swimlane_id' => $swimlane_id),
+         )));
+     }
+@@ -33,15 +47,43 @@ class BoardPopoverController extends BaseController
+     /**
+      * Close all column tasks
+      *
++     * When no swimlane is provided, all tasks of the column are closed across all swimlanes.
++     *
+      * @access public
+      */
+     public function closeColumnTasks()
+     {
+         $project = $this->getProject();
+         $values = $this->request->getValues();
++        $column_id = isset($values['column_id']) ? (int) $values['column_id'] : 0;
++        $swimlane_id = isset($values['swimlane_id']) ? (int) $values['swimlane_id'] : 0;
++
++        $this->checkColumnBelongsToProject($project['id'], $column_id);
++        $column_title = $this->columnModel->getColumnTitleById($column_id);
++
++        if ($swimlane_id > 0) {
++            $this->taskStatusModel->closeTasksBySwimlaneAndColumn($swimlane_id, $column_id);
++            $this->flash->success(t('All tasks of the column "%s" and the swimlane "%s" have been closed successfully.', $column_title, $this->swimlaneModel->getNameById($swimlane_id)));
++        } else {
++            $this->taskStatusModel->closeTasksByColumn($column_id);
++            $this->flash->success(t('All tasks of the column "%s" have been closed successfully.', $column_title));
++        }
+ 
+-        $this->taskStatusModel->closeTasksBySwimlaneAndColumn($values['swimlane_id'], $values['column_id']);
+-        $this->flash->success(t('All tasks of the column "%s" and the swimlane "%s" have been closed successfully.', $this->columnModel->getColumnTitleById($values['column_id']), $this->swimlaneModel->getNameById($values['swimlane_id'])));
+         $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])));
+     }
++
++    /**
++     * Make sure the column belongs to the current project
++     *
++     * @access protected
++     * @param  integer $project_id
++     * @param  integer $column_id
++     * @throws AccessForbiddenException
++     */
++    protected function checkColumnBelongsToProject($project_id, $column_id)
++    {
++        if ($this->columnModel->getProjectId($column_id) != $project_id) {
++            throw new AccessForbiddenException();
++        }
++    }
+ }
+diff --git a/app/Locale/fr_FR/translations.php b/app/Locale/fr_FR/translations.php
+index f206ced..ae18de2 100644
+--- a/app/Locale/fr_FR/translations.php
++++ b/app/Locale/fr_FR/translations.php
+@@ -1434,4 +1434,7 @@ return array(
+     'Copy' => 'Copier',
+     'Tasks copied successfully.' => 'Tâches copiées avec succès.',
+     'Unable to copy tasks.' => 'Impossible de copier les tâches.',
++    'Close all tasks of this column and this swimlane' => 'Fermer toutes les tâches de cette colonne et de cette swimlane',
++    'All tasks of the column "%s" have been closed successfully.' => 'Toutes les tâches de la colonne « %s » ont été fermées avec succès.',
++    '%d task(s) in the column "%s" will be closed (all swimlanes).' => '%d tâche(s) dans la colonne « %s » seront fermées (toutes les swimlanes).',
+ );
+diff --git a/app/Locale/pt_BR/translations.php b/app/Locale/pt_BR/translations.php
+index 2e78072..b31a2b7 100644
+--- a/app/Locale/pt_BR/translations.php
++++ b/app/Locale/pt_BR/translations.php
+@@ -1434,4 +1434,7 @@ return array(
+     // 'Copy' => '',
+     // 'Tasks copied successfully.' => '',
+     // 'Unable to copy tasks.' => '',
++    'Close all tasks of this column and this swimlane' => 'Finalizar todas as tarefas desta coluna e desta raia',
++    'All tasks of the column "%s" have been closed successfully.' => 'Todas as tarefas da coluna "%s" foram finalizadas com sucesso.',
++    '%d task(s) in the column "%s" will be closed (all swimlanes).' => '%d tarefa(s) da coluna "%s" serão finalizadas (todas as raias).',
+ );
+diff --git a/app/Model/TaskStatusModel.php b/app/Model/TaskStatusModel.php
+index bb6725f..983a31c 100644
+--- a/app/Model/TaskStatusModel.php
++++ b/app/Model/TaskStatusModel.php
+@@ -93,6 +93,23 @@ class TaskStatusModel extends Base
+         $this->closeMultipleTasks($task_ids);
+     }
+ 
++    /**
++     * Close all tasks within a column (across all swimlanes)
++     *
++     * @access public
++     * @param  integer $column_id
++     */
++    public function closeTasksByColumn($column_id)
++    {
++        $task_ids = $this->db
++            ->table(TaskModel::TABLE)
++            ->eq('column_id', $column_id)
++            ->eq(TaskModel::TABLE.'.is_active', TaskModel::STATUS_OPEN)
++            ->findAllByColumn('id');
++
++        $this->closeMultipleTasks($task_ids);
++    }
++
+     /**
+      * Common method to change the status of task
+      *
+diff --git a/app/Template/board/table_column.php b/app/Template/board/table_column.php
+index e9abdac..7c09238 100644
+--- a/app/Template/board/table_column.php
++++ b/app/Template/board/table_column.php
+@@ -42,10 +42,15 @@
+                                 </li>
+                             <?php endif ?>
+ 
+-                            <?php if ($column['nb_tasks'] > 0 && $this->projectRole->canChangeTaskStatusInColumn($column['project_id'], $column['id'])): ?>
++                            <?php if (($column['nb_tasks'] > 0 || ! empty($column['column_nb_tasks'])) && $this->projectRole->canChangeTaskStatusInColumn($column['project_id'], $column['id'])): ?>
+                                 <li>
+-                                    <?= $this->modal->confirm('close', t('Close all tasks of this column'), 'BoardPopoverController', 'confirmCloseColumnTasks', array('project_id' => $column['project_id'], 'column_id' => $column['id'], 'swimlane_id' => $swimlane['id'])) ?>
++                                    <?= $this->modal->confirm('close', t('Close all tasks of this column'), 'BoardPopoverController', 'confirmCloseColumnTasks', array('project_id' => $column['project_id'], 'column_id' => $column['id'])) ?>
+                                 </li>
++                                <?php if ($swimlane['nb_swimlanes'] > 1 && $column['nb_tasks'] > 0): ?>
++                                <li>
++                                    <?= $this->modal->confirm('close', t('Close all tasks of this column and this swimlane'), 'BoardPopoverController', 'confirmCloseColumnTasks', array('project_id' => $column['project_id'], 'column_id' => $column['id'], 'swimlane_id' => $swimlane['id'])) ?>
++                                </li>
++                                <?php endif ?>
+                             <?php endif ?>
+                         </ul>
+                         <?php if ($column['nb_tasks'] > 0 && $this->user->hasProjectAccess('TaskModificationController', 'update', $column['project_id'])): ?>
+diff --git a/app/Template/board_popover/close_all_tasks_column.php b/app/Template/board_popover/close_all_tasks_column.php
+index ab7c2d4..8713601 100644
+--- a/app/Template/board_popover/close_all_tasks_column.php
++++ b/app/Template/board_popover/close_all_tasks_column.php
+@@ -6,7 +6,11 @@
+     <?= $this->form->hidden('column_id', $values) ?>
+     <?= $this->form->hidden('swimlane_id', $values) ?>
+ 
+-    <p class="alert"><?= t('%d task(s) in the column "%s" and the swimlane "%s" will be closed.', $nb_tasks, $column, $swimlane) ?></p>
++    <?php if (! empty($values['swimlane_id'])): ?>
++        <p class="alert"><?= t('%d task(s) in the column "%s" and the swimlane "%s" will be closed.', $nb_tasks, $column, $swimlane) ?></p>
++    <?php else: ?>
++        <p class="alert"><?= t('%d task(s) in the column "%s" will be closed (all swimlanes).', $nb_tasks, $column) ?></p>
++    <?php endif ?>
+ 
+     <?= $this->modal->submitButtons(array(
+         'submitLabel' => t('Yes'),
+diff --git a/tests/units/Model/TaskStatusModelTest.php b/tests/units/Model/TaskStatusModelTest.php
+index c1af5f3..2638a35 100644
+--- a/tests/units/Model/TaskStatusModelTest.php
++++ b/tests/units/Model/TaskStatusModelTest.php
+@@ -54,6 +54,48 @@ class TaskStatusModelTest extends Base
+         $this->assertEquals($taskBefore['date_modification'], $taskAfter['date_modification']);
+     }
+ 
++    public function testCloseByColumnAcrossAllSwimlanes()
++    {
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $taskFinderModel = new TaskFinderModel($this->container);
++        $taskStatusModel = new TaskStatusModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++        $swimlaneModel = new SwimlaneModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
++        $this->assertEquals(2, $projectModel->create(array('name' => 'test2')));
++        $this->assertEquals(3, $swimlaneModel->create(1, 'Swimlane #2'));
++        $this->assertEquals(4, $swimlaneModel->create(1, 'Swimlane #3'));
++
++        // Column 1 of project 1, spread over 3 swimlanes
++        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1, 'column_id' => 1, 'swimlane_id' => 1)));
++        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1, 'column_id' => 1, 'swimlane_id' => 3)));
++        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1, 'column_id' => 1, 'swimlane_id' => 4)));
++        // Another column of project 1
++        $this->assertEquals(4, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1, 'column_id' => 2, 'swimlane_id' => 3)));
++        // Already closed task in column 1
++        $this->assertEquals(5, $taskCreationModel->create(array('title' => 'test', 'project_id' => 1, 'column_id' => 1, 'swimlane_id' => 4, 'is_active' => 0, 'date_completed' => strtotime('2015-01-01'))));
++        // First column of project 2
++        $this->assertEquals(6, $taskCreationModel->create(array('title' => 'test', 'project_id' => 2)));
++
++        $taskBefore = $taskFinderModel->getById(5);
++
++        $this->assertEquals(3, $taskFinderModel->countByColumnId(1, 1));
++
++        $taskStatusModel->closeTasksByColumn(1);
++
++        $this->assertEquals(0, $taskFinderModel->countByColumnId(1, 1));
++        $this->assertTrue($taskStatusModel->isClosed(1));
++        $this->assertTrue($taskStatusModel->isClosed(2));
++        $this->assertTrue($taskStatusModel->isClosed(3));
++        $this->assertTrue($taskStatusModel->isOpen(4));
++        $this->assertTrue($taskStatusModel->isOpen(6));
++
++        $taskAfter = $taskFinderModel->getById(5);
++        $this->assertEquals(strtotime('2015-01-01'), $taskAfter['date_completed']);
++        $this->assertEquals($taskBefore['date_modification'], $taskAfter['date_modification']);
++    }
++
+     public function testStatus()
+     {
+         $taskCreationModel = new TaskCreationModel($this->container);

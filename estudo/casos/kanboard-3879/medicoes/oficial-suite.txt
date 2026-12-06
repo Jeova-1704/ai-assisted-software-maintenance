@@ -1,0 +1,51 @@
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/oficial/tests/units.estudo.xml
+
+..............[33;1mW[0m..............................................   61 / 1207 (  5%)
+.............................................................  122 / 1207 ( 10%)
+.............................................................  183 / 1207 ( 15%)
+.............................................................  244 / 1207 ( 20%)
+.............................................................  305 / 1207 ( 25%)
+.............................................................  366 / 1207 ( 30%)
+.............................................................  427 / 1207 ( 35%)
+.............................................................  488 / 1207 ( 40%)
+.............................................................  549 / 1207 ( 45%)
+.............................................................  610 / 1207 ( 50%)
+.............................................................  671 / 1207 ( 55%)
+.........[error] ActionParameter::duplicateParameters => unable to resolve column_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorColumn 2
+..[error] ActionParameter::duplicateParameters => unable to resolve project_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskDuplicateAnotherProject 1
+..[error] ActionParameter::duplicateParameters => unable to resolve user_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+.[error] ActionParameter::duplicateParameters => unable to resolve owner_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+..[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+.[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+............................................  732 / 1207 ( 60%)
+.............................................................  793 / 1207 ( 65%)
+..................................[error] File not uploaded: 7
+.[error] test
+..........................  854 / 1207 ( 70%)
+.............................................................  915 / 1207 ( 75%)
+.............................................................  976 / 1207 ( 80%)
+.......................[error] File not uploaded: 7
+.[error] test
+..[error] test
+...[error] test
+................................ 1037 / 1207 ( 85%)
+............................................................. 1098 / 1207 ( 90%)
+..........................................[info] Blocked webhook request to private network URL: http://192.168.1.1/webhook
+.............[info] Saving user photo from LDAP profile
+...... 1159 / 1207 ( 96%)
+................................................              1207 / 1207 (100%)
+
+Time: 03:52.579, Memory: 64.00 MB
+
+[30;43mOK, but there were issues![0m
+[30;43mTests: 1207[0m[30;43m, Assertions: 180942[0m[30;43m, Warnings: 1[0m[30;43m.[0m
+EXIT=0

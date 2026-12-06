@@ -1,0 +1,56 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 5227,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/5227",
+ "titulo": "[BUG] Fatal error:  Uncaught TypeError: FreshRSS_FeedDAO::searchById(): Argument",
+ "issue_criada": "2023-03-26T14:41:44Z",
+ "issue_editada": null,
+ "pr_humano": 5228,
+ "commit_merge": "1ee2a3d72d97df34b5531ae6787f996ac8d62a2b",
+ "commit_partida": "59c1405c7d4d014ff693ef6f44400ea06318dc69",
+ "estrato": "dificil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Controllers/statsController.php",
+  "app/Models/StatsDAO.php",
+  "app/Models/StatsDAOPGSQL.php",
+  "app/Models/StatsDAOSQLite.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 193,
+  "assercoes": 440,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:37:31.111020+00:00",
+   "fim": "2026-11-11T04:40:55.270654+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 48,
+   "custo_usd_informado": 0.8602559999999999,
+   "arquivos_alterados": [
+    "app/Controllers/statsController.php",
+    "tests/app/Controllers/statsControllerTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

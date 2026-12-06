@@ -1,0 +1,4 @@
+testes_ia: tests/units/Filter/UserNameFilterTest.php tests/units/User/DatabaseBackendUserProviderTest.php 
+prod_ia: app/Filter/UserNameFilter.php app/User/DatabaseBackendUserProvider.php 
+prod_oficial: app/Filter/UserNameFilter.php 
+testes_oficiais: tests/units/Filter/UserNameFilterTest.php 

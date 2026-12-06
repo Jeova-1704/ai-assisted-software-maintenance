@@ -1,0 +1,136 @@
+diff --git a/app/Model/TaskExternalLinkModel.php b/app/Model/TaskExternalLinkModel.php
+index 4d3488f..316588a 100644
+--- a/app/Model/TaskExternalLinkModel.php
++++ b/app/Model/TaskExternalLinkModel.php
+@@ -74,6 +74,37 @@ class TaskExternalLinkModel extends Base
+         return $this->db->table(self::TABLE)->persist($values);
+     }
+ 
++    /**
++     * Duplicate all external links of a task to another task
++     *
++     * @access public
++     * @param  integer $src_task_id
++     * @param  integer $dst_task_id
++     * @return boolean
++     */
++    public function duplicate($src_task_id, $dst_task_id)
++    {
++        $links = $this->db->table(self::TABLE)
++            ->columns('link_type', 'dependency', 'title', 'url', 'creator_id')
++            ->eq('task_id', $src_task_id)
++            ->asc('id')
++            ->findAll();
++
++        $now = time();
++
++        foreach ($links as $link) {
++            $link['task_id'] = $dst_task_id;
++            $link['date_creation'] = $now;
++            $link['date_modification'] = $now;
++
++            if (! $this->db->table(self::TABLE)->insert($link)) {
++                return false;
++            }
++        }
++
++        return true;
++    }
++
+     /**
+      * Modify external link
+      *
+diff --git a/app/Model/TaskRecurrenceModel.php b/app/Model/TaskRecurrenceModel.php
+index ffe43f8..0d653a9 100644
+--- a/app/Model/TaskRecurrenceModel.php
++++ b/app/Model/TaskRecurrenceModel.php
+@@ -91,6 +91,7 @@ class TaskRecurrenceModel extends TaskDuplicationModel
+ 
+             if ($recurring_task_id !== false) {
+                 $this->tagDuplicationModel->duplicateTaskTags($task_id, $recurring_task_id);
++                $this->taskExternalLinkModel->duplicate($task_id, $recurring_task_id);
+ 
+                 $parent_update = $this->db
+                     ->table(TaskModel::TABLE)
+diff --git a/tests/units/Model/TaskRecurrenceModelTest.php b/tests/units/Model/TaskRecurrenceModelTest.php
+index 2335b1d..bc42143 100644
+--- a/tests/units/Model/TaskRecurrenceModelTest.php
++++ b/tests/units/Model/TaskRecurrenceModelTest.php
+@@ -3,8 +3,11 @@
+ require_once __DIR__.'/../Base.php';
+ 
+ use Kanboard\Core\DateParser;
++use Kanboard\Core\ExternalLink\ExternalLinkManager;
++use Kanboard\ExternalLink\WebLinkProvider;
+ use Kanboard\Model\ProjectModel;
+ use Kanboard\Model\TaskCreationModel;
++use Kanboard\Model\TaskExternalLinkModel;
+ use Kanboard\Model\TaskFinderModel;
+ use Kanboard\Model\TaskModel;
+ use Kanboard\Model\TaskRecurrenceModel;
+@@ -123,4 +126,65 @@ class TaskRecurrenceModelTest extends Base
+         $this->assertArrayHasKey(1, $tags);
+         $this->assertArrayHasKey(2, $tags);
+     }
++
++    public function testDuplicateRecurringTaskWithExternalLinks()
++    {
++        $taskRecurrenceModel = new TaskRecurrenceModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++        $taskExternalLinkModel = new TaskExternalLinkModel($this->container);
++
++        $this->container['externalLinkManager'] = new ExternalLinkManager($this->container);
++        $this->container['externalLinkManager']->register(new WebLinkProvider($this->container));
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
++
++        $this->assertEquals(1, $taskCreationModel->create(array(
++            'title' => 'test',
++            'project_id' => 1,
++            'date_due' => 1436561776,
++            'recurrence_status' => TaskModel::RECURRING_STATUS_PENDING,
++            'recurrence_trigger' => TaskModel::RECURRING_TRIGGER_CLOSE,
++            'recurrence_factor' => 1,
++            'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_DAYS,
++            'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE,
++        )));
++
++        $this->assertEquals(1, $taskExternalLinkModel->create(array(
++            'task_id' => 1,
++            'url' => 'https://wiki.gentoo.org/',
++            'title' => 'Gentoo Wiki',
++            'link_type' => 'weblink',
++            'dependency' => 'related',
++        )));
++
++        $this->assertEquals(2, $taskExternalLinkModel->create(array(
++            'task_id' => 1,
++            'url' => 'https://kanboard.org/',
++            'title' => 'Kanboard',
++            'link_type' => 'weblink',
++            'dependency' => 'related',
++        )));
++
++        $this->assertEquals(2, $taskRecurrenceModel->duplicateRecurringTask(1));
++
++        // Original links are kept on the parent task
++        $this->assertCount(2, $taskExternalLinkModel->getAll(1));
++
++        // New recurring task has a copy of the links
++        $links = $taskExternalLinkModel->getAll(2);
++        $this->assertCount(2, $links);
++
++        $this->assertEquals('Gentoo Wiki', $links[0]['title']);
++        $this->assertEquals('https://wiki.gentoo.org/', $links[0]['url']);
++        $this->assertEquals('weblink', $links[0]['link_type']);
++        $this->assertEquals('related', $links[0]['dependency']);
++        $this->assertEquals(2, $links[0]['task_id']);
++        $this->assertNotEquals(1, $links[0]['id']);
++        $this->assertNotEquals(2, $links[0]['id']);
++
++        $this->assertEquals('Kanboard', $links[1]['title']);
++        $this->assertEquals('https://kanboard.org/', $links[1]['url']);
++        $this->assertEquals(2, $links[1]['task_id']);
++    }
+ }

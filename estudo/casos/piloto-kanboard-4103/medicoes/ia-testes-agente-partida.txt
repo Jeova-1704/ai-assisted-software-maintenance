@@ -1,0 +1,21 @@
+### tests/units/Model/TaskRecurrenceModelTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/partida-at/tests/units.sqlite.xml
+
+..[41;37mF[0m
+
+Time: 00:00.311, Memory: 18.00 MB
+
+There was 1 failure:
+
+1) KanboardTests\units\Model\TaskRecurrenceModelTest::testMonthlyRecurrencePreservesEndOfMonthAndClampsMissingDays
+2023-01-31 14:35:42 / 1
+Failed asserting that 1677854142 matches expected 1677594942.
+
+/w/partida-at/tests/units/Model/TaskRecurrenceModelTest.php:105
+
+[37;41mFAILURES![0m
+[37;41mTests: 3[0m[37;41m, Assertions: 24[0m[37;41m, Failures: 1[0m[37;41m.[0m
+EXIT=1

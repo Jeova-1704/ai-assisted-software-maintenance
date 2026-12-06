@@ -1,0 +1,229 @@
+diff --git a/app/Controller/BoardPopoverController.php b/app/Controller/BoardPopoverController.php
+index 96357df01..14a8b54a5 100644
+--- a/app/Controller/BoardPopoverController.php
++++ b/app/Controller/BoardPopoverController.php
+@@ -23,13 +23,17 @@ class BoardPopoverController extends BaseController
+         $project = $this->getProject();
+         $column_id = $this->request->getIntegerParam('column_id');
+         $swimlane_id = $this->request->getIntegerParam('swimlane_id');
++        $search = rawurldecode($this->userSession->getFilters($project['id']));
++        $filtered = trim($search) !== '' && trim($search) !== 'status:open';
+ 
+         $this->response->html($this->template->render('board_popover/close_all_tasks_column', array(
+             'project' => $project,
+-            'nb_tasks' => $this->taskFinderModel->countByColumnAndSwimlaneId($project['id'], $column_id, $swimlane_id),
++            'nb_tasks' => $filtered
++                ? count($this->taskStatusModel->getOpenTaskIdsBySwimlaneAndColumn($project['id'], $swimlane_id, $column_id, $search))
++                : $this->taskFinderModel->countByColumnAndSwimlaneId($project['id'], $column_id, $swimlane_id),
+             'column' => $this->columnModel->getColumnTitleById($column_id),
+             'swimlane' => $this->swimlaneModel->getNameById($swimlane_id),
+-            'values' => array('column_id' => $column_id, 'swimlane_id' => $swimlane_id),
++            'values' => array('column_id' => $column_id, 'swimlane_id' => $swimlane_id, 'search' => $search),
+         )));
+     }
+ 
+@@ -67,7 +71,13 @@ class BoardPopoverController extends BaseController
+             throw new AccessForbiddenException();
+         }
+ 
+-        $this->taskStatusModel->closeTasksBySwimlaneAndColumn($swimlane_id, $column_id);
++        $search = isset($values['search']) && is_string($values['search']) ? $values['search'] : '';
++        if (trim($search) !== '' && trim($search) !== 'status:open') {
++            $task_ids = $this->taskStatusModel->getOpenTaskIdsBySwimlaneAndColumn($project['id'], $swimlane_id, $column_id, $search);
++            $this->taskStatusModel->closeMultipleTasks($task_ids);
++        } else {
++            $this->taskStatusModel->closeTasksBySwimlaneAndColumn($swimlane_id, $column_id);
++        }
+         $this->flash->success(t('All tasks of the column "%s" and the swimlane "%s" have been closed successfully.', $this->columnModel->getColumnTitleById($column_id), $this->swimlaneModel->getNameById($swimlane_id)));
+         $this->response->redirect($this->helper->url->to('BoardViewController', 'show', array('project_id' => $project['id'])));
+     }
+diff --git a/app/Model/TaskStatusModel.php b/app/Model/TaskStatusModel.php
+index bb6725ff8..d5db67055 100644
+--- a/app/Model/TaskStatusModel.php
++++ b/app/Model/TaskStatusModel.php
+@@ -93,6 +93,19 @@ class TaskStatusModel extends Base
+         $this->closeMultipleTasks($task_ids);
+     }
+ 
++    /** Get open tasks matching a board search within the selected cell. */
++    public function getOpenTaskIdsBySwimlaneAndColumn($project_id, $swimlane_id, $column_id, $search)
++    {
++        $tasks = $this->taskLexer->build($search)->getQuery()
++            ->eq(TaskModel::TABLE.'.project_id', $project_id)
++            ->eq(TaskModel::TABLE.'.swimlane_id', $swimlane_id)
++            ->eq(TaskModel::TABLE.'.column_id', $column_id)
++            ->eq(TaskModel::TABLE.'.is_active', TaskModel::STATUS_OPEN)
++            ->findAll();
++
++        return array_values(array_unique(array_column($tasks, 'id')));
++    }
++
+     /**
+      * Common method to change the status of task
+      *
+diff --git a/app/Template/board_popover/close_all_tasks_column.php b/app/Template/board_popover/close_all_tasks_column.php
+index ab7c2d478..8a1612a5b 100644
+--- a/app/Template/board_popover/close_all_tasks_column.php
++++ b/app/Template/board_popover/close_all_tasks_column.php
+@@ -5,6 +5,7 @@
+     <?= $this->form->csrf() ?>
+     <?= $this->form->hidden('column_id', $values) ?>
+     <?= $this->form->hidden('swimlane_id', $values) ?>
++    <?= $this->form->hidden('search', $values) ?>
+ 
+     <p class="alert"><?= t('%d task(s) in the column "%s" and the swimlane "%s" will be closed.', $nb_tasks, $column, $swimlane) ?></p>
+ 
+diff --git a/tests/units/Controller/BoardPopoverControllerTest.php b/tests/units/Controller/BoardPopoverControllerTest.php
+new file mode 100644
+index 000000000..4f9f0b2ce
+--- /dev/null
++++ b/tests/units/Controller/BoardPopoverControllerTest.php
+@@ -0,0 +1,148 @@
++<?php
++
++namespace KanboardTests\units\Controller;
++
++use DOMDocument;
++use Kanboard\Controller\BoardPopoverController;
++use Kanboard\Core\Controller\AccessForbiddenException;
++use Kanboard\Core\Http\Request;
++use Kanboard\Core\Http\Response;
++use Kanboard\Core\Security\Role;
++use KanboardTests\units\Base;
++
++class BoardPopoverControllerTest extends Base
++{
++    private $ids;
++    private $column;
++    private $lane;
++    private $otherColumn;
++    private $otherLane;
++
++    private function createBoard($role = Role::PROJECT_MANAGER)
++    {
++        $this->container['userModel']->create(array('username' => 'board-user'));
++        $this->container['projectModel']->create(array('name' => 'First'));
++        $this->container['projectModel']->create(array('name' => 'Second'));
++        $this->container['projectUserRoleModel']->addUser(1, 2, $role);
++        $this->container['userSession']->initialize($this->container['userModel']->getById(2));
++        $this->otherLane = $this->container['swimlaneModel']->create(1, 'Other lane');
++        $create = $this->container['taskCreationModel'];
++        $this->ids['visible'] = $create->create(array('project_id' => 1, 'title' => 'needle'));
++        $task = $this->container['taskFinderModel']->getById($this->ids['visible']);
++        $this->column = $task['column_id'];
++        $this->lane = $task['swimlane_id'];
++        $columns = $this->container['columnModel']->getAll(1);
++        $this->otherColumn = $columns[1]['id'];
++        $this->ids['hidden'] = $create->create(array('project_id' => 1, 'title' => 'hidden'));
++        $this->ids['column'] = $create->create(array('project_id' => 1, 'title' => 'needle', 'column_id' => $this->otherColumn));
++        $this->ids['lane'] = $create->create(array('project_id' => 1, 'title' => 'needle', 'swimlane_id' => $this->otherLane));
++        $this->ids['project'] = $create->create(array('project_id' => 2, 'title' => 'needle'));
++        $this->ids['closed'] = $create->create(array('project_id' => 1, 'title' => 'needle', 'is_active' => 0));
++    }
++
++    private function confirmation($filter)
++    {
++        $this->container['userSession']->setFilters(1, $filter);
++        $this->container['request'] = new Request($this->container, array('REQUEST_METHOD' => 'GET'), array(
++            'project_id' => 1, 'column_id' => $this->column, 'swimlane_id' => $this->lane,
++        ));
++        $html = '';
++        $response = $this->getMockBuilder(Response::class)->setConstructorArgs(array($this->container))
++            ->onlyMethods(array('html', 'redirect'))->getMock();
++        $response->method('html')->willReturnCallback(function ($body) use (&$html) { $html = $body; });
++        $this->container['response'] = $response;
++        (new BoardPopoverController($this->container))->confirmCloseColumnTasks();
++        return $html;
++    }
++
++    private function submitConfirmation($html, array $overrides = array())
++    {
++        $dom = new DOMDocument();
++        @$dom->loadHTML($html);
++        $values = array();
++        foreach ($dom->getElementsByTagName('input') as $input) {
++            if ($input->getAttribute('type') === 'hidden') {
++                $values[$input->getAttribute('name')] = $input->getAttribute('value');
++            }
++        }
++        $values = array_merge($values, $overrides);
++        $this->container['request'] = new Request($this->container, array('REQUEST_METHOD' => 'POST'), array('project_id' => 1), $values);
++        (new BoardPopoverController($this->container))->closeColumnTasks();
++    }
++
++    public function testFilteredConfirmationCountsOnlyMatchingOpenTasks()
++    {
++        $this->createBoard();
++        $html = $this->confirmation('status:open needle');
++        $this->assertStringContainsString('1 task(s) in the column', $html);
++    }
++
++    public function testFilteredConfirmationClosesOnlyMatchingTasksInSelectedCell()
++    {
++        $this->createBoard();
++        $html = $this->confirmation('status:open needle');
++        $this->submitConfirmation($html);
++        $status = $this->container['taskStatusModel'];
++        $this->assertTrue($status->isClosed($this->ids['visible']));
++        foreach (array('hidden', 'column', 'lane', 'project') as $key) {
++            $this->assertTrue($status->isOpen($this->ids[$key]), $key);
++        }
++        $this->assertTrue($status->isClosed($this->ids['closed']));
++    }
++
++    public function testDefaultFilterCountsAndClosesAllOpenTasksInSelectedCell()
++    {
++        $this->createBoard();
++        $html = $this->confirmation('status:open');
++        $this->assertStringContainsString('2 task(s) in the column', $html);
++        $this->submitConfirmation($html);
++        $status = $this->container['taskStatusModel'];
++        foreach (array('visible', 'hidden', 'closed') as $key) {
++            $this->assertTrue($status->isClosed($this->ids[$key]), $key);
++        }
++        foreach (array('column', 'lane', 'project') as $key) {
++            $this->assertTrue($status->isOpen($this->ids[$key]), $key);
++        }
++    }
++
++    public function testViewerCannotCloseTasks()
++    {
++        $this->createBoard(Role::PROJECT_VIEWER);
++        $html = $this->confirmation('status:open needle');
++        try {
++            $this->submitConfirmation($html);
++            $this->fail('Viewer must not close tasks');
++        } catch (AccessForbiddenException $e) {
++            $this->assertTrue($this->container['taskStatusModel']->isOpen($this->ids['visible']));
++            $this->assertTrue($this->container['taskStatusModel']->isOpen($this->ids['hidden']));
++        }
++    }
++
++    public function testColumnFromAnotherProjectIsRejected()
++    {
++        $this->createBoard();
++        $html = $this->confirmation('status:open needle');
++        $otherTask = $this->container['taskFinderModel']->getById($this->ids['project']);
++        try {
++            $this->submitConfirmation($html, array('column_id' => $otherTask['column_id']));
++            $this->fail('A column from another project must be rejected');
++        } catch (AccessForbiddenException $e) {
++            $this->assertTrue($this->container['taskStatusModel']->isOpen($this->ids['project']));
++            $this->assertTrue($this->container['taskStatusModel']->isOpen($this->ids['visible']));
++        }
++    }
++
++    public function testSwimlaneFromAnotherProjectIsRejected()
++    {
++        $this->createBoard();
++        $html = $this->confirmation('status:open needle');
++        $otherTask = $this->container['taskFinderModel']->getById($this->ids['project']);
++        try {
++            $this->submitConfirmation($html, array('swimlane_id' => $otherTask['swimlane_id']));
++            $this->fail('A swimlane from another project must be rejected');
++        } catch (AccessForbiddenException $e) {
++            $this->assertTrue($this->container['taskStatusModel']->isOpen($this->ids['project']));
++            $this->assertTrue($this->container['taskStatusModel']->isOpen($this->ids['visible']));
++        }
++    }
++}

@@ -1,0 +1,4 @@
+testes_ia: tests/units/Controller/BoardPopoverControllerTest.php 
+prod_ia: app/Controller/BoardPopoverController.php app/Model/TaskStatusModel.php app/Template/board_popover/close_all_tasks_column.php 
+prod_oficial: 
+testes_oficiais: 

@@ -1,0 +1,9 @@
+### tests/units/Api/TaskProcedureTest.php
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+..                                                                  2 / 2 (100%)
+
+Time: 00:00.174, Memory: 10.00 MB
+
+OK (2 tests, 16 assertions)
+EXIT=0

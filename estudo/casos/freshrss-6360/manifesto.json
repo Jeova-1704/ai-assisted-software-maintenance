@@ -1,0 +1,53 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 6360,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/6360",
+ "titulo": "[Bug] User Queries: different displays - depends on selecting main stream or not",
+ "issue_criada": "2024-04-20T05:15:09Z",
+ "issue_editada": "2024-04-20T05:27:10Z",
+ "pr_humano": 6421,
+ "commit_merge": "617f9a7fa63675986daab70b161664f24091291e",
+ "commit_partida": "cd8fc428cb22825a3fc8e8c1d3d82135567560cd",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Models/UserQuery.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 221,
+  "assercoes": 476,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:32:04.230402+00:00",
+   "fim": "2026-11-11T05:33:56.233850+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 14,
+   "custo_usd_informado": 0.1900038,
+   "arquivos_alterados": [
+    "app/Models/UserQuery.php",
+    "tests/app/Models/UserQueryTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

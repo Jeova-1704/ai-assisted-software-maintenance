@@ -1,0 +1,53 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 6788,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/6788",
+ "titulo": "[Bug] Mark as read not working on tag generated from scraped content",
+ "issue_criada": "2024-09-08T12:08:28Z",
+ "issue_editada": null,
+ "pr_humano": 6790,
+ "commit_merge": "af0498fe679fe00f4b0ea07bb55c15e6deca8840",
+ "commit_partida": "af37d88d859b4301018c4a0351574d485903bd32",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Models/Entry.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 276,
+  "assercoes": 565,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:41:55.112282+00:00",
+   "fim": "2026-11-11T05:44:53.100584+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 15,
+   "custo_usd_informado": 0.22659,
+   "arquivos_alterados": [
+    "app/Models/Entry.php",
+    "tests/app/Models/EntryTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

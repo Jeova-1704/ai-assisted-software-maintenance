@@ -1,0 +1,1691 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-10-28T01:25:05+00:00",
+    "files": [
+        {
+            "file": "\/tmp\/work-baseline\/app\/Action\/Base.php",
+            "violations": [
+                {
+                    "beginLine": 13,
+                    "endLine": 305,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "Base",
+                    "method": null,
+                    "description": "The class Base has 49 children. Consider to rebalance this class hierarchy to keep number of children under 15.",
+                    "rule": "NumberOfChildren",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#numberofchildren",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Api\/Middleware\/AuthenticationMiddleware.php",
+            "violations": [
+                {
+                    "beginLine": 30,
+                    "endLine": 30,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$procedureName\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Api\/Procedure\/BaseProcedure.php",
+            "violations": [
+                {
+                    "beginLine": 16,
+                    "endLine": 50,
+                    "package": "Kanboard\\Api\\Procedure",
+                    "function": null,
+                    "class": "BaseProcedure",
+                    "method": null,
+                    "description": "The class BaseProcedure has 25 children. Consider to rebalance this class hierarchy to keep number of children under 15.",
+                    "rule": "NumberOfChildren",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#numberofchildren",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Api\/Procedure\/ProjectProcedure.php",
+            "violations": [
+                {
+                    "beginLine": 109,
+                    "endLine": 129,
+                    "package": "Kanboard\\Api\\Procedure",
+                    "function": null,
+                    "class": "ProjectProcedure",
+                    "method": "createProject",
+                    "description": "The method createProject has 10 parameters. Consider reducing the number of parameters to less than 10.",
+                    "rule": "ExcessiveParameterList",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveparameterlist",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 131,
+                    "endLine": 151,
+                    "package": "Kanboard\\Api\\Procedure",
+                    "function": null,
+                    "class": "ProjectProcedure",
+                    "method": "updateProject",
+                    "description": "The method updateProject has 11 parameters. Consider reducing the number of parameters to less than 10.",
+                    "rule": "ExcessiveParameterList",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveparameterlist",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Api\/Procedure\/TaskProcedure.php",
+            "violations": [
+                {
+                    "beginLine": 101,
+                    "endLine": 163,
+                    "package": "Kanboard\\Api\\Procedure",
+                    "function": null,
+                    "class": "TaskProcedure",
+                    "method": "createTask",
+                    "description": "The method createTask has 22 parameters. Consider reducing the number of parameters to less than 10.",
+                    "rule": "ExcessiveParameterList",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveparameterlist",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 165,
+                    "endLine": 221,
+                    "package": "Kanboard\\Api\\Procedure",
+                    "function": null,
+                    "class": "TaskProcedure",
+                    "method": "updateTask",
+                    "description": "The method updateTask has 19 parameters. Consider reducing the number of parameters to less than 10.",
+                    "rule": "ExcessiveParameterList",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveparameterlist",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/BaseCommand.php",
+            "violations": [
+                {
+                    "beginLine": 36,
+                    "endLine": 69,
+                    "package": "Kanboard\\Console",
+                    "function": null,
+                    "class": "BaseCommand",
+                    "method": null,
+                    "description": "The class BaseCommand has 23 children. Consider to rebalance this class hierarchy to keep number of children under 15.",
+                    "rule": "NumberOfChildren",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#numberofchildren",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/CronjobCommand.php",
+            "violations": [
+                {
+                    "beginLine": 25,
+                    "endLine": 25,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 25,
+                    "endLine": 25,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/CssCommand.php",
+            "violations": [
+                {
+                    "beginLine": 105,
+                    "endLine": 105,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 105,
+                    "endLine": 105,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 124,
+                    "endLine": 124,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method minifyFiles() contains an exit expression.",
+                    "rule": "ExitExpression",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#exitexpression",
+                    "priority": 1
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/DatabaseVersionCommand.php",
+            "violations": [
+                {
+                    "beginLine": 18,
+                    "endLine": 18,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/JobCommand.php",
+            "violations": [
+                {
+                    "beginLine": 26,
+                    "endLine": 26,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 26,
+                    "endLine": 26,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/JsCommand.php",
+            "violations": [
+                {
+                    "beginLine": 80,
+                    "endLine": 80,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 80,
+                    "endLine": 80,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/LocaleComparatorCommand.php",
+            "violations": [
+                {
+                    "beginLine": 21,
+                    "endLine": 21,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 21,
+                    "endLine": 21,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/LocaleSyncCommand.php",
+            "violations": [
+                {
+                    "beginLine": 20,
+                    "endLine": 20,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 20,
+                    "endLine": 20,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 43,
+                    "endLine": 43,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused local variables such as \u0027$value\u0027.",
+                    "rule": "UnusedLocalVariable",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedlocalvariable",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/PluginUpgradeCommand.php",
+            "violations": [
+                {
+                    "beginLine": 22,
+                    "endLine": 22,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/ProjectActivityArchiveCommand.php",
+            "violations": [
+                {
+                    "beginLine": 17,
+                    "endLine": 17,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 17,
+                    "endLine": 17,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/ProjectArchiveCommand.php",
+            "violations": [
+                {
+                    "beginLine": 18,
+                    "endLine": 18,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/ProjectDailyColumnStatsExportCommand.php",
+            "violations": [
+                {
+                    "beginLine": 22,
+                    "endLine": 22,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/ProjectDailyStatsCalculationCommand.php",
+            "violations": [
+                {
+                    "beginLine": 18,
+                    "endLine": 18,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/SubtaskExportCommand.php",
+            "violations": [
+                {
+                    "beginLine": 22,
+                    "endLine": 22,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/TaskExportCommand.php",
+            "violations": [
+                {
+                    "beginLine": 22,
+                    "endLine": 22,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/TaskTriggerCommand.php",
+            "violations": [
+                {
+                    "beginLine": 19,
+                    "endLine": 19,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/TransitionExportCommand.php",
+            "violations": [
+                {
+                    "beginLine": 22,
+                    "endLine": 22,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/VersionCommand.php",
+            "violations": [
+                {
+                    "beginLine": 24,
+                    "endLine": 24,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Console\/WorkerCommand.php",
+            "violations": [
+                {
+                    "beginLine": 24,
+                    "endLine": 24,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$input\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 24,
+                    "endLine": 24,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$output\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Controller\/BaseController.php",
+            "violations": [
+                {
+                    "beginLine": 15,
+                    "endLine": 348,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "BaseController",
+                    "method": null,
+                    "description": "The class BaseController has an overall complexity of 64 which is very high. The configured complexity threshold is 50.",
+                    "rule": "ExcessiveClassComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveclasscomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 15,
+                    "endLine": 348,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "BaseController",
+                    "method": null,
+                    "description": "The class BaseController has 91 children. Consider to rebalance this class hierarchy to keep number of children under 15.",
+                    "rule": "NumberOfChildren",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#numberofchildren",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Controller\/ConfigController.php",
+            "violations": [
+                {
+                    "beginLine": 11,
+                    "endLine": 254,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "ConfigController",
+                    "method": null,
+                    "description": "The class ConfigController has 14 public methods. Consider refactoring ConfigController to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Controller\/ProjectViewController.php",
+            "violations": [
+                {
+                    "beginLine": 11,
+                    "endLine": 228,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "ProjectViewController",
+                    "method": null,
+                    "description": "The class ProjectViewController has 11 public methods. Consider refactoring ProjectViewController to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Controller\/SubtaskController.php",
+            "violations": [
+                {
+                    "beginLine": 65,
+                    "endLine": 114,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "SubtaskController",
+                    "method": "save",
+                    "description": "The method save() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Controller\/TaskBulkChangePropertyController.php",
+            "violations": [
+                {
+                    "beginLine": 27,
+                    "endLine": 101,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "TaskBulkChangePropertyController",
+                    "method": "save",
+                    "description": "The method save() has a Cyclomatic Complexity of 31. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 27,
+                    "endLine": 101,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "TaskBulkChangePropertyController",
+                    "method": "save",
+                    "description": "The method save() has an NPath complexity of 4723921. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Controller\/TaskCreationController.php",
+            "violations": [
+                {
+                    "beginLine": 103,
+                    "endLine": 140,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "TaskCreationController",
+                    "method": "duplicateProjects",
+                    "description": "The method duplicateProjects() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Controller\/UserModificationController.php",
+            "violations": [
+                {
+                    "beginLine": 48,
+                    "endLine": 86,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "UserModificationController",
+                    "method": "save",
+                    "description": "The method save() has a Cyclomatic Complexity of 13. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 48,
+                    "endLine": 86,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "UserModificationController",
+                    "method": "save",
+                    "description": "The method save() has an NPath complexity of 1032. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Controller\/UserViewController.php",
+            "violations": [
+                {
+                    "beginLine": 14,
+                    "endLine": 235,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "UserViewController",
+                    "method": null,
+                    "description": "The class UserViewController has 11 public methods. Consider refactoring UserViewController to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Core\/Base.php",
+            "violations": [
+                {
+                    "beginLine": 216,
+                    "endLine": 261,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Base",
+                    "method": null,
+                    "description": "The class Base has 164 children. Consider to rebalance this class hierarchy to keep number of children under 15.",
+                    "rule": "NumberOfChildren",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#numberofchildren",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Core\/Csv.php",
+            "violations": [
+                {
+                    "beginLine": 194,
+                    "endLine": 201,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Csv",
+                    "method": "neutralizeFormula",
+                    "description": "Avoid unused private methods such as \u0027neutralizeFormula\u0027.",
+                    "rule": "UnusedPrivateMethod",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedprivatemethod",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 215,
+                    "endLine": 215,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused local variables such as \u0027$csv_name\u0027.",
+                    "rule": "UnusedLocalVariable",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedlocalvariable",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Core\/Http\/Client.php",
+            "violations": [
+                {
+                    "beginLine": 14,
+                    "endLine": 448,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Client",
+                    "method": null,
+                    "description": "The class Client has an overall complexity of 58 which is very high. The configured complexity threshold is 50.",
+                    "rule": "ExcessiveClassComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveclasscomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 234,
+                    "endLine": 309,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Client",
+                    "method": "doRequestWithCurl",
+                    "description": "The method doRequestWithCurl() has a Cyclomatic Complexity of 13. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 234,
+                    "endLine": 309,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Client",
+                    "method": "doRequestWithCurl",
+                    "description": "The method doRequestWithCurl() has an NPath complexity of 1728. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 411,
+                    "endLine": 447,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Client",
+                    "method": "isPrivateURL",
+                    "description": "The method isPrivateURL() has a Cyclomatic Complexity of 13. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Core\/Http\/Request.php",
+            "violations": [
+                {
+                    "beginLine": 14,
+                    "endLine": 640,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Request",
+                    "method": null,
+                    "description": "The class Request has an overall complexity of 103 which is very high. The configured complexity threshold is 50.",
+                    "rule": "ExcessiveClassComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveclasscomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 524,
+                    "endLine": 524,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused local variables such as \u0027$value\u0027.",
+                    "rule": "UnusedLocalVariable",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedlocalvariable",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 567,
+                    "endLine": 606,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Request",
+                    "method": "isIpInNetworks",
+                    "description": "The method isIpInNetworks() has a Cyclomatic Complexity of 11. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 567,
+                    "endLine": 606,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Request",
+                    "method": "isIpInNetworks",
+                    "description": "The method isIpInNetworks() has an NPath complexity of 290. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Core\/Http\/Response.php",
+            "violations": [
+                {
+                    "beginLine": 14,
+                    "endLine": 419,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Response",
+                    "method": null,
+                    "description": "The class Response has 13 public methods. Consider refactoring Response to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Core\/Session\/SessionHandler.php",
+            "violations": [
+                {
+                    "beginLine": 40,
+                    "endLine": 40,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$maxlifetime\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 46,
+                    "endLine": 46,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$savePath\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 46,
+                    "endLine": 46,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$name\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/EventBuilder\/TaskEventBuilder.php",
+            "violations": [
+                {
+                    "beginLine": 134,
+                    "endLine": 193,
+                    "package": "Kanboard\\EventBuilder",
+                    "function": null,
+                    "class": "TaskEventBuilder",
+                    "method": "buildTitleWithAuthor",
+                    "description": "The method buildTitleWithAuthor() has a Cyclomatic Complexity of 14. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 203,
+                    "endLine": 232,
+                    "package": "Kanboard\\EventBuilder",
+                    "function": null,
+                    "class": "TaskEventBuilder",
+                    "method": "buildTitleWithoutAuthor",
+                    "description": "The method buildTitleWithoutAuthor() has a Cyclomatic Complexity of 13. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Filter\/BaseFilter.php",
+            "violations": [
+                {
+                    "beginLine": 13,
+                    "endLine": 74,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "BaseFilter",
+                    "method": null,
+                    "description": "The class BaseFilter has 38 children. Consider to rebalance this class hierarchy to keep number of children under 15.",
+                    "rule": "NumberOfChildren",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#numberofchildren",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Formatter\/BaseFormatter.php",
+            "violations": [
+                {
+                    "beginLine": 14,
+                    "endLine": 36,
+                    "package": "Kanboard\\Formatter",
+                    "function": null,
+                    "class": "BaseFormatter",
+                    "method": null,
+                    "description": "The class BaseFormatter has 18 children. Consider to rebalance this class hierarchy to keep number of children under 15.",
+                    "rule": "NumberOfChildren",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#numberofchildren",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Helper\/FileHelper.php",
+            "violations": [
+                {
+                    "beginLine": 13,
+                    "endLine": 155,
+                    "package": "Kanboard\\Helper",
+                    "function": null,
+                    "class": "FileHelper",
+                    "method": null,
+                    "description": "The class FileHelper has an overall complexity of 62 which is very high. The configured complexity threshold is 50.",
+                    "rule": "ExcessiveClassComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveclasscomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 22,
+                    "endLine": 76,
+                    "package": "Kanboard\\Helper",
+                    "function": null,
+                    "class": "FileHelper",
+                    "method": "icon",
+                    "description": "The method icon() has a Cyclomatic Complexity of 40. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 129,
+                    "endLine": 154,
+                    "package": "Kanboard\\Helper",
+                    "function": null,
+                    "class": "FileHelper",
+                    "method": "getBrowserViewType",
+                    "description": "The method getBrowserViewType() has a Cyclomatic Complexity of 12. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Helper\/FormHelper.php",
+            "violations": [
+                {
+                    "beginLine": 13,
+                    "endLine": 482,
+                    "package": "Kanboard\\Helper",
+                    "function": null,
+                    "class": "FormHelper",
+                    "method": null,
+                    "description": "The class FormHelper has 20 public methods. Consider refactoring FormHelper to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Helper\/LayoutHelper.php",
+            "violations": [
+                {
+                    "beginLine": 13,
+                    "endLine": 218,
+                    "package": "Kanboard\\Helper",
+                    "function": null,
+                    "class": "LayoutHelper",
+                    "method": null,
+                    "description": "The class LayoutHelper has 11 public methods. Consider refactoring LayoutHelper to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Helper\/ModalHelper.php",
+            "violations": [
+                {
+                    "beginLine": 13,
+                    "endLine": 96,
+                    "package": "Kanboard\\Helper",
+                    "function": null,
+                    "class": "ModalHelper",
+                    "method": null,
+                    "description": "The class ModalHelper has 12 public methods. Consider refactoring ModalHelper to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Helper\/ProjectRoleHelper.php",
+            "violations": [
+                {
+                    "beginLine": 16,
+                    "endLine": 338,
+                    "package": "Kanboard\\Helper",
+                    "function": null,
+                    "class": "ProjectRoleHelper",
+                    "method": null,
+                    "description": "The class ProjectRoleHelper has an overall complexity of 62 which is very high. The configured complexity threshold is 50.",
+                    "rule": "ExcessiveClassComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveclasscomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Helper\/SubtaskHelper.php",
+            "violations": [
+                {
+                    "beginLine": 80,
+                    "endLine": 80,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused parameters such as \u0027$task\u0027.",
+                    "rule": "UnusedFormalParameter",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedformalparameter",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Helper\/TaskHelper.php",
+            "violations": [
+                {
+                    "beginLine": 13,
+                    "endLine": 380,
+                    "package": "Kanboard\\Helper",
+                    "function": null,
+                    "class": "TaskHelper",
+                    "method": null,
+                    "description": "The class TaskHelper has 23 public methods. Consider refactoring TaskHelper to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Helper\/UrlHelper.php",
+            "violations": [
+                {
+                    "beginLine": 68,
+                    "endLine": 72,
+                    "package": "Kanboard\\Helper",
+                    "function": null,
+                    "class": "UrlHelper",
+                    "method": "icon",
+                    "description": "The method icon has 11 parameters. Consider reducing the number of parameters to less than 10.",
+                    "rule": "ExcessiveParameterList",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveparameterlist",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 90,
+                    "endLine": 93,
+                    "package": "Kanboard\\Helper",
+                    "function": null,
+                    "class": "UrlHelper",
+                    "method": "link",
+                    "description": "The method link has 10 parameters. Consider reducing the number of parameters to less than 10.",
+                    "rule": "ExcessiveParameterList",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveparameterlist",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Import\/TaskImport.php",
+            "violations": [
+                {
+                    "beginLine": 84,
+                    "endLine": 135,
+                    "package": "Kanboard\\Import",
+                    "function": null,
+                    "class": "TaskImport",
+                    "method": "prepareTask",
+                    "description": "The method prepareTask() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 84,
+                    "endLine": 135,
+                    "package": "Kanboard\\Import",
+                    "function": null,
+                    "class": "TaskImport",
+                    "method": "prepareTask",
+                    "description": "The method prepareTask() has an NPath complexity of 512. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Model\/ActionParameterModel.php",
+            "violations": [
+                {
+                    "beginLine": 144,
+                    "endLine": 172,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "ActionParameterModel",
+                    "method": "resolveParameter",
+                    "description": "The method resolveParameter() has a Cyclomatic Complexity of 19. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Model\/FileModel.php",
+            "violations": [
+                {
+                    "beginLine": 16,
+                    "endLine": 420,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "FileModel",
+                    "method": null,
+                    "description": "The class FileModel has an overall complexity of 51 which is very high. The configured complexity threshold is 50.",
+                    "rule": "ExcessiveClassComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveclasscomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Model\/ProjectModel.php",
+            "violations": [
+                {
+                    "beginLine": 17,
+                    "endLine": 611,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "ProjectModel",
+                    "method": null,
+                    "description": "The class ProjectModel has 12 public methods. Consider refactoring ProjectModel to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 17,
+                    "endLine": 611,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "ProjectModel",
+                    "method": null,
+                    "description": "The class ProjectModel has an overall complexity of 63 which is very high. The configured complexity threshold is 50.",
+                    "rule": "ExcessiveClassComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveclasscomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 380,
+                    "endLine": 425,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "ProjectModel",
+                    "method": "create",
+                    "description": "The method create() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 380,
+                    "endLine": 425,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "ProjectModel",
+                    "method": "create",
+                    "description": "The method create() has an NPath complexity of 288. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Model\/TaskFinderModel.php",
+            "violations": [
+                {
+                    "beginLine": 14,
+                    "endLine": 454,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskFinderModel",
+                    "method": null,
+                    "description": "The class TaskFinderModel has a coupling between objects value of 14. Consider to reduce the number of dependencies under 13.",
+                    "rule": "CouplingBetweenObjects",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#couplingbetweenobjects",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Model\/TaskModel.php",
+            "violations": [
+                {
+                    "beginLine": 136,
+                    "endLine": 136,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid unused local variables such as \u0027$column_title\u0027.",
+                    "rule": "UnusedLocalVariable",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/unusedcode.html#unusedlocalvariable",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Model\/TaskPositionModel.php",
+            "violations": [
+                {
+                    "beginLine": 66,
+                    "endLine": 97,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskPositionModel",
+                    "method": "movePosition",
+                    "description": "The method movePosition() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Model\/UserModel.php",
+            "violations": [
+                {
+                    "beginLine": 17,
+                    "endLine": 499,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "UserModel",
+                    "method": null,
+                    "description": "The class UserModel has 12 public methods. Consider refactoring UserModel to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Schema\/Mssql.php",
+            "violations": [
+                {
+                    "beginLine": 23,
+                    "endLine": 733,
+                    "package": "Schema",
+                    "function": "version_1",
+                    "class": null,
+                    "method": null,
+                    "description": "The function version_1() has 711 lines of code. Current threshold is set to 100. Avoid really long methods.",
+                    "rule": "ExcessiveMethodLength",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessivemethodlength",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Schema\/Mysql.php",
+            "violations": [
+                {
+                    "beginLine": 1576,
+                    "endLine": 1700,
+                    "package": "Schema",
+                    "function": "version_1",
+                    "class": null,
+                    "method": null,
+                    "description": "The function version_1() has 125 lines of code. Current threshold is set to 100. Avoid really long methods.",
+                    "rule": "ExcessiveMethodLength",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessivemethodlength",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Schema\/Postgres.php",
+            "violations": [
+                {
+                    "beginLine": 1316,
+                    "endLine": 1473,
+                    "package": "Schema",
+                    "function": "version_1",
+                    "class": null,
+                    "method": null,
+                    "description": "The function version_1() has 158 lines of code. Current threshold is set to 100. Avoid really long methods.",
+                    "rule": "ExcessiveMethodLength",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessivemethodlength",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/ServiceProvider\/ActionProvider.php",
+            "violations": [
+                {
+                    "beginLine": 64,
+                    "endLine": 128,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "ActionProvider",
+                    "method": null,
+                    "description": "The class ActionProvider has a coupling between objects value of 51. Consider to reduce the number of dependencies under 13.",
+                    "rule": "CouplingBetweenObjects",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#couplingbetweenobjects",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/ServiceProvider\/ApiProvider.php",
+            "violations": [
+                {
+                    "beginLine": 41,
+                    "endLine": 89,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "ApiProvider",
+                    "method": null,
+                    "description": "The class ApiProvider has a coupling between objects value of 28. Consider to reduce the number of dependencies under 13.",
+                    "rule": "CouplingBetweenObjects",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#couplingbetweenobjects",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/ServiceProvider\/CommandProvider.php",
+            "violations": [
+                {
+                    "beginLine": 39,
+                    "endLine": 78,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "CommandProvider",
+                    "method": null,
+                    "description": "The class CommandProvider has a coupling between objects value of 26. Consider to reduce the number of dependencies under 13.",
+                    "rule": "CouplingBetweenObjects",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#couplingbetweenobjects",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/ServiceProvider\/FilterProvider.php",
+            "violations": [
+                {
+                    "beginLine": 55,
+                    "endLine": 239,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "FilterProvider",
+                    "method": null,
+                    "description": "The class FilterProvider has a coupling between objects value of 42. Consider to reduce the number of dependencies under 13.",
+                    "rule": "CouplingBetweenObjects",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#couplingbetweenobjects",
+                    "priority": 2
+                },
+                {
+                    "beginLine": 133,
+                    "endLine": 238,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "FilterProvider",
+                    "method": "createTaskFilter",
+                    "description": "The method createTaskFilter() has 106 lines of code. Current threshold is set to 100. Avoid really long methods.",
+                    "rule": "ExcessiveMethodLength",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessivemethodlength",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/ServiceProvider\/RouteProvider.php",
+            "violations": [
+                {
+                    "beginLine": 25,
+                    "endLine": 284,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "RouteProvider",
+                    "method": "register",
+                    "description": "The method register() has 260 lines of code. Current threshold is set to 100. Avoid really long methods.",
+                    "rule": "ExcessiveMethodLength",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessivemethodlength",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/Validator\/BaseValidator.php",
+            "violations": [
+                {
+                    "beginLine": 14,
+                    "endLine": 55,
+                    "package": "Kanboard\\Validator",
+                    "function": null,
+                    "class": "BaseValidator",
+                    "method": null,
+                    "description": "The class BaseValidator has 23 children. Consider to rebalance this class hierarchy to keep number of children under 15.",
+                    "rule": "NumberOfChildren",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#numberofchildren",
+                    "priority": 2
+                }
+            ]
+        },
+        {
+            "file": "\/tmp\/work-baseline\/app\/functions.php",
+            "violations": [
+                {
+                    "beginLine": 12,
+                    "endLine": 12,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The function concat_files() contains an exit expression.",
+                    "rule": "ExitExpression",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#exitexpression",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 17,
+                    "endLine": 17,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The function concat_files() contains an exit expression.",
+                    "rule": "ExitExpression",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/design.html#exitexpression",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 307,
+                    "endLine": 361,
+                    "package": "+global",
+                    "function": "sanitize_path",
+                    "class": null,
+                    "method": null,
+                    "description": "The function sanitize_path() has a Cyclomatic Complexity of 12. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 307,
+                    "endLine": 361,
+                    "package": "+global",
+                    "function": "sanitize_path",
+                    "class": null,
+                    "method": null,
+                    "description": "The function sanitize_path() has an NPath complexity of 480. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ],
+    "errors": [
+        {
+            "fileName": "\/tmp\/work-baseline\/app\/Template\/board\/task_private.php",
+            "message": "Unexpected end of token stream in file: \/tmp\/work-baseline\/app\/Template\/board\/task_private.php."
+        },
+        {
+            "fileName": "\/tmp\/work-baseline\/app\/Template\/task_list\/task_details.php",
+            "message": "Unexpected end of token stream in file: \/tmp\/work-baseline\/app\/Template\/task_list\/task_details.php."
+        }
+    ]
+}

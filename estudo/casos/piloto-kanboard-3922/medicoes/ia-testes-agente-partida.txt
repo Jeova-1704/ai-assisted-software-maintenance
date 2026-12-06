@@ -1,0 +1,28 @@
+### tests/units/Controller/BoardPopoverControllerTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/partida-at/tests/units.sqlite.xml
+
+[41;37mF[0m
+
+Time: 00:00.127, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) KanboardTests\units\Controller\BoardPopoverControllerTest::testFilteredConfirmationCountsOnlyMatchingOpenTasks
+Failed asserting that '<div class="page-header">\n
+    <h2>Do you really want to close all tasks of this column?</h2>\n
+</div>\n
+<form method="post" action="/?controller=BoardPopoverController&amp;action=closeColumnTasks&amp;project_id=1">\n
+    <input type="hidden" name="csrf_token" value="aa0ec142d72c0eb1388be02e4347213ffdd842bc28789e9dd8a17b92217b6fe7"/>    <input type="hidden" name="column_id" id="form-column_id" value="1"/>    <input type="hidden" name="swimlane_id" id="form-swimlane_id" value="1"/>\n
+    <p class="alert">2 task(s) in the column &quot;Backlog&quot; and the swimlane &quot;Default swimlane&quot; will be closed.</p>\n
+\n
+    <div class="js-submit-buttons" data-params='{"submitLabel":"Yes","orLabel":"or","cancelLabel":"cancel","color":"red","tabindex":null,"disabled":false}'></div></form>\n
+' [ASCII](length: 781) contains "1 task(s) in the column" [ASCII](length: 23).
+
+/w/partida-at/tests/units/Controller/BoardPopoverControllerTest.php:77
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 1[0m[37;41m, Failures: 1[0m[37;41m.[0m
+EXIT=1

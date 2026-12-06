@@ -1,0 +1,53 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 5297,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/5297",
+ "titulo": "Automatic action \"TaskMoveColumnClosed\" does not log column movement",
+ "issue_criada": "2023-06-28T09:24:35Z",
+ "issue_editada": "2023-06-28T09:28:20Z",
+ "pr_humano": 5310,
+ "commit_merge": "e00e2e37894b68e1eb8a24018b15466e81a93eb5",
+ "commit_partida": "f5d0555ebd8b88a252c40af1b0283b59b68f7aa6",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Action/TaskMoveColumnClosed.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1102,
+  "assercoes": 149123,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:41:01.789839+00:00",
+   "fim": "2026-11-11T05:46:26.348256+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 14,
+   "custo_usd_informado": 0.25173120000000004,
+   "arquivos_alterados": [
+    "app/Action/TaskMoveColumnClosed.php",
+    "tests/units/Action/TaskMoveColumnClosedTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

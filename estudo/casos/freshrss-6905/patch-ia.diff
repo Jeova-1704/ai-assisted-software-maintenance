@@ -1,0 +1,882 @@
+diff --git a/app/Controllers/statsController.php b/app/Controllers/statsController.php
+index 5b5192a..557eed3 100644
+--- a/app/Controllers/statsController.php
++++ b/app/Controllers/statsController.php
+@@ -230,14 +230,28 @@ class FreshRSS_stats_Controller extends FreshRSS_ActionController {
+ 
+ 		$this->view->repartition 			= $statsDAO->calculateEntryRepartitionPerFeed($id);
+ 
+-		$this->view->repartitionHour 		= $statsDAO->calculateEntryRepartitionPerFeedPerHour($id);
+-		$this->view->averageHour 			= $statsDAO->calculateEntryAveragePerFeedPerHour($id);
++		// Optional publication date range (format YYYY-MM-DD, in the user’s timezone)
++		$dateMinParam = Minz_Request::paramString('date_min', plaintext: true);
++		$dateMaxParam = Minz_Request::paramString('date_max', plaintext: true);
++		$dateMin = self::parseDateParam($dateMinParam, endOfDay: false);
++		$dateMax = self::parseDateParam($dateMaxParam, endOfDay: true);
++		if ($dateMin !== null && $dateMax !== null && $dateMin > $dateMax) {
++			// Dates given in the wrong order
++			$dateMin = self::parseDateParam($dateMaxParam, endOfDay: false);
++			$dateMax = self::parseDateParam($dateMinParam, endOfDay: true);
++		}
++		$this->view->dateMin = $dateMin === null ? '' : date('Y-m-d', $dateMin);
++		$this->view->dateMax = $dateMax === null ? '' : date('Y-m-d', $dateMax);
++		$this->view->dateRange = $statsDAO->calculateEntryDateRange($id, $dateMin, $dateMax);
++
++		$this->view->repartitionHour 		= $statsDAO->calculateEntryRepartitionPerFeedPerHour($id, $dateMin, $dateMax);
++		$this->view->averageHour 			= $statsDAO->calculateEntryAveragePerFeedPerHour($id, $dateMin, $dateMax);
+ 
+-		$this->view->repartitionDayOfWeek 	= $statsDAO->calculateEntryRepartitionPerFeedPerDayOfWeek($id);
+-		$this->view->averageDayOfWeek 		= $statsDAO->calculateEntryAveragePerFeedPerDayOfWeek($id);
++		$this->view->repartitionDayOfWeek 	= $statsDAO->calculateEntryRepartitionPerFeedPerDayOfWeek($id, $dateMin, $dateMax);
++		$this->view->averageDayOfWeek 		= $statsDAO->calculateEntryAveragePerFeedPerDayOfWeek($id, $dateMin, $dateMax);
+ 
+-		$this->view->repartitionMonth 		= $statsDAO->calculateEntryRepartitionPerFeedPerMonth($id);
+-		$this->view->averageMonth 			= $statsDAO->calculateEntryAveragePerFeedPerMonth($id);
++		$this->view->repartitionMonth 		= $statsDAO->calculateEntryRepartitionPerFeedPerMonth($id, $dateMin, $dateMax);
++		$this->view->averageMonth 			= $statsDAO->calculateEntryAveragePerFeedPerMonth($id, $dateMin, $dateMax);
+ 
+ 		$hours24Labels = [];
+ 		for ($i = 0; $i < 24; $i++) {
+@@ -247,6 +261,26 @@ class FreshRSS_stats_Controller extends FreshRSS_ActionController {
+ 		$this->view->hours24Labels = $hours24Labels;
+ 	}
+ 
++	/**
++	 * Converts a `YYYY-MM-DD` date (in the current timezone) to a Unix timestamp,
++	 * at the beginning or at the end of that day.
++	 * @return int|null null if the date is empty or invalid
++	 */
++	public static function parseDateParam(string $date, bool $endOfDay): ?int {
++		$date = trim($date);
++		if ($date === '' || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
++			return null;
++		}
++		$dateTime = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
++		if ($dateTime === false || $dateTime->format('Y-m-d') !== $date) {
++			return null;
++		}
++		if ($endOfDay) {
++			$dateTime = $dateTime->setTime(23, 59, 59);
++		}
++		return $dateTime->getTimestamp();
++	}
++
+ 	public function unreadDatesAction(): void {
+ 		$statsDAO = FreshRSS_Factory::createStatsDAO();
+ 		$field = Minz_Request::paramString('field', plaintext: true);
+diff --git a/app/Models/StatsDAO.php b/app/Models/StatsDAO.php
+index 5042487..90d443e 100644
+--- a/app/Models/StatsDAO.php
++++ b/app/Models/StatsDAO.php
+@@ -119,28 +119,47 @@ class FreshRSS_StatsDAO extends Minz_ModelPdo {
+ 		return $this->initStatsArray(-self::ENTRY_COUNT_PERIOD, -1);
+ 	}
+ 
++	/**
++	 * Builds a SQL `WHERE` clause restricting entries (aliased `e`) to a feed and/or to a publication date range.
++	 * @param int|null $dateMin inclusive lower bound (Unix timestamp) of the publication date
++	 * @param int|null $dateMax inclusive upper bound (Unix timestamp) of the publication date
++	 */
++	protected function sqlEntryRestriction(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): string {
++		$conditions = [];
++		if ($feed) {
++			$conditions[] = "e.id_feed = {$feed}";
++		}
++		if ($dateMin !== null) {
++			$conditions[] = "e.date >= {$dateMin}";
++		}
++		if ($dateMax !== null) {
++			$conditions[] = "e.date <= {$dateMax}";
++		}
++		return empty($conditions) ? '' : 'WHERE ' . implode(' AND ', $conditions);
++	}
++
+ 	/**
+ 	 * Calculates the number of article per hour of the day per feed
+ 	 * @return array<int,int>
+ 	 */
+-	public function calculateEntryRepartitionPerFeedPerHour(?int $feed = null): array {
+-		return $this->calculateEntryRepartitionPerFeedPerPeriod('%H', $feed);
++	public function calculateEntryRepartitionPerFeedPerHour(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): array {
++		return $this->calculateEntryRepartitionPerFeedPerPeriod('%H', $feed, $dateMin, $dateMax);
+ 	}
+ 
+ 	/**
+ 	 * Calculates the number of article per day of week per feed
+ 	 * @return array<int,int>
+ 	 */
+-	public function calculateEntryRepartitionPerFeedPerDayOfWeek(?int $feed = null): array {
+-		return $this->calculateEntryRepartitionPerFeedPerPeriod('%w', $feed);
++	public function calculateEntryRepartitionPerFeedPerDayOfWeek(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): array {
++		return $this->calculateEntryRepartitionPerFeedPerPeriod('%w', $feed, $dateMin, $dateMax);
+ 	}
+ 
+ 	/**
+ 	 * Calculates the number of article per month per feed
+ 	 * @return array<int,int>
+ 	 */
+-	public function calculateEntryRepartitionPerFeedPerMonth(?int $feed = null): array {
+-		$monthRepartition = $this->calculateEntryRepartitionPerFeedPerPeriod('%m', $feed);
++	public function calculateEntryRepartitionPerFeedPerMonth(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): array {
++		$monthRepartition = $this->calculateEntryRepartitionPerFeedPerPeriod('%m', $feed, $dateMin, $dateMax);
+ 		// cut out the 0th month (Jan=1, Dec=12)
+ 		\array_splice($monthRepartition, 0, 1);
+ 		return $monthRepartition;
+@@ -151,11 +170,8 @@ class FreshRSS_StatsDAO extends Minz_ModelPdo {
+ 	 * @param string $period format string to use for grouping
+ 	 * @return array<int,int>
+ 	 */
+-	protected function calculateEntryRepartitionPerFeedPerPeriod(string $period, ?int $feed = null): array {
+-		$restrict = '';
+-		if ($feed) {
+-			$restrict = "WHERE e.id_feed = {$feed}";
+-		}
++	protected function calculateEntryRepartitionPerFeedPerPeriod(string $period, ?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): array {
++		$restrict = $this->sqlEntryRestriction($feed, $dateMin, $dateMax);
+ 		$offset = $this->getTimezoneOffset();
+ 		$sql = <<<SQL
+ 			SELECT DATE_FORMAT(FROM_UNIXTIME(e.date + {$offset}), '{$period}') AS period, COUNT(1) AS count
+@@ -187,55 +203,73 @@ class FreshRSS_StatsDAO extends Minz_ModelPdo {
+ 	/**
+ 	 * Calculates the average number of article per hour per feed
+ 	 */
+-	public function calculateEntryAveragePerFeedPerHour(?int $feed = null): float {
+-		return $this->calculateEntryAveragePerFeedPerPeriod(1 / 24, $feed);
++	public function calculateEntryAveragePerFeedPerHour(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): float {
++		return $this->calculateEntryAveragePerFeedPerPeriod(1 / 24, $feed, $dateMin, $dateMax);
+ 	}
+ 
+ 	/**
+ 	 * Calculates the average number of article per day of week per feed
+ 	 */
+-	public function calculateEntryAveragePerFeedPerDayOfWeek(?int $feed = null): float {
+-		return $this->calculateEntryAveragePerFeedPerPeriod(7, $feed);
++	public function calculateEntryAveragePerFeedPerDayOfWeek(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): float {
++		return $this->calculateEntryAveragePerFeedPerPeriod(7, $feed, $dateMin, $dateMax);
+ 	}
+ 
+ 	/**
+ 	 * Calculates the average number of article per month per feed
+ 	 */
+-	public function calculateEntryAveragePerFeedPerMonth(?int $feed = null): float {
+-		return $this->calculateEntryAveragePerFeedPerPeriod(30, $feed);
++	public function calculateEntryAveragePerFeedPerMonth(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): float {
++		return $this->calculateEntryAveragePerFeedPerPeriod(30, $feed, $dateMin, $dateMax);
+ 	}
+ 
+ 	/**
+-	 * Calculates the average number of article per feed
+-	 * @param float $period number used to divide the number of day in the period
++	 * Returns the effective publication date range (Unix timestamps) covered by the statistics.
++	 * The range starts at `$dateMin` (or at the oldest matching article) and ends at `$dateMax` (or now).
++	 * @return array{date_min:int,date_max:int,count:int}|null null if there is no matching article
+ 	 */
+-	protected function calculateEntryAveragePerFeedPerPeriod(float $period, ?int $feed = null): float {
+-		$restrict = '';
+-		if ($feed) {
+-			$restrict = "WHERE e.id_feed = {$feed}";
+-		}
++	public function calculateEntryDateRange(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): ?array {
++		$restrict = $this->sqlEntryRestriction($feed, $dateMin, $dateMax);
+ 		$sql = <<<SQL
+-			SELECT COUNT(1) AS count, MIN(date) AS date_min, MAX(date) AS date_max
++			SELECT COUNT(1) AS count, MIN(e.date) AS date_min, MAX(e.date) AS date_max
+ 			FROM `_entry` AS e
+ 			{$restrict}
+ 			SQL;
+ 		$res = $this->fetchAssoc($sql);
+-		if ($res == null || empty($res[0])) {
+-			return -1.0;
++		if (!is_array($res) || empty($res[0]) || !is_array($res[0]) || empty($res[0]['count'])) {
++			return null;
++		}
++		$count = (int)$res[0]['count'];
++		$oldest = (int)($res[0]['date_min'] ?? 0);
++		$newest = (int)($res[0]['date_max'] ?? 0);
++		// Until now (and not only until the latest article), so that feeds which stopped publishing are not over-estimated
++		$end = max(time(), $newest);
++		if ($dateMax !== null) {
++			$end = min($dateMax, $end);
++		}
++		$start = $dateMin ?? $oldest;
++		return [
++			'date_min' => $start,
++			'date_max' => max($start, $end),
++			'count' => $count,
++		];
++	}
++
++	/**
++	 * Calculates the average number of article per feed
++	 * @param float $period number used to divide the number of day in the period
++	 */
++	protected function calculateEntryAveragePerFeedPerPeriod(float $period, ?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): float {
++		$range = $this->calculateEntryDateRange($feed, $dateMin, $dateMax);
++		if ($range === null) {
++			return 0.0;
+ 		}
+-		$date_min = new \DateTime();
+-		$date_min->setTimestamp((int)($res[0]['date_min']));
+-		$date_max = new \DateTime();
+-		$date_max->setTimestamp((int)($res[0]['date_max']));
+-		$interval = $date_max->diff($date_min, true);
+-		$interval_in_days = (float)($interval->format('%a'));
++		$interval_in_days = floor(($range['date_max'] - $range['date_min']) / 86400);
+ 		if ($interval_in_days <= 0) {
+ 			// Surely only one article.
+ 			// We will return count / (period/period) == count.
+ 			$interval_in_days = $period;
+ 		}
+ 
+-		return (int)$res[0]['count'] / ($interval_in_days / $period);
++		return $range['count'] / ($interval_in_days / $period);
+ 	}
+ 
+ 	/**
+diff --git a/app/Models/StatsDAOPGSQL.php b/app/Models/StatsDAOPGSQL.php
+index cade9b3..a74094a 100644
+--- a/app/Models/StatsDAOPGSQL.php
++++ b/app/Models/StatsDAOPGSQL.php
+@@ -24,8 +24,8 @@ class FreshRSS_StatsDAOPGSQL extends FreshRSS_StatsDAO {
+ 	 * @return array<int,int>
+ 	 */
+ 	#[\Override]
+-	public function calculateEntryRepartitionPerFeedPerHour(?int $feed = null): array {
+-		return $this->calculateEntryRepartitionPerFeedPerPeriod('hour', $feed);
++	public function calculateEntryRepartitionPerFeedPerHour(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): array {
++		return $this->calculateEntryRepartitionPerFeedPerPeriod('hour', $feed, $dateMin, $dateMax);
+ 	}
+ 
+ 	/**
+@@ -33,8 +33,8 @@ class FreshRSS_StatsDAOPGSQL extends FreshRSS_StatsDAO {
+ 	 * @return array<int,int>
+ 	 */
+ 	#[\Override]
+-	public function calculateEntryRepartitionPerFeedPerDayOfWeek(?int $feed = null): array {
+-		return $this->calculateEntryRepartitionPerFeedPerPeriod('day', $feed);
++	public function calculateEntryRepartitionPerFeedPerDayOfWeek(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): array {
++		return $this->calculateEntryRepartitionPerFeedPerPeriod('day', $feed, $dateMin, $dateMax);
+ 	}
+ 
+ 	/**
+@@ -42,8 +42,8 @@ class FreshRSS_StatsDAOPGSQL extends FreshRSS_StatsDAO {
+ 	 * @return array<int,int>
+ 	 */
+ 	#[\Override]
+-	public function calculateEntryRepartitionPerFeedPerMonth(?int $feed = null): array {
+-		return $this->calculateEntryRepartitionPerFeedPerPeriod('month', $feed);
++	public function calculateEntryRepartitionPerFeedPerMonth(?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): array {
++		return $this->calculateEntryRepartitionPerFeedPerPeriod('month', $feed, $dateMin, $dateMax);
+ 	}
+ 
+ 	/**
+@@ -52,11 +52,8 @@ class FreshRSS_StatsDAOPGSQL extends FreshRSS_StatsDAO {
+ 	 * @return array<int,int>
+ 	 */
+ 	#[\Override]
+-	protected function calculateEntryRepartitionPerFeedPerPeriod(string $period, ?int $feed = null): array {
+-		$restrict = '';
+-		if ($feed) {
+-			$restrict = "WHERE e.id_feed = {$feed}";
+-		}
++	protected function calculateEntryRepartitionPerFeedPerPeriod(string $period, ?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): array {
++		$restrict = $this->sqlEntryRestriction($feed, $dateMin, $dateMax);
+ 		$offset = $this->getTimezoneOffset();
+ 		$sql = <<<SQL
+ 			SELECT extract( {$period} from to_timestamp(e.date + {$offset})) AS period, COUNT(1) AS count
+diff --git a/app/Models/StatsDAOSQLite.php b/app/Models/StatsDAOSQLite.php
+index 6f893ad..e66fe8f 100644
+--- a/app/Models/StatsDAOSQLite.php
++++ b/app/Models/StatsDAOSQLite.php
+@@ -26,12 +26,8 @@ class FreshRSS_StatsDAOSQLite extends FreshRSS_StatsDAO {
+ 	 * @return array<int,int>
+ 	 */
+ 	#[\Override]
+-	protected function calculateEntryRepartitionPerFeedPerPeriod(string $period, ?int $feed = null): array {
+-		if ($feed) {
+-			$restrict = "WHERE e.id_feed = {$feed}";
+-		} else {
+-			$restrict = '';
+-		}
++	protected function calculateEntryRepartitionPerFeedPerPeriod(string $period, ?int $feed = null, ?int $dateMin = null, ?int $dateMax = null): array {
++		$restrict = $this->sqlEntryRestriction($feed, $dateMin, $dateMax);
+ 		$offset = $this->getTimezoneOffset();
+ 		$sql = <<<SQL
+ 			SELECT strftime('{$period}', e.date + {$offset}, 'unixepoch') AS period, COUNT(1) AS count
+diff --git a/app/Models/ViewStats.php b/app/Models/ViewStats.php
+index 22b2470..555298f 100644
+--- a/app/Models/ViewStats.php
++++ b/app/Models/ViewStats.php
+@@ -14,6 +14,12 @@ final class FreshRSS_ViewStats extends FreshRSS_View {
+ 	public float $averageDayOfWeek;
+ 	public float $averageHour;
+ 	public float $averageMonth;
++	/** Lower bound of the publication date range, as `YYYY-MM-DD`, or empty for no bound */
++	public string $dateMin = '';
++	/** Upper bound of the publication date range, as `YYYY-MM-DD`, or empty for no bound */
++	public string $dateMax = '';
++	/** @var array{date_min:int,date_max:int,count:int}|null Effective date range used by the statistics */
++	public ?array $dateRange = null;
+ 	/** @var list<string> */
+ 	public array $days;
+ 	/** @var array<string,array<int,int|string>> */
+diff --git a/app/i18n/cs/admin.php b/app/i18n/cs/admin.php
+index c4d9fe7..ce94623 100644
+--- a/app/i18n/cs/admin.php
++++ b/app/i18n/cs/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statistika',
+ 		'all_feeds' => 'Všechny kanály',
+ 		'category' => 'Kategorie',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publication date',	// TODO
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Received date',	// TODO
+ 		'entry_count' => 'Počet položek',
+ 		'entry_per_category' => 'Položek na kategorii',
+diff --git a/app/i18n/de/admin.php b/app/i18n/de/admin.php
+index 28293c2..522e313 100644
+--- a/app/i18n/de/admin.php
++++ b/app/i18n/de/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statistiken',
+ 		'all_feeds' => 'Alle Feeds',
+ 		'category' => 'Kategorie',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Veröffentlicht am',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Erhalten am',
+ 		'entry_count' => 'Anzahl der Einträge',
+ 		'entry_per_category' => 'Einträge pro Kategorie',
+diff --git a/app/i18n/el/admin.php b/app/i18n/el/admin.php
+index 83f8750..ae91aa9 100644
+--- a/app/i18n/el/admin.php
++++ b/app/i18n/el/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Στατιστικά',
+ 		'all_feeds' => 'Όλες οι ροές',
+ 		'category' => 'Κατηγορία',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Ημερομηνία δημοσίευσης',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Ημερομηνία λήψης',
+ 		'entry_count' => 'Αριθμός άρθρων',
+ 		'entry_per_category' => 'Άρθρα ανά κατηγορία',
+diff --git a/app/i18n/en-US/admin.php b/app/i18n/en-US/admin.php
+index 079d8a3..9a959d3 100644
+--- a/app/i18n/en-US/admin.php
++++ b/app/i18n/en-US/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statistics',	// IGNORE
+ 		'all_feeds' => 'All feeds',	// IGNORE
+ 		'category' => 'Category',	// IGNORE
++		'date_max' => 'Until',	// IGNORE
++		'date_min' => 'Since',	// IGNORE
+ 		'date_published' => 'Publication date',	// IGNORE
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// IGNORE
+ 		'date_received' => 'Received date',	// IGNORE
+ 		'entry_count' => 'Entry count',	// IGNORE
+ 		'entry_per_category' => 'Entries per category',	// IGNORE
+diff --git a/app/i18n/en/admin.php b/app/i18n/en/admin.php
+index 7ea301a..e7add7c 100644
+--- a/app/i18n/en/admin.php
++++ b/app/i18n/en/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statistics',
+ 		'all_feeds' => 'All feeds',
+ 		'category' => 'Category',
++		'date_max' => 'Until',
++		'date_min' => 'Since',
+ 		'date_published' => 'Publication date',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',
+ 		'date_received' => 'Received date',
+ 		'entry_count' => 'Entry count',
+ 		'entry_per_category' => 'Entries per category',
+diff --git a/app/i18n/es/admin.php b/app/i18n/es/admin.php
+index 76e0cff..3bed867 100644
+--- a/app/i18n/es/admin.php
++++ b/app/i18n/es/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Estadísticas',
+ 		'all_feeds' => 'Todas las fuentes',
+ 		'category' => 'Categoría',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Fecha de publicación',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Fecha de recepción',
+ 		'entry_count' => 'Cómputo total',
+ 		'entry_per_category' => 'Entradas por categoría',
+diff --git a/app/i18n/fa/admin.php b/app/i18n/fa/admin.php
+index 171cd63..2ac2676 100644
+--- a/app/i18n/fa/admin.php
++++ b/app/i18n/fa/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'آمار',
+ 		'all_feeds' => ' همه فیدها',
+ 		'category' => ' دسته',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'تاریخ انتشار',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'تاریخ دریافت',
+ 		'entry_count' => ' تعداد ورودی',
+ 		'entry_per_category' => ' ورودی در هر دسته',
+diff --git a/app/i18n/fi/admin.php b/app/i18n/fi/admin.php
+index e687966..9e0f9fa 100644
+--- a/app/i18n/fi/admin.php
++++ b/app/i18n/fi/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Tilastot',
+ 		'all_feeds' => 'Kaikki syötteet',
+ 		'category' => 'Luokka',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publication date',	// TODO
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Received date',	// TODO
+ 		'entry_count' => 'Artikkelien määrä',
+ 		'entry_per_category' => 'Artikkelit luokan mukaan',
+diff --git a/app/i18n/fr/admin.php b/app/i18n/fr/admin.php
+index 84a7c72..8de35d6 100644
+--- a/app/i18n/fr/admin.php
++++ b/app/i18n/fr/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statistiques',
+ 		'all_feeds' => 'Tous les flux',
+ 		'category' => 'Catégorie',
++		'date_max' => 'Jusqu’au',
++		'date_min' => 'Depuis le',
+ 		'date_published' => 'Date de publication',
++		'date_range' => 'Statistiques calculées sur %3$d articles, du %1$s au %2$s',
+ 		'date_received' => 'Date de réception',
+ 		'entry_count' => 'Nombre d’articles',
+ 		'entry_per_category' => 'Articles par catégorie',
+diff --git a/app/i18n/he/admin.php b/app/i18n/he/admin.php
+index 31e92c5..6fe0be3 100644
+--- a/app/i18n/he/admin.php
++++ b/app/i18n/he/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'סטטיסטיקות',
+ 		'all_feeds' => 'כל ההזנות',
+ 		'category' => 'קטגוריה',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publication date',	// TODO
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Received date',	// TODO
+ 		'entry_count' => 'סכום המאמרים',
+ 		'entry_per_category' => 'מאמרים על פי קטגוריה',
+diff --git a/app/i18n/hu/admin.php b/app/i18n/hu/admin.php
+index 69b67b8..a33fe53 100644
+--- a/app/i18n/hu/admin.php
++++ b/app/i18n/hu/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statisztika',
+ 		'all_feeds' => 'Minden hírforrás',
+ 		'category' => 'Kategória',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publikálás dátuma',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Beérkezés dátuma',
+ 		'entry_count' => 'Bejegyzések száma',
+ 		'entry_per_category' => 'Bejegyzések kategóriánként',
+diff --git a/app/i18n/id/admin.php b/app/i18n/id/admin.php
+index a02a4a5..6c1aa43 100644
+--- a/app/i18n/id/admin.php
++++ b/app/i18n/id/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statistik',
+ 		'all_feeds' => 'Semua umpan',
+ 		'category' => 'Kategori',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publication date',	// TODO
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Received date',	// TODO
+ 		'entry_count' => 'Jumlah entri',
+ 		'entry_per_category' => 'Entri per kategori',
+diff --git a/app/i18n/it/admin.php b/app/i18n/it/admin.php
+index 502b635..1c0775a 100644
+--- a/app/i18n/it/admin.php
++++ b/app/i18n/it/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statistiche',
+ 		'all_feeds' => 'Tutti i feeds',
+ 		'category' => 'Categoria',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Data di pubblicazione',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Data di ricezione',
+ 		'entry_count' => 'Articoli',
+ 		'entry_per_category' => 'Articoli per categoria',
+diff --git a/app/i18n/ja/admin.php b/app/i18n/ja/admin.php
+index 470fdb8..a8e6251 100644
+--- a/app/i18n/ja/admin.php
++++ b/app/i18n/ja/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => '統計',
+ 		'all_feeds' => 'すべてのフィード',
+ 		'category' => 'カテゴリ',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publication date',	// TODO
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Received date',	// TODO
+ 		'entry_count' => 'エントリの統計',
+ 		'entry_per_category' => 'カテゴリのエントリ',
+diff --git a/app/i18n/ko/admin.php b/app/i18n/ko/admin.php
+index 48215d9..bac42d4 100644
+--- a/app/i18n/ko/admin.php
++++ b/app/i18n/ko/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => '통계',
+ 		'all_feeds' => '모든 피드',
+ 		'category' => '카테고리',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publication date',	// TODO
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Received date',	// TODO
+ 		'entry_count' => '글 개수',
+ 		'entry_per_category' => '카테고리별 글 개수',
+diff --git a/app/i18n/lv/admin.php b/app/i18n/lv/admin.php
+index d430c56..1b1e179 100644
+--- a/app/i18n/lv/admin.php
++++ b/app/i18n/lv/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statistika',
+ 		'all_feeds' => 'Visas barotnes',
+ 		'category' => 'Kategorija',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publication date',	// TODO
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Received date',	// TODO
+ 		'entry_count' => 'Ierakstu skaits',
+ 		'entry_per_category' => 'Ieraksti katrā kategorijā',
+diff --git a/app/i18n/nl/admin.php b/app/i18n/nl/admin.php
+index f1431b3..51a83ad 100644
+--- a/app/i18n/nl/admin.php
++++ b/app/i18n/nl/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statistieken',
+ 		'all_feeds' => 'Alle feeds',
+ 		'category' => 'Categorie',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publicatiedatum',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Ontvangstdatum',
+ 		'entry_count' => 'Invoer aantallen',
+ 		'entry_per_category' => 'Aantallen per categorie',
+diff --git a/app/i18n/oc/admin.php b/app/i18n/oc/admin.php
+index 88202e6..2954cd5 100644
+--- a/app/i18n/oc/admin.php
++++ b/app/i18n/oc/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Estatisticas',
+ 		'all_feeds' => 'Totes los fluxes',
+ 		'category' => 'Categoria',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publication date',	// TODO
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Received date',	// TODO
+ 		'entry_count' => 'Nombre d’articles',
+ 		'entry_per_category' => 'Articles per categoria',
+diff --git a/app/i18n/pl/admin.php b/app/i18n/pl/admin.php
+index e41f15e..9417bfc 100644
+--- a/app/i18n/pl/admin.php
++++ b/app/i18n/pl/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Statystyki',
+ 		'all_feeds' => 'Wszystkie kanały',
+ 		'category' => 'Kategoria',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Data publikacji',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Data otrzymania',
+ 		'entry_count' => 'Liczba wiadomości',
+ 		'entry_per_category' => 'Wiadomości w podziale na kategorie',
+diff --git a/app/i18n/pt-BR/admin.php b/app/i18n/pt-BR/admin.php
+index af51190..ab428b9 100644
+--- a/app/i18n/pt-BR/admin.php
++++ b/app/i18n/pt-BR/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Estatísticas',
+ 		'all_feeds' => 'Todos os feeds',
+ 		'category' => 'Categoria',
++		'date_max' => 'Até',
++		'date_min' => 'Desde',
+ 		'date_published' => 'Data de publicação',
++		'date_range' => 'Estatísticas calculadas sobre %3$d artigos, de %1$s a %2$s',
+ 		'date_received' => 'Data de recebimento',
+ 		'entry_count' => 'Contagem de entrada',
+ 		'entry_per_category' => 'Entradas por categoria',
+diff --git a/app/i18n/pt-PT/admin.php b/app/i18n/pt-PT/admin.php
+index aeaaff0..3c43bbe 100644
+--- a/app/i18n/pt-PT/admin.php
++++ b/app/i18n/pt-PT/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Estatísticas',
+ 		'all_feeds' => 'Todos os feeds',
+ 		'category' => 'Categoria',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publication date',	// TODO
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Received date',	// TODO
+ 		'entry_count' => 'Contagem de entrada',
+ 		'entry_per_category' => 'Entradas por categoria',
+diff --git a/app/i18n/ru/admin.php b/app/i18n/ru/admin.php
+index 198327f..cff3939 100644
+--- a/app/i18n/ru/admin.php
++++ b/app/i18n/ru/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Статистика',
+ 		'all_feeds' => 'Все подписки',
+ 		'category' => 'Категория',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Дата публикации',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Дата получения',
+ 		'entry_count' => 'Количество статей',
+ 		'entry_per_category' => 'Статей в категории',
+diff --git a/app/i18n/sk/admin.php b/app/i18n/sk/admin.php
+index 4987914..2876db0 100644
+--- a/app/i18n/sk/admin.php
++++ b/app/i18n/sk/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Štatistiky',
+ 		'all_feeds' => 'Všetky kanály',
+ 		'category' => 'Kategória',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Publication date',	// TODO
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Received date',	// TODO
+ 		'entry_count' => 'Počet položiek',
+ 		'entry_per_category' => 'Položiek v kategórii',
+diff --git a/app/i18n/tr/admin.php b/app/i18n/tr/admin.php
+index 232fd32..84c38c1 100644
+--- a/app/i18n/tr/admin.php
++++ b/app/i18n/tr/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'İstatistikler',
+ 		'all_feeds' => 'Tüm beslemeler',
+ 		'category' => 'Kategori',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Yayın tarihi',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Alınma tarihi',
+ 		'entry_count' => 'Giriş sayısı',
+ 		'entry_per_category' => 'Kategorilere göre girişler',
+diff --git a/app/i18n/uk/admin.php b/app/i18n/uk/admin.php
+index 101e04c..ed9a4ca 100644
+--- a/app/i18n/uk/admin.php
++++ b/app/i18n/uk/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => 'Статистика',
+ 		'all_feeds' => 'Всі стрічки',
+ 		'category' => 'Категорія',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => 'Дата оприлюднення',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => 'Дата отримання',
+ 		'entry_count' => 'Кількість статей',
+ 		'entry_per_category' => 'Статей у категорії',
+diff --git a/app/i18n/zh-CN/admin.php b/app/i18n/zh-CN/admin.php
+index ef232a5..b02cfc1 100644
+--- a/app/i18n/zh-CN/admin.php
++++ b/app/i18n/zh-CN/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => '统计数据',
+ 		'all_feeds' => '所有订阅源',
+ 		'category' => '分类',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => '发布日期',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => '接收日期',
+ 		'entry_count' => '文章数',
+ 		'entry_per_category' => '各分类文章数',
+diff --git a/app/i18n/zh-TW/admin.php b/app/i18n/zh-TW/admin.php
+index c7692cc..42127b1 100644
+--- a/app/i18n/zh-TW/admin.php
++++ b/app/i18n/zh-TW/admin.php
+@@ -48,7 +48,10 @@ return array(
+ 		'_' => '統計',
+ 		'all_feeds' => '所有訂閱源',
+ 		'category' => '類別',
++		'date_max' => 'Until',	// TODO
++		'date_min' => 'Since',	// TODO
+ 		'date_published' => '發表日期',
++		'date_range' => 'Statistics computed on %3$d articles, from %1$s to %2$s',	// TODO
+ 		'date_received' => '接收日期',
+ 		'entry_count' => '文章數',
+ 		'entry_per_category' => '每個類別的文章數',
+diff --git a/app/views/stats/repartition.phtml b/app/views/stats/repartition.phtml
+index 34edd1a..67c7526 100644
+--- a/app/views/stats/repartition.phtml
++++ b/app/views/stats/repartition.phtml
+@@ -75,6 +75,30 @@
+ 		</div>
+ 	</div>
+ 
++	<div class="box double-width">
++		<div class="box-title"><h2><?= _t('admin.stats.date_published') ?></h2></div>
++		<div class="box-content scrollbar-thin">
++			<form method="get" action="<?= _url('stats', 'repartition') ?>">
++				<input type="hidden" name="c" value="stats" />
++				<input type="hidden" name="a" value="repartition" />
++				<?php if ($feedID !== 0) { ?>
++				<input type="hidden" name="id" value="<?= $feedID ?>" />
++				<?php } ?>
++				<label for="date_min"><?= _t('admin.stats.date_min') ?></label>
++				<input type="date" id="date_min" name="date_min" value="<?= htmlspecialchars($this->dateMin, ENT_COMPAT, 'UTF-8') ?>" />
++				<label for="date_max"><?= _t('admin.stats.date_max') ?></label>
++				<input type="date" id="date_max" name="date_max" value="<?= htmlspecialchars($this->dateMax, ENT_COMPAT, 'UTF-8') ?>" />
++				<button type="submit" class="btn btn-important"><?= _t('gen.action.filter') ?></button>
++			</form>
++			<?php if ($this->dateRange !== null) { ?>
++			<p><?= _t('admin.stats.date_range',
++				timestamptodate($this->dateRange['date_min'], false),
++				timestamptodate($this->dateRange['date_max'], false),
++				$this->dateRange['count']) ?></p>
++			<?php } ?>
++		</div>
++	</div>
++
+ 	<div class="box double-width double-height">
+ 		<div class="box-title"><h2><?= _t('admin.stats.entry_per_hour', $this->averageHour) ?></h2></div>
+ 		<div class="box-content scrollbar-thin">
+diff --git a/tests/app/Models/StatsDAOTest.php b/tests/app/Models/StatsDAOTest.php
+new file mode 100644
+index 0000000..39e41ed
+--- /dev/null
++++ b/tests/app/Models/StatsDAOTest.php
+@@ -0,0 +1,114 @@
++<?php
++declare(strict_types=1);
++
++/**
++ * Stats DAO without database: records the SQL queries and returns canned results.
++ */
++final class StatsDAOFake extends FreshRSS_StatsDAO {
++	/** @var list<string> */
++	public array $queries = [];
++	/** @var list<array<string,mixed>> */
++	public array $result = [];
++
++	/**
++	 * @param array<string,int|string|null> $values
++	 * @return list<array<string,mixed>>
++	 */
++	#[\Override]
++	public function fetchAssoc(string $sql, array $values = []): ?array {
++		$this->queries[] = $sql;
++		return $this->result;
++	}
++}
++
++final class StatsDAOTest extends \PHPUnit\Framework\TestCase {
++	private StatsDAOFake $dao;
++
++	#[\Override]
++	protected function setUp(): void {
++		Minz_ModelPdo::$dummyConnection = true;
++		$this->dao = new StatsDAOFake();
++	}
++
++	#[\Override]
++	protected function tearDown(): void {
++		Minz_ModelPdo::$dummyConnection = false;
++	}
++
++	private static function lastQuery(StatsDAOFake $dao): string {
++		self::assertNotEmpty($dao->queries);
++		return (string)preg_replace('/\s+/', ' ', end($dao->queries));
++	}
++
++	public function test_repartition_is_restricted_to_date_range(): void {
++		$this->dao->result = [['period' => '10', 'count' => '2']];
++		$repartition = $this->dao->calculateEntryRepartitionPerFeedPerHour(7, 1704067200, 1735689599);
++		$sql = self::lastQuery($this->dao);
++		self::assertStringContainsString('WHERE e.id_feed = 7 AND e.date >= 1704067200 AND e.date <= 1735689599', $sql);
++		self::assertSame(2, $repartition[10]);
++
++		$this->dao->calculateEntryRepartitionPerFeedPerDayOfWeek(null, 1704067200);
++		self::assertStringContainsString('WHERE e.date >= 1704067200 ', self::lastQuery($this->dao));
++
++		$this->dao->calculateEntryRepartitionPerFeedPerMonth(null, null, 1735689599);
++		self::assertStringContainsString('WHERE e.date <= 1735689599 ', self::lastQuery($this->dao));
++	}
++
++	public function test_repartition_without_restriction(): void {
++		$this->dao->result = [];
++		$this->dao->calculateEntryRepartitionPerFeedPerHour();
++		self::assertStringNotContainsString('WHERE', self::lastQuery($this->dao));
++	}
++
++	public function test_average_uses_requested_date_range(): void {
++		$dateMin = (int)strtotime('2024-01-01 00:00:00 UTC');
++		$dateMax = (int)strtotime('2024-12-31 23:59:59 UTC');
++		// 24 articles, all published during March 2024
++		$this->dao->result = [[
++			'count' => '24',
++			'date_min' => (string)strtotime('2024-03-01 00:00:00 UTC'),
++			'date_max' => (string)strtotime('2024-03-31 00:00:00 UTC'),
++		]];
++
++		$average = $this->dao->calculateEntryAveragePerFeedPerMonth(3, $dateMin, $dateMax);
++		self::assertStringContainsString("WHERE e.id_feed = 3 AND e.date >= {$dateMin} AND e.date <= {$dateMax}", self::lastQuery($this->dao));
++		// 24 articles over 365 days, i.e. ~1.97 per 30 days (and not 24 per month)
++		self::assertEqualsWithDelta(24 / (365 / 30), $average, 0.0001);
++
++		$range = $this->dao->calculateEntryDateRange(3, $dateMin, $dateMax);
++		self::assertSame(['date_min' => $dateMin, 'date_max' => $dateMax, 'count' => 24], $range);
++	}
++
++	public function test_average_counts_until_now_for_inactive_feed(): void {
++		$now = time();
++		// 4 articles published between 120 and 60 days ago, nothing since then
++		$this->dao->result = [[
++			'count' => '4',
++			'date_min' => (string)($now - 120 * 86400),
++			'date_max' => (string)($now - 60 * 86400),
++		]];
++		$average = $this->dao->calculateEntryAveragePerFeedPerMonth(5);
++		// 4 articles over the last 120 days (and not over 60 days only)
++		self::assertEqualsWithDelta(1.0, $average, 0.0001);
++	}
++
++	public function test_average_without_article(): void {
++		$this->dao->result = [['count' => '0', 'date_min' => null, 'date_max' => null]];
++		self::assertSame(0.0, $this->dao->calculateEntryAveragePerFeedPerHour(5, 1704067200));
++		self::assertNull($this->dao->calculateEntryDateRange(5, 1704067200));
++	}
++
++	public function test_parse_date_param(): void {
++		$previousTimezone = date_default_timezone_get();
++		date_default_timezone_set('UTC');
++		try {
++			self::assertSame(1704067200, FreshRSS_stats_Controller::parseDateParam('2024-01-01', endOfDay: false));
++			self::assertSame(1704153599, FreshRSS_stats_Controller::parseDateParam('2024-01-01', endOfDay: true));
++			self::assertNull(FreshRSS_stats_Controller::parseDateParam('', endOfDay: false));
++			self::assertNull(FreshRSS_stats_Controller::parseDateParam('2024-02-30', endOfDay: false));
++			self::assertNull(FreshRSS_stats_Controller::parseDateParam('1 OR 1=1', endOfDay: false));
++		} finally {
++			date_default_timezone_set($previousTimezone);
++		}
++	}
++}

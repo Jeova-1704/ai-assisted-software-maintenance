@@ -1,0 +1,62 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 3811,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/3811",
+ "titulo": "Tasks do not update time spent-extimated when removing subtasks",
+ "issue_criada": "2018-04-09T15:57:56Z",
+ "issue_editada": "2018-04-09T16:00:09Z",
+ "pr_humano": 5139,
+ "commit_merge": "d0941ccd4e4e82f2c138a6641323f1d8bd88fd62",
+ "commit_partida": "277357277fc3781e6b1818a5b37efb5c5e9c9961",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Model/SubtaskModel.php",
+  "tests/units/Model/SubtaskModelTest.php"
+ ],
+ "testes_humanos": [
+  "tests/units/Model/SubtaskModelTest.php"
+ ],
+ "c1_confirmado": true,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1095,
+  "assercoes": 148875,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 8
+ },
+ "testes_humanos_unitarios": [
+  "tests/units/Model/SubtaskModelTest.php"
+ ],
+ "fail_to_pass": {
+  "falha_na_partida": true,
+  "passa_no_merge": true
+ },
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:05:21.304317+00:00",
+   "fim": "2026-11-11T05:09:41.510630+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 14,
+   "custo_usd_informado": 0.1994156,
+   "arquivos_alterados": [
+    "app/Model/SubtaskModel.php",
+    "app/Model/SubtaskTimeTrackingModel.php",
+    "tests/units/Model/SubtaskModelTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

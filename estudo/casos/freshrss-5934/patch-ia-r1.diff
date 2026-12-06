@@ -1,0 +1,115 @@
+diff --git a/app/Controllers/configureController.php b/app/Controllers/configureController.php
+index ffba518..c0a0ae9 100644
+--- a/app/Controllers/configureController.php
++++ b/app/Controllers/configureController.php
+@@ -253,20 +253,9 @@ class FreshRSS_configure_Controller extends FreshRSS_ActionController {
+ 			Minz_Request::good(_t('feedback.conf.updated'), [ 'c' => 'configure', 'a' => 'archiving' ]);
+ 		}
+ 
+-		$volatile = [
+-				'enable_keep_period' => false,
+-				'keep_period_count' => '3',
+-				'keep_period_unit' => 'P1M',
+-			];
+-		$keepPeriod = FreshRSS_Context::$user_conf->archiving['keep_period'];
+-		if (preg_match('/^PT?(?P<count>\d+)[YMWDH]$/', $keepPeriod, $matches)) {
+-			$volatile = [
+-				'enable_keep_period' => true,
+-				'keep_period_count' => $matches['count'],
+-				'keep_period_unit' => str_replace($matches['count'], '1', $keepPeriod),
+-			];
+-		}
+-		FreshRSS_Context::$user_conf->volatile = $volatile;
++		$archiving = FreshRSS_Context::$user_conf->archiving;
++		FreshRSS_Context::$user_conf->volatile = self::keepPeriodToVolatile(
++			is_array($archiving) ? ($archiving['keep_period'] ?? false) : false);
+ 
+ 		$entryDAO = FreshRSS_Factory::createEntryDao();
+ 		$this->view->nb_total = $entryDAO->count();
+@@ -281,6 +270,27 @@ class FreshRSS_configure_Controller extends FreshRSS_ActionController {
+ 		FreshRSS_View::prependTitle(_t('conf.archiving.title') . ' · ');
+ 	}
+ 
++	/**
++	 * Converts a stored archiving `keep_period` value (e.g. `'P3M'`, `'PT12H'`, or `false` when disabled)
++	 * into the form values used by the archiving view.
++	 * @param mixed $keepPeriod
++	 * @return array{enable_keep_period:bool,keep_period_count:string,keep_period_unit:string}
++	 */
++	public static function keepPeriodToVolatile($keepPeriod): array {
++		if (is_string($keepPeriod) && preg_match('/^PT?(?P<count>\d+)[YMWDH]$/', $keepPeriod, $matches)) {
++			return [
++				'enable_keep_period' => true,
++				'keep_period_count' => $matches['count'],
++				'keep_period_unit' => str_replace($matches['count'], '1', $keepPeriod),
++			];
++		}
++		return [
++			'enable_keep_period' => false,
++			'keep_period_count' => '3',
++			'keep_period_unit' => 'P1M',
++		];
++	}
++
+ 	/**
+ 	 * This action handles the user queries configuration page.
+ 	 *
+diff --git a/tests/app/Controllers/configureControllerTest.php b/tests/app/Controllers/configureControllerTest.php
+new file mode 100644
+index 0000000..dc07be6
+--- /dev/null
++++ b/tests/app/Controllers/configureControllerTest.php
+@@ -0,0 +1,53 @@
++<?php
++declare(strict_types=1);
++
++class configureControllerTest extends PHPUnit\Framework\TestCase {
++
++	private const DISABLED = [
++		'enable_keep_period' => false,
++		'keep_period_count' => '3',
++		'keep_period_unit' => 'P1M',
++	];
++
++	/**
++	 * Regression test for the archiving page crashing when `keep_period` is disabled (stored as `false`).
++	 * @dataProvider provideDisabledKeepPeriods
++	 * @param mixed $keepPeriod
++	 */
++	public function test_keepPeriodToVolatile_whenDisabled_returnsDefaults($keepPeriod): void {
++		self::assertSame(self::DISABLED, FreshRSS_configure_Controller::keepPeriodToVolatile($keepPeriod));
++	}
++
++	/** @return array<array{mixed}> */
++	public function provideDisabledKeepPeriods(): array {
++		return [
++			[false],
++			[null],
++			[''],
++			[3],
++			['invalid'],
++		];
++	}
++
++	/**
++	 * @dataProvider provideValidKeepPeriods
++	 */
++	public function test_keepPeriodToVolatile_whenValid_returnsParsedValues(string $keepPeriod, string $count, string $unit): void {
++		self::assertSame([
++			'enable_keep_period' => true,
++			'keep_period_count' => $count,
++			'keep_period_unit' => $unit,
++		], FreshRSS_configure_Controller::keepPeriodToVolatile($keepPeriod));
++	}
++
++	/** @return array<array{string,string,string}> */
++	public function provideValidKeepPeriods(): array {
++		return [
++			['P3M', '3', 'P1M'],
++			['P1Y', '1', 'P1Y'],
++			['P12W', '12', 'P1W'],
++			['P30D', '30', 'P1D'],
++			['PT36H', '36', 'PT1H'],
++		];
++	}
++}

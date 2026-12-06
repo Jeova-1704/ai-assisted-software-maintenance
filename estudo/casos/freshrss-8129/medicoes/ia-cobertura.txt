@@ -1,0 +1,27 @@
+PHPUnit 10.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14 with Xdebug 3.3.2
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:02.020, Memory: 220.00 MB
+
+OK (1 test, 4 assertions)
+
+
+Code Coverage Report:
+  2026-11-11 05:11:12
+
+ Summary:
+  Classes:  0.00% (0/43)
+  Methods:  0.30% (2/663)
+  Paths:    0.01% (2/37057)
+  Branches:    0.85% (11/1293)
+  Lines:    0.27% (16/6025)
+
+FreshRSS_EntryDAO
+  Methods:   0.00% ( 0/46)   Paths:   0.00% (  0/32221)   Branches:   0.92% (  9/976)   Lines:   1.34% ( 14/1045)
+FreshRSS_EntryDAOPGSQL
+  Methods:   9.09% ( 1/11)   Paths:   3.57% (  1/ 28)   Branches:   3.23% (  1/ 31)   Lines:   2.94% (  1/ 34)
+FreshRSS_EntryDAOSQLite
+  Methods:   7.14% ( 1/14)   Paths:   0.19% (  1/536)   Branches:   1.19% (  1/ 84)   Lines:   1.20% (  1/ 83)

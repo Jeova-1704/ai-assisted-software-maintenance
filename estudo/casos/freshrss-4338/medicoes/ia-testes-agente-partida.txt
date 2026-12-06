@@ -1,0 +1,36 @@
+### tests/app/Models/FeedDAOTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+.F.EF                                                               5 / 5 (100%)
+
+Time: 00:00.033, Memory: 6.00 MB
+
+There was 1 error:
+
+1) FeedDAOTest::testMaximumUrlLength
+Error: Call to undefined method FreshRSS_FeedDAO::isUrlLengthValid()
+
+/w/partida-at/tests/app/Models/FeedDAOTest.php:89
+
+--
+
+There were 2 failures:
+
+1) FeedDAOTest::testAddFeedDoesNotTruncateLongUrl
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'https://rss-bridge.example.net/?action=display&amp;bridge=XPathBridge&amp;param1=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&amp;param2=cccccccccccccccccccccccccccccccccccccccc&amp;param3=dddddddddddddddddddddddddddddddddddddddd&amp;param4=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amp;param5=ffffffffffffffffffffffffffffffffffffffff&amp;param6=gggggggggggggggggggggggggggggggggggggggg&amp;param7=hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh&amp;q=zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
++'https://rss-bridge.example.net/?action=display&amp;bridge=XPathBridge&amp;param1=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&amp;param2=cccccccccccccccccccccccccccccccccccccccc&amp;param3=dddddddddddddddddddddddddddddddddddddddd&amp;param4=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amp;param5=ffffffffffffffffffffffffffffffffffffffff&amp;param6=gggggggggggggggggggggggggggggggggggggggg&amp;param7=hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh&amp;q=zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'
+
+/w/partida-at/tests/app/Models/FeedDAOTest.php:73
+
+2) FeedDAOTest::testFeedRefusesTooLongUrlInsteadOfTruncating
+Failed asserting that exception of type "Error" matches expected exception "FreshRSS_BadUrl_Exception". Message was: "Undefined constant FreshRSS_DatabaseDAO::LENGTH_INDEX_LATIN1" at
+/w/partida-at/tests/app/Models/FeedDAOTest.php:97
+.
+
+ERRORS!
+Tests: 5, Assertions: 12, Errors: 1, Failures: 2.
+EXIT=2

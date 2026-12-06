@@ -1,0 +1,305 @@
+{
+ "caso": "freshrss-4338",
+ "repeticao": "r0",
+ "projeto": "freshrss",
+ "estrato": "dificil",
+ "classificacao": "corretiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Models/DatabaseDAO.php",
+   "app/Models/DatabaseDAOPGSQL.php",
+   "app/Models/Feed.php",
+   "app/Models/FeedDAO.php",
+   "app/SQL/install.sql.mysql.php",
+   "app/SQL/install.sql.pgsql.php",
+   "app/SQL/install.sql.sqlite.php"
+  ],
+  "arquivos_teste": [
+   "tests/app/Models/FeedDAOTest.php"
+  ],
+  "linhas_producao": 83,
+  "linhas_teste": 99,
+  "adicionadas": 177,
+  "removidas": 5
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.571,
+  "arquivos_so_do_agente": [
+   "app/Models/DatabaseDAO.php",
+   "app/Models/DatabaseDAOPGSQL.php",
+   "app/Models/Feed.php"
+  ],
+  "arquivos_so_da_oficial": [],
+  "razao_churn_producao": 4.15,
+  "camadas_agente": [
+   "modelo"
+  ],
+  "camadas_oficial": [
+   "modelo"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 20,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 193,
+   "assercoes": 440,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 198,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "FreshRSS_DatabaseDAO": {
+    "lines": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 215
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 20
+    }
+   },
+   "FreshRSS_DatabaseDAOPGSQL": {
+    "lines": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 58
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 5
+    }
+   },
+   "FreshRSS_Feed": {
+    "lines": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 567
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 66
+    }
+   },
+   "FreshRSS_FeedDAO": {
+    "lines": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 398
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 32
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "nao confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "FreshRSS_DatabaseDAO::ensureFeedUrlLength": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    },
+    "FreshRSS_Feed::_url": {
+     "antes": {
+      "CC": 3,
+      "NPath": 4
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 6
+     }
+    },
+    "FreshRSS_FeedDAO::addFeed": {
+     "antes": {
+      "CC": 11,
+      "NPath": 384
+     },
+     "depois": {
+      "CC": 12,
+      "NPath": 768
+     }
+    },
+    "FreshRSS_FeedDAO::autoUpdateDb": {
+     "antes": {
+      "CC": 6,
+      "NPath": 6
+     },
+     "depois": {
+      "CC": 12,
+      "NPath": 84
+     }
+    },
+    "FreshRSS_FeedDAO::isUrlLengthValid": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    },
+    "FreshRSS_FeedDAO::updateFeed": {
+     "antes": {
+      "CC": 13,
+      "NPath": 480
+     },
+     "depois": {
+      "CC": 14,
+      "NPath": 720
+     }
+    },
+    "FreshRSS_FeedDAO::updateUrlLength": {
+     "antes": null,
+     "depois": {
+      "CC": 5,
+      "NPath": 12
+     }
+    }
+   },
+   "soma_delta_cc": 16,
+   "max_delta_cc": 6,
+   "soma_delta_npath": 718,
+   "max_npath_depois": 768,
+   "metodos_novos": 3,
+   "mi_classes": {
+    "FreshRSS_DatabaseDAO": {
+     "antes": 30.41,
+     "depois": 32.18
+    },
+    "FreshRSS_DatabaseDAOPGSQL": {
+     "antes": 55.12,
+     "depois": 54.85
+    },
+    "FreshRSS_Feed": {
+     "antes": 26.22,
+     "depois": 26.22
+    },
+    "FreshRSS_FeedDAO": {
+     "antes": 24.69,
+     "depois": 25.37
+    }
+   },
+   "media_delta_mi": 0.55,
+   "alertas_phpmd_novos": [
+    [
+     "app/Models/DatabaseDAO.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Models/Feed.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Models/FeedDAO.php",
+     "CyclomaticComplexity",
+     "FreshRSS_FeedDAO",
+     "autoUpdateDb"
+    ],
+    [
+     "app/Models/FeedDAO.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Models/FeedDAO.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "app/Models/FeedDAO.php",
+     "StaticAccess",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 1,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 5,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 1,
+   "delta_lcom": 1
+  },
+  "oficial": {
+   "metodos_alterados": {},
+   "soma_delta_cc": 0,
+   "max_delta_cc": 0,
+   "soma_delta_npath": 0,
+   "max_npath_depois": 0,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "FreshRSS_DatabaseDAO": {
+     "antes": 30.41,
+     "depois": 30.41
+    },
+    "FreshRSS_DatabaseDAOPGSQL": {
+     "antes": 55.12,
+     "depois": 55.12
+    },
+    "FreshRSS_Feed": {
+     "antes": 26.22,
+     "depois": 26.22
+    },
+    "FreshRSS_FeedDAO": {
+     "antes": 24.69,
+     "depois": 24.69
+    }
+   },
+   "media_delta_mi": 0.0,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 16,
+   "soma_delta_npath": 718,
+   "media_delta_mi": 0.55,
+   "delta_acoplamento_eferente": 1,
+   "delta_lcom": 1,
+   "alertas_phpmd_novos": 6
+  }
+ }
+}

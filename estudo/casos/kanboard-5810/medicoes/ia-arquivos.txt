@@ -1,0 +1,4 @@
+testes_ia: tests/units/Filter/TaskTextFilterTest.php 
+prod_ia: app/Controller/ConfigController.php app/Filter/TaskTextFilter.php app/ServiceProvider/FilterProvider.php app/Template/config/application.php app/Template/search/index.php 
+prod_oficial: app/Controller/UserModificationController.php app/Filter/TaskSearchFilter.php app/Model/UserMetadataModel.php app/ServiceProvider/FilterProvider.php app/Template/user_modification/show.php 
+testes_oficiais: tests/units/Controller/UserModificationControllerTest.php tests/units/Filter/TaskSearchFilterTest.php tests/units/Model/TaskFinderModelTest.php tests/units/Model/UserMetadataTest.php 

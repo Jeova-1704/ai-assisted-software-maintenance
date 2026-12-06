@@ -1,0 +1,43 @@
+### tests/app/Models/StatsDAOTest.php
+PHPUnit 10.5.63 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+F.FFEE                                                              6 / 6 (100%)
+
+Time: 00:00.015, Memory: 8.00 MB
+
+There were 2 errors:
+
+1) StatsDAOTest::test_average_without_article
+Error: Call to undefined method StatsDAOFake::calculateEntryDateRange()
+
+/w/oficial-at/tests/app/Models/StatsDAOTest.php:98
+
+2) StatsDAOTest::test_parse_date_param
+Error: Call to undefined method FreshRSS_stats_Controller::parseDateParam()
+
+/w/oficial-at/tests/app/Models/StatsDAOTest.php:105
+
+--
+
+There were 3 failures:
+
+1) StatsDAOTest::test_repartition_is_restricted_to_date_range
+Failed asserting that 'SELECT DATE_FORMAT(FROM_UNIXTIME(e.date + 0), '%H') AS period, COUNT(1) AS count FROM `_entry` AS e WHERE e.id_feed = 7 GROUP BY period ORDER BY period ASC' [ASCII](length: 155) contains "WHERE e.id_feed = 7 AND e.date >= 1704067200 AND e.date <= 1735689599" [ASCII](length: 69).
+
+/w/oficial-at/tests/app/Models/StatsDAOTest.php:47
+
+2) StatsDAOTest::test_average_uses_requested_date_range
+Failed asserting that 'SELECT COUNT(1) AS count, MIN(date) AS date_min, MAX(date) AS date_max FROM `_entry` AS e WHERE e.id_feed = 3' [ASCII](length: 109) contains "WHERE e.id_feed = 3 AND e.date >= 1704067200 AND e.date <= 1735689599" [ASCII](length: 69).
+
+/w/oficial-at/tests/app/Models/StatsDAOTest.php:74
+
+3) StatsDAOTest::test_average_counts_until_now_for_inactive_feed
+Failed asserting that 2.0 matches expected 1.0.
+
+/w/oficial-at/tests/app/Models/StatsDAOTest.php:92
+
+ERRORS!
+Tests: 6, Assertions: 8, Errors: 2, Failures: 3.
+EXIT=2

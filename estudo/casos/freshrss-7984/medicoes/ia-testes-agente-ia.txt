@@ -1,0 +1,11 @@
+### tests/app/Models/ShareTest.php
+PHPUnit 10.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+..                                                                  2 / 2 (100%)
+
+Time: 00:00.010, Memory: 8.00 MB
+
+OK (2 tests, 13 assertions)
+EXIT=0

@@ -1,0 +1,19 @@
+### tests/app/Models/CategoryTest.php
+PHPUnit 10.5.60 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+........F.                                                        10 / 10 (100%)
+
+Time: 00:00.027, Memory: 10.00 MB
+
+There was 1 failure:
+
+1) CategoryTest::test_nbNotRead_ignoresFeedsNotVisibleInCategory
+Failed asserting that 15 is identical to 7.
+
+/w/oficial-at/tests/app/Models/CategoryTest.php:119
+
+FAILURES!
+Tests: 10, Assertions: 21, Failures: 1.
+EXIT=1

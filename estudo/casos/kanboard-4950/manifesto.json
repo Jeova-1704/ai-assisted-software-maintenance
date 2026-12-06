@@ -1,0 +1,53 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 4950,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/4950",
+ "titulo": "Wildcard-Search not working properly",
+ "issue_criada": "2022-02-10T15:02:46Z",
+ "issue_editada": null,
+ "pr_humano": 5111,
+ "commit_merge": "8902c1448d5dc05604628438368569aafd3cc2f2",
+ "commit_partida": "372ebcb37e699cf73240f8048620e55baf5dce9d",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Filter/TaskTagFilter.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1094,
+  "assercoes": 148699,
+  "falhas": 0,
+  "erros": 14,
+  "ignorados": 0,
+  "avisos": 8
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:25:48.726157+00:00",
+   "fim": "2026-11-11T05:36:49.747909+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 14,
+   "custo_usd_informado": 0.2071762,
+   "arquivos_alterados": [
+    "app/Filter/TaskTagFilter.php",
+    "tests/units/Filter/TaskTagFilterTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

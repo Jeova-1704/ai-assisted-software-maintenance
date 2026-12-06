@@ -1,0 +1,11 @@
+### tests/app/Models/EntryTest.php
+PHPUnit 10.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+....                                                                4 / 4 (100%)
+
+Time: 00:00.008, Memory: 8.00 MB
+
+OK (4 tests, 5 assertions)
+EXIT=0

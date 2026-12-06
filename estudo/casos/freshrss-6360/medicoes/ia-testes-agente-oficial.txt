@@ -1,0 +1,19 @@
+### tests/app/Models/UserQueryTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+................E.........                                        26 / 26 (100%)
+
+Time: 00:00.037, Memory: 6.00 MB
+
+There was 1 error:
+
+1) UserQueryTest::testHasParameters_whenAllQueryWithOrder_returnsTrue
+FreshRSS_Context_Exception: User configuration not initialised!
+
+/w/oficial-at/app/Models/Context.php:164
+/w/oficial-at/app/Models/UserQuery.php:177
+/w/oficial-at/tests/app/Models/UserQueryTest.php:144
+
+ERRORS!
+Tests: 26, Assertions: 36, Errors: 1.
+EXIT=2

@@ -1,0 +1,61 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 3879,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/3879",
+ "titulo": "JSON-RPC: batch returns wrong result on error",
+ "issue_criada": "2018-05-22T13:59:38Z",
+ "issue_editada": null,
+ "pr_humano": 5899,
+ "commit_merge": "cf53b54597b67b60140586c09c2fe6132ead013c",
+ "commit_partida": "158cdaae8cc195a089433e61c7e87a13515225c6",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php",
+  "tests/units/Api/BatchRequestTest.php"
+ ],
+ "testes_humanos": [
+  "tests/units/Api/BatchRequestTest.php"
+ ],
+ "c1_confirmado": true,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1205,
+  "assercoes": 180940,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 1
+ },
+ "testes_humanos_unitarios": [
+  "tests/units/Api/BatchRequestTest.php"
+ ],
+ "fail_to_pass": {
+  "falha_na_partida": true,
+  "passa_no_merge": true
+ },
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:09:02.168483+00:00",
+   "fim": "2026-11-11T05:15:04.877870+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 20,
+   "custo_usd_informado": 0.4016056,
+   "arquivos_alterados": [
+    "libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php",
+    "tests/units/Core/JsonRpcBatchTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

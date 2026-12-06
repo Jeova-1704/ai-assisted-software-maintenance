@@ -1,0 +1,283 @@
+{
+ "caso": "freshrss-7110",
+ "repeticao": "r0",
+ "projeto": "freshrss",
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "docs/en/developers/03_Backend/05_Extensions.md",
+   "docs/fr/developers/03_Backend/05_Extensions.md",
+   "lib/Minz/Extension.php",
+   "lib/Minz/ExtensionManager.php"
+  ],
+  "arquivos_teste": [
+   "tests/lib/Minz/ExtensionManagerTest.php"
+  ],
+  "linhas_producao": 64,
+  "linhas_teste": 76,
+  "adicionadas": 127,
+  "removidas": 13
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.8,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [
+   "lib/Minz/Hook.php"
+  ],
+  "razao_churn_producao": 0.46,
+  "camadas_agente": [
+   "biblioteca",
+   "nucleo"
+  ],
+  "camadas_oficial": [
+   "biblioteca",
+   "nucleo"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 140,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 305,
+   "assercoes": 614,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 310,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "Minz_Extension": {
+    "branches": {
+     "pct": 8.76,
+     "cobertos": 12,
+     "total": 137
+    },
+    "lines": {
+     "pct": 7.64,
+     "cobertos": 11,
+     "total": 144
+    },
+    "methods": {
+     "pct": 2.38,
+     "cobertos": 1,
+     "total": 42
+    },
+    "paths": {
+     "pct": 2.8,
+     "cobertos": 3,
+     "total": 107
+    }
+   },
+   "Minz_ExtensionManager": {
+    "branches": {
+     "pct": 36.22,
+     "cobertos": 46,
+     "total": 127
+    },
+    "lines": {
+     "pct": 37.33,
+     "cobertos": 56,
+     "total": 150
+    },
+    "methods": {
+     "pct": 16.67,
+     "cobertos": 3,
+     "total": 18
+    },
+    "paths": {
+     "pct": 12.79,
+     "cobertos": 11,
+     "total": 86
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "nao confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "Minz_ExtensionManager::addHook": {
+     "antes": {
+      "CC": 3,
+      "NPath": 4
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 6
+     }
+    },
+    "Minz_ExtensionManager::hookFunctions": {
+     "antes": null,
+     "depois": {
+      "CC": 3,
+      "NPath": 3
+     }
+    }
+   },
+   "soma_delta_cc": 4,
+   "max_delta_cc": 3,
+   "soma_delta_npath": 5,
+   "max_npath_depois": 6,
+   "metodos_novos": 1,
+   "mi_classes": {
+    "Minz_Extension": {
+     "antes": 50.56,
+     "depois": 50.72
+    },
+    "Minz_ExtensionManager": {
+     "antes": 58.09,
+     "depois": 57.09
+    }
+   },
+   "media_delta_mi": -0.42,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 1
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "Minz_ExtensionManager::callOneToOne": {
+     "antes": {
+      "CC": 4,
+      "NPath": 6
+     },
+     "depois": {
+      "CC": 3,
+      "NPath": 3
+     }
+    },
+    "Minz_ExtensionManager::extractHook": {
+     "antes": {
+      "CC": 2,
+      "NPath": 2
+     },
+     "depois": null
+    },
+    "Minz_ExtensionManager::extractHookType": {
+     "antes": null,
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "Minz_ExtensionManager::retrieveHookList": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    },
+    "Minz_Hook::__construct": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    },
+    "Minz_Hook::getFunction": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    },
+    "Minz_Hook::getPriority": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    }
+   },
+   "soma_delta_cc": 3,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 1,
+   "max_npath_depois": 3,
+   "metodos_novos": 5,
+   "mi_classes": {
+    "Minz_Extension": {
+     "antes": 50.56,
+     "depois": 50.63
+    },
+    "Minz_ExtensionManager": {
+     "antes": 58.09,
+     "depois": 58.73
+    },
+    "Minz_Hook": {
+     "antes": null,
+     "depois": 65.12
+    }
+   },
+   "media_delta_mi": 0.35,
+   "alertas_phpmd_novos": [
+    [
+     "lib/Minz/ExtensionManager.php",
+     "StaticAccess",
+     "",
+     ""
+    ],
+    [
+     "lib/Minz/ExtensionManager.php",
+     "ShortVariable",
+     "",
+     ""
+    ],
+    [
+     "lib/Minz/ExtensionManager.php",
+     "ShortVariable",
+     "",
+     ""
+    ],
+    [
+     "lib/Minz/ExtensionManager.php",
+     "MissingImport",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 2,
+    "R6_legibilidade": 2
+   },
+   "delta_acoplamento_eferente": 3,
+   "delta_lcom": 2
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 1,
+   "soma_delta_npath": 4,
+   "media_delta_mi": -0.77,
+   "delta_acoplamento_eferente": -3,
+   "delta_lcom": -1,
+   "alertas_phpmd_novos": -4
+  }
+ }
+}

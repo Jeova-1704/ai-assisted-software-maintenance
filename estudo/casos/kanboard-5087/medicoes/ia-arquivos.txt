@@ -1,0 +1,4 @@
+testes_ia: tests/units/Core/TranslatorTest.php tests/units/Model/UserNotificationTest.php 
+prod_ia: app/Core/Translator.php 
+prod_oficial: app/Core/Translator.php app/Model/UserNotificationModel.php 
+testes_oficiais: 

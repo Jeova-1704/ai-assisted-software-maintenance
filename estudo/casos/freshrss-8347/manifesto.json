@@ -1,0 +1,98 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 8347,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/8347",
+ "titulo": "[Bug] Counting of category feeds is incorrect in the sidebar",
+ "issue_criada": "2025-12-25T07:04:14Z",
+ "issue_editada": null,
+ "pr_humano": 8357,
+ "commit_merge": "7c0370b4eacdd62c06c7324a39f092361e84a2bc",
+ "commit_partida": "40533684bb255264fec76296aed3ea4d35cd5317",
+ "estrato": "dificil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Models/Category.php",
+  "app/Models/CategoryDAO.php",
+  "app/Models/Context.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 411,
+  "assercoes": 874,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:04:09.525769+00:00",
+   "fim": "2026-11-11T05:07:03.246987+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 31,
+   "custo_usd_informado": 0.6252784000000001,
+   "arquivos_alterados": [
+    "CHANGELOG.md",
+    "app/Models/Category.php",
+    "app/Models/CategoryDAO.php",
+    "p/scripts/main.js",
+    "tests/app/Models/CategoryTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  },
+  "2": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T06:12:42.702258+00:00",
+   "fim": "2026-11-11T06:15:40.930314+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 29,
+   "custo_usd_informado": 0.5214675999999999,
+   "arquivos_alterados": [
+    "app/Models/Category.php",
+    "app/Models/CategoryDAO.php",
+    "p/scripts/main.js",
+    "tests/app/Models/CategoryTest.php"
+   ],
+   "log": "sessao-r2.jsonl",
+   "patch": "patch-ia-r2.diff"
+  },
+  "1": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T06:12:42.702272+00:00",
+   "fim": "2026-11-11T06:15:56.638345+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 30,
+   "custo_usd_informado": 0.48596020000000006,
+   "arquivos_alterados": [
+    "app/Models/Category.php",
+    "app/Models/CategoryDAO.php",
+    "p/scripts/main.js",
+    "tests/app/Models/CategoryTest.php"
+   ],
+   "log": "sessao-r1.jsonl",
+   "patch": "patch-ia-r1.diff"
+  }
+ }
+}

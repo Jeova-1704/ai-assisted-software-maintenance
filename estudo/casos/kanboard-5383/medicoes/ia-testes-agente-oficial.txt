@@ -1,0 +1,40 @@
+### tests/units/Api/Procedure/ProjectProcedureTest.php
+PHPUnit 9.6.13 by Sebastian Bergmann and contributors.
+
+FFF.FE                                                              6 / 6 (100%)
+
+Time: 00:00.783, Memory: 10.00 MB
+
+There was 1 error:
+
+1) ProjectProcedureTest::testGetSwimlaneByIdWhenSwimlaneDoesNotExist
+Trying to access array offset on null
+
+/w/oficial-at/app/Api/Procedure/SwimlaneProcedure.php:31
+/w/oficial-at/tests/units/Api/Procedure/ProjectProcedureTest.php:53
+
+--
+
+There were 4 failures:
+
+1) ProjectProcedureTest::testGetProjectByNameWhenProjectDoesNotExist
+Failed asserting that false is null.
+
+/w/oficial-at/tests/units/Api/Procedure/ProjectProcedureTest.php:15
+
+2) ProjectProcedureTest::testGetProjectByIdentifierWhenProjectDoesNotExist
+Failed asserting that false is null.
+
+/w/oficial-at/tests/units/Api/Procedure/ProjectProcedureTest.php:21
+
+3) ProjectProcedureTest::testGetProjectByEmailWhenProjectDoesNotExist
+Failed asserting that false is null.
+
+/w/oficial-at/tests/units/Api/Procedure/ProjectProcedureTest.php:27
+
+4) ProjectProcedureTest::testGetProjectByNameWhenProjectDoesNotExistWithUserSession
+Failed asserting that exception of type "JsonRPC\Exception\AccessDeniedException" is thrown.
+
+ERRORS!
+Tests: 6, Assertions: 7, Errors: 1, Failures: 4.
+EXIT=2

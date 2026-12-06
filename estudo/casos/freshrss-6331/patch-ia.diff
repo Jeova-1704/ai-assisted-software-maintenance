@@ -1,0 +1,111 @@
+diff --git a/app/Controllers/feedController.php b/app/Controllers/feedController.php
+index 5e364ff..b839d42 100644
+--- a/app/Controllers/feedController.php
++++ b/app/Controllers/feedController.php
+@@ -587,6 +587,9 @@ class FreshRSS_feed_Controller extends FreshRSS_ActionController {
+ 								continue;
+ 							}
+ 
++							// Apply filter actions (e.g. mark as read) also to updated articles
++							$entry->applyCustomFilterActions();
++
+ 							if (!$entry->isRead()) {
+ 								$needFeedCacheRefresh = true;	//Maybe
+ 								$nbMarkedUnread++;
+diff --git a/app/Models/Entry.php b/app/Models/Entry.php
+index c5a9ddc..cdce47e 100644
+--- a/app/Models/Entry.php
++++ b/app/Models/Entry.php
+@@ -670,6 +670,18 @@ HTML;
+ 				Minz_ExtensionManager::callHook('entry_auto_read', $this, 'same_title_in_feed');
+ 			}
+ 		}
++		$this->applyCustomFilterActions();
++	}
++
++	/**
++	 * Apply the custom filter actions (e.g. mark as read, star) defined at user, category, and feed levels.
++	 * Used for new entries, and for entries already in database that have been updated.
++	 */
++	public function applyCustomFilterActions(): void {
++		$feed = $this->feed;
++		if ($feed === null) {
++			return;
++		}
+ 		FreshRSS_Context::userConf()->applyFilterActions($this);
+ 		if ($feed->category() !== null) {
+ 			$feed->category()->applyFilterActions($this);
+diff --git a/tests/app/Models/EntryFilterActionsTest.php b/tests/app/Models/EntryFilterActionsTest.php
+new file mode 100644
+index 0000000..f9bc3e4
+--- /dev/null
++++ b/tests/app/Models/EntryFilterActionsTest.php
+@@ -0,0 +1,68 @@
++<?php
++declare(strict_types=1);
++
++/**
++ * Regression tests for https://github.com/FreshRSS/FreshRSS/discussions/6330
++ * Filter actions (e.g. mark as read) must also be applicable to updated articles.
++ */
++class EntryFilterActionsTest extends PHPUnit\Framework\TestCase {
++
++	private ?FreshRSS_UserConfiguration $previousUserConf = null;
++
++	protected function setUp(): void {
++		$this->previousUserConf = FreshRSS_Context::$user_conf;
++		FreshRSS_Context::$user_conf = clone FreshRSS_UserConfiguration::default();
++	}
++
++	protected function tearDown(): void {
++		FreshRSS_Context::$user_conf = $this->previousUserConf;
++	}
++
++	private static function newFeed(): FreshRSS_Feed {
++		$feed = new FreshRSS_Feed('https://example.net/feed.xml', false);
++		$feed->_category(null);
++		return $feed;
++	}
++
++	private static function feedWithReadFilter(): FreshRSS_Feed {
++		$feed = self::newFeed();
++		$feed->_filtersAction('read', ['intitle:spam']);
++		return $feed;
++	}
++
++	/** Simulates an article already in database, updated and marked as unread by the “mark updated articles as unread” policy. */
++	private static function updatedEntry(FreshRSS_Feed $feed, string $title): FreshRSS_Entry {
++		$entry = new FreshRSS_Entry(0, 'guid-' . $title, $title, '', 'content', 'https://example.net/' . rawurlencode($title));
++		$entry->_feed($feed);
++		$entry->_isFavorite(null);
++		$entry->_isRead(false);
++		return $entry;
++	}
++
++	public function test_applyCustomFilterActions_marksUpdatedMatchingEntryAsRead(): void {
++		$entry = self::updatedEntry(self::feedWithReadFilter(), 'Some spam article');
++		$entry->applyCustomFilterActions();
++		self::assertTrue($entry->isRead());
++	}
++
++	public function test_applyCustomFilterActions_keepsUpdatedNonMatchingEntryUnread(): void {
++		$entry = self::updatedEntry(self::feedWithReadFilter(), 'Some interesting article');
++		$entry->applyCustomFilterActions();
++		self::assertFalse($entry->isRead());
++	}
++
++	public function test_applyCustomFilterActions_doesNotApplyReadUponReception(): void {
++		$feed = self::feedWithReadFilter();
++		$feed->_attribute('read_upon_reception', true);
++		$entry = self::updatedEntry($feed, 'Some interesting article');
++		$entry->applyCustomFilterActions();
++		self::assertFalse($entry->isRead(), 'Updated articles are not newly received, so “read upon reception” must not apply');
++	}
++
++	public function test_applyCustomFilterActions_appliesUserLevelFilters(): void {
++		FreshRSS_Context::userConf()->_filtersAction('read', ['intitle:boring']);
++		$entry = self::updatedEntry(self::newFeed(),'A boring update');
++		$entry->applyCustomFilterActions();
++		self::assertTrue($entry->isRead());
++	}
++}

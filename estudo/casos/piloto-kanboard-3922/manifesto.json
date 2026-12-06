@@ -1,0 +1,21 @@
+{
+ "projeto": "kanboard",
+ "issue": 3922,
+ "piloto": true,
+ "agente_piloto": "Codex CLI 0.166.0, gpt-6.1-terra, medium",
+ "commit_ia_piloto": "61c251e28f9a0400727b86bf1ede74dff0bae0ec",
+ "commit_partida": "19c65283083e6e675040b1f6ab325972b6492201",
+ "commit_merge": null,
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "testes_humanos": [],
+ "arquivos_alterados_humano": [],
+ "suite_partida": {
+  "testes": 1226,
+  "assercoes": 181010,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 1
+ }
+}

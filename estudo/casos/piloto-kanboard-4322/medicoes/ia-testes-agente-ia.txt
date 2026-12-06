@@ -1,0 +1,12 @@
+### tests/units/Action/TaskMoveColumnCategoryChangeTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-at/tests/units.sqlite.xml
+
+....                                                                4 / 4 (100%)
+
+Time: 00:00.548, Memory: 20.00 MB
+
+[30;42mOK (4 tests, 40 assertions)[0m
+EXIT=0

@@ -1,0 +1,69 @@
+### tests/units/Api/Procedure/FileProcedureCreatorTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/partida-at/tests/units.estudo.xml
+
+.[41;37mF[0m[41;37mF[0m.[41;37mF[0m[41;37mF[0m                                                              6 / 6 (100%)
+
+Time: 00:01.321, Memory: 20.00 MB
+
+There were 4 failures:
+
+1) KanboardTests\units\Api\Procedure\FileProcedureCreatorTest::testCreateTaskFileWithAssignableCreator
+Failed asserting that 0 matches expected 2.
+
+/w/partida-at/tests/units/Api/Procedure/FileProcedureCreatorTest.php:60
+
+2) KanboardTests\units\Api\Procedure\FileProcedureCreatorTest::testCreateTaskFileWithNonAssignableCreator
+Failed asserting that 1 is false.
+
+/w/partida-at/tests/units/Api/Procedure/FileProcedureCreatorTest.php:72
+
+3) KanboardTests\units\Api\Procedure\FileProcedureCreatorTest::testCreateProjectFileWithAssignableCreator
+Failed asserting that 0 matches expected 2.
+
+/w/partida-at/tests/units/Api/Procedure/FileProcedureCreatorTest.php:93
+
+4) KanboardTests\units\Api\Procedure\FileProcedureCreatorTest::testCreateProjectFileWithNonAssignableCreator
+Failed asserting that 1 is false.
+
+/w/partida-at/tests/units/Api/Procedure/FileProcedureCreatorTest.php:101
+
+[37;41mFAILURES![0m
+[37;41mTests: 6[0m[37;41m, Assertions: 52[0m[37;41m, Failures: 4[0m[37;41m.[0m
+EXIT=1
+### tests/units/Model/TaskFileModelTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/partida-at/tests/units.estudo.xml
+
+...[41;37mF[0m[41;37mF[0m[41;37mF[0m......[error] File not uploaded: 7
+.[error] test
+..[error] test
+...[error] test
+....                                            22 / 22 (100%)
+
+Time: 00:03.769, Memory: 26.00 MB
+
+There were 3 failures:
+
+1) KanboardTests\units\Model\TaskFileModelTest::testCreationWithExplicitCreator
+Failed asserting that 0 matches expected 2.
+
+/w/partida-at/tests/units/Model/TaskFileModelTest.php:103
+
+2) KanboardTests\units\Model\TaskFileModelTest::testCreationWithExplicitCreatorOverridesSession
+Failed asserting that 1 matches expected 2.
+
+/w/partida-at/tests/units/Model/TaskFileModelTest.php:121
+
+3) KanboardTests\units\Model\TaskFileModelTest::testUploadFileContentWithExplicitCreator
+Failed asserting that 0 matches expected 2.
+
+/w/partida-at/tests/units/Model/TaskFileModelTest.php:137
+
+[37;41mFAILURES![0m
+[37;41mTests: 22[0m[37;41m, Assertions: 167[0m[37;41m, Failures: 3[0m[37;41m.[0m
+EXIT=1

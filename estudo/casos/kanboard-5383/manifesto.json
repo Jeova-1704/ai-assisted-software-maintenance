@@ -1,0 +1,58 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 5383,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/5383",
+ "titulo": "Malformed API response",
+ "issue_criada": "2023-11-30T04:34:15Z",
+ "issue_editada": null,
+ "pr_humano": 5384,
+ "commit_merge": "fe5044c1be320a289f97f31b1cdc854d2cb3873b",
+ "commit_partida": "61144fd66cd4d38327ad0174c5c137def6707287",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Api/Procedure/ProjectProcedure.php",
+  "tests/integration/ProjectProcedureTest.php"
+ ],
+ "testes_humanos": [
+  "tests/integration/ProjectProcedureTest.php"
+ ],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1102,
+  "assercoes": 153473,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:45:19.390723+00:00",
+   "fim": "2026-11-11T05:52:24.502211+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 29,
+   "custo_usd_informado": 0.36867940000000005,
+   "arquivos_alterados": [
+    "app/Api/Procedure/ProjectProcedure.php",
+    "app/Api/Procedure/SwimlaneProcedure.php",
+    "app/Api/Procedure/TaskLinkProcedure.php",
+    "tests/units/Api/Procedure/ProjectProcedureTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

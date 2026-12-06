@@ -1,0 +1,86 @@
+### tests/units/Core/DateParserTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+.......EEE..E...EE                                                18 / 18 (100%)
+
+Time: 00:02.350, Memory: 14.00 MB
+
+There were 6 errors:
+
+1) DateParserTest::testGetTimestampFromDefaultFormats
+Trying to access array offset on false
+
+/w/partida-at/app/Core/DateParser.php:207
+/w/partida-at/app/Core/DateParser.php:183
+/w/partida-at/tests/units/Core/DateParserTest.php:112
+
+2) DateParserTest::testGetTimestampFromUserDateFormats
+Trying to access array offset on false
+
+/w/partida-at/app/Core/DateParser.php:207
+/w/partida-at/app/Core/DateParser.php:183
+/w/partida-at/tests/units/Core/DateParserTest.php:129
+
+3) DateParserTest::testGetTimestampFromAnotherUserDateFormats
+Trying to access array offset on false
+
+/w/partida-at/app/Core/DateParser.php:207
+/w/partida-at/app/Core/DateParser.php:183
+/w/partida-at/tests/units/Core/DateParserTest.php:146
+
+4) DateParserTest::testGetIsoDate
+Trying to access array offset on false
+
+/w/partida-at/app/Core/DateParser.php:207
+/w/partida-at/app/Core/DateParser.php:183
+/w/partida-at/app/Core/DateParser.php:254
+/w/partida-at/tests/units/Core/DateParserTest.php:179
+
+5) DateParserTest::testConvert
+Trying to access array offset on false
+
+/w/partida-at/app/Core/DateParser.php:207
+/w/partida-at/app/Core/DateParser.php:183
+/w/partida-at/app/Core/DateParser.php:318
+/w/partida-at/tests/units/Core/DateParserTest.php:219
+
+6) DateParserTest::testGetTimestampWithCustomDateAndTimeFormat
+Trying to access array offset on false
+
+/w/partida-at/app/Core/DateParser.php:207
+/w/partida-at/app/Core/DateParser.php:183
+/w/partida-at/tests/units/Core/DateParserTest.php:239
+
+ERRORS!
+Tests: 18, Assertions: 50, Errors: 6.
+EXIT=2
+### tests/units/Validator/TaskValidatorTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+....EE                                                              6 / 6 (100%)
+
+Time: 00:00.672, Memory: 10.00 MB
+
+There were 2 errors:
+
+1) TaskValidatorTest::testStartAndDueDateFields
+Trying to access array offset on false
+
+/w/partida-at/libs/SimpleValidator/Validators/Date.php:38
+/w/partida-at/libs/SimpleValidator/Validators/Date.php:21
+/w/partida-at/libs/SimpleValidator/Validator.php:22
+/w/partida-at/app/Validator/TaskValidator.php:81
+/w/partida-at/tests/units/Validator/TaskValidatorTest.php:72
+
+2) TaskValidatorTest::testDateValidationWithCustomDateAndTimeFormat
+Trying to access array offset on false
+
+/w/partida-at/libs/SimpleValidator/Validators/Date.php:38
+/w/partida-at/libs/SimpleValidator/Validators/Date.php:21
+/w/partida-at/libs/SimpleValidator/Validator.php:22
+/w/partida-at/app/Validator/TaskValidator.php:81
+/w/partida-at/tests/units/Validator/TaskValidatorTest.php:136
+
+ERRORS!
+Tests: 6, Assertions: 13, Errors: 2.
+EXIT=2

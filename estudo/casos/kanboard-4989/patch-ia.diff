@@ -1,0 +1,109 @@
+diff --git a/app/Api/Procedure/ProjectProcedure.php b/app/Api/Procedure/ProjectProcedure.php
+index 7c5e82c..88403a9 100644
+--- a/app/Api/Procedure/ProjectProcedure.php
++++ b/app/Api/Procedure/ProjectProcedure.php
+@@ -106,7 +106,7 @@ class ProjectProcedure extends BaseProcedure
+         return $this->helper->projectActivity->getProjectEvents($project_id);
+     }
+ 
+-    public function createProject($name, $description = null, $owner_id = 0, $identifier = null, $start_date = null, $end_date = null)
++    public function createProject($name, $description = null, $owner_id = 0, $identifier = null, $start_date = null, $end_date = null, $priority_default = null, $priority_start = null, $priority_end = null)
+     {
+         $values = $this->filterValues(array(
+             'name' => $name,
+@@ -114,13 +114,16 @@ class ProjectProcedure extends BaseProcedure
+             'identifier' => $identifier,
+             'start_date' => $start_date,
+             'end_date' => $end_date,
++            'priority_default' => $priority_default,
++            'priority_start' => $priority_start,
++            'priority_end' => $priority_end,
+         ));
+ 
+         list($valid, ) = $this->projectValidator->validateCreation($values);
+         return $valid ? $this->projectModel->create($values, $owner_id, $this->userSession->isLogged()) : false;
+     }
+ 
+-    public function updateProject($project_id, $name = null, $description = null, $owner_id = null, $identifier = null, $start_date = null, $end_date = null)
++    public function updateProject($project_id, $name = null, $description = null, $owner_id = null, $identifier = null, $start_date = null, $end_date = null, $priority_default = null, $priority_start = null, $priority_end = null)
+     {
+         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'updateProject', $project_id);
+ 
+@@ -131,7 +134,10 @@ class ProjectProcedure extends BaseProcedure
+             'owner_id' => $owner_id,
+             'identifier' => $identifier,
+             'start_date' => $start_date,
+-            'end_date' => $end_date
++            'end_date' => $end_date,
++            'priority_default' => $priority_default,
++            'priority_start' => $priority_start,
++            'priority_end' => $priority_end,
+         ));
+ 
+         list($valid, ) = $this->projectValidator->validateModification($values);
+diff --git a/tests/units/Api/Procedure/ProjectProcedureTest.php b/tests/units/Api/Procedure/ProjectProcedureTest.php
+new file mode 100644
+index 0000000..25f0104
+--- /dev/null
++++ b/tests/units/Api/Procedure/ProjectProcedureTest.php
+@@ -0,0 +1,60 @@
++<?php
++
++use Kanboard\Api\Procedure\ProjectProcedure;
++use Kanboard\Model\ProjectModel;
++
++require_once __DIR__.'/../../Base.php';
++
++class ProjectProcedureTest extends Base
++{
++    public function testCreateProjectWithPriorities()
++    {
++        $procedure = new ProjectProcedure($this->container);
++        $projectModel = new ProjectModel($this->container);
++
++        $projectId = $procedure->createProject('Scrum', null, 0, null, null, null, 2, 0, 5);
++        $this->assertNotFalse($projectId);
++
++        $project = $projectModel->getById($projectId);
++        $this->assertEquals(2, $project['priority_default']);
++        $this->assertEquals(0, $project['priority_start']);
++        $this->assertEquals(5, $project['priority_end']);
++    }
++
++    public function testCreateProjectWithoutPrioritiesKeepsDefaults()
++    {
++        $procedure = new ProjectProcedure($this->container);
++        $projectModel = new ProjectModel($this->container);
++
++        $projectId = $procedure->createProject('Default');
++        $this->assertNotFalse($projectId);
++
++        $project = $projectModel->getById($projectId);
++        $this->assertEquals(0, $project['priority_default']);
++        $this->assertEquals(0, $project['priority_start']);
++        $this->assertEquals(3, $project['priority_end']);
++    }
++
++    public function testCreateProjectWithInvalidPriority()
++    {
++        $procedure = new ProjectProcedure($this->container);
++        $this->assertFalse($procedure->createProject('Invalid', null, 0, null, null, null, null, null, 'abc'));
++    }
++
++    public function testUpdateProjectPriorities()
++    {
++        $procedure = new ProjectProcedure($this->container);
++        $projectModel = new ProjectModel($this->container);
++
++        $projectId = $procedure->createProject('Scrum');
++        $this->assertNotFalse($projectId);
++
++        $this->assertTrue($procedure->updateProject($projectId, null, null, null, null, null, null, 1, 0, 5));
++
++        $project = $projectModel->getById($projectId);
++        $this->assertEquals('Scrum', $project['name']);
++        $this->assertEquals(1, $project['priority_default']);
++        $this->assertEquals(0, $project['priority_start']);
++        $this->assertEquals(5, $project['priority_end']);
++    }
++}

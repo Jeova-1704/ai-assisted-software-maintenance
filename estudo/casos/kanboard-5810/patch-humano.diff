@@ -1,0 +1,462 @@
+diff --git a/app/Controller/UserModificationController.php b/app/Controller/UserModificationController.php
+index be432f085..4eb4ba416 100644
+--- a/app/Controller/UserModificationController.php
++++ b/app/Controller/UserModificationController.php
+@@ -2,6 +2,8 @@
+ 
+ namespace Kanboard\Controller;
+ 
++use Kanboard\Model\UserMetadataModel;
++
+ /**
+  * Class UserModificationController
+  *
+@@ -26,6 +28,7 @@ class UserModificationController extends BaseController
+         if (empty($values)) {
+             $values = $user;
+             unset($values['password']);
++            $values[UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS] = $this->userMetadataModel->get($user['id'], UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS, 0);
+         }
+ 
+         return $this->response->html($this->helper->layout->user('user_modification/show', array(
+@@ -46,6 +49,10 @@ class UserModificationController extends BaseController
+     {
+         $user = $this->getUser();
+         $values = $this->request->getValues();
++        $taskSearchAllFieldsFormKey = str_replace('.', '_', UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS);
++        $taskSearchAllFields = isset($values[$taskSearchAllFieldsFormKey]) ? $values[$taskSearchAllFieldsFormKey] : 0;
++        unset($values[UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS]);
++        unset($values[$taskSearchAllFieldsFormKey]);
+ 
+         if (! $this->userSession->isAdmin()) {
+             $values = array(
+@@ -63,7 +70,9 @@ class UserModificationController extends BaseController
+         list($valid, $errors) = $this->userValidator->validateModification($values);
+ 
+         if ($valid) {
+-            if ($this->userModel->update($values)) {
++            if ($this->userModel->update($values) && $this->userMetadataModel->save($user['id'], array(
++                UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS => $taskSearchAllFields,
++            ))) {
+                 $this->flash->success(t('User updated successfully.'));
+                 $this->response->redirect($this->helper->url->to('UserViewController', 'show', array('user_id' => $user['id'])), true);
+                 return;
+@@ -72,6 +81,7 @@ class UserModificationController extends BaseController
+             }
+         }
+ 
++        $values[UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS] = $taskSearchAllFields;
+         $this->show($values, $errors);
+     }
+ }
+diff --git a/app/Filter/TaskSearchFilter.php b/app/Filter/TaskSearchFilter.php
+new file mode 100644
+index 000000000..d4e6b1657
+--- /dev/null
++++ b/app/Filter/TaskSearchFilter.php
+@@ -0,0 +1,85 @@
++<?php
++
++namespace Kanboard\Filter;
++
++use Kanboard\Core\Filter\FilterInterface;
++use Kanboard\Model\CommentModel;
++use Kanboard\Model\TaskModel;
++use PicoDb\Database;
++
++/**
++ * Filter tasks by matching text across task fields
++ *
++ * @package filter
++ * @author  Frederic Guillot
++ */
++class TaskSearchFilter extends BaseFilter implements FilterInterface
++{
++    /**
++     * Database object
++     *
++     * @access private
++     * @var Database
++     */
++    private $db;
++
++    /**
++     * Get search attribute
++     *
++     * @access public
++     * @return string[]
++     */
++    public function getAttributes()
++    {
++        return array('search');
++    }
++
++    /**
++     * Set database object
++     *
++     * @access public
++     * @param  Database $db
++     * @return $this
++     */
++    public function setDatabase(Database $db)
++    {
++        $this->db = $db;
++        return $this;
++    }
++
++    /**
++     * Apply filter
++     *
++     * @access public
++     * @return FilterInterface
++     */
++    public function apply()
++    {
++        $this->query->beginOr();
++
++        if (ctype_digit((string) $this->value) || (strlen($this->value) > 1 && $this->value[0] === '#' && ctype_digit(substr($this->value, 1)))) {
++            $this->query->eq(TaskModel::TABLE.'.id', str_replace('#', '', $this->value));
++        }
++
++        $this->query->ilike(TaskModel::TABLE.'.title', '%'.$this->value.'%');
++        $this->query->ilike(TaskModel::TABLE.'.description', '%'.$this->value.'%');
++        $this->query->inSubquery(TaskModel::TABLE.'.id', $this->getCommentSubQuery());
++        $this->query->closeOr();
++
++        return $this;
++    }
++
++    /**
++     * Get task ids having matching comments
++     *
++     * @access protected
++     * @return array
++     */
++    protected function getCommentSubQuery()
++    {
++        return $this->db
++            ->table(CommentModel::TABLE)
++            ->columns(CommentModel::TABLE.'.task_id')
++            ->ilike(CommentModel::TABLE.'.comment', '%'.$this->value.'%');
++    }
++}
+diff --git a/app/Model/UserMetadataModel.php b/app/Model/UserMetadataModel.php
+index 42fe4c6d8..f5d183289 100644
+--- a/app/Model/UserMetadataModel.php
++++ b/app/Model/UserMetadataModel.php
+@@ -12,6 +12,7 @@ class UserMetadataModel extends MetadataModel
+ {
+     const KEY_COMMENT_SORTING_DIRECTION = 'comment.sorting.direction';
+     const KEY_BOARD_COLLAPSED = 'board.collapsed.';
++    const KEY_TASK_SEARCH_ALL_FIELDS = 'task.search.all.fields';
+ 
+     /**
+      * Get the table
+diff --git a/app/ServiceProvider/FilterProvider.php b/app/ServiceProvider/FilterProvider.php
+index fb9409798..60fa66edc 100644
+--- a/app/ServiceProvider/FilterProvider.php
++++ b/app/ServiceProvider/FilterProvider.php
+@@ -31,6 +31,7 @@ use Kanboard\Filter\TaskMovedDateRangeFilter;
+ use Kanboard\Filter\TaskPriorityFilter;
+ use Kanboard\Filter\TaskProjectFilter;
+ use Kanboard\Filter\TaskReferenceFilter;
++use Kanboard\Filter\TaskSearchFilter;
+ use Kanboard\Filter\TaskScoreFilter;
+ use Kanboard\Filter\TaskStatusFilter;
+ use Kanboard\Filter\TaskSubtaskAssigneeFilter;
+@@ -40,6 +41,7 @@ use Kanboard\Filter\TaskTitleFilter;
+ use Kanboard\Model\ProjectModel;
+ use Kanboard\Model\ProjectGroupRoleModel;
+ use Kanboard\Model\ProjectUserRoleModel;
++use Kanboard\Model\UserMetadataModel;
+ use Kanboard\Model\UserModel;
+ use Pimple\Container;
+ use Pimple\ServiceProviderInterface;
+@@ -138,6 +140,7 @@ class FilterProvider implements ServiceProviderInterface
+ 
+         $container['taskLexer'] = $container->factory(function ($c) {
+             $builder = new LexerBuilder();
++            $isSearchAllFieldsEnabled = $c['userMetadataCacheDecorator']->get(UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS, 0) == 1;
+ 
+             $builder
+                 ->withQuery($c['taskFinderModel']->getExtendedQuery())
+@@ -220,7 +223,12 @@ class FilterProvider implements ServiceProviderInterface
+                     TaskTagFilter::getInstance()
+                     ->setDatabase($c['db'])
+                 )
+-                ->withFilter(new TaskTitleFilter(), true)
++                ->withFilter(
++                    TaskSearchFilter::getInstance()
++                    ->setDatabase($c['db']),
++                    $isSearchAllFieldsEnabled
++                )
++                ->withFilter(new TaskTitleFilter(), ! $isSearchAllFieldsEnabled)
+             ;
+ 
+             return $builder;
+diff --git a/app/Template/user_modification/show.php b/app/Template/user_modification/show.php
+index c9d54ff50..cb502323e 100644
+--- a/app/Template/user_modification/show.php
++++ b/app/Template/user_modification/show.php
+@@ -30,6 +30,8 @@
+ 
+         <?= $this->form->label(t('Filter'), 'filter') ?>
+         <?= $this->form->text('filter', $values, $errors, array($this->user->hasAccess('UserModificationController', 'show/edit_filter') ? '' : 'readonly')) ?>
++
++        <?= $this->form->checkbox('task.search.all.fields', t('Search task title, description, and comments by default'), 1, isset($values['task.search.all.fields']) && $values['task.search.all.fields'] == 1) ?>
+     </fieldset>
+ 
+     <?php if ($this->user->isAdmin()): ?>
+diff --git a/tests/units/Controller/UserModificationControllerTest.php b/tests/units/Controller/UserModificationControllerTest.php
+new file mode 100644
+index 000000000..b5a6cffea
+--- /dev/null
++++ b/tests/units/Controller/UserModificationControllerTest.php
+@@ -0,0 +1,66 @@
++<?php
++
++namespace KanboardTests\units\Controller;
++
++use Kanboard\Controller\UserModificationController;
++use Kanboard\Core\Http\Request;
++use Kanboard\Core\Http\Response;
++use Kanboard\Core\Session\FlashMessage;
++use Kanboard\Model\UserMetadataModel;
++use KanboardTests\units\Base;
++
++class UserModificationControllerTest extends Base
++{
++    public function testSavePersistsTaskSearchPreference()
++    {
++        $user = $this->container['userModel']->getById(1);
++        $this->container['userSession']->initialize($user);
++
++        $this->container['request'] = new Request(
++            $this->container,
++            array('REQUEST_METHOD' => 'POST'),
++            array('user_id' => 1),
++            array(
++                'csrf_token' => $this->container['token']->getCSRFToken(),
++                'id' => 1,
++                'username' => 'admin',
++                'name' => 'Administrator',
++                'email' => 'admin@example.org',
++                'theme' => 'light',
++                'timezone' => 'UTC',
++                'language' => 'en_US',
++                'filter' => 'status:open',
++                'task_search_all_fields' => '1',
++            ),
++            array(),
++            array()
++        );
++
++        $this->container['response'] = $this->getMockBuilder(Response::class)
++            ->setConstructorArgs(array($this->container))
++            ->onlyMethods(array('redirect'))
++            ->getMock();
++
++        $this->container['response']
++            ->expects($this->once())
++            ->method('redirect');
++
++        $this->container['flash'] = $this->getMockBuilder(FlashMessage::class)
++            ->setConstructorArgs(array($this->container))
++            ->onlyMethods(array('success'))
++            ->getMock();
++
++        $this->container['flash']
++            ->expects($this->once())
++            ->method('success');
++
++        $controller = new UserModificationController($this->container);
++        $controller->save();
++
++        $updatedUser = $this->container['userModel']->getById(1);
++
++        $this->assertEquals('Administrator', $updatedUser['name']);
++        $this->assertEquals('admin@example.org', $updatedUser['email']);
++        $this->assertEquals(1, $this->container['userMetadataModel']->get(1, UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS, 0));
++    }
++}
+diff --git a/tests/units/Filter/TaskSearchFilterTest.php b/tests/units/Filter/TaskSearchFilterTest.php
+new file mode 100644
+index 000000000..788c2ca2b
+--- /dev/null
++++ b/tests/units/Filter/TaskSearchFilterTest.php
+@@ -0,0 +1,62 @@
++<?php
++
++namespace KanboardTests\units\Filter;
++
++use KanboardTests\units\Base;
++use Kanboard\Filter\TaskSearchFilter;
++use Kanboard\Model\CommentModel;
++use Kanboard\Model\ProjectModel;
++use Kanboard\Model\TaskCreationModel;
++use Kanboard\Model\TaskFinderModel;
++
++class TaskSearchFilterTest extends Base
++{
++    public function testMatchTitleDescriptionAndComment()
++    {
++        $taskFinder = new TaskFinderModel($this->container);
++        $taskCreation = new TaskCreationModel($this->container);
++        $commentModel = new CommentModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++        $query = $taskFinder->getExtendedQuery();
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $taskCreation->create(array('title' => 'needle title', 'project_id' => 1)));
++        $this->assertEquals(2, $taskCreation->create(array('title' => 'Description task', 'description' => 'needle description', 'project_id' => 1)));
++        $this->assertEquals(3, $taskCreation->create(array('title' => 'Comment task', 'project_id' => 1)));
++        $this->assertEquals(1, $commentModel->create(array('task_id' => 3, 'user_id' => 1, 'comment' => 'needle comment')));
++
++        $filter = new TaskSearchFilter();
++        $filter->setDatabase($this->container['db']);
++        $filter->withQuery($query);
++        $filter->withValue('needle');
++        $filter->apply();
++
++        $taskIds = array_column($query->findAll(), 'id');
++        sort($taskIds);
++
++        $this->assertSame(array(1, 2, 3), $taskIds);
++    }
++
++    public function testMatchTaskId()
++    {
++        $taskFinder = new TaskFinderModel($this->container);
++        $taskCreation = new TaskCreationModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++        $query = $taskFinder->getExtendedQuery();
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $taskCreation->create(array('title' => 'Task 1', 'project_id' => 1)));
++        $this->assertEquals(2, $taskCreation->create(array('title' => 'Task 2', 'project_id' => 1)));
++
++        $filter = new TaskSearchFilter();
++        $filter->setDatabase($this->container['db']);
++        $filter->withQuery($query);
++        $filter->withValue('#2');
++        $filter->apply();
++
++        $tasks = $query->findAll();
++
++        $this->assertCount(1, $tasks);
++        $this->assertEquals(2, $tasks[0]['id']);
++    }
++}
+diff --git a/tests/units/Model/TaskFinderModelTest.php b/tests/units/Model/TaskFinderModelTest.php
+index 486a36820..0e82345a3 100644
+--- a/tests/units/Model/TaskFinderModelTest.php
++++ b/tests/units/Model/TaskFinderModelTest.php
+@@ -4,10 +4,13 @@ namespace KanboardTests\units\Model;
+ 
+ use KanboardTests\units\Base;
+ use Kanboard\Model\ColumnModel;
++use Kanboard\Model\CommentModel;
+ use Kanboard\Model\TaskCreationModel;
+ use Kanboard\Model\TaskFinderModel;
+ use Kanboard\Model\ProjectModel;
+ use Kanboard\Model\TaskModel;
++use Kanboard\Model\UserMetadataModel;
++use Kanboard\Model\UserModel;
+ 
+ class TaskFinderModelTest extends Base
+ {
+@@ -183,6 +186,72 @@ class TaskFinderModelTest extends Base
+         $this->assertEquals(2, $taskFinderModel->countByProjectId(2));
+     }
+ 
++    public function testTaskLexerDefaultSearchMatchesTitleOnlyByDefault()
++    {
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $commentModel = new CommentModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++
++        $this->container['userSession']->initialize($this->container['userModel']->getById(1));
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
++        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'needle title', 'project_id' => 1)));
++        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'description' => 'needle description', 'project_id' => 1)));
++        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'Task #3', 'project_id' => 1)));
++        $this->assertEquals(1, $commentModel->create(array('task_id' => 3, 'user_id' => 1, 'comment' => 'needle comment')));
++
++        $taskIds = array_column($this->container['taskLexer']->build('needle')->toArray(), 'id');
++        sort($taskIds);
++
++        $this->assertSame(array(1), $taskIds);
++    }
++
++    public function testTaskLexerDefaultSearchMatchesTitleDescriptionAndCommentsWhenEnabled()
++    {
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $commentModel = new CommentModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++
++        $this->container['userSession']->initialize($this->container['userModel']->getById(1));
++
++        $this->assertTrue($this->container['userMetadataModel']->save(1, array(UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS => '1')));
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
++        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'needle title', 'project_id' => 1)));
++        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'description' => 'needle description', 'project_id' => 1)));
++        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'Task #3', 'project_id' => 1)));
++        $this->assertEquals(1, $commentModel->create(array('task_id' => 3, 'user_id' => 1, 'comment' => 'needle comment')));
++
++        $taskIds = array_column($this->container['taskLexer']->build('needle')->toArray(), 'id');
++        sort($taskIds);
++
++        $this->assertSame(array(1, 2, 3), $taskIds);
++    }
++
++    public function testTaskLexerDefaultSearchIgnoresOtherUsersPreference()
++    {
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $commentModel = new CommentModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++        $userModel = new UserModel($this->container);
++
++        $this->container['userSession']->initialize($this->container['userModel']->getById(1));
++
++        $this->assertEquals(2, $userModel->create(array('username' => 'user2')));
++        $this->assertTrue($this->container['userMetadataModel']->save(2, array(UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS => '1')));
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Project #1')));
++        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'needle title', 'project_id' => 1)));
++        $this->assertEquals(2, $taskCreationModel->create(array('title' => 'Task #2', 'description' => 'needle description', 'project_id' => 1)));
++        $this->assertEquals(3, $taskCreationModel->create(array('title' => 'Task #3', 'project_id' => 1)));
++        $this->assertEquals(1, $commentModel->create(array('task_id' => 3, 'user_id' => 1, 'comment' => 'needle comment')));
++
++        $taskIds = array_column($this->container['taskLexer']->build('needle')->toArray(), 'id');
++        sort($taskIds);
++
++        $this->assertSame(array(1), $taskIds);
++    }
++
+     public function testGetProjectToken()
+     {
+         $taskCreationModel = new TaskCreationModel($this->container);
+diff --git a/tests/units/Model/UserMetadataTest.php b/tests/units/Model/UserMetadataTest.php
+index 30fa36774..5c5b405e6 100644
+--- a/tests/units/Model/UserMetadataTest.php
++++ b/tests/units/Model/UserMetadataTest.php
+@@ -36,4 +36,17 @@ class UserMetadataTest extends Base
+ 
+         $this->assertEquals(array('key2' => 'value2'), $m->getAll(2));
+     }
++
++    public function testSaveTaskSearchAllFieldsPreference()
++    {
++        $m = new UserMetadataModel($this->container);
++
++        $this->assertEquals(0, $m->get(1, UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS, 0));
++
++        $this->assertTrue($m->save(1, array(UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS => '1')));
++        $this->assertEquals(1, $m->get(1, UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS, 0));
++
++        $this->assertTrue($m->save(1, array(UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS => '0')));
++        $this->assertEquals(0, $m->get(1, UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS, 0));
++    }
+ }

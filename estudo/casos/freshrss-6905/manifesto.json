@@ -1,0 +1,94 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 6905,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/6905",
+ "titulo": "Statistics: `Articles repartition` should specify date or else it is misleading",
+ "issue_criada": "2024-10-15T20:33:12Z",
+ "issue_editada": null,
+ "pr_humano": 8996,
+ "commit_merge": "271257be42cb0c13e28958d63e90120645509a5c",
+ "commit_partida": "310bcb5e902e5dea757fd8ea86c6d3e5cb87a19d",
+ "estrato": "media",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "app/Controllers/statsController.php",
+  "app/Models/StatsDAO.php",
+  "tests/app/Models/StatsDAOTest.php"
+ ],
+ "testes_humanos": [
+  "tests/app/Models/StatsDAOTest.php"
+ ],
+ "c1_confirmado": true,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 638,
+  "assercoes": 1192,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [
+  "tests/app/Models/StatsDAOTest.php"
+ ],
+ "fail_to_pass": {
+  "falha_na_partida": true,
+  "passa_no_merge": true
+ },
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:55:02.066841+00:00",
+   "fim": "2026-11-11T05:00:51.454484+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 92,
+   "custo_usd_informado": 1.4224822,
+   "arquivos_alterados": [
+    "app/Controllers/statsController.php",
+    "app/Models/StatsDAO.php",
+    "app/Models/StatsDAOPGSQL.php",
+    "app/Models/StatsDAOSQLite.php",
+    "app/Models/ViewStats.php",
+    "app/i18n/cs/admin.php",
+    "app/i18n/de/admin.php",
+    "app/i18n/el/admin.php",
+    "app/i18n/en-US/admin.php",
+    "app/i18n/en/admin.php",
+    "app/i18n/es/admin.php",
+    "app/i18n/fa/admin.php",
+    "app/i18n/fi/admin.php",
+    "app/i18n/fr/admin.php",
+    "app/i18n/he/admin.php",
+    "app/i18n/hu/admin.php",
+    "app/i18n/id/admin.php",
+    "app/i18n/it/admin.php",
+    "app/i18n/ja/admin.php",
+    "app/i18n/ko/admin.php",
+    "app/i18n/lv/admin.php",
+    "app/i18n/nl/admin.php",
+    "app/i18n/oc/admin.php",
+    "app/i18n/pl/admin.php",
+    "app/i18n/pt-BR/admin.php",
+    "app/i18n/pt-PT/admin.php",
+    "app/i18n/ru/admin.php",
+    "app/i18n/sk/admin.php",
+    "app/i18n/tr/admin.php",
+    "app/i18n/uk/admin.php",
+    "app/i18n/zh-CN/admin.php",
+    "app/i18n/zh-TW/admin.php",
+    "app/views/stats/repartition.phtml",
+    "tests/app/Models/StatsDAOTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

@@ -1,0 +1,9 @@
+### tests/app/Models/UserQueryTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+..........................                                        26 / 26 (100%)
+
+Time: 00:00.043, Memory: 6.00 MB
+
+OK (26 tests, 37 assertions)
+EXIT=0

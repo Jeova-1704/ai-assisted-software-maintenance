@@ -1,0 +1,4 @@
+testes_ia: tests/lib/Minz/ExtensionManagerTest.php 
+prod_ia: lib/Minz/Extension.php lib/Minz/ExtensionManager.php 
+prod_oficial: lib/Minz/Extension.php lib/Minz/ExtensionManager.php lib/Minz/Hook.php 
+testes_oficiais: 

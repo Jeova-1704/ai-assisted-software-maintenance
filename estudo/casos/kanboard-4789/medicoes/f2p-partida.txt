@@ -1,0 +1,16 @@
+### tests/units/Filter/TaskCategoryFilterTest.php
+PHPUnit 9.6.4 by Sebastian Bergmann and contributors.
+
+...F                                                                4 / 4 (100%)
+
+Time: 00:00.399, Memory: 10.00 MB
+
+There was 1 failure:
+
+1) TaskCategoryFilterTest::testFilterByNumericCategoryName
+Failed asserting that actual size 0 matches expected size 1.
+
+/work/src/tests/units/Filter/TaskCategoryFilterTest.php:102
+
+FAILURES!
+Tests: 4, Assertions: 23, Failures: 1.

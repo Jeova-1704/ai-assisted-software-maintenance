@@ -1,0 +1,88 @@
+diff --git a/app/Filter/UserNameFilter.php b/app/Filter/UserNameFilter.php
+index dfb07fdd5..237642602 100644
+--- a/app/Filter/UserNameFilter.php
++++ b/app/Filter/UserNameFilter.php
+@@ -3,6 +3,7 @@
+ namespace Kanboard\Filter;
+ 
+ use Kanboard\Core\Filter\FilterInterface;
++use Kanboard\Model\UserModel;
+ 
+ class UserNameFilter extends BaseFilter implements FilterInterface
+ {
+@@ -27,8 +28,14 @@ class UserNameFilter extends BaseFilter implements FilterInterface
+     {
+         $this->query->beginOr()
+             ->ilike('username', '%'.$this->value.'%')
+-            ->ilike('name', '%'.$this->value.'%')
+-            ->closeOr();
++            ->ilike('name', '%'.$this->value.'%');
++
++        // Email addresses are matched exactly to avoid exposing them through partial searches
++        if (strpos($this->value, '@') !== false) {
++            $this->query->eq('LOWER('.UserModel::TABLE.'.email)', strtolower($this->value));
++        }
++
++        $this->query->closeOr();
+ 
+         return $this;
+     }
+diff --git a/tests/units/Filter/UserNameFilterTest.php b/tests/units/Filter/UserNameFilterTest.php
+new file mode 100644
+index 000000000..21df56211
+--- /dev/null
++++ b/tests/units/Filter/UserNameFilterTest.php
+@@ -0,0 +1,53 @@
++<?php
++
++namespace KanboardTests\units\Filter;
++
++use KanboardTests\units\Base;
++use Kanboard\Filter\UserNameFilter;
++use Kanboard\Model\UserModel;
++
++class UserNameFilterTest extends Base
++{
++    public function testFilterByUsernameOrName()
++    {
++        $userModel = new UserModel($this->container);
++        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe', 'name' => 'John Doe')));
++        $this->assertEquals(3, $userModel->create(array('username' => 'msmith', 'name' => 'Mary Smith')));
++
++        $this->assertSame(array('jdoe'), $this->findUsernames('jd'));
++        $this->assertSame(array('msmith'), $this->findUsernames('smith'));
++        $this->assertSame(array(), $this->findUsernames('nobody'));
++    }
++
++    public function testFilterByExactEmail()
++    {
++        $userModel = new UserModel($this->container);
++        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe', 'email' => 'John.Doe@example.com')));
++        $this->assertEquals(3, $userModel->create(array('username' => 'msmith', 'email' => 'mary@example.com')));
++
++        $this->assertSame(array('jdoe'), $this->findUsernames('john.doe@example.com'));
++        $this->assertSame(array('msmith'), $this->findUsernames('MARY@example.com'));
++    }
++
++    public function testFilterDoesNotMatchPartialEmail()
++    {
++        $userModel = new UserModel($this->container);
++        $this->assertEquals(2, $userModel->create(array('username' => 'jdoe', 'email' => 'john@example.com')));
++
++        $this->assertSame(array(), $this->findUsernames('@example.com'));
++        $this->assertSame(array(), $this->findUsernames('john@'));
++        $this->assertSame(array(), $this->findUsernames('example.com'));
++        $this->assertSame(array(), $this->findUsernames('%@example.com'));
++    }
++
++    private function findUsernames($search)
++    {
++        $query = $this->container['db']->table(UserModel::TABLE);
++
++        $filter = new UserNameFilter($search);
++        $filter->withQuery($query);
++        $filter->apply();
++
++        return $query->asc('username')->findAllByColumn('username');
++    }
++}

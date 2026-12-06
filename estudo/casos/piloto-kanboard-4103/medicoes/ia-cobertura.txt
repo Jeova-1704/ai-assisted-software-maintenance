@@ -1,0 +1,58 @@
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14 with Xdebug 3.3.2
+Configuration: /w/ia/tests/units.sqlite.xml
+
+.....                                                               5 / 5 (100%)
+
+Time: 00:01.844, Memory: 316.00 MB
+
+OK (5 tests, 52 assertions)
+
+
+Code Coverage Report:
+  2026-11-11 04:07:03
+
+ Summary:
+  Classes:  0.00% (0/79)
+  Methods:  4.96% (28/565)
+  Paths:    6.14% (53/863)
+  Branches:   21.53% (135/627)
+  Lines:    6.89% (263/3816)
+
+Kanboard\Model\BoardModel
+  Methods:  50.00% ( 2/ 4)   Paths:  33.33% (  3/  9)   Branches:  83.33% ( 10/ 12)   Lines:  76.67% ( 23/ 30)
+Kanboard\Model\CategoryModel
+  Methods:   0.00% ( 0/12)   Paths:   4.76% (  1/ 21)   Branches:  11.54% (  3/ 26)   Lines:   7.69% (  4/ 52)
+Kanboard\Model\ColorModel
+  Methods:  12.50% ( 1/ 8)   Paths:   5.00% (  1/ 20)   Branches:   3.85% (  1/ 26)   Lines:   3.33% (  1/ 30)
+Kanboard\Model\ColumnModel
+  Methods:   6.67% ( 1/15)   Paths:   4.00% (  1/ 25)   Branches:   3.70% (  1/ 27)   Lines:   1.82% (  1/ 55)
+Kanboard\Model\ConfigModel
+  Methods:  12.50% ( 1/ 8)   Paths:  12.50% (  2/ 16)   Branches:  27.27% (  6/ 22)   Lines:  10.53% (  2/ 19)
+Kanboard\Model\NotificationTypeModel
+  Methods:  16.67% ( 1/ 6)   Paths:  14.29% (  1/  7)   Branches:  11.11% (  1/  9)   Lines:  13.33% (  2/ 15)
+Kanboard\Model\ProjectModel
+  Methods:   3.23% ( 1/31)   Paths:   1.07% (  2/187)   Branches:  11.88% ( 12/101)   Lines:  10.69% ( 17/159)
+Kanboard\Model\SettingModel
+  Methods:  20.00% ( 1/ 5)   Paths:   6.67% (  1/ 15)   Branches:   5.56% (  1/ 18)   Lines:   3.03% (  1/ 33)
+Kanboard\Model\SubtaskModel
+  Methods:   6.25% ( 1/16)   Paths:   2.70% (  1/ 37)   Branches:   2.56% (  1/ 39)   Lines:   8.00% (  8/100)
+Kanboard\Model\SwimlaneModel
+  Methods:  10.53% ( 2/19)   Paths:   6.25% (  3/ 48)   Branches:   6.25% (  4/ 64)   Lines:  12.18% ( 19/156)
+Kanboard\Model\TagDuplicationModel
+  Methods:  25.00% ( 1/ 4)   Paths:   7.14% (  1/ 14)   Branches:  20.00% (  4/ 20)   Lines:  14.29% (  3/ 21)
+Kanboard\Model\TagModel
+  Methods:  27.27% ( 3/11)   Paths:  21.43% (  3/ 14)   Branches:  29.41% (  5/ 17)   Lines:  28.57% ( 18/ 63)
+Kanboard\Model\TaskCreationModel
+  Methods:   0.00% ( 0/ 2)   Paths:   4.00% (  4/100)   Branches:  82.14% ( 23/ 28)   Lines:  91.67% ( 33/ 36)
+Kanboard\Model\TaskDuplicationModel
+  Methods:  50.00% ( 2/ 4)   Paths:   2.74% (  2/ 73)   Branches:  25.93% (  7/ 27)   Lines:  17.31% (  9/ 52)
+Kanboard\Model\TaskExternalLinkModel
+  Methods:   0.00% ( 0/ 5)   Paths:  12.50% (  1/  8)   Branches:  27.27% (  3/ 11)   Lines:  40.91% (  9/ 22)
+Kanboard\Model\TaskFinderModel
+  Methods:  15.00% ( 3/20)   Paths:  11.54% (  3/ 26)   Branches:   9.09% (  3/ 33)   Lines:  15.00% ( 30/200)
+Kanboard\Model\TaskRecurrenceModel
+  Methods:  83.33% ( 5/ 6)   Paths:  10.76% ( 17/158)   Branches:  94.29% ( 33/ 35)   Lines:  87.14% ( 61/ 70)
+Kanboard\Model\TaskTagModel
+  Methods:  33.33% ( 3/ 9)   Paths:  28.57% (  6/ 21)   Branches:  60.71% ( 17/ 28)   Lines:  48.89% ( 22/ 45)

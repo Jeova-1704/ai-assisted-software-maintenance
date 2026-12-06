@@ -1,0 +1,456 @@
+diff --git a/app/Locale/bg_BG/translations.php b/app/Locale/bg_BG/translations.php
+index 52ba53610..fbc9f6c3e 100755
+--- a/app/Locale/bg_BG/translations.php
++++ b/app/Locale/bg_BG/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - индийска рупия',
+     'JPY - Japanese Yen' => 'JPY - японска йена',
+     'NZD - New Zealand Dollar' => 'NZD - Нова Зеландия долар',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - сръбски динар',
+     'CNY - Chinese Yuan' => 'CNY - китайски юан',
+     'USD - US Dollar' => 'USD - щатски долар',
+diff --git a/app/Locale/bs_BA/translations.php b/app/Locale/bs_BA/translations.php
+index 192cb089d..c47f8762a 100644
+--- a/app/Locale/bs_BA/translations.php
++++ b/app/Locale/bs_BA/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Indijski rupi',
+     'JPY - Japanese Yen' => 'JPY - Japanski jen',
+     'NZD - New Zealand Dollar' => 'NZD - Novozelandski dolar',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Srpski dinar',
+     // 'CNY - Chinese Yuan' => '',
+     'USD - US Dollar' => 'USD - Američki dolar',
+diff --git a/app/Locale/ca_ES/translations.php b/app/Locale/ca_ES/translations.php
+index a237d861a..9c950c807 100644
+--- a/app/Locale/ca_ES/translations.php
++++ b/app/Locale/ca_ES/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rupia índia',
+     'JPY - Japanese Yen' => 'JPY - El ien japonès',
+     'NZD - New Zealand Dollar' => 'NZD - Dòlar de Nova Zelanda',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Dinar serbi',
+     'CNY - Chinese Yuan' => 'CNY - Yuan xinès',
+     'USD - US Dollar' => 'USD - El dòlar dels EUA',
+diff --git a/app/Locale/cs_CZ/translations.php b/app/Locale/cs_CZ/translations.php
+index 63d44f88c..f581e8a75 100644
+--- a/app/Locale/cs_CZ/translations.php
++++ b/app/Locale/cs_CZ/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Indická rupie',
+     'JPY - Japanese Yen' => 'JPY - Japonský jen',
+     'NZD - New Zealand Dollar' => 'NZD - Novozélandský dolar',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Srbský dinár',
+     'CNY - Chinese Yuan' => 'CNY - čínský jüan',
+     'USD - US Dollar' => 'USD - Americký dolar',
+diff --git a/app/Locale/da_DK/translations.php b/app/Locale/da_DK/translations.php
+index 7d55a6222..e7fc262b3 100644
+--- a/app/Locale/da_DK/translations.php
++++ b/app/Locale/da_DK/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - indisk rupee',
+     'JPY - Japanese Yen' => 'JPY - japansk yen',
+     'NZD - New Zealand Dollar' => 'NZD - new zealandsk dollar',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - serbisk dinar',
+     'CNY - Chinese Yuan' => 'CNY - kinesisk yuan',
+     'USD - US Dollar' => 'USD - amerikansk dollar',
+diff --git a/app/Locale/de_DE/translations.php b/app/Locale/de_DE/translations.php
+index 6fb4c5555..0a4e4b8bc 100644
+--- a/app/Locale/de_DE/translations.php
++++ b/app/Locale/de_DE/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Indische Rupien',
+     'JPY - Japanese Yen' => 'JPY - Japanische Yen',
+     'NZD - New Zealand Dollar' => 'NZD - Neuseeland-Dollar',
++    'PEN - Peruvian Sol' => 'PEN - Peruanischer Sol',
+     'RSD - Serbian dinar' => 'RSD - Serbische Dinar',
+     'CNY - Chinese Yuan' => 'CNY - Chinesische Renminbi',
+     'USD - US Dollar' => 'USD - US-Dollar',
+diff --git a/app/Locale/de_DE_du/translations.php b/app/Locale/de_DE_du/translations.php
+index 19763da59..c3334c189 100644
+--- a/app/Locale/de_DE_du/translations.php
++++ b/app/Locale/de_DE_du/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Indische Rupien',
+     'JPY - Japanese Yen' => 'JPY - Japanische Yen',
+     'NZD - New Zealand Dollar' => 'NZD - Neuseeland-Dollar',
++    'PEN - Peruvian Sol' => 'PEN - Peruanischer Sol',
+     'RSD - Serbian dinar' => 'RSD - Serbische Dinar',
+     'CNY - Chinese Yuan' => 'CNY - Chinesische Renminbi',
+     'USD - US Dollar' => 'USD - US-Dollar',
+diff --git a/app/Locale/el_GR/translations.php b/app/Locale/el_GR/translations.php
+index b1513c0fe..721323638 100644
+--- a/app/Locale/el_GR/translations.php
++++ b/app/Locale/el_GR/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Indian Rupee',
+     'JPY - Japanese Yen' => 'JPY - Japanese Yen',
+     'NZD - New Zealand Dollar' => 'NZD - New Zealand Dollar',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Serbian dinar',
+     'CNY - Chinese Yuan' => 'CNY - Chinese Yuan',
+     'USD - US Dollar' => 'USD - US Dollar',
+diff --git a/app/Locale/es_ES/translations.php b/app/Locale/es_ES/translations.php
+index 5c8c8d32e..f41ad3400 100644
+--- a/app/Locale/es_ES/translations.php
++++ b/app/Locale/es_ES/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rupia india',
+     'JPY - Japanese Yen' => 'JPY - Yen japonés',
+     'NZD - New Zealand Dollar' => 'NZD - Dólar de Nueva Zelanda',
++    'PEN - Peruvian Sol' => 'PEN - Sol peruano',
+     'RSD - Serbian dinar' => 'RSD - Dinar serbio',
+     'CNY - Chinese Yuan' => 'CNY - Yuan Chino',
+     'USD - US Dollar' => 'USD - Dólar estadounidense',
+diff --git a/app/Locale/es_VE/translations.php b/app/Locale/es_VE/translations.php
+index ad1ff4c7a..ffe78330b 100644
+--- a/app/Locale/es_VE/translations.php
++++ b/app/Locale/es_VE/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rupia india',
+     'JPY - Japanese Yen' => 'JPY - Yen japonés',
+     'NZD - New Zealand Dollar' => 'NZD - Dólar de Nueva Zelanda',
++    'PEN - Peruvian Sol' => 'PEN - Sol peruano',
+     'RSD - Serbian dinar' => 'RSD - Dinar serbio',
+     'CNY - Chinese Yuan' => 'CNY - Yuan Chino',
+     'USD - US Dollar' => 'USD - Dólar estadounidense',
+diff --git a/app/Locale/fa_IR/translations.php b/app/Locale/fa_IR/translations.php
+index 84e0b64a3..6cc8e33dc 100644
+--- a/app/Locale/fa_IR/translations.php
++++ b/app/Locale/fa_IR/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - روپیه هند',
+     'JPY - Japanese Yen' => 'JPY - ین ژاپن',
+     'NZD - New Zealand Dollar' => 'NZD - دلار نیوزلند',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - دینار صرب',
+     'CNY - Chinese Yuan' => 'CNY - یوآن چین',
+     'USD - US Dollar' => 'USD - دلار آمریکا',
+diff --git a/app/Locale/fi_FI/translations.php b/app/Locale/fi_FI/translations.php
+index f7d5ae70b..aa031c63d 100644
+--- a/app/Locale/fi_FI/translations.php
++++ b/app/Locale/fi_FI/translations.php
+@@ -525,6 +525,7 @@ return array(
+     // 'INR - Indian Rupee' => '',
+     // 'JPY - Japanese Yen' => '',
+     // 'NZD - New Zealand Dollar' => '',
++    'PEN - Peruvian Sol' => 'Perun sol',
+     // 'RSD - Serbian dinar' => '',
+     // 'CNY - Chinese Yuan' => '',
+     // 'USD - US Dollar' => '',
+diff --git a/app/Locale/fr_FR/translations.php b/app/Locale/fr_FR/translations.php
+index 01d9c7650..7bd3cb864 100644
+--- a/app/Locale/fr_FR/translations.php
++++ b/app/Locale/fr_FR/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Roupie indienne',
+     'JPY - Japanese Yen' => 'JPY - Yen',
+     'NZD - New Zealand Dollar' => 'NZD - Dollar néo-zélandais',
++    'PEN - Peruvian Sol' => 'PEN - Sol péruvien',
+     'RSD - Serbian dinar' => 'RSD - Dinar serbe',
+     'CNY - Chinese Yuan' => 'CNY - Yuan (Chine)',
+     'USD - US Dollar' => 'USD - Dollar américain',
+diff --git a/app/Locale/hr_HR/translations.php b/app/Locale/hr_HR/translations.php
+index d2f3c1d55..b419c00ca 100644
+--- a/app/Locale/hr_HR/translations.php
++++ b/app/Locale/hr_HR/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Indijski rupi',
+     'JPY - Japanese Yen' => 'JPY - Japanski yen',
+     'NZD - New Zealand Dollar' => 'NZD - Novozelandski dolar',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Srpski dinar',
+     'CNY - Chinese Yuan' => 'CNY - Kineski jen',
+     'USD - US Dollar' => 'USD - Američki dolar',
+diff --git a/app/Locale/hu_HU/translations.php b/app/Locale/hu_HU/translations.php
+index c6155f8d5..8345a3871 100644
+--- a/app/Locale/hu_HU/translations.php
++++ b/app/Locale/hu_HU/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR – indiai rúpia',
+     'JPY - Japanese Yen' => 'JPY – japán jen',
+     'NZD - New Zealand Dollar' => 'NZD – új-zélandi dollár',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD – szerb dinár',
+     'CNY - Chinese Yuan' => 'CNY – kínai jüan',
+     'USD - US Dollar' => 'USD – amerikai dollár',
+diff --git a/app/Locale/id_ID/translations.php b/app/Locale/id_ID/translations.php
+index 97cef2d5b..d1416eeff 100644
+--- a/app/Locale/id_ID/translations.php
++++ b/app/Locale/id_ID/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rupe India',
+     'JPY - Japanese Yen' => 'JPY - Yen Jepang',
+     'NZD - New Zealand Dollar' => 'NZD - Dolar Selandia baru',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Dinar Serbia',
+     // 'CNY - Chinese Yuan' => '',
+     'USD - US Dollar' => 'USD - Dolar Amerika',
+diff --git a/app/Locale/it_IT/translations.php b/app/Locale/it_IT/translations.php
+index 0182c833f..fbce1bcb5 100644
+--- a/app/Locale/it_IT/translations.php
++++ b/app/Locale/it_IT/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rupie Indiani',
+     'JPY - Japanese Yen' => 'JPY - Yen Giapponesi',
+     'NZD - New Zealand Dollar' => 'NZD - Dollari della Nuova Zelanda',
++    'PEN - Peruvian Sol' => 'PEN - Sol Peruviano',
+     'RSD - Serbian dinar' => 'RSD - Dinar Serbi',
+     'CNY - Chinese Yuan' => 'CNY - Yuan Cinese',
+     'USD - US Dollar' => 'USD - Dollari Americani',
+diff --git a/app/Locale/ja_JP/translations.php b/app/Locale/ja_JP/translations.php
+index 74db1e50d..6f72d6717 100644
+--- a/app/Locale/ja_JP/translations.php
++++ b/app/Locale/ja_JP/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - 伊ルピー',
+     'JPY - Japanese Yen' => 'JPY - 日本円',
+     'NZD - New Zealand Dollar' => 'NZD - NZ ドル',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - セルビアデナール',
+     'CNY - Chinese Yuan' => 'CNY - 中国元',
+     'USD - US Dollar' => 'USD - 米ドル',
+diff --git a/app/Locale/ko_KR/translations.php b/app/Locale/ko_KR/translations.php
+index 98220a040..e883c3f70 100644
+--- a/app/Locale/ko_KR/translations.php
++++ b/app/Locale/ko_KR/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - 인도 루피',
+     'JPY - Japanese Yen' => 'JPY - 일본 엔',
+     'NZD - New Zealand Dollar' => 'NZD - 뉴질랜드 달러',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - 세르비아 디나르',
+     // 'CNY - Chinese Yuan' => '',
+     'USD - US Dollar' => 'USD - 미국 달러',
+diff --git a/app/Locale/mk_MK/translations.php b/app/Locale/mk_MK/translations.php
+index 456eaac6d..418dfba61 100644
+--- a/app/Locale/mk_MK/translations.php
++++ b/app/Locale/mk_MK/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - индиска дупка',
+     'JPY - Japanese Yen' => 'JPY - јапонски јен',
+     'NZD - New Zealand Dollar' => 'NZD - Долар од Нов Зеланд',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - српски динар',
+     'CNY - Chinese Yuan' => 'CNY - кинески јен',
+     'USD - US Dollar' => 'USD - американски долар',
+diff --git a/app/Locale/my_MY/translations.php b/app/Locale/my_MY/translations.php
+index da2554485..2fccbe6f2 100644
+--- a/app/Locale/my_MY/translations.php
++++ b/app/Locale/my_MY/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rupe India',
+     'JPY - Japanese Yen' => 'JPY - Yen Jepang',
+     'NZD - New Zealand Dollar' => 'NZD - Dollar Selandia baru',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Dinar Serbia',
+     // 'CNY - Chinese Yuan' => '',
+     'USD - US Dollar' => 'USD - Dollar Amerika',
+diff --git a/app/Locale/nb_NO/translations.php b/app/Locale/nb_NO/translations.php
+index 803d06037..6a4a0b0df 100644
+--- a/app/Locale/nb_NO/translations.php
++++ b/app/Locale/nb_NO/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Indiske rupi',
+     'JPY - Japanese Yen' => 'JPY - Japanske yen',
+     'NZD - New Zealand Dollar' => 'NZD - New Zealand Dollar',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Serbiske dinarer',
+     'CNY - Chinese Yuan' => 'CNY - Kinesiske yuan',
+     'USD - US Dollar' => 'USD - Amerikanske dollar',
+diff --git a/app/Locale/nl_NL/translations.php b/app/Locale/nl_NL/translations.php
+index a1ef7cbed..57850d013 100644
+--- a/app/Locale/nl_NL/translations.php
++++ b/app/Locale/nl_NL/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Indiaase rupee',
+     'JPY - Japanese Yen' => 'JPY - Japanse yen',
+     'NZD - New Zealand Dollar' => 'NZD - Nieuw-Zeelandse dollar',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Servische dinar',
+     'CNY - Chinese Yuan' => 'CNY - Chinese yuan',
+     'USD - US Dollar' => 'USD - Amerikaanse dollar',
+diff --git a/app/Locale/pl_PL/translations.php b/app/Locale/pl_PL/translations.php
+index 857dee7ba..25512dfa3 100644
+--- a/app/Locale/pl_PL/translations.php
++++ b/app/Locale/pl_PL/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rupia indyjska',
+     'JPY - Japanese Yen' => 'JPY - Jen japoński',
+     'NZD - New Zealand Dollar' => 'NZD - Dolar nowozelandzki',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Dinar serbski',
+     'CNY - Chinese Yuan' => 'CNY - Juan chiński',
+     'USD - US Dollar' => 'USD - Dolar amerykański',
+diff --git a/app/Locale/pt_BR/translations.php b/app/Locale/pt_BR/translations.php
+index 53a72f213..7f3e6db76 100644
+--- a/app/Locale/pt_BR/translations.php
++++ b/app/Locale/pt_BR/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rúpia indiana',
+     'JPY - Japanese Yen' => 'JPY - Iene japonês',
+     'NZD - New Zealand Dollar' => 'NZD - Dólar neozelandês',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Dinar sérvio',
+     'CNY - Chinese Yuan' => 'CNY - Yuan Renminbi da China',
+     'USD - US Dollar' => 'USD - Dólar norte-americano',
+diff --git a/app/Locale/pt_PT/translations.php b/app/Locale/pt_PT/translations.php
+index 11f6f06ad..d9e17f8be 100644
+--- a/app/Locale/pt_PT/translations.php
++++ b/app/Locale/pt_PT/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rúpia Indiana',
+     'JPY - Japanese Yen' => 'JPY - Iene Japonês',
+     'NZD - New Zealand Dollar' => 'NZD - Dólar Neozelandês',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Dinar Sérvio',
+     'CNY - Chinese Yuan' => 'CNY - Yuan Chinês',
+     'USD - US Dollar' => 'USD - Dólar Norte-americano',
+diff --git a/app/Locale/ro_RO/translations.php b/app/Locale/ro_RO/translations.php
+index 4fed36dec..a155a6f4f 100644
+--- a/app/Locale/ro_RO/translations.php
++++ b/app/Locale/ro_RO/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rupie indiană',
+     'JPY - Japanese Yen' => 'JPY - Yen japonez',
+     'NZD - New Zealand Dollar' => 'NZD - Dolar neo-zeelandez',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Dinar sârbesc',
+     'CNY - Chinese Yuan' => 'CNY - Yuan chinez',
+     'USD - US Dollar' => 'USD - Dolar american',
+diff --git a/app/Locale/ru_RU/translations.php b/app/Locale/ru_RU/translations.php
+index 6fb385ec8..ffe70a699 100644
+--- a/app/Locale/ru_RU/translations.php
++++ b/app/Locale/ru_RU/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Индийский рупий',
+     'JPY - Japanese Yen' => 'JPY - Японская йена',
+     'NZD - New Zealand Dollar' => 'NZD - Новозеландский доллар',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Сербский динар',
+     'CNY - Chinese Yuan' => 'CNY - Китайский юань',
+     'USD - US Dollar' => 'USD - доллар США',
+diff --git a/app/Locale/sk_SK/translations.php b/app/Locale/sk_SK/translations.php
+index 63b262e61..810e47626 100644
+--- a/app/Locale/sk_SK/translations.php
++++ b/app/Locale/sk_SK/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR – Indická rupia',
+     'JPY - Japanese Yen' => 'JPY – Japonský jen',
+     'NZD - New Zealand Dollar' => 'NZD – Novozélandský dolár',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD – Srbský dinár',
+     'CNY - Chinese Yuan' => 'CNY – Čínsky juan',
+     'USD - US Dollar' => 'USD – Americký dolár',
+diff --git a/app/Locale/sr_Latn_RS/translations.php b/app/Locale/sr_Latn_RS/translations.php
+index a9b9e1541..02d58d12e 100644
+--- a/app/Locale/sr_Latn_RS/translations.php
++++ b/app/Locale/sr_Latn_RS/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Indijski rupi',
+     'JPY - Japanese Yen' => 'JPY - Japanski jen',
+     'NZD - New Zealand Dollar' => 'NZD - Novozelandski dolar',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Srpski dinar',
+     'CNY - Chinese Yuan' => 'CNY - Kineski jen',
+     'USD - US Dollar' => 'USD - Američki dolar',
+diff --git a/app/Locale/sv_SE/translations.php b/app/Locale/sv_SE/translations.php
+index 616292206..6b97b5e56 100644
+--- a/app/Locale/sv_SE/translations.php
++++ b/app/Locale/sv_SE/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Indiska rupier',
+     'JPY - Japanese Yen' => 'JPY - Japanska yen',
+     'NZD - New Zealand Dollar' => 'NZD - Nya Zeeländska dollar',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - Serbiska dinarer',
+     'CNY - Chinese Yuan' => 'CNY - Kinesisk yuan',
+     'USD - US Dollar' => 'USD - Amerikanska dollar',
+diff --git a/app/Locale/th_TH/translations.php b/app/Locale/th_TH/translations.php
+index 5692938ca..e3119673f 100644
+--- a/app/Locale/th_TH/translations.php
++++ b/app/Locale/th_TH/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - รูปี',
+     'JPY - Japanese Yen' => 'JPY - เยน',
+     'NZD - New Zealand Dollar' => 'NZD - ดอลลาร์นิวซีแลนด์',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - ดีนาร์เซอร์เบีย',
+     // 'CNY - Chinese Yuan' => '',
+     'USD - US Dollar' => 'USD - ดอลลาร์สหรัฐ',
+diff --git a/app/Locale/tr_TR/translations.php b/app/Locale/tr_TR/translations.php
+index 6b27f8c2c..9d03c5556 100644
+--- a/app/Locale/tr_TR/translations.php
++++ b/app/Locale/tr_TR/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Hint Rupesi',
+     'JPY - Japanese Yen' => 'JPY - Japon Yeni',
+     'NZD - New Zealand Dollar' => 'NZD - Yeni Zelanda Doları',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'Sırp Dinarı',
+     'CNY - Chinese Yuan' => 'Çin Yuanı',
+     'USD - US Dollar' => 'USD Amerikan Doları',
+diff --git a/app/Locale/uk_UA/translations.php b/app/Locale/uk_UA/translations.php
+index 64c85f759..8c5df2c05 100644
+--- a/app/Locale/uk_UA/translations.php
++++ b/app/Locale/uk_UA/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR – Індійська рупія',
+     'JPY - Japanese Yen' => 'JPY – Японська йєна',
+     'NZD - New Zealand Dollar' => 'NZD – Новозеландський долар',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD – Сербський динар',
+     'CNY - Chinese Yuan' => 'CNY – Китайський юань',
+     'USD - US Dollar' => 'USD – Американський долар',
+diff --git a/app/Locale/vi_VN/translations.php b/app/Locale/vi_VN/translations.php
+index d8cab548a..082f703c6 100644
+--- a/app/Locale/vi_VN/translations.php
++++ b/app/Locale/vi_VN/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => 'INR - Rupi Ấn Độ',
+     'JPY - Japanese Yen' => 'JPY - Yên Nhật',
+     'NZD - New Zealand Dollar' => 'NZD - Đô la New Zealand',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => 'RSD - dinar Serbia',
+     'CNY - Chinese Yuan' => 'CNY - Yuan Trung Quốc',
+     'USD - US Dollar' => 'Đô la Mỹ - Đô la Mỹ',
+diff --git a/app/Locale/zh_CN/translations.php b/app/Locale/zh_CN/translations.php
+index 332657981..35706aac7 100644
+--- a/app/Locale/zh_CN/translations.php
++++ b/app/Locale/zh_CN/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => '印度卢比',
+     'JPY - Japanese Yen' => '日元',
+     'NZD - New Zealand Dollar' => '新西兰元',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => '第纳尔',
+     'CNY - Chinese Yuan' => '人民币',
+     'USD - US Dollar' => '美元',
+diff --git a/app/Locale/zh_TW/translations.php b/app/Locale/zh_TW/translations.php
+index 75ebfd5f1..6f9c07537 100644
+--- a/app/Locale/zh_TW/translations.php
++++ b/app/Locale/zh_TW/translations.php
+@@ -525,6 +525,7 @@ return array(
+     'INR - Indian Rupee' => '印度盧比',
+     'JPY - Japanese Yen' => '日元',
+     'NZD - New Zealand Dollar' => '紐西蘭元',
++    // 'PEN - Peruvian Sol' => '',
+     'RSD - Serbian dinar' => '第納爾',
+     'CNY - Chinese Yuan' => '人民幣',
+     'USD - US Dollar' => '美元',
+diff --git a/app/Model/CurrencyModel.php b/app/Model/CurrencyModel.php
+index 244226c12..be1d3f657 100644
+--- a/app/Model/CurrencyModel.php
++++ b/app/Model/CurrencyModel.php
+@@ -46,6 +46,7 @@ class CurrencyModel extends Base
+             'MXN' => t('MXN - Mexican Peso'),
+             'NOK' => t('NOK - Norwegian Krone'),
+             'NZD' => t('NZD - New Zealand Dollar'),
++            'PEN' => t('PEN - Peruvian Sol'),
+             'RSD' => t('RSD - Serbian dinar'),
+             'RUB' => t('RUB - Russian Ruble'),
+             'SEK' => t('SEK - Swedish Krona'),

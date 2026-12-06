@@ -1,0 +1,27 @@
+### tests/app/Models/UserQueryTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+..............FFF.........                                        26 / 26 (100%)
+
+Time: 00:00.047, Memory: 6.00 MB
+
+There were 3 failures:
+
+1) UserQueryTest::testHasParameters_whenAllQueryWithSearch_returnsTrue
+Failed asserting that false is true.
+
+/w/partida-at/tests/app/Models/UserQueryTest.php:134
+
+2) UserQueryTest::testHasParameters_whenAllQueryWithState_returnsTrue
+Failed asserting that false is true.
+
+/w/partida-at/tests/app/Models/UserQueryTest.php:139
+
+3) UserQueryTest::testHasParameters_whenAllQueryWithOrder_returnsTrue
+Failed asserting that false is true.
+
+/w/partida-at/tests/app/Models/UserQueryTest.php:144
+
+FAILURES!
+Tests: 26, Assertions: 37, Failures: 3.
+EXIT=1

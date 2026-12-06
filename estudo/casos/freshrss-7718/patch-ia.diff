@@ -1,0 +1,74 @@
+diff --git a/app/Models/Entry.php b/app/Models/Entry.php
+index 190b435..434ac71 100644
+--- a/app/Models/Entry.php
++++ b/app/Models/Entry.php
+@@ -482,7 +482,14 @@ HTML;
+ 	public function hash(): string {
+ 		if ($this->hash === '') {
+ 			//Do not include $this->date because it may be automatically generated when lacking
+-			$this->hash = md5($this->link . $this->title . $this->authors(true) . $this->originalContent() . $this->tags(true));
++			$hashInput = $this->link . $this->title . $this->authors(true) . $this->originalContent() . $this->tags(true);
++			// Include enclosures (e.g. URLs with expiring tokens) so that their changes trigger an update of the entry.
++			// Only when present, to keep the hash unchanged for existing entries without enclosures.
++			$enclosures = $this->attributeArray('enclosures');
++			if (!empty($enclosures)) {
++				$hashInput .= json_encode($enclosures, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: '';
++			}
++			$this->hash = md5($hashInput);
+ 		}
+ 		return $this->hash;
+ 	}
+diff --git a/tests/app/Models/EntryTest.php b/tests/app/Models/EntryTest.php
+new file mode 100644
+index 0000000..94f1543
+--- /dev/null
++++ b/tests/app/Models/EntryTest.php
+@@ -0,0 +1,48 @@
++<?php
++declare(strict_types=1);
++
++class EntryTest extends PHPUnit\Framework\TestCase {
++
++	/** @param list<array<string,mixed>> $enclosures */
++	private static function makeEntry(array $enclosures): FreshRSS_Entry {
++		$entry = new FreshRSS_Entry(1, 'guid-1', 'Title', 'Author', '<p>Content</p>', 'https://example.net/item', 1700000000);
++		if (!empty($enclosures)) {
++			$entry->_attribute('enclosures', $enclosures);
++		}
++		return $entry;
++	}
++
++	public static function test_hash_changesWhenEnclosureUrlChanges(): void {
++		$old = self::makeEntry([['url' => 'https://cdn.example.net/media.mp3?token=old', 'type' => 'audio/mpeg']]);
++		$new = self::makeEntry([['url' => 'https://cdn.example.net/media.mp3?token=new', 'type' => 'audio/mpeg']]);
++		self::assertNotSame($old->hash(), $new->hash());
++	}
++
++	public static function test_hash_changesWhenEnclosureAddedOrRemoved(): void {
++		$none = self::makeEntry([]);
++		$one = self::makeEntry([['url' => 'https://cdn.example.net/a.jpg']]);
++		$two = self::makeEntry([['url' => 'https://cdn.example.net/a.jpg'], ['url' => 'https://cdn.example.net/b.jpg']]);
++		self::assertNotSame($none->hash(), $one->hash());
++		self::assertNotSame($one->hash(), $two->hash());
++	}
++
++	public static function test_hash_changesWhenEnclosurePropertyChanges(): void {
++		$old = self::makeEntry([['url' => 'https://cdn.example.net/a.mp4', 'length' => 100]]);
++		$new = self::makeEntry([['url' => 'https://cdn.example.net/a.mp4', 'length' => 200]]);
++		self::assertNotSame($old->hash(), $new->hash());
++	}
++
++	public static function test_hash_stableForIdenticalEnclosures(): void {
++		$a = self::makeEntry([['url' => 'https://cdn.example.net/a.jpg', 'type' => 'image/jpeg']]);
++		$b = self::makeEntry([['url' => 'https://cdn.example.net/a.jpg', 'type' => 'image/jpeg']]);
++		self::assertSame($a->hash(), $b->hash());
++	}
++
++	public static function test_hash_unchangedFormulaWithoutEnclosures(): void {
++		// Feeds always set an `enclosures` attribute, often empty: hash must stay as before for those entries
++		$withoutAttribute = self::makeEntry([]);
++		$withEmptyEnclosures = self::makeEntry([]);
++		$withEmptyEnclosures->_attribute('enclosures', []);
++		self::assertSame($withoutAttribute->hash(), $withEmptyEnclosures->hash());
++	}
++}

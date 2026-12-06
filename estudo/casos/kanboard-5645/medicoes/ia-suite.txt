@@ -1,0 +1,47 @@
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+.............................................................   61 / 1112 (  5%)
+.............................................................  122 / 1112 ( 10%)
+.............................................................  183 / 1112 ( 16%)
+.............................................................  244 / 1112 ( 21%)
+.............................................................  305 / 1112 ( 27%)
+.............................................................  366 / 1112 ( 32%)
+.............................................................  427 / 1112 ( 38%)
+.............................................................  488 / 1112 ( 43%)
+...........
+Deprecated: Creation of dynamic property Kanboard\Core\Helper::$asset is deprecated in /w/ia/tests/units/Helper/HookHelperTest.php on line 107
+..................................................  549 / 1112 ( 49%)
+...........................................................[error] ActionParameter::duplicateParameters => unable to resolve column_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorColumn 2
+..  610 / 1112 ( 54%)
+[error] ActionParameter::duplicateParameters => unable to resolve project_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskDuplicateAnotherProject 1
+..[error] ActionParameter::duplicateParameters => unable to resolve user_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+.[error] ActionParameter::duplicateParameters => unable to resolve owner_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+..[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+.[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+.......................................................  671 / 1112 ( 60%)
+.............................................................  732 / 1112 ( 65%)
+.....................[error] File not uploaded: 7
+.[error] test
+.......................................  793 / 1112 ( 71%)
+.............................................................  854 / 1112 ( 76%)
+.............................................................  915 / 1112 ( 82%)
+.......[error] File not uploaded: 7
+.[error] test
+..[error] test
+...[error] test
+................................................  976 / 1112 ( 87%)
+............................................................. 1037 / 1112 ( 93%)
+..............................[info] Saving user photo from LDAP profile
+............................... 1098 / 1112 ( 98%)
+..............                                                1112 / 1112 (100%)
+
+Time: 02:07.423, Memory: 60.00 MB
+
+OK (1112 tests, 175796 assertions)
+EXIT=0

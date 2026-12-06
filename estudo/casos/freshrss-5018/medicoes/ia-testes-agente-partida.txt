@@ -1,0 +1,22 @@
+### tests/app/Models/ShareTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.006, Memory: 4.00 MB
+
+There was 1 failure:
+
+1) ShareTest::test_lemmy_url_usesTitleParameter
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'https://lemmy.example.net/create_post?url=https%3A%2F%2Fexample.net%2Farticle%3Fa%3D1%26b%3D2&title=Some%20title%20%26%20more'
++'https://lemmy.example.net/create_post?url=https%3A%2F%2Fexample.net%2Farticle%3Fa%3D1%26b%3D2&name=Some%20title%20%26%20more'
+
+/w/partida-at/tests/app/Models/ShareTest.php:20
+
+FAILURES!
+Tests: 1, Assertions: 2, Failures: 1.
+EXIT=1

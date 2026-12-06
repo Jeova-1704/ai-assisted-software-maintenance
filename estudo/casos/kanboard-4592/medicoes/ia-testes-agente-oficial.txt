@@ -1,0 +1,50 @@
+### tests/integration/TagProcedureTest.php
+PHPUnit 9.6.3 by Sebastian Bergmann and contributors.
+
+E                                                                   1 / 1 (100%)
+
+Time: 00:00.005, Memory: 6.00 MB
+
+There was 1 error:
+
+1) TagProcedureTest::testAll
+Error: Undefined constant "API_URL"
+
+/w/oficial-at/tests/integration/BaseProcedureTest.php:40
+/w/oficial-at/tests/integration/BaseProcedureTest.php:32
+
+ERRORS!
+Tests: 1, Assertions: 0, Errors: 1.
+EXIT=2
+### tests/units/Api/Procedure/TagProcedureTest.php
+PHPUnit 9.6.3 by Sebastian Bergmann and contributors.
+
+FFF                                                                 3 / 3 (100%)
+
+Time: 00:00.581, Memory: 10.00 MB
+
+There were 3 failures:
+
+1) TagProcedureTest::testCreateTagWithColor
+Failed asserting that two strings are equal.
+--- Expected
++++ Actual
+@@ @@
+-'red'
++'Red'
+
+/w/oficial-at/tests/units/Api/Procedure/TagProcedureTest.php:24
+
+2) TagProcedureTest::testCreateTagWithInvalidColor
+Failed asserting that 1 is false.
+
+/w/oficial-at/tests/units/Api/Procedure/TagProcedureTest.php:35
+
+3) TagProcedureTest::testUpdateTagColor
+Failed asserting that null matches expected 'yellow'.
+
+/w/oficial-at/tests/units/Api/Procedure/TagProcedureTest.php:52
+
+FAILURES!
+Tests: 3, Assertions: 13, Failures: 3.
+EXIT=1

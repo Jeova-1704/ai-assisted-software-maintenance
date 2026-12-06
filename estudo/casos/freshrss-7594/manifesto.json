@@ -1,0 +1,73 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 7594,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/7594",
+ "titulo": "[Feature] adjust loglevel",
+ "issue_criada": "2025-05-15T16:57:28Z",
+ "issue_editada": null,
+ "pr_humano": 9185,
+ "commit_merge": "03e871e5be9c2eac395a2c09d713f668914f9a97",
+ "commit_partida": "2701b7dff4d459eadb099a7e3aaf1473cccdbd29",
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "config.default.php",
+  "docs/en/admins/17_configs_not_ui.md",
+  "docs/en/admins/logs_and_errors.md",
+  "lib/Minz/Configuration.php",
+  "lib/Minz/Log.php",
+  "tests/lib/Minz/LogTest.php"
+ ],
+ "testes_humanos": [
+  "tests/lib/Minz/LogTest.php"
+ ],
+ "c1_confirmado": true,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 669,
+  "assercoes": 1239,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [
+  "tests/lib/Minz/LogTest.php"
+ ],
+ "fail_to_pass": {
+  "falha_na_partida": true,
+  "passa_no_merge": true
+ },
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:57:01.343868+00:00",
+   "fim": "2026-11-11T05:00:37.921218+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 34,
+   "custo_usd_informado": 0.6596004,
+   "arquivos_alterados": [
+    "Docker/README.md",
+    "app/Models/DatabaseDAO.php",
+    "app/Models/Feed.php",
+    "app/Models/SimplePieFetch.php",
+    "app/Models/SystemConfiguration.php",
+    "app/Utils/httpUtil.php",
+    "app/actualize_script.php",
+    "config.default.php",
+    "lib/Minz/Log.php",
+    "tests/lib/Minz/LogTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

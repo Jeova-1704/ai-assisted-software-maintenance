@@ -1,0 +1,50 @@
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia/tests/units.estudo.xml
+
+..............[33;1mW[0m..............................................   61 / 1153 (  5%)
+.............................................................  122 / 1153 ( 10%)
+.............................................................  183 / 1153 ( 15%)
+.............................................................  244 / 1153 ( 21%)
+.............................................................  305 / 1153 ( 26%)
+.............................................................  366 / 1153 ( 31%)
+.............................................................  427 / 1153 ( 37%)
+.............................................................  488 / 1153 ( 42%)
+.............................................................  549 / 1153 ( 47%)
+.............................................................  610 / 1153 ( 52%)
+...................................[error] ActionParameter::duplicateParameters => unable to resolve column_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorColumn 2
+..[error] ActionParameter::duplicateParameters => unable to resolve project_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskDuplicateAnotherProject 1
+..[error] ActionParameter::duplicateParameters => unable to resolve user_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+.[error] ActionParameter::duplicateParameters => unable to resolve owner_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+..[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+.[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+..................  671 / 1153 ( 58%)
+.............................................................  732 / 1153 ( 63%)
+..........................................................[error] File not uploaded: 7
+.[error] test
+..  793 / 1153 ( 68%)
+.............................................................  854 / 1153 ( 74%)
+.............................................................  915 / 1153 ( 79%)
+............................................[error] File not uploaded: 7
+.[error] test
+..[error] test
+...[error] test
+...........  976 / 1153 ( 84%)
+............................................................. 1037 / 1153 ( 89%)
+..........................................................[info] Blocked webhook request to private network URL: http://192.168.1.1/webhook
+... 1098 / 1153 ( 95%)
+..........[info] Saving user photo from LDAP profile
+.............................................       1153 / 1153 (100%)
+
+Time: 02:32.102, Memory: 60.00 MB
+
+[30;43mOK, but there were issues![0m
+[30;43mTests: 1153[0m[30;43m, Assertions: 176160[0m[30;43m, Warnings: 1[0m[30;43m.[0m
+EXIT=0

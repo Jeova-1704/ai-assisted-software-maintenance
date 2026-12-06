@@ -1,0 +1,56 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T09:44:36+00:00",
+    "files": [
+        {
+            "file": "\/w\/partida\/app\/Controller\/TaskBulkChangePropertyController.php",
+            "violations": [
+                {
+                    "beginLine": 25,
+                    "endLine": 92,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "TaskBulkChangePropertyController",
+                    "method": "save",
+                    "description": "The method save() has a Cyclomatic Complexity of 28. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 25,
+                    "endLine": 92,
+                    "package": "Kanboard\\Controller",
+                    "function": null,
+                    "class": "TaskBulkChangePropertyController",
+                    "method": "save",
+                    "description": "The method save() has an NPath complexity of 1417177. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/w\/partida\/app\/Model\/TaskModificationModel.php",
+            "violations": [
+                {
+                    "beginLine": 23,
+                    "endLine": 23,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method update has a boolean flag argument $fire_events, which is a certain sign of a Single Responsibility Principle violation.",
+                    "rule": "BooleanArgumentFlag",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#booleanargumentflag",
+                    "priority": 1
+                }
+            ]
+        }
+    ]
+}

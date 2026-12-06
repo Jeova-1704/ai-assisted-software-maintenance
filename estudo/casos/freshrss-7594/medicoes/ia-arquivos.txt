@@ -1,0 +1,4 @@
+testes_ia: tests/lib/Minz/LogTest.php 
+prod_ia: app/Models/DatabaseDAO.php app/Models/Feed.php app/Models/SimplePieFetch.php app/Models/SystemConfiguration.php app/Utils/httpUtil.php app/actualize_script.php config.default.php lib/Minz/Log.php 
+prod_oficial: config.default.php lib/Minz/Configuration.php lib/Minz/Log.php 
+testes_oficiais: tests/lib/Minz/LogTest.php 

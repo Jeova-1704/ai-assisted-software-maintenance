@@ -1,0 +1,34 @@
+### tests/units/Model/ProjectDuplicationModelTest.php
+PHPUnit 9.6.5 by Sebastian Bergmann and contributors.
+
+....................F....                                         25 / 25 (100%)
+
+Time: 00:05.535, Memory: 16.00 MB
+
+There was 1 failure:
+
+1) ProjectDuplicationModelTest::testCloneProjectWithTasksAndExternalLinks
+Failed asserting that actual size 0 matches expected size 2.
+
+/w/partida-at/tests/units/Model/ProjectDuplicationModelTest.php:543
+
+FAILURES!
+Tests: 25, Assertions: 281, Failures: 1.
+EXIT=1
+### tests/units/Model/TaskDuplicationModelTest.php
+PHPUnit 9.6.5 by Sebastian Bergmann and contributors.
+
+..F..                                                               5 / 5 (100%)
+
+Time: 00:01.150, Memory: 10.00 MB
+
+There was 1 failure:
+
+1) TaskDuplicationModelTest::testDuplicateSameProjectWithExternalLinks
+Failed asserting that actual size 0 matches expected size 1.
+
+/w/partida-at/tests/units/Model/TaskDuplicationModelTest.php:114
+
+FAILURES!
+Tests: 5, Assertions: 49, Failures: 1.
+EXIT=1

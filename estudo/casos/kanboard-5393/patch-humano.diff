@@ -1,0 +1,15 @@
+diff --git a/app/Api/Procedure/TaskProcedure.php b/app/Api/Procedure/TaskProcedure.php
+index 92a592771..1df06a696 100644
+--- a/app/Api/Procedure/TaskProcedure.php
++++ b/app/Api/Procedure/TaskProcedure.php
+@@ -101,8 +101,8 @@ class TaskProcedure extends BaseProcedure
+             return false;
+         }
+ 
+-        if ($this->userSession->isLogged()) {
+-            $creator_id = $this->userSession->getId();
++        if ($creator_id !== 0 && ! $this->projectPermissionModel->isAssignable($project_id, $creator_id)) {
++            return false;
+         }
+ 
+         $values = array(

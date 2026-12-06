@@ -1,0 +1,59 @@
+diff --git a/app/Core/Markdown.php b/app/Core/Markdown.php
+index 2a866cf25..beb8ec258 100644
+--- a/app/Core/Markdown.php
++++ b/app/Core/Markdown.php
+@@ -41,11 +41,33 @@ class Markdown extends Parsedown
+     {
+         $this->isPublicLink = $isPublicLink;
+         $this->container = $container;
++        $this->BlockTypes['#'][0] = 'CustomHeader';
+         $this->InlineTypes['#'][] = 'TaskLink';
+         $this->InlineTypes['@'][] = 'UserLink';
+         $this->inlineMarkerList .= '#@';
+     }
+ 
++    protected function blockCustomHeader($Line)
++    {
++        if (preg_match('!#(\d+)!i', $Line['text'], $matches))
++        {
++            $link = $this->buildTaskLink($matches[1]);
++
++            if (! empty($link)) {
++                return [
++                    'extent' => strlen($matches[0]),
++                    'element' => [
++                        'name' => 'a',
++                        'text' => $matches[0],
++                        'attributes' => ['href' => $link],
++                    ],
++                ];
++            }
++        }
++
++        return $this->blockHeader($Line);
++    }
++
+     /**
+      * Handle Task Links
+      *
+diff --git a/tests/units/Helper/TextHelperTest.php b/tests/units/Helper/TextHelperTest.php
+index c010094aa..0bd02e879 100644
+--- a/tests/units/Helper/TextHelperTest.php
++++ b/tests/units/Helper/TextHelperTest.php
+@@ -29,6 +29,16 @@ class TextHelperTest extends Base
+ 
+         $this->assertEquals('<p>Test</p>', $textHelper->markdown('Test'));
+ 
++        $this->assertEquals(
++            '<a href="?controller=TaskViewController&amp;action=show&amp;task_id=123">#123</a>',
++            $textHelper->markdown('#123')
++        );
++
++        $this->assertEquals(
++            "<h1>Heading 1</h1>\n<p>Task <a href=\"?controller=TaskViewController&amp;action=show&amp;task_id=123\">#123</a></p>\n<h2>Heading 2</h2>",
++            $textHelper->markdown("# Heading 1\r\n\r\nTask #123\r\n\r\n## Heading 2")
++        );
++
+         $this->assertEquals(
+             '<p>Task <a href="?controller=TaskViewController&amp;action=show&amp;task_id=123">#123</a></p>',
+             $textHelper->markdown('Task #123')

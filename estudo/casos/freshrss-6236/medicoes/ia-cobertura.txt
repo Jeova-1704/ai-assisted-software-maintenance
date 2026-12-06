@@ -1,0 +1,119 @@
+PHPUnit 9.6.17 by Sebastian Bergmann and contributors.
+
+'{"xpath":{"item":"//ul[@class=\\"article-list\\"]/li","itemTitle":"descendant::a","itemTimeFormat":"Y/m/d"},"filters":[{"search":"intitle:\'\\u59d4\\u8a17\\u8005\\u8a3c\\u62e0\\u91d1\'","actions":["read"]}]}'
+array (
+  'xpath' => 
+  array (
+    'item' => '//ul[@class="article-list"]/li',
+    'itemTitle' => 'descendant::a',
+    'itemTimeFormat' => 'Y/m/d',
+  ),
+  'filters' => 
+  array (
+    0 => 
+    array (
+      'search' => 'intitle:\'委託者証拠金\'',
+      'actions' => 
+      array (
+        0 => 'read',
+      ),
+    ),
+  ),
+)
+'{"xpath":{"item":"//ul[@class=\\"article-list\\"]/li","itemTitle":"descendant::a","itemTimeFormat":"Y/m/d"},"filters":[{"search":"intitle:\'\\u59d4\\u8a17\\u8005\\u8a3c\\u62e0\\u91d1\'","actions":["read"]}]}'
+array (
+  0 => 'intitle:\'委託者証拠金\'',
+)
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.050, Memory: 8.00 MB
+
+OK (1 test, 1 assertion)
+
+
+Code Coverage Report:     
+  2026-11-11 05:09:17     
+                          
+ Summary:                 
+  Classes:  0.00% (0/36)  
+  Methods:  0.00% (0/276) 
+  Lines:    0.00% (0/1737)
+
+FreshRSS_Export_Service
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 73)
+FreshRSS_Import_Service
+  Methods:   0.00% ( 0/ 8)   Lines:   0.00% (  0/231)
+Minz_ActionController
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 31)
+Minz_ActionException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  4)
+Minz_Configuration
+  Methods:   0.00% ( 0/12)   Lines:   0.00% (  0/ 50)
+Minz_ConfigurationException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_ConfigurationNamespaceException
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+Minz_ConfigurationParamException
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+Minz_ControllerNotActionControllerException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_ControllerNotExistException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_CurrentPagePaginationException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  2)
+Minz_Dispatcher
+  Methods:   0.00% ( 0/ 8)   Lines:   0.00% (  0/ 49)
+Minz_Error
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 32)
+Minz_Exception
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  6)
+Minz_Extension
+  Methods:   0.00% ( 0/34)   Lines:   0.00% (  0/125)
+Minz_ExtensionException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  5)
+Minz_ExtensionManager
+  Methods:   0.00% ( 0/14)   Lines:   0.00% (  0/102)
+Minz_FileNotExistException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_FrontController
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 44)
+Minz_Helper
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  5)
+Minz_Log
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 48)
+Minz_Mailer
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 43)
+Minz_Migrator
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 91)
+Minz_Model
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+Minz_ModelArray
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 30)
+Minz_ModelPdo
+  Methods:   0.00% ( 0/10)   Lines:   0.00% (  0/113)
+Minz_PDOConnectionException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_Paginator
+  Methods:   0.00% ( 0/15)   Lines:   0.00% (  0/ 57)
+Minz_Pdo
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 18)
+Minz_PdoMysql
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/  4)
+Minz_PdoPgsql
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/  5)
+Minz_PdoSqlite
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/  4)
+Minz_PermissionDeniedException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_Request
+  Methods:   0.00% ( 0/43)   Lines:   0.00% (  0/186)
+Minz_Session
+  Methods:   0.00% ( 0/18)   Lines:   0.00% (  0/ 78)
+Minz_Translate
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 91)
+Minz_Url
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 72)
+Minz_User
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  4)
+Minz_View
+  Methods:   0.00% ( 0/29)   Lines:   0.00% (  0/107)

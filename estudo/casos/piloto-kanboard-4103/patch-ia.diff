@@ -1,0 +1,89 @@
+diff --git a/app/Model/TaskRecurrenceModel.php b/app/Model/TaskRecurrenceModel.php
+index 201a3407e..f9d6073a1 100644
+--- a/app/Model/TaskRecurrenceModel.php
++++ b/app/Model/TaskRecurrenceModel.php
+@@ -151,8 +151,19 @@ class TaskRecurrenceModel extends TaskDuplicationModel
+             $date_due = new DateTime();
+             $date_due->setTimestamp($values['date_due']);
+ 
++            if ($values['recurrence_timeframe'] == TaskModel::RECURRING_TIMEFRAME_MONTHS) {
++                $day = (int) $date_due->format('j');
++                $is_last_day = $day == (int) $date_due->format('t');
++                $date_due->setDate((int) $date_due->format('Y'), (int) $date_due->format('n'), 1);
++            }
++
+             $subtract ? $date_due->sub(new DateInterval($interval)) : $date_due->add(new DateInterval($interval));
+ 
++            if ($values['recurrence_timeframe'] == TaskModel::RECURRING_TIMEFRAME_MONTHS) {
++                $last_day = (int) $date_due->format('t');
++                $date_due->setDate((int) $date_due->format('Y'), (int) $date_due->format('n'), $is_last_day ? $last_day : min($day, $last_day));
++            }
++
+             $values['date_due'] = $date_due->getTimestamp();
+         }
+     }
+diff --git a/tests/units/Model/TaskRecurrenceModelTest.php b/tests/units/Model/TaskRecurrenceModelTest.php
+index 97491ba4d..fdb914d0f 100644
+--- a/tests/units/Model/TaskRecurrenceModelTest.php
++++ b/tests/units/Model/TaskRecurrenceModelTest.php
+@@ -78,6 +78,60 @@ class TaskRecurrenceModelTest extends Base
+         $this->assertEqualsWithDelta(1494449776, $values['date_due'], 1, '');
+     }
+ 
++    public function testMonthlyRecurrencePreservesEndOfMonthAndClampsMissingDays()
++    {
++        $model = new TaskRecurrenceModel($this->container);
++        $cases = array(
++            array('2023-01-31 14:35:42', 1, '2023-02-28 14:35:42'),
++            array('2024-01-31 14:35:42', 1, '2024-02-29 14:35:42'),
++            array('2024-02-29 14:35:42', 1, '2024-03-31 14:35:42'),
++            array('2023-02-28 14:35:42', 12, '2024-02-29 14:35:42'),
++            array('2024-03-31 14:35:42', -1, '2024-02-29 14:35:42'),
++            array('2024-02-29 14:35:42', -2, '2023-12-31 14:35:42'),
++            array('2023-01-30 14:35:42', 1, '2023-02-28 14:35:42'),
++            array('2024-03-30 14:35:42', -1, '2024-02-29 14:35:42'),
++            array('2024-01-30 14:35:42', 2, '2024-03-30 14:35:42'),
++            array('2024-02-29 14:35:42', 0, '2024-02-29 14:35:42'),
++        );
++
++        foreach ($cases as list($source, $factor, $expected)) {
++            $values = array(
++                'date_due' => strtotime($source),
++                'recurrence_factor' => $factor,
++                'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_DUEDATE,
++                'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_MONTHS,
++            );
++            $model->calculateRecurringTaskDueDate($values);
++            $this->assertEquals(strtotime($expected), $values['date_due'], $source.' / '.$factor);
++        }
++    }
++
++    public function testMonthlyRecurrenceUsesTriggerDateAsBase()
++    {
++        $model = new TaskRecurrenceModel($this->container);
++        $values = array(
++            'date_due' => strtotime('2000-01-01 00:00:00'),
++            'recurrence_factor' => 1,
++            'recurrence_basedate' => TaskModel::RECURRING_BASEDATE_TRIGGERDATE,
++            'recurrence_timeframe' => TaskModel::RECURRING_TIMEFRAME_MONTHS,
++        );
++        $before = time();
++        $model->calculateRecurringTaskDueDate($values);
++        $after = time();
++
++        $possible = array();
++        for ($timestamp = $before; $timestamp <= $after; $timestamp++) {
++            $source = new \DateTime('@'.$timestamp);
++            $day = (int) $source->format('j');
++            $isLastDay = $day === (int) $source->format('t');
++            $source->modify('first day of next month');
++            $targetDay = $isLastDay ? (int) $source->format('t') : min($day, (int) $source->format('t'));
++            $source->setDate((int) $source->format('Y'), (int) $source->format('n'), $targetDay);
++            $possible[] = $source->getTimestamp();
++        }
++        $this->assertContains($values['date_due'], $possible);
++    }
++
+     public function testDuplicateRecurringTask()
+     {
+         $taskRecurrenceModel = new TaskRecurrenceModel($this->container);

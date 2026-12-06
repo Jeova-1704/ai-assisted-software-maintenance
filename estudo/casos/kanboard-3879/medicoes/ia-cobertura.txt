@@ -1,0 +1,26 @@
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14 with Xdebug 3.3.2
+Configuration: /w/ia/tests/units.estudo.xml
+
+....                                                                4 / 4 (100%)
+
+Time: 00:02.450, Memory: 312.00 MB
+
+OK (4 tests, 4 assertions)
+
+
+Code Coverage Report:
+  2026-11-11 05:23:20
+
+ Summary:
+  Classes:  0.00% (0/3)
+  Methods: 41.18% (7/17)
+  Paths:   26.09% (12/46)
+  Branches:   75.51% (37/49)
+  Lines:   66.22% (49/74)
+
+JsonRPC\Request\BatchRequestParser
+  Methods:  66.67% ( 2/ 3)   Paths:  21.43% (  3/ 14)   Branches:  93.75% ( 15/ 16)   Lines: 100.00% ( 19/ 19)
+JsonRPC\Request\RequestParser
+  Methods:  62.50% ( 5/ 8)   Paths:  28.12% (  9/ 32)   Branches:  66.67% ( 22/ 33)   Lines:  78.95% ( 30/ 38)

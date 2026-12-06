@@ -1,0 +1,4 @@
+testes_ia: tests/units/Model/ProjectDuplicationModelTest.php tests/units/Model/TaskDuplicationModelTest.php 
+prod_ia: app/Model/TaskDuplicationModel.php app/Model/TaskExternalLinkModel.php app/Model/TaskProjectDuplicationModel.php 
+prod_oficial: app/Model/FileModel.php app/Model/TaskProjectDuplicationModel.php 
+testes_oficiais: tests/units/Action/TaskDuplicateAnotherProjectTest.php tests/units/Model/ProjectDuplicationModelTest.php tests/units/Model/TaskFileModelTest.php tests/units/Model/TaskProjectDuplicationModelTest.php 

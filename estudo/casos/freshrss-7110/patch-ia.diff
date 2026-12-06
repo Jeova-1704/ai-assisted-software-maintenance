@@ -1,0 +1,248 @@
+diff --git a/docs/en/developers/03_Backend/05_Extensions.md b/docs/en/developers/03_Backend/05_Extensions.md
+index 189e5d6..7468b6d 100644
+--- a/docs/en/developers/03_Backend/05_Extensions.md
++++ b/docs/en/developers/03_Backend/05_Extensions.md
+@@ -162,6 +162,11 @@ final class HelloWorldExtension extends Minz_Extension
+ }
+ ```
+ 
++`registerHook()` accepts an optional third parameter `int $priority` (default `0`, see `Minz_ExtensionManager::DEFAULT_HOOK_PRIORITY`).
++Hooks with a lower priority value are called first; hooks with the same priority are called in registration order.
++For instance, `$this->registerHook(Minz_HookType::FeedBeforeActualize, [$this, 'feedBeforeActualize'], 999);`
++makes the hook run after the hooks of other extensions using the default priority.
++
+ The following events are available:
+ 
+ * `api_misc` (`function(): void`): to allow extensions to have their own API endpoint
+diff --git a/docs/fr/developers/03_Backend/05_Extensions.md b/docs/fr/developers/03_Backend/05_Extensions.md
+index 00a229e..e1d4113 100644
+--- a/docs/fr/developers/03_Backend/05_Extensions.md
++++ b/docs/fr/developers/03_Backend/05_Extensions.md
+@@ -183,7 +183,8 @@ Your class will benefit from four methods to redefine:
+ 
+ * `registerViews()`
+ * `registerTranslates()`
+-* `registerHook($hook_name, $hook_function)`
++* `registerHook($hook_name, $hook_function, $priority = 0)` : les hooks ayant la plus petite valeur de priorité sont appelés en premier ;
++	à priorité égale, ils sont appelés dans l’ordre d’enregistrement.
+ 
+ ### Le système « hooks »
+ 
+diff --git a/lib/Minz/Extension.php b/lib/Minz/Extension.php
+index 4d529f1..f3be05a 100644
+--- a/lib/Minz/Extension.php
++++ b/lib/Minz/Extension.php
+@@ -256,11 +256,14 @@ abstract class Minz_Extension {
+ 	/**
+ 	 * Register a new hook.
+ 	 *
+-	 * @param string $hook_name the hook name (must exist).
++	 * @param string|Minz_HookType $hook_name the hook name (must exist).
+ 	 * @param callable $hook_function the function name to call (must be callable).
++	 * @param int $priority hooks with a lower priority value are called first;
++	 *   hooks with the same priority are called in registration order.
+ 	 */
+-	final protected function registerHook(string $hook_name, $hook_function): void {
+-		Minz_ExtensionManager::addHook($hook_name, $hook_function);
++	final protected function registerHook(string|Minz_HookType $hook_name, $hook_function,
++		int $priority = Minz_ExtensionManager::DEFAULT_HOOK_PRIORITY): void {
++		Minz_ExtensionManager::addHook($hook_name, $hook_function, $priority);
+ 	}
+ 
+ 	/** @param 'system'|'user' $type */
+diff --git a/lib/Minz/ExtensionManager.php b/lib/Minz/ExtensionManager.php
+index 04e1806..94db40e 100644
+--- a/lib/Minz/ExtensionManager.php
++++ b/lib/Minz/ExtensionManager.php
+@@ -19,10 +19,15 @@ final class Minz_ExtensionManager {
+ 
+ 	/**
+ 	 * List of available hooks. Please keep this list sorted.
+-	 * @var array<value-of<Minz_HookType>,array{'list':list<callable>,'signature':Minz_HookSignature}>
++	 * Hooks are grouped by priority: `list` is indexed by priority (sorted ascending),
++	 * each bucket containing the hook functions in registration order.
++	 * @var array<value-of<Minz_HookType>,array{'list':array<int,list<callable>>,'signature':Minz_HookSignature}>
+ 	 */
+ 	private static array $hook_list = [];
+ 
++	/** Default priority of a hook. Hooks with a lower priority value are called first. */
++	public const DEFAULT_HOOK_PRIORITY = 0;
++
+ 	/** Remove extensions and hooks from a previous initialisation */
+ 	private static function reset(): void {
+ 		$hadAny = !empty(self::$ext_list_enabled);
+@@ -258,16 +263,40 @@ final class Minz_ExtensionManager {
+ 	 *
+ 	 * @param string|Minz_HookType $hook the hook name (must exist).
+ 	 * @param callable $hook_function the function name to call (must be callable).
++	 * @param int $priority hooks with a lower priority value are called first;
++	 *   hooks with the same priority are called in registration order.
+ 	 */
+-	public static function addHook(string|Minz_HookType $hook, $hook_function): void {
++	public static function addHook(string|Minz_HookType $hook, $hook_function, int $priority = self::DEFAULT_HOOK_PRIORITY): void {
+ 		if (null === $hook = self::extractHook($hook)) {
+ 			return;
+ 		}
+ 		$hook_name = $hook->value;
+ 
+ 		if (is_callable($hook_function)) {
+-			self::$hook_list[$hook_name]['list'][] = $hook_function;
++			if (!isset(self::$hook_list[$hook_name])) {
++				self::$hook_list[$hook_name] = [
++					'list' => [],
++					'signature' => $hook->signature(),
++				];
++			}
++			self::$hook_list[$hook_name]['list'][$priority][] = $hook_function;
++			ksort(self::$hook_list[$hook_name]['list'], SORT_NUMERIC);
++		}
++	}
++
++	/**
++	 * List the functions registered for a given hook, in calling order.
++	 * @param value-of<Minz_HookType> $hook_name
++	 * @return list<callable>
++	 */
++	private static function hookFunctions(string $hook_name): array {
++		$functions = [];
++		foreach (self::$hook_list[$hook_name]['list'] ?? [] as $bucket) {
++			foreach ($bucket as $function) {
++				$functions[] = $function;
++			}
+ 		}
++		return $functions;
+ 	}
+ 
+ 	/**
+@@ -297,11 +326,11 @@ final class Minz_ExtensionManager {
+ 		}
+ 		$hook_name = $hook->value;
+ 
+-		$signature = self::$hook_list[$hook_name]['signature'];
++		$signature = self::$hook_list[$hook_name]['signature'] ?? $hook->signature();
+ 		if ($signature === Minz_HookSignature::OneToOne) {
+ 			return self::callOneToOne($hook_name, $args[0] ?? null);
+ 		} elseif ($signature === Minz_HookSignature::PassArguments) {
+-			foreach (self::$hook_list[$hook_name]['list'] as $function) {
++			foreach (self::hookFunctions($hook_name) as $function) {
+ 				$result = call_user_func($function, ...$args);
+ 				if ($result !== null) {
+ 					return $result;
+@@ -336,7 +365,7 @@ final class Minz_ExtensionManager {
+ 		$hook_name = $hook->value;
+ 
+ 		$result = $arg;
+-		foreach (self::$hook_list[$hook_name]['list'] as $function) {
++		foreach (self::hookFunctions($hook_name) as $function) {
+ 			$result = call_user_func($function, $arg);
+ 
+ 			if ($result === null) {
+@@ -364,7 +393,7 @@ final class Minz_ExtensionManager {
+ 		$hook_name = $hook->value;
+ 
+ 		$result = '';
+-		foreach (self::$hook_list[$hook_name]['list'] ?? [] as $function) {
++		foreach (self::hookFunctions($hook_name) as $function) {
+ 			$return = call_user_func($function);
+ 			if (is_scalar($return)) {
+ 				$result .= $return;
+@@ -387,7 +416,7 @@ final class Minz_ExtensionManager {
+ 		}
+ 		$hook_name = $hook->value;
+ 
+-		foreach (self::$hook_list[$hook_name]['list'] ?? [] as $function) {
++		foreach (self::hookFunctions($hook_name) as $function) {
+ 			call_user_func($function);
+ 		}
+ 	}
+@@ -404,7 +433,7 @@ final class Minz_ExtensionManager {
+ 		}
+ 		$hook_name = $hook->value;
+ 
+-		foreach (self::$hook_list[$hook_name]['list'] ?? [] as $function) {
++		foreach (self::hookFunctions($hook_name) as $function) {
+ 			call_user_func($function);
+ 			return true;
+ 		}
+diff --git a/tests/lib/Minz/ExtensionManagerTest.php b/tests/lib/Minz/ExtensionManagerTest.php
+new file mode 100644
+index 0000000..dd5faf9
+--- /dev/null
++++ b/tests/lib/Minz/ExtensionManagerTest.php
+@@ -0,0 +1,76 @@
++<?php
++declare(strict_types=1);
++use PHPUnit\Framework\TestCase;
++
++final class ExtensionManagerTest extends TestCase {
++
++	#[\Override]
++	protected function setUp(): void {
++		self::resetHooks();
++	}
++
++	#[\Override]
++	protected function tearDown(): void {
++		self::resetHooks();
++	}
++
++	private static function resetHooks(): void {
++		$reset = new ReflectionMethod(Minz_ExtensionManager::class, 'reset');
++		$reset->invoke(null);
++	}
++
++	public function testHooksWithoutPriorityKeepRegistrationOrder(): void {
++		Minz_ExtensionManager::addHook(Minz_HookType::MenuOtherEntry, fn() => 'A');
++		Minz_ExtensionManager::addHook(Minz_HookType::MenuOtherEntry, fn() => 'B');
++		Minz_ExtensionManager::addHook(Minz_HookType::MenuOtherEntry, fn() => 'C');
++		self::assertSame('ABC', Minz_ExtensionManager::callHookString(Minz_HookType::MenuOtherEntry));
++	}
++
++	public function testHooksAreCalledByPriority(): void {
++		Minz_ExtensionManager::addHook(Minz_HookType::MenuOtherEntry, fn() => 'Late', 999);
++		Minz_ExtensionManager::addHook(Minz_HookType::MenuOtherEntry, fn() => 'Default1');
++		Minz_ExtensionManager::addHook(Minz_HookType::MenuOtherEntry, fn() => 'Early', -10);
++		Minz_ExtensionManager::addHook(Minz_HookType::MenuOtherEntry, fn() => 'Default2', 0);
++		Minz_ExtensionManager::addHook(Minz_HookType::MenuOtherEntry, fn() => 'Mid', 5);
++		self::assertSame('EarlyDefault1Default2MidLate', Minz_ExtensionManager::callHookString(Minz_HookType::MenuOtherEntry));
++	}
++
++	public function testOneToOneHooksAreChainedByPriority(): void {
++		Minz_ExtensionManager::addHook('check_url_before_add', fn(string $url) => $url . '/y', 10);
++		Minz_ExtensionManager::addHook('check_url_before_add', fn(string $url) => $url . '/x', -10);
++		Minz_ExtensionManager::addHook('check_url_before_add', fn(string $url) => $url . '/z');
++		self::assertSame('https://example.net/x/z/y',
++			Minz_ExtensionManager::callHook(Minz_HookType::CheckUrlBeforeAdd, 'https://example.net'));
++	}
++
++	public function testVoidAndUniqueHooksRespectPriority(): void {
++		$calls = [];
++		Minz_ExtensionManager::addHook(Minz_HookType::FreshrssInit, function () use (&$calls) { $calls[] = 'second'; });
++		Minz_ExtensionManager::addHook(Minz_HookType::FreshrssInit, function () use (&$calls) { $calls[] = 'first'; }, -1);
++		Minz_ExtensionManager::callHookVoid(Minz_HookType::FreshrssInit);
++		self::assertSame(['first', 'second'], $calls);
++
++		$calls = [];
++		self::assertTrue(Minz_ExtensionManager::callHookUnique(Minz_HookType::FreshrssInit));
++		self::assertSame(['first'], $calls);
++	}
++
++	public function testExtensionRegisterHookWithPriority(): void {
++		$meta = ['name' => 'Test', 'entrypoint' => 'Test', 'path' => __DIR__];
++		$late = new class ($meta) extends Minz_Extension {
++			#[\Override]
++			public function init(): void {
++				$this->registerHook(Minz_HookType::MenuOtherEntry, fn() => 'late', 100);
++			}
++		};
++		$early = new class ($meta) extends Minz_Extension {
++			#[\Override]
++			public function init(): void {
++				$this->registerHook('menu_other_entry', fn() => 'early', -100);
++			}
++		};
++		$late->init();
++		$early->init();
++		self::assertSame('earlylate', Minz_ExtensionManager::callHookString(Minz_HookType::MenuOtherEntry));
++	}
++}

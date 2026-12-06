@@ -1,0 +1,581 @@
+{
+    "FreshRSS_Entry": {
+        "name": "FreshRSS_Entry",
+        "interface": false,
+        "abstract": false,
+        "final": false,
+        "methods": [
+            {
+                "name": "__construct",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "fromArray",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "fromTraversable",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "id",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "guid",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "title",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "author",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "authors",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "containsLink",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "enclosureIsImage",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "originalContent",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "content",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "enclosures",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "thumbnail",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "link",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "date",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "machineReadableDate",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "lastSeen",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "dateAdded",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "isRead",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "isFavorite",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "isUpdated",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_isUpdated",
+                "role": "setter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "feed",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "feedId",
+                "role": "getter",
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "tags",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "hash",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_hash",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_id",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_guid",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_title",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_author",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_authors",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_content",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_link",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_date",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_lastSeen",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_dateAdded",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_isRead",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_isFavorite",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_feed",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_feedId",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_tags",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "matches",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "applyFilterActions",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "isDay",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getContentByParsing",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "loadCompleteContent",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "toArray",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "tagsFormattingHelper",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "dec2hex",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "toGReader",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            }
+        ],
+        "nbMethodsIncludingGettersSetters": 52,
+        "nbMethods": 44,
+        "nbMethodsPrivate": 4,
+        "nbMethodsPublic": 40,
+        "nbMethodsGetter": 7,
+        "nbMethodsSetters": 1,
+        "wmc": 404,
+        "ccn": 361,
+        "ccnMethodMax": 116,
+        "externals": [
+            "Minz_Model",
+            "FreshRSS_Entry",
+            "FreshRSS_Entry",
+            "Traversable",
+            "Traversable",
+            "FreshRSS_Entry",
+            "Traversable",
+            "DOMDocument",
+            "DOMXPath",
+            "Minz_Helper",
+            "Minz_Helper",
+            "Minz_Log",
+            "FreshRSS_Factory",
+            "Minz_Helper",
+            "FreshRSS_BooleanSearch",
+            "FreshRSS_Context",
+            "Minz_ExtensionManager",
+            "Minz_Log",
+            "Minz_ExtensionManager",
+            "FreshRSS_Context",
+            "FreshRSS_BooleanSearch",
+            "DOMDocument",
+            "DOMXPath",
+            "SimplePie\\Misc",
+            "Gt\\CssXPath\\Translator",
+            "Gt\\CssXPath\\Translator",
+            "DOMDocument",
+            "DOMXPath",
+            "Gt\\CssXPath\\Translator",
+            "Minz_Exception",
+            "FreshRSS_Factory",
+            "Minz_Log",
+            "DOMDocument",
+            "DOMXPath",
+            "Gt\\CssXPath\\Translator",
+            "FreshRSS_Context",
+            "FreshRSS_Context",
+            "FreshRSS_Context"
+        ],
+        "parents": [
+            "Minz_Model"
+        ],
+        "implements": [],
+        "lcom": 6,
+        "length": 2415,
+        "vocabulary": 258,
+        "volume": 19347.11,
+        "difficulty": 82.15,
+        "effort": 1589439.81,
+        "level": 0.01,
+        "bugs": 6.45,
+        "time": 88302,
+        "intelligentContent": 235.5,
+        "number_operators": 813,
+        "number_operands": 1602,
+        "number_operators_unique": 24,
+        "number_operands_unique": 234,
+        "cloc": 168,
+        "loc": 1128,
+        "lloc": 962,
+        "mi": 28.14,
+        "mIwoC": 0,
+        "commentWeight": 28.14,
+        "kanDefect": 21.61,
+        "relativeStructuralComplexity": 11236,
+        "relativeDataComplexity": 0.54,
+        "relativeSystemComplexity": 11236.54,
+        "totalStructuralComplexity": 584272,
+        "totalDataComplexity": 28.2,
+        "totalSystemComplexity": 584300.2,
+        "package": "\\",
+        "pageRank": 1,
+        "afferentCoupling": 2,
+        "efferentCoupling": 15,
+        "instability": 0.88,
+        "violations": {},
+        "_type": "Hal\\Metric\\ClassMetric"
+    },
+    "\\": {
+        "name": "\\",
+        "classes": [
+            "FreshRSS_Entry"
+        ],
+        "outgoing_class_dependencies": [
+            "SimplePie\\Misc",
+            "Gt\\CssXPath\\Translator"
+        ],
+        "outgoing_package_dependencies": [
+            "SimplePie\\",
+            "Gt\\CssXPath\\"
+        ],
+        "abstraction": 0,
+        "instability": 1,
+        "dependent_instabilities": [],
+        "distance": 0,
+        "normalized_distance": 0,
+        "violations": {},
+        "_type": "Hal\\Metric\\PackageMetric"
+    },
+    "tree": {
+        "name": "tree",
+        "depthOfInheritanceTree": 2,
+        "violations": {},
+        "_type": "Hal\\Metric\\ProjectMetric"
+    },
+    "composer": {
+        "name": "composer",
+        "packages": {
+            "marienfressinaud\/lib_opml": {
+                "latest": "0.5.1",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "",
+                "description": "A library to read and write OPML in PHP.",
+                "time": "2023-03-10T16:00:07+00:00",
+                "zip": null,
+                "compare": true,
+                "type": "library",
+                "github_stars": null,
+                "github_watchers": null,
+                "github_forks": null,
+                "github_open_issues": null,
+                "download_total": 757,
+                "download_monthly": 10,
+                "download_daily": 0,
+                "favers": 1,
+                "name": "marienfressinaud\/lib_opml",
+                "installed": null,
+                "required": "0.5.1",
+                "status": "unknown"
+            },
+            "phpgt\/cssxpath": {
+                "latest": "1.6.0",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "",
+                "description": "Convert CSS selectors to XPath queries.",
+                "time": "2026-06-29T20:05:51+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/phpgt\/CssXPath\/zipball\/bc6a61aff5ed1dec3a5d8a491ec087c5305cf413",
+                "compare": true,
+                "type": "library",
+                "github_stars": 25,
+                "github_watchers": 2,
+                "github_forks": 11,
+                "github_open_issues": 0,
+                "download_total": 14764332,
+                "download_monthly": 425639,
+                "download_daily": 16150,
+                "favers": 27,
+                "name": "phpgt\/cssxpath",
+                "installed": null,
+                "required": "v1.3.0",
+                "status": "unknown"
+            },
+            "phpmailer\/phpmailer": {
+                "latest": "7.2.0",
+                "license": [
+                    "LGPL-2.1-only"
+                ],
+                "homepage": "",
+                "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
+                "time": "2026-11-07T15:15:17+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/PHPMailer\/PHPMailer\/zipball\/f5eb50148734d03bbbb81825c722c1889636d51a",
+                "compare": true,
+                "type": "library",
+                "github_stars": 22346,
+                "github_watchers": 864,
+                "github_forks": 9765,
+                "github_open_issues": 27,
+                "download_total": 122219077,
+                "download_monthly": 4372009,
+                "download_daily": 169049,
+                "favers": 23260,
+                "name": "phpmailer\/phpmailer",
+                "installed": null,
+                "required": "6.10.0",
+                "status": "unknown"
+            },
+            "simplepie\/simplepie": {
+                "latest": "1.9.0",
+                "license": [
+                    "BSD-3-Clause"
+                ],
+                "homepage": "http:\/\/simplepie.org\/",
+                "description": "A simple Atom\/RSS parsing library for PHP",
+                "time": "2025-09-12T06:34:27+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/simplepie\/simplepie\/zipball\/76cccb1b2c5dcaf44f304c925ab30c0f48643992",
+                "compare": true,
+                "type": "library",
+                "github_stars": 1578,
+                "github_watchers": 56,
+                "github_forks": 399,
+                "github_open_issues": 85,
+                "download_total": 10859952,
+                "download_monthly": 445141,
+                "download_daily": 19489,
+                "favers": 1605,
+                "name": "simplepie\/simplepie",
+                "installed": null,
+                "required": "dev-freshrss#d80757267ea1fcbe13d1d1e3a73c2e81f23440de",
+                "status": "unknown"
+            }
+        },
+        "packages-installed": [],
+        "violations": {},
+        "_type": "Hal\\Metric\\ProjectMetric"
+    },
+    "searches": {
+        "name": "searches",
+        "violations": {},
+        "_type": "Hal\\Metric\\SearchMetric"
+    }
+}

@@ -1,0 +1,160 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:46:21+00:00",
+    "files": [
+        {
+            "file": "\/w\/oficial\/app\/Api\/Procedure\/ProjectProcedure.php",
+            "violations": [
+                {
+                    "beginLine": 109,
+                    "endLine": 129,
+                    "package": "Kanboard\\Api\\Procedure",
+                    "function": null,
+                    "class": "ProjectProcedure",
+                    "method": "createProject",
+                    "description": "The method createProject has 10 parameters. Consider reducing the number of parameters to less than 10.",
+                    "rule": "ExcessiveParameterList",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveparameterlist",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 131,
+                    "endLine": 151,
+                    "package": "Kanboard\\Api\\Procedure",
+                    "function": null,
+                    "class": "ProjectProcedure",
+                    "method": "updateProject",
+                    "description": "The method updateProject has 11 parameters. Consider reducing the number of parameters to less than 10.",
+                    "rule": "ExcessiveParameterList",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveparameterlist",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/w\/oficial\/app\/Model\/ProjectModel.php",
+            "violations": [
+                {
+                    "beginLine": 17,
+                    "endLine": 611,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "ProjectModel",
+                    "method": null,
+                    "description": "The class ProjectModel has 12 public methods. Consider refactoring ProjectModel to keep number of public methods under 10.",
+                    "rule": "TooManyPublicMethods",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#toomanypublicmethods",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 17,
+                    "endLine": 611,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "ProjectModel",
+                    "method": null,
+                    "description": "The class ProjectModel has an overall complexity of 63 which is very high. The configured complexity threshold is 50.",
+                    "rule": "ExcessiveClassComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveclasscomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 233,
+                    "endLine": 233,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method getList has a boolean flag argument $prependNone, which is a certain sign of a Single Responsibility Principle violation.",
+                    "rule": "BooleanArgumentFlag",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#booleanargumentflag",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 233,
+                    "endLine": 233,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method getList has a boolean flag argument $noPrivateProjects, which is a certain sign of a Single Responsibility Principle violation.",
+                    "rule": "BooleanArgumentFlag",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#booleanargumentflag",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 237,
+                    "endLine": 239,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method getList uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.",
+                    "rule": "ElseExpression",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#elseexpression",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 380,
+                    "endLine": 380,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "The method create has a boolean flag argument $addUser, which is a certain sign of a Single Responsibility Principle violation.",
+                    "rule": "BooleanArgumentFlag",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#booleanargumentflag",
+                    "priority": 1
+                },
+                {
+                    "beginLine": 380,
+                    "endLine": 425,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "ProjectModel",
+                    "method": "create",
+                    "description": "The method create() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 380,
+                    "endLine": 425,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "ProjectModel",
+                    "method": "create",
+                    "description": "The method create() has an NPath complexity of 288. The configured NPath complexity threshold is 200.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 577,
+                    "endLine": 577,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid using static access to class \u0027\\Kanboard\\Core\\Security\\Token\u0027 in method \u0027enablePublicAccess\u0027.",
+                    "rule": "StaticAccess",
+                    "ruleSet": "Clean Code Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/cleancode.html#staticaccess",
+                    "priority": 1
+                }
+            ]
+        }
+    ]
+}

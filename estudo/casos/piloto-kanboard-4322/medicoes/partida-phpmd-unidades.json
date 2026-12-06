@@ -1,0 +1,168 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T04:04:06+00:00",
+    "files": [
+        {
+            "file": "\/w\/partida\/app\/Action\/TaskMoveColumnCategoryChange.php",
+            "violations": [
+                {
+                    "beginLine": 21,
+                    "endLine": 24,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "getDescription",
+                    "description": "The method getDescription() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 21,
+                    "endLine": 24,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "getDescription",
+                    "description": "The method getDescription() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 32,
+                    "endLine": 39,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "getCompatibleEvents",
+                    "description": "The method getCompatibleEvents() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 32,
+                    "endLine": 39,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "getCompatibleEvents",
+                    "description": "The method getCompatibleEvents() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 47,
+                    "endLine": 53,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "getActionRequiredParameters",
+                    "description": "The method getActionRequiredParameters() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 47,
+                    "endLine": 53,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "getActionRequiredParameters",
+                    "description": "The method getActionRequiredParameters() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 61,
+                    "endLine": 73,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "getEventRequiredParameters",
+                    "description": "The method getEventRequiredParameters() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 61,
+                    "endLine": 73,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "getEventRequiredParameters",
+                    "description": "The method getEventRequiredParameters() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 82,
+                    "endLine": 92,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "doAction",
+                    "description": "The method doAction() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 82,
+                    "endLine": 92,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "doAction",
+                    "description": "The method doAction() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 101,
+                    "endLine": 104,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "hasRequiredCondition",
+                    "description": "The method hasRequiredCondition() has a Cyclomatic Complexity of 2. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 101,
+                    "endLine": 104,
+                    "package": "Kanboard\\Action",
+                    "function": null,
+                    "class": "TaskMoveColumnCategoryChange",
+                    "method": "hasRequiredCondition",
+                    "description": "The method hasRequiredCondition() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

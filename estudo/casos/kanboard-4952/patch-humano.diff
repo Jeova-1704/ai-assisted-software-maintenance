@@ -1,0 +1,111 @@
+diff --git a/app/Controller/TaskBulkChangePropertyController.php b/app/Controller/TaskBulkChangePropertyController.php
+index f8248ab67..c34b06ee0 100644
+--- a/app/Controller/TaskBulkChangePropertyController.php
++++ b/app/Controller/TaskBulkChangePropertyController.php
+@@ -49,6 +49,9 @@ class TaskBulkChangePropertyController extends BaseController
+ 
+             if (isset($values['change_tags']) && $values['change_tags'] == 1) {
+                 $changes['tags'] = $values['tags'];
++                if (isset($values['change_tags_only_add_new']) && $values['change_tags_only_add_new'] == 1) {
++                    $changes['tags_only_add_new'] = $values['change_tags_only_add_new'];
++                }
+             }
+ 
+             if (isset($values['change_due_date']) && $values['change_due_date'] == 1) {
+diff --git a/app/Locale/de_DE/translations.php b/app/Locale/de_DE/translations.php
+index 1fdf4bb7f..c82402a31 100644
+--- a/app/Locale/de_DE/translations.php
++++ b/app/Locale/de_DE/translations.php
+@@ -1095,6 +1095,7 @@ return array(
+     'Tags' => 'Schlagworte',
+     'Tags management' => 'Schlagwort-Management',
+     'Add new tag' => 'Neues Schlagwort hinzufügen',
++    'Just add these tag(s)' => 'Schlagwort(e) nur hinzufügen (bereits zugeordnete nicht löschen)',
+     'Edit a tag' => 'Schlagwort bearbeiten',
+     'Project tags' => 'Projektbezogene Schlagwörter',
+     'There is no specific tag for this project at the moment.' => 'Es gibt zur Zeit kein spezifisches Schlagwort.',
+diff --git a/app/Locale/de_DE_du/translations.php b/app/Locale/de_DE_du/translations.php
+index c2078ea21..685cdc116 100644
+--- a/app/Locale/de_DE_du/translations.php
++++ b/app/Locale/de_DE_du/translations.php
+@@ -1095,6 +1095,7 @@ return array(
+     'Tags' => 'Schlagworte',
+     'Tags management' => 'Schlagwort-Management',
+     'Add new tag' => 'Neues Schlagwort hinzufügen',
++    'Just add these tag(s)' => 'Schlagwort(e) nur hinzufügen (bereits zugeordnete nicht löschen)',
+     'Edit a tag' => 'Schlagwort bearbeiten',
+     'Project tags' => 'Projektbezogene Schlagwörter',
+     'There is no specific tag for this project at the moment.' => 'Es gibt zur Zeit kein spezifisches Schlagwort.',
+diff --git a/app/Model/TaskModificationModel.php b/app/Model/TaskModificationModel.php
+index b10c0aa97..92e04ac97 100644
+--- a/app/Model/TaskModificationModel.php
++++ b/app/Model/TaskModificationModel.php
+@@ -24,7 +24,12 @@ class TaskModificationModel extends Base
+     {
+         $task = $this->taskFinderModel->getById($values['id']);
+ 
+-        $this->updateTags($values, $task);
++        if (isset($values['tags_only_add_new']) && $values['tags_only_add_new'] == 1) {
++            $this->updateTags($values, $task, false);
++        } else {
++            $this->updateTags($values, $task);
++        }
++
+         $this->prepare($values);
+         $result = $this->db->table(TaskModel::TABLE)->eq('id', $task['id'])->update($values);
+ 
+@@ -117,11 +122,12 @@ class TaskModificationModel extends Base
+      * @param  array  $values
+      * @param  array  $original_task
+      */
+-    protected function updateTags(array &$values, array $original_task)
++    protected function updateTags(array &$values, array $original_task, $remove_other_tags = true)
+     {
+         if (isset($values['tags'])) {
+-            $this->taskTagModel->save($original_task['project_id'], $values['id'], $values['tags']);
++            $this->taskTagModel->save($original_task['project_id'], $values['id'], $values['tags'], $remove_other_tags);
+             unset($values['tags']);
++            unset($values['tags_only_add_new']);
+         }
+     }
+ }
+diff --git a/app/Model/TaskTagModel.php b/app/Model/TaskTagModel.php
+index 94c6f0785..f822a48b8 100644
+--- a/app/Model/TaskTagModel.php
++++ b/app/Model/TaskTagModel.php
+@@ -97,13 +97,17 @@ class TaskTagModel extends Base
+      * @param  string[] $tags
+      * @return boolean
+      */
+-    public function save($project_id, $task_id, array $tags)
++    public function save($project_id, $task_id, array $tags, $remove_other_tags = true)
+     {
+         $task_tags = $this->getList($task_id);
+         $tags = array_filter($tags);
+ 
+-        return $this->associateTags($project_id, $task_id, $task_tags, $tags) &&
+-            $this->dissociateTags($task_id, $task_tags, $tags);
++        if ($remove_other_tags) {
++            return $this->associateTags($project_id, $task_id, $task_tags, $tags) &&
++                   $this->dissociateTags($task_id, $task_tags, $tags);
++        } else {
++            return $this->associateTags($project_id, $task_id, $task_tags, $tags);
++        }
+     }
+ 
+     /**
+diff --git a/app/Template/task_bulk_change_property/show.php b/app/Template/task_bulk_change_property/show.php
+index 1ff0e727b..f8c0a8fdc 100644
+--- a/app/Template/task_bulk_change_property/show.php
++++ b/app/Template/task_bulk_change_property/show.php
+@@ -50,6 +50,10 @@
+         </div>
+         <div class="bulk-change-inputs">
+             <?= $this->task->renderTagField($project) ?>
++            <input type="checkbox" name="change_tags_only_add_new" value="1">
++            <span class="task-changetags" title="<?= t('Just add these tag(s)') ?>">
++                <?= t('Just add these tag(s)') ?>
++            </span>
+         </div>
+     </fieldset>
+ 

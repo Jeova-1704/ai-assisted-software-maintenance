@@ -1,0 +1,4 @@
+testes_ia: tests/units/Core/JsonRpcBatchTest.php 
+prod_ia: libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php 
+prod_oficial: libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php 
+testes_oficiais: tests/units/Api/BatchRequestTest.php 

@@ -1,0 +1,27 @@
+PHPUnit 10.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14 with Xdebug 3.3.2
+
+.....                                                               5 / 5 (100%)
+
+Time: 00:00.806, Memory: 124.00 MB
+
+OK (5 tests, 7 assertions)
+
+
+Code Coverage Report:
+  2026-11-11 05:09:57
+
+ Summary:
+  Classes:  0.00% (0/35)
+  Methods:  1.37% (4/292)
+  Paths:   18.18% (40/220)
+  Branches:   29.73% (88/296)
+  Lines:    6.09% (97/1592)
+
+Minz_Extension
+  Methods:   2.38% ( 1/42)   Paths:   2.80% (  3/107)   Branches:   8.76% ( 12/137)   Lines:   7.64% ( 11/144)
+Minz_ExtensionManager
+  Methods:  16.67% ( 3/18)   Paths:  12.79% ( 11/ 86)   Branches:  36.22% ( 46/127)   Lines:  37.33% ( 56/150)
+Minz_HookType
+  Methods:   0.00% ( 0/ 1)   Paths:  96.30% ( 26/ 27)   Branches:  93.75% ( 30/ 32)   Lines:  96.77% ( 30/ 31)

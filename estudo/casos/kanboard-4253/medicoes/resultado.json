@@ -1,0 +1,298 @@
+{
+ "caso": "kanboard-4253",
+ "repeticao": "r0",
+ "projeto": "kanboard",
+ "estrato": "media",
+ "classificacao": "perfectiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Model/TaskDuplicationModel.php",
+   "app/Model/TaskExternalLinkModel.php",
+   "app/Model/TaskProjectDuplicationModel.php"
+  ],
+  "arquivos_teste": [
+   "tests/units/Model/ProjectDuplicationModelTest.php",
+   "tests/units/Model/TaskDuplicationModelTest.php"
+  ],
+  "linhas_producao": 29,
+  "linhas_teste": 53,
+  "adicionadas": 82,
+  "removidas": 0
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.25,
+  "arquivos_so_do_agente": [
+   "app/Model/TaskDuplicationModel.php",
+   "app/Model/TaskExternalLinkModel.php"
+  ],
+  "arquivos_so_da_oficial": [
+   "app/Model/FileModel.php"
+  ],
+  "razao_churn_producao": 1.0,
+  "camadas_agente": [
+   "modelo"
+  ],
+  "camadas_oficial": [
+   "modelo"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 29,
+  "linhas_teste_oficial": 37
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 1102,
+   "assercoes": 148981,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 8
+  },
+  "suite_agente": {
+   "testes": 1104,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": true,
+  "testes_oficiais_no_artefato": {
+   "tests/units/Action/TaskDuplicateAnotherProjectTest.php": {
+    "testes": 2,
+    "falhas": 0,
+    "erros": 0,
+    "passou": true
+   },
+   "tests/units/Model/ProjectDuplicationModelTest.php": {
+    "testes": 24,
+    "falhas": 0,
+    "erros": 0,
+    "passou": true
+   },
+   "tests/units/Model/TaskFileModelTest.php": {
+    "testes": 19,
+    "falhas": 1,
+    "erros": 0,
+    "passou": false
+   },
+   "tests/units/Model/TaskProjectDuplicationModelTest.php": {
+    "testes": 10,
+    "falhas": 0,
+    "erros": 0,
+    "passou": true
+   }
+  },
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": false,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "Kanboard\\Model\\ProjectTaskDuplicationModel": {
+    "branches": {
+     "pct": 83.33,
+     "cobertos": 5,
+     "total": 6
+    },
+    "lines": {
+     "pct": 80.0,
+     "cobertos": 4,
+     "total": 5
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 1
+    },
+    "paths": {
+     "pct": 25.0,
+     "cobertos": 1,
+     "total": 4
+    }
+   },
+   "Kanboard\\Model\\TaskDuplicationModel": {
+    "branches": {
+     "pct": 75.0,
+     "cobertos": 18,
+     "total": 24
+    },
+    "lines": {
+     "pct": 65.12,
+     "cobertos": 28,
+     "total": 43
+    },
+    "methods": {
+     "pct": 50.0,
+     "cobertos": 2,
+     "total": 4
+    },
+    "paths": {
+     "pct": 5.63,
+     "cobertos": 4,
+     "total": 71
+    }
+   },
+   "Kanboard\\Model\\TaskExternalLinkModel": {
+    "branches": {
+     "pct": 35.29,
+     "cobertos": 6,
+     "total": 17
+    },
+    "lines": {
+     "pct": 43.75,
+     "cobertos": 14,
+     "total": 32
+    },
+    "methods": {
+     "pct": 16.67,
+     "cobertos": 1,
+     "total": 6
+    },
+    "paths": {
+     "pct": 25.0,
+     "cobertos": 3,
+     "total": 12
+    }
+   },
+   "Kanboard\\Model\\TaskProjectDuplicationModel": {
+    "branches": {
+     "pct": 75.0,
+     "cobertos": 12,
+     "total": 16
+    },
+    "lines": {
+     "pct": 100.0,
+     "cobertos": 17,
+     "total": 17
+    },
+    "methods": {
+     "pct": 50.0,
+     "cobertos": 1,
+     "total": 2
+    },
+    "paths": {
+     "pct": 11.11,
+     "cobertos": 2,
+     "total": 18
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "incorreta",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "TaskExternalLinkModel::duplicate": {
+     "antes": null,
+     "depois": {
+      "CC": 3,
+      "NPath": 3
+     }
+    }
+   },
+   "soma_delta_cc": 3,
+   "max_delta_cc": 3,
+   "soma_delta_npath": 3,
+   "max_npath_depois": 3,
+   "metodos_novos": 1,
+   "mi_classes": {
+    "Kanboard\\Model\\FileModel": {
+     "antes": 72.42,
+     "depois": 72.42
+    },
+    "Kanboard\\Model\\TaskDuplicationModel": {
+     "antes": 83.29,
+     "depois": 82.93
+    },
+    "Kanboard\\Model\\TaskExternalLinkModel": {
+     "antes": 92.56,
+     "depois": 88.4
+    },
+    "Kanboard\\Model\\TaskProjectDuplicationModel": {
+     "antes": 94.97,
+     "depois": 94.31
+    }
+   },
+   "media_delta_mi": -1.29,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "FileModel::remove": {
+     "antes": {
+      "CC": 3,
+      "NPath": 3
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 4
+     }
+    },
+    "TaskProjectDuplicationModel::duplicateToProject": {
+     "antes": {
+      "CC": 2,
+      "NPath": 2
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 5
+     }
+    }
+   },
+   "soma_delta_cc": 3,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 4,
+   "max_npath_depois": 5,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Model\\FileModel": {
+     "antes": 72.42,
+     "depois": 71.88
+    },
+    "Kanboard\\Model\\TaskDuplicationModel": {
+     "antes": 83.29,
+     "depois": 83.29
+    },
+    "Kanboard\\Model\\TaskExternalLinkModel": {
+     "antes": 92.56,
+     "depois": 92.56
+    },
+    "Kanboard\\Model\\TaskProjectDuplicationModel": {
+     "antes": 94.97,
+     "depois": 89.04
+    }
+   },
+   "media_delta_mi": -1.62,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 0,
+   "soma_delta_npath": -1,
+   "media_delta_mi": 0.33,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": 0
+  }
+ }
+}

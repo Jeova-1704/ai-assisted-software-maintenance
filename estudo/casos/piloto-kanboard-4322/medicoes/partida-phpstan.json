@@ -1,0 +1,1 @@
+{"totals":{"errors":0,"file_errors":1},"files":{"/w/partida/app/Action/TaskMoveColumnCategoryChange.php":{"errors":1,"messages":[{"message":"Method Kanboard\\Action\\TaskMoveColumnCategoryChange::getEventRequiredParameters() should return array<string> but returns array<int|string, list<string>|string>.","line":63,"ignorable":true,"identifier":"return.type"}]}},"errors":[]}

@@ -1,0 +1,24 @@
+### tests/units/Filter/UserNameFilterTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-at/tests/units.estudo.xml
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:00.626, Memory: 18.00 MB
+
+[30;42mOK (3 tests, 11 assertions)[0m
+EXIT=0
+### tests/units/User/DatabaseBackendUserProviderTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-at/tests/units.estudo.xml
+
+..                                                                  2 / 2 (100%)
+
+Time: 00:00.537, Memory: 18.00 MB
+
+[30;42mOK (2 tests, 9 assertions)[0m
+EXIT=0

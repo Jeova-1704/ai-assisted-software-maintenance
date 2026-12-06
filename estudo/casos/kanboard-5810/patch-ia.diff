@@ -1,0 +1,278 @@
+diff --git a/app/Controller/ConfigController.php b/app/Controller/ConfigController.php
+index 227b3d4..260fce7 100644
+--- a/app/Controller/ConfigController.php
++++ b/app/Controller/ConfigController.php
+@@ -37,7 +37,7 @@ class ConfigController extends BaseController
+ 
+         switch ($redirect) {
+             case 'application':
+-                $values += array('password_reset' => 0, 'notifications_enabled' => 0);
++                $values += array('password_reset' => 0, 'notifications_enabled' => 0, 'search_all_task_text' => 0);
+                 break;
+             case 'project':
+                 $values += array(
+diff --git a/app/Filter/TaskTextFilter.php b/app/Filter/TaskTextFilter.php
+new file mode 100644
+index 0000000..3d671e9
+--- /dev/null
++++ b/app/Filter/TaskTextFilter.php
+@@ -0,0 +1,88 @@
++<?php
++
++namespace Kanboard\Filter;
++
++use Kanboard\Core\Filter\FilterInterface;
++use Kanboard\Model\CommentModel;
++use Kanboard\Model\TaskModel;
++use PicoDb\Database;
++
++/**
++ * Filter tasks by text: title, description and comments
++ *
++ * @package filter
++ */
++class TaskTextFilter extends BaseFilter implements FilterInterface
++{
++    /**
++     * Database object
++     *
++     * @access private
++     * @var Database
++     */
++    private $db;
++
++    /**
++     * Get search attribute
++     *
++     * @access public
++     * @return string[]
++     */
++    public function getAttributes()
++    {
++        return array('text');
++    }
++
++    /**
++     * Set database object
++     *
++     * @access public
++     * @param  Database $db
++     * @return $this
++     */
++    public function setDatabase(Database $db)
++    {
++        $this->db = $db;
++        return $this;
++    }
++
++    /**
++     * Apply filter
++     *
++     * @access public
++     * @return FilterInterface
++     */
++    public function apply()
++    {
++        $value = (string) $this->value;
++        $pattern = '%'.$value.'%';
++
++        $this->query->beginOr();
++
++        if (ctype_digit($value) || (strlen($value) > 1 && $value[0] === '#' && ctype_digit(substr($value, 1)))) {
++            $this->query->eq(TaskModel::TABLE.'.id', str_replace('#', '', $value));
++        }
++
++        $this->query->ilike(TaskModel::TABLE.'.title', $pattern);
++        $this->query->ilike(TaskModel::TABLE.'.description', $pattern);
++        $this->query->inSubquery(TaskModel::TABLE.'.id', $this->getCommentSubQuery($pattern));
++        $this->query->closeOr();
++
++        return $this;
++    }
++
++    /**
++     * Get task ids having a matching comment
++     *
++     * @access protected
++     * @param  string $pattern
++     * @return \PicoDb\Table
++     */
++    protected function getCommentSubQuery($pattern)
++    {
++        return $this->db
++            ->table(CommentModel::TABLE)
++            ->columns(CommentModel::TABLE.'.task_id')
++            ->ilike(CommentModel::TABLE.'.comment', $pattern);
++    }
++}
+diff --git a/app/ServiceProvider/FilterProvider.php b/app/ServiceProvider/FilterProvider.php
+index fb94097..06107ef 100644
+--- a/app/ServiceProvider/FilterProvider.php
++++ b/app/ServiceProvider/FilterProvider.php
+@@ -36,6 +36,7 @@ use Kanboard\Filter\TaskStatusFilter;
+ use Kanboard\Filter\TaskSubtaskAssigneeFilter;
+ use Kanboard\Filter\TaskSwimlaneFilter;
+ use Kanboard\Filter\TaskTagFilter;
++use Kanboard\Filter\TaskTextFilter;
+ use Kanboard\Filter\TaskTitleFilter;
+ use Kanboard\Model\ProjectModel;
+ use Kanboard\Model\ProjectGroupRoleModel;
+@@ -138,6 +139,7 @@ class FilterProvider implements ServiceProviderInterface
+ 
+         $container['taskLexer'] = $container->factory(function ($c) {
+             $builder = new LexerBuilder();
++            $searchAllTaskText = $c['configModel']->get('search_all_task_text', 0) == 1;
+ 
+             $builder
+                 ->withQuery($c['taskFinderModel']->getExtendedQuery())
+@@ -220,7 +222,12 @@ class FilterProvider implements ServiceProviderInterface
+                     TaskTagFilter::getInstance()
+                     ->setDatabase($c['db'])
+                 )
+-                ->withFilter(new TaskTitleFilter(), true)
++                ->withFilter(
++                    TaskTextFilter::getInstance()
++                    ->setDatabase($c['db']),
++                    $searchAllTaskText
++                )
++                ->withFilter(new TaskTitleFilter(), ! $searchAllTaskText)
+             ;
+ 
+             return $builder;
+diff --git a/app/Template/config/application.php b/app/Template/config/application.php
+index c94a7b7..4bb8d23 100644
+--- a/app/Template/config/application.php
++++ b/app/Template/config/application.php
+@@ -31,6 +31,11 @@
+         <?= $this->form->checkbox('notifications_enabled', t('Enable notifications by default for all new users'), 1, isset($values['notifications_enabled']) && $values['notifications_enabled'] == 1) ?>
+     </fieldset>
+ 
++    <fieldset>
++        <?= $this->form->checkbox('search_all_task_text', t('Search task title, description and comments by default'), 1, isset($values['search_all_task_text']) && $values['search_all_task_text'] == 1) ?>
++        <p class="form-help"><?= t('When disabled, a search without filter only matches the task title. The filter "text:" always searches the title, description and comments.') ?></p>
++    </fieldset>
++
+     <fieldset>
+         <?= $this->form->label(t('Custom Stylesheet'), 'application_stylesheet') ?>
+         <?= $this->form->textarea('application_stylesheet', $values, $errors) ?>
+diff --git a/app/Template/search/index.php b/app/Template/search/index.php
+index 3e8d39b..eccbe22 100644
+--- a/app/Template/search/index.php
++++ b/app/Template/search/index.php
+@@ -31,6 +31,7 @@
+             <li><?= t('Search by color: ') ?><strong>color:Blue</strong></li>
+             <li><?= t('Search by category: ') ?><strong>category:"Feature Request"</strong></li>
+             <li><?= t('Search by description: ') ?><strong>description:"Something to find"</strong></li>
++            <li><?= t('Search by title, description and comments: ') ?><strong>text:"Something to find"</strong></li>
+             <li><?= t('Search by due date: ') ?><strong>due:2015-07-01</strong></li>
+         </ul>
+         <p><i class="fa fa-external-link fa-fw"></i><?= $this->url->doc(t('View advanced search syntax'), 'search') ?></p>
+diff --git a/tests/units/Filter/TaskTextFilterTest.php b/tests/units/Filter/TaskTextFilterTest.php
+new file mode 100644
+index 0000000..c5b421a
+--- /dev/null
++++ b/tests/units/Filter/TaskTextFilterTest.php
+@@ -0,0 +1,103 @@
++<?php
++
++namespace KanboardTests\units\Filter;
++
++use KanboardTests\units\Base;
++use Kanboard\Filter\TaskTextFilter;
++use Kanboard\Model\CommentModel;
++use Kanboard\Model\ConfigModel;
++use Kanboard\Model\ProjectModel;
++use Kanboard\Model\TaskCreationModel;
++use Kanboard\Model\TaskFinderModel;
++
++class TaskTextFilterTest extends Base
++{
++    protected function createFixtures()
++    {
++        $taskCreation = new TaskCreationModel($this->container);
++        $commentModel = new CommentModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $taskCreation->create(array('title' => 'Alpha in title', 'project_id' => 1)));
++        $this->assertEquals(2, $taskCreation->create(array('title' => 'Second', 'description' => 'Some alpha in description', 'project_id' => 1)));
++        $this->assertEquals(3, $taskCreation->create(array('title' => 'Third', 'project_id' => 1)));
++        $this->assertEquals(4, $taskCreation->create(array('title' => 'Fourth', 'description' => 'Nothing', 'project_id' => 1)));
++        $this->assertEquals(1, $commentModel->create(array('task_id' => 3, 'user_id' => 1, 'comment' => 'An ALPHA comment')));
++        $this->assertEquals(2, $commentModel->create(array('task_id' => 3, 'user_id' => 1, 'comment' => 'Another alpha comment')));
++        $this->assertEquals(3, $commentModel->create(array('task_id' => 4, 'user_id' => 1, 'comment' => 'Unrelated')));
++    }
++
++    protected function applyFilter($value)
++    {
++        $taskFinder = new TaskFinderModel($this->container);
++        $query = $taskFinder->getExtendedQuery();
++
++        $filter = new TaskTextFilter();
++        $filter->setDatabase($this->container['db']);
++        $filter->withQuery($query);
++        $filter->withValue($value);
++        $filter->apply();
++
++        return $this->sortedIds($query->findAll());
++    }
++
++    public function testMatchTitleDescriptionAndComments()
++    {
++        $this->createFixtures();
++        $this->assertEquals(array(1, 2, 3), $this->applyFilter('alpha'));
++    }
++
++    public function testNoMatch()
++    {
++        $this->createFixtures();
++        $this->assertEquals(array(), $this->applyFilter('foobar'));
++    }
++
++    public function testMatchTaskId()
++    {
++        $this->createFixtures();
++        $this->assertEquals(array(4), $this->applyFilter('#4'));
++    }
++
++    public function testTextAttributeWithLexer()
++    {
++        $this->createFixtures();
++
++        $tasks = $this->container['taskLexer']->build('text:alpha')->toArray();
++        $this->assertEquals(array(1, 2, 3), $this->sortedIds($tasks));
++
++        $tasks = $this->container['taskLexer']->build('text:alpha status:open project:Test')->toArray();
++        $this->assertEquals(array(1, 2, 3), $this->sortedIds($tasks));
++    }
++
++    public function testDefaultSearchMatchesTitleOnlyWhenSettingDisabled()
++    {
++        $this->createFixtures();
++
++        $tasks = $this->container['taskLexer']->build('alpha')->toArray();
++        $this->assertEquals(array(1), $this->sortedIds($tasks));
++    }
++
++    public function testDefaultSearchMatchesAllTextWhenSettingEnabled()
++    {
++        $this->createFixtures();
++
++        $configModel = new ConfigModel($this->container);
++        $this->assertTrue($configModel->save(array('search_all_task_text' => 1)));
++        $this->container['memoryCache']->flush();
++
++        $tasks = $this->container['taskLexer']->build('alpha')->toArray();
++        $this->assertEquals(array(1, 2, 3), $this->sortedIds($tasks));
++
++        $tasks = $this->container['taskLexer']->build('title:alpha')->toArray();
++        $this->assertEquals(array(1), $this->sortedIds($tasks));
++    }
++
++    protected function sortedIds(array $tasks)
++    {
++        $ids = array_map('intval', array_column($tasks, 'id'));
++        sort($ids);
++        return $ids;
++    }
++}

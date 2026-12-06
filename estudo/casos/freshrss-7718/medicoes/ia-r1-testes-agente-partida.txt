@@ -1,0 +1,24 @@
+### tests/app/Models/EntryTest.php
+PHPUnit 10.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+FF..                                                                4 / 4 (100%)
+
+Time: 00:00.018, Memory: 8.00 MB
+
+There were 2 failures:
+
+1) EntryTest::test_hash_changesWhenEnclosureUrlChanges
+Failed asserting that two strings are not identical.
+
+/w/partida-at/tests/app/Models/EntryTest.php:18
+
+2) EntryTest::test_hash_changesWhenEnclosureAdded
+Failed asserting that two strings are not identical.
+
+/w/partida-at/tests/app/Models/EntryTest.php:24
+
+FAILURES!
+Tests: 4, Assertions: 5, Failures: 2.
+EXIT=1

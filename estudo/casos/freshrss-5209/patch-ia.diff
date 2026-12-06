@@ -1,0 +1,283 @@
+diff --git a/app/Models/FeverDAO.php b/app/Models/FeverDAO.php
+new file mode 100644
+index 0000000..020fb02
+--- /dev/null
++++ b/app/Models/FeverDAO.php
+@@ -0,0 +1,76 @@
++<?php
++
++/**
++ * Data access for the Fever API.
++ */
++class FreshRSS_FeverDAO extends Minz_ModelPdo
++{
++	/**
++	 * @param array<string|int> $values
++	 * @param array<string,string|int> $bindArray
++	 */
++	private function bindParamArray(string $prefix, array $values, array &$bindArray): string {
++		$str = '';
++		for ($i = 0; $i < count($values); $i++) {
++			$str .= ':' . $prefix . $i . ',';
++			$bindArray[$prefix . $i] = $values[$i];
++		}
++		return rtrim($str, ',');
++	}
++
++	/** Same logic as `FreshRSS_EntryDAO::isCompressed()`: only MySQL / MariaDB use compressed content. */
++	private function isCompressed(): bool {
++		return $this->pdo->dbType() === 'mysql';
++	}
++
++	/**
++	 * @param array<string|int> $feed_ids
++	 * @param array<string> $entry_ids
++	 * @return FreshRSS_Entry[]
++	 */
++	public function findEntries(array $feed_ids, array $entry_ids, string $max_id, string $since_id): array {
++		$values = array();
++		$order = '';
++
++		$sql = 'SELECT id, guid, title, author, '
++			. ($this->isCompressed() ? 'UNCOMPRESS(content_bin) AS content' : 'content')
++			. ', link, date, is_read, is_favorite, id_feed, tags, attributes '
++			. 'FROM `_entry` WHERE';
++
++		if (!empty($entry_ids)) {
++			$bindEntryIds = $this->bindParamArray('id', $entry_ids, $values);
++			$sql .= " id IN($bindEntryIds)";
++		} elseif ($max_id != '') {
++			$sql .= ' id < :id';
++			$values[':id'] = $max_id;
++			$order = ' ORDER BY id DESC';
++		} elseif ($since_id != '') {
++			$sql .= ' id > :id';
++			$values[':id'] = $since_id;
++			$order = ' ORDER BY id ASC';
++		} else {
++			$sql .= ' 1=1';
++		}
++
++		if (!empty($feed_ids)) {
++			$bindFeedIds = $this->bindParamArray('feed', $feed_ids, $values);
++			$sql .= " AND id_feed IN($bindFeedIds)";
++		}
++
++		$sql .= $order;
++		$sql .= ' LIMIT 50';
++
++		$stm = $this->pdo->prepare($sql);
++		if ($stm && $stm->execute($values)) {
++			$result = $stm->fetchAll(PDO::FETCH_ASSOC);
++
++			$entries = array();
++			foreach ($result as $dao) {
++				$entries[] = FreshRSS_Entry::fromArray($dao);
++			}
++
++			return $entries;
++		}
++		return [];
++	}
++}
+diff --git a/p/api/fever.php b/p/api/fever.php
+index dfe9572..ec1f79d 100644
+--- a/p/api/fever.php
++++ b/p/api/fever.php
+@@ -59,74 +59,6 @@ function debugInfo(): string {
+ //Minz_Log::debug(debugInfo(), API_LOG);
+ // </Debug>
+ 
+-final class FeverDAO extends Minz_ModelPdo
+-{
+-	/**
+-	 * @param array<string|int> $values
+-	 * @param array<string,string|int> $bindArray
+-	 */
+-	private function bindParamArray(string $prefix, array $values, array &$bindArray): string {
+-		$str = '';
+-		for ($i = 0; $i < count($values); $i++) {
+-			$str .= ':' . $prefix . $i . ',';
+-			$bindArray[$prefix . $i] = $values[$i];
+-		}
+-		return rtrim($str, ',');
+-	}
+-
+-	/**
+-	 * @param array<string|int> $feed_ids
+-	 * @param array<string> $entry_ids
+-	 * @return FreshRSS_Entry[]
+-	 */
+-	public function findEntries(array $feed_ids, array $entry_ids, string $max_id, string $since_id): array {
+-		$values = array();
+-		$order = '';
+-		$entryDAO = FreshRSS_Factory::createEntryDao();
+-
+-		$sql = 'SELECT id, guid, title, author, '
+-			. ($entryDAO::isCompressed() ? 'UNCOMPRESS(content_bin) AS content' : 'content')
+-			. ', link, date, is_read, is_favorite, id_feed '
+-			. 'FROM `_entry` WHERE';
+-
+-		if (!empty($entry_ids)) {
+-			$bindEntryIds = $this->bindParamArray('id', $entry_ids, $values);
+-			$sql .= " id IN($bindEntryIds)";
+-		} elseif ($max_id != '') {
+-			$sql .= ' id < :id';
+-			$values[':id'] = $max_id;
+-			$order = ' ORDER BY id DESC';
+-		} elseif ($since_id != '') {
+-			$sql .= ' id > :id';
+-			$values[':id'] = $since_id;
+-			$order = ' ORDER BY id ASC';
+-		} else {
+-			$sql .= ' 1=1';
+-		}
+-
+-		if (!empty($feed_ids)) {
+-			$bindFeedIds = $this->bindParamArray('feed', $feed_ids, $values);
+-			$sql .= " AND id_feed IN($bindFeedIds)";
+-		}
+-
+-		$sql .= $order;
+-		$sql .= ' LIMIT 50';
+-
+-		$stm = $this->pdo->prepare($sql);
+-		if ($stm && $stm->execute($values)) {
+-			$result = $stm->fetchAll(PDO::FETCH_ASSOC);
+-
+-			$entries = array();
+-			foreach ($result as $dao) {
+-				$entries[] = FreshRSS_Entry::fromArray($dao);
+-			}
+-
+-			return $entries;
+-		}
+-		return [];
+-	}
+-}
+-
+ /**
+  * Class FeverAPI
+  */
+@@ -504,7 +436,7 @@ final class FeverAPI
+ 
+ 		$items = array();
+ 
+-		$feverDAO = new FeverDAO();
++		$feverDAO = new FreshRSS_FeverDAO();
+ 		$entries = $feverDAO->findEntries($feed_ids, $entry_ids, $max_id, $since_id);
+ 
+ 		// Load list of extensions and enable the "system" ones.
+diff --git a/tests/app/Models/FeverDAOTest.php b/tests/app/Models/FeverDAOTest.php
+new file mode 100644
+index 0000000..08c97b7
+--- /dev/null
++++ b/tests/app/Models/FeverDAOTest.php
+@@ -0,0 +1,107 @@
++<?php
++
++/**
++ * Regression tests for the Fever API data access:
++ * enclosures (stored in the `attributes` column since FreshRSS 1.20.1) must be part of the returned HTML.
++ */
++class FeverDAOTest extends PHPUnit\Framework\TestCase {
++
++	/** @var Minz_PdoSqlite */
++	private $pdo;
++
++	public function setUp(): void {
++		if (!extension_loaded('pdo_sqlite')) {
++			$this->markTestSkipped('pdo_sqlite is not available');
++		}
++		// In-memory database, without the HTTP cache invalidation (which requires a session) done on writes
++		$this->pdo = new class('sqlite::memory:') extends Minz_PdoSqlite {
++			protected function preSql(string $statement): string {
++				return str_replace('`_', '`' . $this->prefix(), $statement);
++			}
++		};
++		$this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
++		$this->pdo->exec(<<<'SQL'
++CREATE TABLE `_entry` (
++	id BIGINT NOT NULL,
++	guid VARCHAR(760) NOT NULL,
++	title VARCHAR(255) NOT NULL,
++	author VARCHAR(255),
++	content TEXT,
++	link VARCHAR(1023) NOT NULL,
++	date INT,
++	`lastSeen` INT DEFAULT 0,
++	hash BINARY(16),
++	is_read BOOLEAN NOT NULL DEFAULT 0,
++	is_favorite BOOLEAN NOT NULL DEFAULT 0,
++	id_feed INTEGER,
++	tags VARCHAR(1023),
++	attributes TEXT,
++	PRIMARY KEY (id)
++)
++SQL);
++	}
++
++	private function insertEntry(string $id, string $content, array $attributes, string $tags = ''): void {
++		$stm = $this->pdo->prepare('INSERT INTO `_entry` (id, guid, title, author, content, link, date, is_read, is_favorite, id_feed, tags, attributes) '
++			. "VALUES (:id, :guid, 'Title', 'Author', :content, 'https://example.net/article', 1672531200, 0, 0, 1, :tags, :attributes)");
++		$stm->execute([
++			':id' => $id,
++			':guid' => 'guid-' . $id,
++			':content' => $content,
++			':tags' => $tags,
++			':attributes' => json_encode($attributes, JSON_UNESCAPED_SLASHES),
++		]);
++	}
++
++	public function test_findEntries_includesImageEnclosuresInContent(): void {
++		$this->insertEntry('1672531200000001', '<p>Article text without image</p>', [
++			'enclosures' => [
++				[
++					'url' => 'https://example.net/image.jpg',
++					'type' => 'image/jpeg',
++					'medium' => 'image',
++				],
++			],
++		]);
++
++		$feverDAO = new FreshRSS_FeverDAO('test', $this->pdo);
++		$entries = $feverDAO->findEntries([], [], '', '');
++
++		$this->assertCount(1, $entries);
++		$html = $entries[0]->content();
++		$this->assertStringContainsString('<p>Article text without image</p>', $html);
++		$this->assertStringContainsString('<img src="https://example.net/image.jpg"', $html);
++	}
++
++	public function test_findEntries_includesThumbnailInContent(): void {
++		$this->insertEntry('1672531200000002', '<p>Text</p>', [
++			'thumbnail' => ['url' => 'https://example.net/thumb.png'],
++		]);
++
++		$feverDAO = new FreshRSS_FeverDAO('test', $this->pdo);
++		$entries = $feverDAO->findEntries([], ['1672531200000002'], '', '');
++
++		$this->assertCount(1, $entries);
++		$this->assertStringContainsString('src="https://example.net/thumb.png"', $entries[0]->content());
++	}
++
++	public function test_findEntries_sameContentAsEntryFromFullRow(): void {
++		$attributes = [
++			'enclosures' => [
++				['url' => 'https://example.net/podcast.mp3', 'type' => 'audio/mpeg', 'length' => 1234],
++				['url' => 'https://example.net/photo.webp', 'medium' => 'image'],
++			],
++		];
++		$this->insertEntry('1672531200000003', '<p>Body</p>', $attributes, '#tag1 #tag2');
++
++		$feverDAO = new FreshRSS_FeverDAO('test', $this->pdo);
++		$entries = $feverDAO->findEntries([1], [], '', '1');
++
++		$stm = $this->pdo->query('SELECT * FROM `_entry` WHERE id = 1672531200000003');
++		$expected = FreshRSS_Entry::fromArray($stm->fetch(PDO::FETCH_ASSOC));
++
++		$this->assertCount(1, $entries);
++		$this->assertSame($expected->content(), $entries[0]->content());
++		$this->assertSame($expected->tags(), $entries[0]->tags());
++	}
++}

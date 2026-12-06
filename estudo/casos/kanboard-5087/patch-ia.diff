@@ -1,0 +1,190 @@
+diff --git a/app/Core/Translator.php b/app/Core/Translator.php
+index f516271..5c9ab69 100644
+--- a/app/Core/Translator.php
++++ b/app/Core/Translator.php
+@@ -19,6 +19,15 @@ class Translator
+      */
+     private static $locales = array();
+ 
++    /**
++     * Additional locale folders (e.g. plugins)
++     *
++     * @static
++     * @access private
++     * @var string[]
++     */
++    private static $paths = array();
++
+     /**
+      * Instance
+      *
+@@ -166,10 +175,32 @@ class Translator
+      */
+     public static function load($language, $path = '')
+     {
+-        if ($path === '') {
+-            $path = self::getDefaultFolder();
++        if ($path === '' || $path === self::getDefaultFolder()) {
++            self::loadFile($language, self::getDefaultFolder());
++
++            // Reload translations of additional folders (plugins)
++            foreach (self::$paths as $extraPath) {
++                self::loadFile($language, $extraPath);
++            }
++        } else {
++            if (! in_array($path, self::$paths, true)) {
++                self::$paths[] = $path;
++            }
++
++            self::loadFile($language, $path);
+         }
++    }
+ 
++    /**
++     * Load a translation file from a folder
++     *
++     * @static
++     * @access private
++     * @param  string   $language   Locale code: fr_FR
++     * @param  string   $path       Locale folder
++     */
++    private static function loadFile($language, $path)
++    {
+         $filename = implode(DIRECTORY_SEPARATOR, array($path, $language, 'translations.php'));
+ 
+         if (file_exists($filename)) {
+@@ -180,12 +211,20 @@ class Translator
+     /**
+      * Clear locales stored in memory
+      *
++     * Additional locale folders registered by plugins are kept, so they
++     * will be reloaded with the next call to load().
++     *
+      * @static
+      * @access public
++     * @param  bool $resetPaths Also forget additional locale folders
+      */
+-    public static function unload()
++    public static function unload($resetPaths = false)
+     {
+         self::$locales = array();
++
++        if ($resetPaths) {
++            self::$paths = array();
++        }
+     }
+ 
+     /**
+diff --git a/tests/units/Base.php b/tests/units/Base.php
+index 041e191..72e3b11 100644
+--- a/tests/units/Base.php
++++ b/tests/units/Base.php
+@@ -138,5 +138,6 @@ abstract class Base extends PHPUnit\Framework\TestCase
+         $this->container['db']->closeConnection();
+         $this->container['logger']->debug("Finishing tearDown() for test $test");
+         unset ($this->container);
++        \Kanboard\Core\Translator::unload(true);
+     }
+ }
+diff --git a/tests/units/Core/TranslatorTest.php b/tests/units/Core/TranslatorTest.php
+index 861fe9d..811c1e5 100644
+--- a/tests/units/Core/TranslatorTest.php
++++ b/tests/units/Core/TranslatorTest.php
+@@ -27,6 +27,28 @@ class TranslatorTest extends Base
+         $this->assertSame('Ja', $translator->translate('Yes'));
+     }
+ 
++    public function testAdditionalFoldersAreReloadedAfterUnload()
++    {
++        $translator = new Translator();
++        $pluginFolder = __DIR__.'/../fixtures/Locale';
++
++        Translator::load('fr_FR');
++        Translator::load('fr_FR', $pluginFolder);
++        $this->assertSame('Ma chaîne de plugin', $translator->translate('My plugin string'));
++
++        Translator::unload();
++        $this->assertSame('My plugin string', $translator->translate('My plugin string'));
++
++        Translator::load('fr_FR');
++        $this->assertSame('Oui', $translator->translate('Yes'));
++        $this->assertSame('Ma chaîne de plugin', $translator->translate('My plugin string'));
++
++        Translator::unload(true);
++        Translator::load('fr_FR');
++        $this->assertSame('Oui', $translator->translate('Yes'));
++        $this->assertSame('My plugin string', $translator->translate('My plugin string'));
++    }
++
+     public function testNumberFormatting()
+     {
+         $translator = new Translator();
+diff --git a/tests/units/Model/UserNotificationTest.php b/tests/units/Model/UserNotificationTest.php
+index e568d20..a658bd7 100644
+--- a/tests/units/Model/UserNotificationTest.php
++++ b/tests/units/Model/UserNotificationTest.php
+@@ -15,6 +15,7 @@ use Kanboard\Model\ProjectGroupRoleModel;
+ use Kanboard\Model\UserNotificationModel;
+ use Kanboard\Model\UserNotificationFilterModel;
+ use Kanboard\Core\Security\Role;
++use Kanboard\Core\Translator;
+ 
+ class UserNotificationTest extends Base
+ {
+@@ -227,4 +228,45 @@ class UserNotificationTest extends Base
+ 
+         $userNotificationModel->sendNotifications(TaskModel::EVENT_CREATE, array('task' => $taskFinderModel->getDetails(1)));
+     }
++
++    public function testSendUserNotificationKeepsPluginTranslations()
++    {
++        $userNotificationModel = new UserNotificationModel($this->container);
++        $translatedStrings = array();
++
++        // Simulate a plugin registering its own translations at startup
++        Translator::load('fr_FR', __DIR__.'/../fixtures/Locale');
++
++        $notifier = $this
++            ->getMockBuilder('Stdclass')
++            ->setMethods(array('notifyUser'))
++            ->getMock();
++
++        $notifier
++            ->expects($this->once())
++            ->method('notifyUser')
++            ->will($this->returnCallback(function () use (&$translatedStrings) {
++                $translatedStrings[] = t('My plugin string');
++                $translatedStrings[] = t('Yes');
++            }));
++
++        $this->container['userNotificationTypeModel']
++            ->expects($this->once())
++            ->method('getSelectedTypes')
++            ->will($this->returnValue(array('custom')));
++
++        $this->container['userNotificationTypeModel']
++            ->expects($this->once())
++            ->method('getType')
++            ->with($this->equalTo('custom'))
++            ->will($this->returnValue($notifier));
++
++        $userNotificationModel->sendUserNotification(
++            array('id' => 1, 'language' => 'fr_FR'),
++            TaskModel::EVENT_CREATE,
++            array()
++        );
++
++        $this->assertSame(array('Ma chaîne de plugin', 'Oui'), $translatedStrings);
++    }
+ }
+diff --git a/tests/units/fixtures/Locale/fr_FR/translations.php b/tests/units/fixtures/Locale/fr_FR/translations.php
+new file mode 100644
+index 0000000..738968f
+--- /dev/null
++++ b/tests/units/fixtures/Locale/fr_FR/translations.php
+@@ -0,0 +1,5 @@
++<?php
++
++return array(
++    'My plugin string' => 'Ma chaîne de plugin',
++);

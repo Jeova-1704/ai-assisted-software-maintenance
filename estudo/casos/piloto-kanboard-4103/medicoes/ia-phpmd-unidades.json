@@ -1,0 +1,168 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T04:07:19+00:00",
+    "files": [
+        {
+            "file": "\/w\/ia\/app\/Model\/TaskRecurrenceModel.php",
+            "violations": [
+                {
+                    "beginLine": 22,
+                    "endLine": 28,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "getRecurrenceStatusList",
+                    "description": "The method getRecurrenceStatusList() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 22,
+                    "endLine": 28,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "getRecurrenceStatusList",
+                    "description": "The method getRecurrenceStatusList() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 36,
+                    "endLine": 43,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "getRecurrenceTriggerList",
+                    "description": "The method getRecurrenceTriggerList() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 36,
+                    "endLine": 43,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "getRecurrenceTriggerList",
+                    "description": "The method getRecurrenceTriggerList() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 51,
+                    "endLine": 57,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "getRecurrenceBasedateList",
+                    "description": "The method getRecurrenceBasedateList() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 51,
+                    "endLine": 57,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "getRecurrenceBasedateList",
+                    "description": "The method getRecurrenceBasedateList() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 65,
+                    "endLine": 72,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "getRecurrenceTimeframeList",
+                    "description": "The method getRecurrenceTimeframeList() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 65,
+                    "endLine": 72,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "getRecurrenceTimeframeList",
+                    "description": "The method getRecurrenceTimeframeList() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 81,
+                    "endLine": 122,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "duplicateRecurringTask",
+                    "description": "The method duplicateRecurringTask() has a Cyclomatic Complexity of 5. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 81,
+                    "endLine": 122,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "duplicateRecurringTask",
+                    "description": "The method duplicateRecurringTask() has an NPath complexity of 6. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 130,
+                    "endLine": 169,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "calculateRecurringTaskDueDate",
+                    "description": "The method calculateRecurringTaskDueDate() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 130,
+                    "endLine": 169,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "calculateRecurringTaskDueDate",
+                    "description": "The method calculateRecurringTaskDueDate() has an NPath complexity of 74. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

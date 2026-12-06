@@ -1,0 +1,73 @@
+### tests/units/Model/ProjectDuplicationModelTest.php
+PHPUnit 9.6.5 by Sebastian Bergmann and contributors.
+
+...................EEEE..                                         25 / 25 (100%)
+
+Time: 00:04.792, Memory: 16.00 MB
+
+There were 4 errors:
+
+1) ProjectDuplicationModelTest::testCloneProjectWithTasks
+Pimple\Exception\UnknownIdentifierException: Identifier "externalLinkManager" is not defined.
+
+/w/oficial-at/vendor/pimple/pimple/src/Pimple/Container.php:105
+/w/oficial-at/app/Core/Base.php:243
+/w/oficial-at/app/Model/TaskExternalLinkModel.php:31
+/w/oficial-at/app/Model/TaskProjectDuplicationModel.php:36
+/w/oficial-at/app/Model/ProjectTaskDuplicationModel.php:28
+/w/oficial-at/app/Model/ProjectDuplicationModel.php:115
+/w/oficial-at/tests/units/Model/ProjectDuplicationModelTest.php:514
+
+2) ProjectDuplicationModelTest::testCloneProjectWithTasksAndExternalLinks
+Pimple\Exception\UnknownIdentifierException: Identifier "externalLinkManager" is not defined.
+
+/w/oficial-at/vendor/pimple/pimple/src/Pimple/Container.php:105
+/w/oficial-at/app/Core/Base.php:243
+/w/oficial-at/app/Model/TaskExternalLinkModel.php:31
+/w/oficial-at/app/Model/TaskProjectDuplicationModel.php:36
+/w/oficial-at/app/Model/ProjectTaskDuplicationModel.php:28
+/w/oficial-at/app/Model/ProjectDuplicationModel.php:115
+/w/oficial-at/tests/units/Model/ProjectDuplicationModelTest.php:537
+
+3) ProjectDuplicationModelTest::testCloneProjectWithSwimlanesAndTasks
+Pimple\Exception\UnknownIdentifierException: Identifier "externalLinkManager" is not defined.
+
+/w/oficial-at/vendor/pimple/pimple/src/Pimple/Container.php:105
+/w/oficial-at/app/Core/Base.php:243
+/w/oficial-at/app/Model/TaskExternalLinkModel.php:31
+/w/oficial-at/app/Model/TaskProjectDuplicationModel.php:36
+/w/oficial-at/app/Model/ProjectTaskDuplicationModel.php:28
+/w/oficial-at/app/Model/ProjectDuplicationModel.php:115
+/w/oficial-at/tests/units/Model/ProjectDuplicationModelTest.php:578
+
+4) ProjectDuplicationModelTest::testCloneProjectWithTags
+Pimple\Exception\UnknownIdentifierException: Identifier "externalLinkManager" is not defined.
+
+/w/oficial-at/vendor/pimple/pimple/src/Pimple/Container.php:105
+/w/oficial-at/app/Core/Base.php:243
+/w/oficial-at/app/Model/TaskExternalLinkModel.php:31
+/w/oficial-at/app/Model/TaskProjectDuplicationModel.php:36
+/w/oficial-at/app/Model/ProjectTaskDuplicationModel.php:28
+/w/oficial-at/app/Model/ProjectDuplicationModel.php:115
+/w/oficial-at/tests/units/Model/ProjectDuplicationModelTest.php:619
+
+ERRORS!
+Tests: 25, Assertions: 239, Errors: 4.
+EXIT=2
+### tests/units/Model/TaskDuplicationModelTest.php
+PHPUnit 9.6.5 by Sebastian Bergmann and contributors.
+
+..F..                                                               5 / 5 (100%)
+
+Time: 00:00.959, Memory: 10.00 MB
+
+There was 1 failure:
+
+1) TaskDuplicationModelTest::testDuplicateSameProjectWithExternalLinks
+Failed asserting that actual size 0 matches expected size 1.
+
+/w/oficial-at/tests/units/Model/TaskDuplicationModelTest.php:114
+
+FAILURES!
+Tests: 5, Assertions: 49, Failures: 1.
+EXIT=1

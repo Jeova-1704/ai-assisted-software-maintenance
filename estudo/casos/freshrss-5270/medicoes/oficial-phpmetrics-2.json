@@ -1,0 +1,478 @@
+{
+    "Minz_Request": {
+        "name": "Minz_Request",
+        "interface": false,
+        "abstract": false,
+        "final": false,
+        "methods": [
+            {
+                "name": "controllerName",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "actionName",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "params",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "param",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "paramArray",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "paramTernary",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "paramBoolean",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "paramInt",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "paramString",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "paramTextToArray",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "defaultControllerName",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "defaultActionName",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "currentRequest",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "originalRequest",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "modifiedCurrentRequest",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_controllerName",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_actionName",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_params",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "_param",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "init",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "is",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "isHttps",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "guessBaseUrl",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "extractProtocol",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "extractHost",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "extractPort",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "extractPortForUrl",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "extractPrefix",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "extractPath",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getBaseUrl",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "serverIsPublic",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "requestId",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "setNotification",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "setGoodNotification",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "setBadNotification",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getNotification",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "forward",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "good",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "bad",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "initJSON",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "extractContentType",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "isPost",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "getPreferredLanguages",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            }
+        ],
+        "nbMethodsIncludingGettersSetters": 43,
+        "nbMethods": 43,
+        "nbMethodsPrivate": 10,
+        "nbMethodsPublic": 33,
+        "nbMethodsGetter": 0,
+        "nbMethodsSetters": 0,
+        "wmc": 115,
+        "ccn": 73,
+        "ccnMethodMax": 9,
+        "externals": [
+            "Minz_Helper",
+            "Minz_Helper",
+            "Minz_Configuration",
+            "Minz_Session",
+            "Minz_Session",
+            "Minz_Session",
+            "Minz_Session",
+            "Minz_Session",
+            "Minz_Session",
+            "Minz_Session",
+            "Minz_Session",
+            "Minz_Request",
+            "Minz_Url",
+            "Minz_Url",
+            "Minz_Dispatcher",
+            "Minz_Request",
+            "Minz_Request",
+            "Minz_Request",
+            "Minz_Request"
+        ],
+        "parents": [],
+        "implements": [],
+        "lcom": 43,
+        "length": 557,
+        "vocabulary": 119,
+        "volume": 3840.41,
+        "difficulty": 25.1,
+        "effort": 96379.61,
+        "level": 0.04,
+        "bugs": 1.28,
+        "time": 5354,
+        "intelligentContent": 153.03,
+        "number_operators": 209,
+        "number_operands": 348,
+        "number_operators_unique": 15,
+        "number_operands_unique": 104,
+        "cloc": 96,
+        "loc": 443,
+        "lloc": 347,
+        "mi": 42.68,
+        "mIwoC": 9.67,
+        "commentWeight": 33.01,
+        "kanDefect": 3.11,
+        "relativeStructuralComplexity": 49,
+        "relativeDataComplexity": 7.72,
+        "relativeSystemComplexity": 56.72,
+        "totalStructuralComplexity": 2107,
+        "totalDataComplexity": 331.75,
+        "totalSystemComplexity": 2438.75,
+        "package": "\\",
+        "pageRank": 1,
+        "afferentCoupling": 2,
+        "efferentCoupling": 7,
+        "instability": 0.78,
+        "violations": {},
+        "_type": "Hal\\Metric\\ClassMetric"
+    },
+    "\\": {
+        "name": "\\",
+        "classes": [
+            "Minz_Request"
+        ],
+        "abstraction": 0,
+        "dependent_instabilities": [],
+        "violations": {},
+        "_type": "Hal\\Metric\\PackageMetric"
+    },
+    "tree": {
+        "name": "tree",
+        "depthOfInheritanceTree": 1,
+        "violations": {},
+        "_type": "Hal\\Metric\\ProjectMetric"
+    },
+    "composer": {
+        "name": "composer",
+        "packages": {
+            "marienfressinaud\/lib_opml": {
+                "latest": "0.5.1",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "",
+                "description": "A library to read and write OPML in PHP.",
+                "time": "2023-03-10T16:00:07+00:00",
+                "zip": null,
+                "compare": true,
+                "type": "library",
+                "github_stars": null,
+                "github_watchers": null,
+                "github_forks": null,
+                "github_open_issues": null,
+                "download_total": 757,
+                "download_monthly": 10,
+                "download_daily": 0,
+                "favers": 1,
+                "name": "marienfressinaud\/lib_opml",
+                "installed": null,
+                "required": "0.5.1",
+                "status": "unknown"
+            },
+            "phpgt\/cssxpath": {
+                "latest": "1.6.0",
+                "license": [
+                    "MIT"
+                ],
+                "homepage": "",
+                "description": "Convert CSS selectors to XPath queries.",
+                "time": "2026-06-29T20:05:51+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/phpgt\/CssXPath\/zipball\/bc6a61aff5ed1dec3a5d8a491ec087c5305cf413",
+                "compare": true,
+                "type": "library",
+                "github_stars": 25,
+                "github_watchers": 2,
+                "github_forks": 11,
+                "github_open_issues": 0,
+                "download_total": 14764332,
+                "download_monthly": 425639,
+                "download_daily": 16150,
+                "favers": 27,
+                "name": "phpgt\/cssxpath",
+                "installed": null,
+                "required": "dev-master#4fbe420aba3d9e729940107ded4236a835a1a132",
+                "status": "unknown"
+            },
+            "phpmailer\/phpmailer": {
+                "latest": "7.2.0",
+                "license": [
+                    "LGPL-2.1-only"
+                ],
+                "homepage": "",
+                "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
+                "time": "2026-11-07T15:15:17+00:00",
+                "zip": "https:\/\/api.github.com\/repos\/PHPMailer\/PHPMailer\/zipball\/f5eb50148734d03bbbb81825c722c1889636d51a",
+                "compare": true,
+                "type": "library",
+                "github_stars": 22346,
+                "github_watchers": 864,
+                "github_forks": 9765,
+                "github_open_issues": 27,
+                "download_total": 122219077,
+                "download_monthly": 4372009,
+                "download_daily": 169049,
+                "favers": 23260,
+                "name": "phpmailer\/phpmailer",
+                "installed": null,
+                "required": "6.6.0",
+                "status": "unknown"
+            }
+        },
+        "packages-installed": [],
+        "violations": {},
+        "_type": "Hal\\Metric\\ProjectMetric"
+    },
+    "searches": {
+        "name": "searches",
+        "violations": {},
+        "_type": "Hal\\Metric\\SearchMetric"
+    }
+}

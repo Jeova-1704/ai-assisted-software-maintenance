@@ -1,0 +1,317 @@
+{
+ "caso": "kanboard-5895",
+ "repeticao": "r0",
+ "projeto": "kanboard",
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Api/Procedure/ProjectFileProcedure.php",
+   "app/Api/Procedure/TaskFileProcedure.php",
+   "app/Model/FileModel.php"
+  ],
+  "arquivos_teste": [
+   "tests/units/Api/Procedure/FileProcedureCreatorTest.php",
+   "tests/units/Model/TaskFileModelTest.php"
+  ],
+  "linhas_producao": 31,
+  "linhas_teste": 157,
+  "adicionadas": 180,
+  "removidas": 8
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 1.0,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [],
+  "razao_churn_producao": 1.15,
+  "camadas_agente": [
+   "api",
+   "modelo"
+  ],
+  "camadas_oficial": [
+   "api",
+   "modelo"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 27,
+  "linhas_teste_oficial": 25
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 1220,
+   "assercoes": 181004,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 1
+  },
+  "suite_agente": {
+   "testes": 1229,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": true,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "Kanboard\\Api\\Procedure\\ProjectFileProcedure": {
+    "branches": {
+     "pct": 18.52,
+     "cobertos": 5,
+     "total": 27
+    },
+    "lines": {
+     "pct": 17.24,
+     "cobertos": 5,
+     "total": 29
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 6
+    },
+    "paths": {
+     "pct": 15.0,
+     "cobertos": 3,
+     "total": 20
+    }
+   },
+   "Kanboard\\Api\\Procedure\\TaskFileProcedure": {
+    "branches": {
+     "pct": 33.33,
+     "cobertos": 7,
+     "total": 21
+    },
+    "lines": {
+     "pct": 31.03,
+     "cobertos": 9,
+     "total": 29
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 6
+    },
+    "paths": {
+     "pct": 18.75,
+     "cobertos": 3,
+     "total": 16
+    }
+   },
+   "Kanboard\\Model\\FileModel": {
+    "branches": {
+     "pct": 92.0,
+     "cobertos": 69,
+     "total": 75
+    },
+    "lines": {
+     "pct": 89.68,
+     "cobertos": 113,
+     "total": 126
+    },
+    "methods": {
+     "pct": 68.75,
+     "cobertos": 11,
+     "total": 16
+    },
+    "paths": {
+     "pct": 50.0,
+     "cobertos": 29,
+     "total": 58
+    }
+   },
+   "Kanboard\\Model\\ProjectFileModel": {
+    "branches": {
+     "pct": 80.0,
+     "cobertos": 4,
+     "total": 5
+    },
+    "lines": {
+     "pct": 80.0,
+     "cobertos": 4,
+     "total": 5
+    },
+    "methods": {
+     "pct": 80.0,
+     "cobertos": 4,
+     "total": 5
+    },
+    "paths": {
+     "pct": 80.0,
+     "cobertos": 4,
+     "total": 5
+    }
+   },
+   "Kanboard\\Model\\TaskFileModel": {
+    "branches": {
+     "pct": 100.0,
+     "cobertos": 7,
+     "total": 7
+    },
+    "lines": {
+     "pct": 100.0,
+     "cobertos": 12,
+     "total": 12
+    },
+    "methods": {
+     "pct": 100.0,
+     "cobertos": 7,
+     "total": 7
+    },
+    "paths": {
+     "pct": 100.0,
+     "cobertos": 7,
+     "total": 7
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "consistente",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "FileModel::create": {
+     "antes": {
+      "CC": 4,
+      "NPath": 8
+     },
+     "depois": {
+      "CC": 5,
+      "NPath": 16
+     }
+    },
+    "ProjectFileProcedure::createProjectFile": {
+     "antes": {
+      "CC": 2,
+      "NPath": 2
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 6
+     }
+    },
+    "TaskFileProcedure::createTaskFile": {
+     "antes": {
+      "CC": 4,
+      "NPath": 8
+     },
+     "depois": {
+      "CC": 6,
+      "NPath": 24
+     }
+    }
+   },
+   "soma_delta_cc": 5,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 28,
+   "max_npath_depois": 24,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Api\\Procedure\\ProjectFileProcedure": {
+     "antes": 65.11,
+     "depois": 63.03
+    },
+    "Kanboard\\Api\\Procedure\\TaskFileProcedure": {
+     "antes": 66.16,
+     "depois": 63.89
+    },
+    "Kanboard\\Model\\FileModel": {
+     "antes": 67.98,
+     "depois": 67.74
+    }
+   },
+   "media_delta_mi": -1.53,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "FileModel::create": {
+     "antes": {
+      "CC": 4,
+      "NPath": 8
+     },
+     "depois": {
+      "CC": 5,
+      "NPath": 16
+     }
+    },
+    "ProjectFileProcedure::createProjectFile": {
+     "antes": {
+      "CC": 2,
+      "NPath": 2
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 6
+     }
+    },
+    "TaskFileProcedure::createTaskFile": {
+     "antes": {
+      "CC": 4,
+      "NPath": 8
+     },
+     "depois": {
+      "CC": 6,
+      "NPath": 24
+     }
+    }
+   },
+   "soma_delta_cc": 5,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 28,
+   "max_npath_depois": 24,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Api\\Procedure\\ProjectFileProcedure": {
+     "antes": 65.11,
+     "depois": 63.45
+    },
+    "Kanboard\\Api\\Procedure\\TaskFileProcedure": {
+     "antes": 66.16,
+     "depois": 64.36
+    },
+    "Kanboard\\Model\\FileModel": {
+     "antes": 67.98,
+     "depois": 67.86
+    }
+   },
+   "media_delta_mi": -1.19,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 0,
+   "soma_delta_npath": 0,
+   "media_delta_mi": -0.34,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": 0
+  }
+ }
+}

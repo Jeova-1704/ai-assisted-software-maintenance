@@ -1,0 +1,21 @@
+### tests/lib/Minz/ExtensionManagerTest.php
+PHPUnit 10.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+....E                                                               5 / 5 (100%)
+
+Time: 00:00.020, Memory: 8.00 MB
+
+There was 1 error:
+
+1) ExtensionManagerTest::testExtensionRegisterHookWithPriority
+TypeError: Minz_Extension::registerHook(): Argument #1 ($hook_name) must be of type string, Minz_HookType given, called in /w/oficial-at/tests/lib/Minz/ExtensionManagerTest.php on line 63
+
+/w/oficial-at/lib/Minz/Extension.php:263
+/w/oficial-at/tests/lib/Minz/ExtensionManagerTest.php:63
+/w/oficial-at/tests/lib/Minz/ExtensionManagerTest.php:72
+
+ERRORS!
+Tests: 5, Assertions: 6, Errors: 1.
+EXIT=2

@@ -1,0 +1,26 @@
+### tests/app/Models/FeedDAOTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+...EF                                                               5 / 5 (100%)
+
+Time: 00:00.023, Memory: 6.00 MB
+
+There was 1 error:
+
+1) FeedDAOTest::testMaximumUrlLength
+Error: Call to undefined method FreshRSS_FeedDAO::isUrlLengthValid()
+
+/w/oficial-at/tests/app/Models/FeedDAOTest.php:89
+
+--
+
+There was 1 failure:
+
+1) FeedDAOTest::testFeedRefusesTooLongUrlInsteadOfTruncating
+Failed asserting that exception of type "Error" matches expected exception "FreshRSS_BadUrl_Exception". Message was: "Undefined constant FreshRSS_DatabaseDAO::LENGTH_INDEX_LATIN1" at
+/w/oficial-at/tests/app/Models/FeedDAOTest.php:97
+.
+
+ERRORS!
+Tests: 5, Assertions: 14, Errors: 1, Failures: 1.
+EXIT=2

@@ -1,0 +1,4 @@
+testes_ia: tests/app/Models/SearchTest.php tests/app/Models/TmpExploreTest.php 
+prod_ia: app/Models/BooleanSearch.php 
+prod_oficial: app/Models/BooleanSearch.php 
+testes_oficiais: 

@@ -1,0 +1,24 @@
+### tests/app/Models/ShareTest.php
+PHPUnit 10.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+F.                                                                  2 / 2 (100%)
+
+Time: 00:00.010, Memory: 8.00 MB
+
+There was 1 failure:
+
+1) ShareTest::test_linkding_help_pointsToOfficialDocumentation
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'https://linkding.link/how-to/'
++'https://github.com/sissbruecker/linkding/blob/master/docs/how-to.md'
+
+/w/partida-at/tests/app/Models/ShareTest.php:18
+
+FAILURES!
+Tests: 2, Assertions: 13, Failures: 1.
+EXIT=1

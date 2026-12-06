@@ -1,0 +1,151 @@
+diff --git a/app/Model/TaskDuplicationModel.php b/app/Model/TaskDuplicationModel.php
+index cb32baa..4a5bfaf 100644
+--- a/app/Model/TaskDuplicationModel.php
++++ b/app/Model/TaskDuplicationModel.php
+@@ -57,6 +57,7 @@ class TaskDuplicationModel extends Base
+ 
+         if ($new_task_id !== false) {
+             $this->tagDuplicationModel->duplicateTaskTags($task_id, $new_task_id);
++            $this->taskExternalLinkModel->duplicate($task_id, $new_task_id);
+             $this->taskLinkModel->create($new_task_id, $task_id, 4);
+         }
+ 
+diff --git a/app/Model/TaskExternalLinkModel.php b/app/Model/TaskExternalLinkModel.php
+index 4d3488f..21fe0e9 100644
+--- a/app/Model/TaskExternalLinkModel.php
++++ b/app/Model/TaskExternalLinkModel.php
+@@ -89,6 +89,33 @@ class TaskExternalLinkModel extends Base
+         return $this->db->table(self::TABLE)->eq('id', $values['id'])->update($updates);
+     }
+ 
++    /**
++     * Duplicate all external links of a task to another task
++     *
++     * @access public
++     * @param  integer $src_task_id
++     * @param  integer $dst_task_id
++     * @return boolean
++     */
++    public function duplicate($src_task_id, $dst_task_id)
++    {
++        $links = $this->db->table(self::TABLE)
++            ->columns('link_type', 'dependency', 'title', 'url', 'creator_id', 'date_creation', 'date_modification')
++            ->eq('task_id', $src_task_id)
++            ->asc('id')
++            ->findAll();
++
++        foreach ($links as $link) {
++            $link['task_id'] = $dst_task_id;
++
++            if (! $this->db->table(self::TABLE)->insert($link)) {
++                return false;
++            }
++        }
++
++        return true;
++    }
++
+     /**
+      * Remove a link
+      *
+diff --git a/app/Model/TaskProjectDuplicationModel.php b/app/Model/TaskProjectDuplicationModel.php
+index 57ac0e9..8784757 100644
+--- a/app/Model/TaskProjectDuplicationModel.php
++++ b/app/Model/TaskProjectDuplicationModel.php
+@@ -30,6 +30,7 @@ class TaskProjectDuplicationModel extends TaskDuplicationModel
+ 
+         if ($new_task_id !== false) {
+             $this->tagDuplicationModel->duplicateTaskTagsToAnotherProject($task_id, $new_task_id, $project_id);
++            $this->taskExternalLinkModel->duplicate($task_id, $new_task_id);
+             $this->taskLinkModel->create($new_task_id, $task_id, 4);
+         }
+ 
+diff --git a/tests/units/Model/ProjectDuplicationModelTest.php b/tests/units/Model/ProjectDuplicationModelTest.php
+index c0d954d..c3c305b 100644
+--- a/tests/units/Model/ProjectDuplicationModelTest.php
++++ b/tests/units/Model/ProjectDuplicationModelTest.php
+@@ -17,6 +17,7 @@ use Kanboard\Model\SwimlaneModel;
+ use Kanboard\Model\TaskModel;
+ use Kanboard\Model\TaskCreationModel;
+ use Kanboard\Model\TaskFinderModel;
++use Kanboard\Model\TaskExternalLinkModel;
+ use Kanboard\Model\CustomFilterModel;
+ use Kanboard\Core\Security\Role;
+ 
+@@ -520,6 +521,37 @@ class ProjectDuplicationModelTest extends Base
+         $this->assertEquals('T3', $tasks[2]['title']);
+     }
+ 
++    public function testCloneProjectWithTasksAndExternalLinks()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $projectDuplicationModel = new ProjectDuplicationModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $taskFinderModel = new TaskFinderModel($this->container);
++        $taskExternalLinkModel = new TaskExternalLinkModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'P1')));
++        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'T1', 'project_id' => 1)));
++        $this->assertEquals(1, $taskExternalLinkModel->create(array('task_id' => 1, 'url' => 'https://kanboard.org/', 'title' => 'Kanboard', 'link_type' => 'weblink', 'dependency' => 'related')));
++        $this->assertEquals(2, $taskExternalLinkModel->create(array('task_id' => 1, 'url' => 'https://example.org/', 'title' => 'Example', 'link_type' => 'weblink', 'dependency' => 'related')));
++
++        $this->assertEquals(2, $projectDuplicationModel->duplicate(1, array('projectTaskDuplicationModel')));
++
++        $tasks = $taskFinderModel->getAll(2);
++        $this->assertCount(1, $tasks);
++
++        $links = $this->container['db']->table(TaskExternalLinkModel::TABLE)->eq('task_id', $tasks[0]['id'])->asc('id')->findAll();
++        $this->assertCount(2, $links);
++        $this->assertEquals('Kanboard', $links[0]['title']);
++        $this->assertEquals('https://kanboard.org/', $links[0]['url']);
++        $this->assertEquals('weblink', $links[0]['link_type']);
++        $this->assertEquals('related', $links[0]['dependency']);
++        $this->assertEquals('Example', $links[1]['title']);
++        $this->assertEquals('https://example.org/', $links[1]['url']);
++
++        // Source task links are untouched
++        $this->assertEquals(2, $this->container['db']->table(TaskExternalLinkModel::TABLE)->eq('task_id', 1)->count());
++    }
++
+     public function testCloneProjectWithSwimlanesAndTasks()
+     {
+         $projectModel = new ProjectModel($this->container);
+diff --git a/tests/units/Model/TaskDuplicationModelTest.php b/tests/units/Model/TaskDuplicationModelTest.php
+index 495d957..fbb1e07 100644
+--- a/tests/units/Model/TaskDuplicationModelTest.php
++++ b/tests/units/Model/TaskDuplicationModelTest.php
+@@ -6,6 +6,7 @@ use Kanboard\Model\TaskModel;
+ use Kanboard\Model\TaskCreationModel;
+ use Kanboard\Model\TaskDuplicationModel;
+ use Kanboard\Model\TaskFinderModel;
++use Kanboard\Model\TaskExternalLinkModel;
+ use Kanboard\Model\ProjectModel;
+ use Kanboard\Model\CategoryModel;
+ use Kanboard\Model\TaskTagModel;
+@@ -96,6 +97,26 @@ class TaskDuplicationModelTest extends Base
+         $this->assertEquals(0, $task['time_spent']);
+     }
+ 
++    public function testDuplicateSameProjectWithExternalLinks()
++    {
++        $taskDuplicationModel = new TaskDuplicationModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++        $taskExternalLinkModel = new TaskExternalLinkModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'test1')));
++        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
++        $this->assertEquals(1, $taskExternalLinkModel->create(array('task_id' => 1, 'url' => 'https://kanboard.org/', 'title' => 'Kanboard', 'link_type' => 'weblink', 'dependency' => 'related')));
++
++        $this->assertEquals(2, $taskDuplicationModel->duplicate(1));
++
++        $links = $this->container['db']->table(TaskExternalLinkModel::TABLE)->eq('task_id', 2)->findAll();
++        $this->assertCount(1, $links);
++        $this->assertEquals('Kanboard', $links[0]['title']);
++        $this->assertEquals('https://kanboard.org/', $links[0]['url']);
++        $this->assertEquals(1, $this->container['db']->table(TaskExternalLinkModel::TABLE)->eq('task_id', 1)->count());
++    }
++
+     public function testDuplicateSameProjectWithTags()
+     {
+         $taskDuplicationModel = new TaskDuplicationModel($this->container);

@@ -1,0 +1,55 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 5270,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/5270",
+ "titulo": "The authentication form does not appear",
+ "issue_criada": "2023-04-07T13:32:19Z",
+ "issue_editada": null,
+ "pr_humano": 5271,
+ "commit_merge": "b6ac505f8fa0012fa48d2442dd98cabdaf122269",
+ "commit_partida": "dbbae15a8458679db0f4540dacdbdcff9c02ec8c",
+ "estrato": "dificil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Controllers/feedController.php",
+  "lib/Minz/Request.php",
+  "lib/Minz/Url.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 194,
+  "assercoes": 448,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:37:31.782014+00:00",
+   "fim": "2026-11-11T04:38:36.483756+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 17,
+   "custo_usd_informado": 0.2124336,
+   "arquivos_alterados": [
+    "lib/Minz/Url.php",
+    "tests/lib/Minz/UrlTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

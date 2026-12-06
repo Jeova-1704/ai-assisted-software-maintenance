@@ -1,0 +1,31 @@
+### tests/units/Formatter/ProjectApiFormatterTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+FEE                                                                 3 / 3 (100%)
+
+Time: 00:00.766, Memory: 10.00 MB
+
+There were 2 errors:
+
+1) KanboardTests\units\Formatter\ProjectApiFormatterTest::testReadonlyUrlIsReturnedWhenPublicAccessIsEnabled
+Undefined array key "readonly"
+
+/w/oficial-at/tests/units/Formatter/ProjectApiFormatterTest.php:37
+
+2) KanboardTests\units\Formatter\ProjectApiFormatterTest::testReadonlyUrlIsReturnedForAllProjects
+Undefined array key "readonly"
+
+/w/oficial-at/tests/units/Formatter/ProjectApiFormatterTest.php:57
+
+--
+
+There was 1 failure:
+
+1) KanboardTests\units\Formatter\ProjectApiFormatterTest::testReadonlyUrlIsEmptyWhenProjectIsPrivate
+Failed asserting that an array has the key 'readonly'.
+
+/w/oficial-at/tests/units/Formatter/ProjectApiFormatterTest.php:20
+
+ERRORS!
+Tests: 3, Assertions: 8, Errors: 2, Failures: 1.
+EXIT=2

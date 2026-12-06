@@ -1,0 +1,4 @@
+testes_ia: tests/units/Core/SqliteLikeTest.php tests/units/Filter/TaskSearchFilterTest.php 
+prod_ia: libs/picodb/lib/PicoDb/Driver/Sqlite.php 
+prod_oficial: libs/picodb/lib/PicoDb/Driver/Sqlite.php libs/picodb/tests/SqliteDriverTest.php 
+testes_oficiais: tests/units/Core/SqliteLikeTest.php tests/units/Filter/TaskSearchFilterTest.php 

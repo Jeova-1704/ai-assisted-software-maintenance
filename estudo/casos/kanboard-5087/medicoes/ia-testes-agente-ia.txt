@@ -1,0 +1,27 @@
+### tests/units/Core/TranslatorTest.php
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+....                                                                4 / 4 (100%)
+
+Time: 00:00.778, Memory: 10.00 MB
+
+OK (4 tests, 14 assertions)
+EXIT=0
+### tests/units/Model/UserNotificationTest.php
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+.W..W.                                                              6 / 6 (100%)
+
+Time: 00:01.062, Memory: 12.00 MB
+
+There were 2 warnings:
+
+1) UserNotificationTest::testReadWriteSettings
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+2) UserNotificationTest::testSendNotifications
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+WARNINGS!
+Tests: 6, Assertions: 67, Warnings: 2.
+EXIT=0

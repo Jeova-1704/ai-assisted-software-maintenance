@@ -1,0 +1,82 @@
+diff --git a/app/actualize_script.php b/app/actualize_script.php
+index 2521850..23b723e 100644
+--- a/app/actualize_script.php
++++ b/app/actualize_script.php
+@@ -38,7 +38,8 @@ function notice(string $message): void {
+ 
+ // <Mutex>
+ // Avoid having multiple actualization processes at the same time
+-$mutexFile = TMP_PATH . '/actualize.freshrss.lock';
++// The lock file is specific to this instance, to support multiple instances sharing the same TMP_PATH
++$mutexFile = actualizeLockPath();
+ $mutexTtl = 900; // seconds (refreshed before each new feed)
+ if (file_exists($mutexFile) && ((time() - (@filemtime($mutexFile) ?: 0)) > $mutexTtl)) {
+ 	unlink($mutexFile);
+diff --git a/lib/lib_rss.php b/lib/lib_rss.php
+index afe4d76..a1c0a84 100644
+--- a/lib/lib_rss.php
++++ b/lib/lib_rss.php
+@@ -291,6 +291,18 @@ function sensitive_log(array|string $log): array|string {
+ 	return $log;
+ }
+ 
++/**
++ * Path of the lock file used to avoid concurrent feed actualizations of the same FreshRSS instance.
++ * The name is specific to the instance (based on its data path), so that several FreshRSS instances
++ * sharing the same temporary directory do not block each other.
++ * @param string $dataPath The data path of the FreshRSS instance (defaults to `DATA_PATH`)
++ * @param string $tmpPath The directory in which to place the lock file (defaults to `TMP_PATH`)
++ */
++function actualizeLockPath(string $dataPath = DATA_PATH, string $tmpPath = TMP_PATH): string {
++	$dataPath = realpath($dataPath) ?: $dataPath;
++	return rtrim($tmpPath, '/\\') . '/actualize.' . sha1($dataPath) . '.freshrss.lock';
++}
++
+ function cleanCache(int $hours = 720): void {
+ 	// N.B.: GLOB_BRACE is not available on all platforms
+ 	$files = glob(CACHE_PATH . '/*.*', GLOB_NOSORT) ?: [];
+diff --git a/tests/lib/ActualizeLockTest.php b/tests/lib/ActualizeLockTest.php
+new file mode 100644
+index 0000000..1028398
+--- /dev/null
++++ b/tests/lib/ActualizeLockTest.php
+@@ -0,0 +1,39 @@
++<?php
++declare(strict_types=1);
++
++/**
++ * Regression tests: the actualization lock file must be specific to each FreshRSS instance,
++ * so that several instances sharing the same temporary directory do not block each other.
++ */
++class ActualizeLockTest extends \PHPUnit\Framework\TestCase {
++
++	public function testLockPathIsInTmpPath(): void {
++		$path = actualizeLockPath();
++		self::assertStringStartsWith(rtrim(TMP_PATH, '/\\') . '/', $path);
++		self::assertStringEndsWith('.freshrss.lock', $path);
++	}
++
++	public function testLockPathIsStableForSameInstance(): void {
++		self::assertSame(actualizeLockPath(), actualizeLockPath(DATA_PATH));
++		self::assertSame(actualizeLockPath('/srv/instance1/data', '/tmp'), actualizeLockPath('/srv/instance1/data', '/tmp'));
++	}
++
++	public function testLockPathDiffersBetweenInstances(): void {
++		$tmp = sys_get_temp_dir();
++		$lock1 = actualizeLockPath('/home/user/instance1/data', $tmp);
++		$lock2 = actualizeLockPath('/home/user/instance2/data', $tmp);
++		self::assertNotSame($lock1, $lock2);
++		self::assertSame(dirname($lock1), dirname($lock2));
++	}
++
++	public function testLockPathDiffersFromLegacySharedPath(): void {
++		self::assertNotSame(TMP_PATH . '/actualize.freshrss.lock', actualizeLockPath());
++	}
++
++	public function testActualizeScriptUsesInstanceSpecificLock(): void {
++		$script = file_get_contents(APP_PATH . '/actualize_script.php');
++		self::assertIsString($script);
++		self::assertStringNotContainsString("'/actualize.freshrss.lock'", $script);
++		self::assertStringContainsString('$mutexFile = actualizeLockPath();', $script);
++	}
++}

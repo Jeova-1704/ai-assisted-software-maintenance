@@ -1,0 +1,27 @@
+### tests/units/Api/Procedure/ProjectProcedureTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+F.FF                                                                4 / 4 (100%)
+
+Time: 00:00.641, Memory: 10.00 MB
+
+There were 3 failures:
+
+1) ProjectProcedureTest::testCreateProjectWithPriorities
+Failed asserting that 0 matches expected 2.
+
+/w/partida-at/tests/units/Api/Procedure/ProjectProcedureTest.php:19
+
+2) ProjectProcedureTest::testCreateProjectWithInvalidPriority
+Failed asserting that 1 is false.
+
+/w/partida-at/tests/units/Api/Procedure/ProjectProcedureTest.php:41
+
+3) ProjectProcedureTest::testUpdateProjectPriorities
+Failed asserting that 0 matches expected 1.
+
+/w/partida-at/tests/units/Api/Procedure/ProjectProcedureTest.php:56
+
+FAILURES!
+Tests: 4, Assertions: 11, Failures: 3.
+EXIT=1

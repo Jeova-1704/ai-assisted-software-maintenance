@@ -1,0 +1,55 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 5209,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/5209",
+ "titulo": "[BUG] Images in enclosure in the Fever API",
+ "issue_criada": "2023-03-17T10:31:51Z",
+ "issue_editada": null,
+ "pr_humano": 5214,
+ "commit_merge": "9b424a8fd89975c54a5bb458cad73d8dc96afa70",
+ "commit_partida": "73b4fd74a4dd1259e2cefb06b41e86658f98ee5f",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Models/Entry.php",
+  "p/api/fever.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 193,
+  "assercoes": 440,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:37:32.110317+00:00",
+   "fim": "2026-11-11T04:39:43.718593+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 33,
+   "custo_usd_informado": 0.5292881999999999,
+   "arquivos_alterados": [
+    "app/Models/FeverDAO.php",
+    "p/api/fever.php",
+    "tests/app/Models/FeverDAOTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

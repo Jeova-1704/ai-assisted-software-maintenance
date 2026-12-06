@@ -1,0 +1,52 @@
+### tests/units/Core/SqliteLikeTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/partida-at/tests/units.estudo.xml
+
+[41;37mF[0m.[41;37mF[0m                                                                 3 / 3 (100%)
+
+Time: 00:00.748, Memory: 20.00 MB
+
+There were 2 failures:
+
+1) KanboardTests\units\Core\SqliteLikeTest::testLikeIsCaseInsensitiveForUnicodeCharacters
+Failed asserting that 0 matches expected 1.
+
+/w/partida-at/tests/units/Core/SqliteLikeTest.php:29
+
+2) KanboardTests\units\Core\SqliteLikeTest::testIlikeQueryBuilderWithUnicode
+Failed asserting that 0 matches expected 1.
+
+/w/partida-at/tests/units/Core/SqliteLikeTest.php:55
+
+[37;41mFAILURES![0m
+[37;41mTests: 3[0m[37;41m, Assertions: 13[0m[37;41m, Failures: 2[0m[37;41m.[0m
+EXIT=1
+### tests/units/Filter/TaskSearchFilterTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/partida-at/tests/units.estudo.xml
+
+.[41;37mF[0m.                                                                 3 / 3 (100%)
+
+Time: 00:00.602, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) KanboardTests\units\Filter\TaskSearchFilterTest::testSearchIsCaseInsensitiveForNonAsciiCharacters
+Search: änderung
+Failed asserting that two arrays are equal.
+--- Expected
++++ Actual
+@@ @@
+ Array (
+-    0 => 1
+ )
+
+/w/partida-at/tests/units/Filter/TaskSearchFilterTest.php:73
+
+[37;41mFAILURES![0m
+[37;41mTests: 3[0m[37;41m, Assertions: 16[0m[37;41m, Failures: 1[0m[37;41m.[0m
+EXIT=1

@@ -1,0 +1,53 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 5645,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/5645",
+ "titulo": "[Feature]: Retrieve board public readonly link via API",
+ "issue_criada": "2025-04-18T12:34:04Z",
+ "issue_editada": null,
+ "pr_humano": 5724,
+ "commit_merge": "cea06f9cca9f9d169e3a7980b94fc52c318d994d",
+ "commit_partida": "e68a104f8e84825212d0662ce704306b3b77e6ec",
+ "estrato": "facil",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "app/Formatter/ProjectApiFormatter.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1109,
+  "assercoes": 175779,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:50:00.273786+00:00",
+   "fim": "2026-11-11T05:55:57.283348+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 15,
+   "custo_usd_informado": 0.2194244,
+   "arquivos_alterados": [
+    "app/Formatter/ProjectApiFormatter.php",
+    "tests/units/Formatter/ProjectApiFormatterTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

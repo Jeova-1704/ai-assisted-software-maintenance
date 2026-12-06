@@ -1,0 +1,29 @@
+### tests/app/Models/StatsDAOTest.php
+PHPUnit 10.5.63 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+EEE                                                                 3 / 3 (100%)
+
+Time: 00:00.012, Memory: 8.00 MB
+
+There were 3 errors:
+
+1) StatsDAOTest::testCalculateEntryAverageFromRepartition
+Error: Call to undefined method FreshRSS_StatsDAO::calculateEntryAverageFromRepartition()
+
+/w/ia-of/tests/app/Models/StatsDAOTest.php:8
+
+2) StatsDAOTest::testCalculateEntryAverageFromEmptyRepartition
+Error: Call to undefined method FreshRSS_StatsDAO::calculateEntryAverageFromRepartition()
+
+/w/ia-of/tests/app/Models/StatsDAOTest.php:12
+
+3) StatsDAOTest::testCalculateEntryAverageFromZeroRepartition
+Error: Call to undefined method FreshRSS_StatsDAO::calculateEntryAverageFromRepartition()
+
+/w/ia-of/tests/app/Models/StatsDAOTest.php:16
+
+ERRORS!
+Tests: 3, Assertions: 0, Errors: 3.
+EXIT=2

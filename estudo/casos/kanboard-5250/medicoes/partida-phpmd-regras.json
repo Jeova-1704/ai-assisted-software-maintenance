@@ -1,0 +1,43 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:54:46+00:00",
+    "files": [
+        {
+            "file": "\/w\/partida\/app\/Core\/Http\/Route.php",
+            "violations": [
+                {
+                    "beginLine": 152,
+                    "endLine": 152,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $i. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/w\/partida\/app\/ServiceProvider\/RouteProvider.php",
+            "violations": [
+                {
+                    "beginLine": 25,
+                    "endLine": 263,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "RouteProvider",
+                    "method": "register",
+                    "description": "The method register() has 239 lines of code. Current threshold is set to 100. Avoid really long methods.",
+                    "rule": "ExcessiveMethodLength",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessivemethodlength",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

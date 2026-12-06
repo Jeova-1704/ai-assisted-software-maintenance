@@ -1,0 +1,142 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:46:02+00:00",
+    "files": [
+        {
+            "file": "\/w\/partida\/app\/Core\/Markdown.php",
+            "violations": [
+                {
+                    "beginLine": 40,
+                    "endLine": 47,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Markdown",
+                    "method": "__construct",
+                    "description": "The method __construct() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 40,
+                    "endLine": 47,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Markdown",
+                    "method": "__construct",
+                    "description": "The method __construct() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 58,
+                    "endLine": 76,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Markdown",
+                    "method": "inlineTaskLink",
+                    "description": "The method inlineTaskLink() has a Cyclomatic Complexity of 3. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 58,
+                    "endLine": 76,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Markdown",
+                    "method": "inlineTaskLink",
+                    "description": "The method inlineTaskLink() has an NPath complexity of 3. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 87,
+                    "endLine": 114,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Markdown",
+                    "method": "inlineUserLink",
+                    "description": "The method inlineUserLink() has a Cyclomatic Complexity of 5. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 87,
+                    "endLine": 114,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Markdown",
+                    "method": "inlineUserLink",
+                    "description": "The method inlineUserLink() has an NPath complexity of 5. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 123,
+                    "endLine": 149,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Markdown",
+                    "method": "buildTaskLink",
+                    "description": "The method buildTaskLink() has a Cyclomatic Complexity of 3. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 123,
+                    "endLine": 149,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Markdown",
+                    "method": "buildTaskLink",
+                    "description": "The method buildTaskLink() has an NPath complexity of 3. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 157,
+                    "endLine": 164,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Markdown",
+                    "method": "inlineLink",
+                    "description": "The method inlineLink() has a Cyclomatic Complexity of 2. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 157,
+                    "endLine": 164,
+                    "package": "Kanboard\\Core",
+                    "function": null,
+                    "class": "Markdown",
+                    "method": "inlineLink",
+                    "description": "The method inlineLink() has an NPath complexity of 2. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

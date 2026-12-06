@@ -1,0 +1,17 @@
+### tests/units/Api/Procedure/TaskProcedureTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+F..                                                                 3 / 3 (100%)
+
+Time: 00:00.363, Memory: 10.00 MB
+
+There was 1 failure:
+
+1) TaskProcedureTest::testCreateTaskWithCreatorIdAsLoggedUser
+Failed asserting that 2 matches expected 3.
+
+/w/partida-at/tests/units/Api/Procedure/TaskProcedureTest.php:40
+
+FAILURES!
+Tests: 3, Assertions: 21, Failures: 1.
+EXIT=1

@@ -1,0 +1,83 @@
+diff --git a/app/Formatter/ProjectApiFormatter.php b/app/Formatter/ProjectApiFormatter.php
+index 5521d57..2f19e54 100644
+--- a/app/Formatter/ProjectApiFormatter.php
++++ b/app/Formatter/ProjectApiFormatter.php
+@@ -31,7 +31,12 @@ class ProjectApiFormatter extends BaseFormatter implements FormatterInterface
+             $this->project['url'] = array(
+                 'board' => $this->helper->url->to('BoardViewController', 'show', array('project_id' => $this->project['id']), '', true),
+                 'list' => $this->helper->url->to('TaskListController', 'show', array('project_id' => $this->project['id']), '', true),
++                'readonly' => '',
+             );
++
++            if (! empty($this->project['is_public']) && ! empty($this->project['token'])) {
++                $this->project['url']['readonly'] = $this->helper->url->to('BoardViewController', 'readonly', array('token' => $this->project['token']), '', true);
++            }
+         }
+ 
+         return $this->project;
+diff --git a/tests/units/Formatter/ProjectApiFormatterTest.php b/tests/units/Formatter/ProjectApiFormatterTest.php
+new file mode 100644
+index 0000000..7229036
+--- /dev/null
++++ b/tests/units/Formatter/ProjectApiFormatterTest.php
+@@ -0,0 +1,60 @@
++<?php
++
++namespace KanboardTests\units\Formatter;
++
++use KanboardTests\units\Base;
++use Kanboard\Formatter\ProjectApiFormatter;
++use Kanboard\Formatter\ProjectsApiFormatter;
++use Kanboard\Model\ProjectModel;
++
++class ProjectApiFormatterTest extends Base
++{
++    public function testReadonlyUrlIsEmptyWhenProjectIsPrivate()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++
++        $formatter = new ProjectApiFormatter($this->container);
++        $project = $formatter->withProject($projectModel->getById(1))->format();
++
++        $this->assertArrayHasKey('readonly', $project['url']);
++        $this->assertSame('', $project['url']['readonly']);
++        $this->assertStringContainsString('BoardViewController', $project['url']['board']);
++    }
++
++    public function testReadonlyUrlIsReturnedWhenPublicAccessIsEnabled()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertTrue($projectModel->enablePublicAccess(1));
++
++        $project = $projectModel->getById(1);
++        $this->assertNotEmpty($project['token']);
++
++        $formatter = new ProjectApiFormatter($this->container);
++        $formatted = $formatter->withProject($project)->format();
++
++        $this->assertStringContainsString('controller=BoardViewController', $formatted['url']['readonly']);
++        $this->assertStringContainsString('action=readonly', $formatted['url']['readonly']);
++        $this->assertStringContainsString('token='.$project['token'], $formatted['url']['readonly']);
++
++        $this->assertTrue($projectModel->disablePublicAccess(1));
++        $formatted = $formatter->withProject($projectModel->getById(1))->format();
++        $this->assertSame('', $formatted['url']['readonly']);
++    }
++
++    public function testReadonlyUrlIsReturnedForAllProjects()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Public')));
++        $this->assertEquals(2, $projectModel->create(array('name' => 'Private')));
++        $this->assertTrue($projectModel->enablePublicAccess(1));
++
++        $formatter = new ProjectsApiFormatter($this->container);
++        $projects = $formatter->withProjects($projectModel->getAll())->format();
++
++        $projects = array_column($projects, null, 'id');
++        $this->assertStringContainsString('action=readonly', $projects[1]['url']['readonly']);
++        $this->assertSame('', $projects[2]['url']['readonly']);
++    }
++}

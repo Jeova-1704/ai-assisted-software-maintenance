@@ -1,0 +1,19 @@
+PHPUnit 10.5.36 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+...............................................................  63 / 293 ( 21%)
+............................................................... 126 / 293 ( 43%)
+............................................................... 189 / 293 ( 64%)
+............................................................... 252 / 293 ( 86%)
+.........................................                       293 / 293 (100%)
+
+Time: 00:01.286, Memory: 24.50 MB
+
+There was 1 PHPUnit test runner warning:
+
+1) Class TmpExploreTest cannot be found in /w/ia/tests/app/Models/TmpExploreTest.php
+
+WARNINGS!
+Tests: 293, Assertions: 597, Warnings: 1.
+EXIT=1

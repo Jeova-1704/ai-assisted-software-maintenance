@@ -1,0 +1,64 @@
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14 with PCOV 1.0.12
+Configuration: /tmp/work-baseline/tests/estudo.sqlite.xml
+
+..............W..............................................   61 / 1226 (  4%)
+.............................................................  122 / 1226 (  9%)
+.............................................................  183 / 1226 ( 14%)
+.............................................................  244 / 1226 ( 19%)
+.............................................................  305 / 1226 ( 24%)
+.............................................................  366 / 1226 ( 29%)
+.............................................................  427 / 1226 ( 34%)
+.............................................................  488 / 1226 ( 39%)
+.............................................................  549 / 1226 ( 44%)
+.............................................................  610 / 1226 ( 49%)
+.............................................................  671 / 1226 ( 54%)
+........................[error] ActionParameter::duplicateParameters => unable to resolve column_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorColumn 2
+..[error] ActionParameter::duplicateParameters => unable to resolve project_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskDuplicateAnotherProject 1
+..[error] ActionParameter::duplicateParameters => unable to resolve user_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+.[error] ActionParameter::duplicateParameters => unable to resolve owner_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+..[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+.[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+.............................  732 / 1226 ( 59%)
+.............................................................  793 / 1226 ( 64%)
+.................................................[error] File not uploaded: 7
+.[error] test
+...........  854 / 1226 ( 69%)
+.............................................................  915 / 1226 ( 74%)
+.............................................................  976 / 1226 ( 79%)
+......................................[error] File not uploaded: 7
+.[error] test
+..[error] test
+...[error] test
+................. 1037 / 1226 ( 84%)
+............................................................. 1098 / 1226 ( 89%)
+..........................................................[info] Blocked webhook request to private network URL: http://192.168.1.1/webhook
+... 1159 / 1226 ( 94%)
+..........[info] Saving user photo from LDAP profile
+................................................... 1220 / 1226 ( 99%)
+......                                                        1226 / 1226 (100%)
+
+Time: 02:09.139, Memory: 156.50 MB
+
+1 test triggered 1 PHP warning:
+
+1) /tmp/work-baseline/app/Core/User/UserSession.php:108
+Undefined array key "role"
+
+Triggered by:
+
+* KanboardTests\units\Action\CommentCreationMoveTaskColumnTest::testSuccess
+  /tmp/work-baseline/tests/units/Action/CommentCreationMoveTaskColumnTest.php:15
+
+OK, but there were issues!
+Tests: 1226, Assertions: 181010, Warnings: 1.
+
+Generating code coverage report in Clover XML format ... done [00:00.467]
+exit_code: 0

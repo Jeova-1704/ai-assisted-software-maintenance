@@ -1,0 +1,18 @@
+diff --git a/app/Formatter/ProjectApiFormatter.php b/app/Formatter/ProjectApiFormatter.php
+index 5521d57c2..fbb6cdf7c 100644
+--- a/app/Formatter/ProjectApiFormatter.php
++++ b/app/Formatter/ProjectApiFormatter.php
+@@ -32,6 +32,13 @@ class ProjectApiFormatter extends BaseFormatter implements FormatterInterface
+                 'board' => $this->helper->url->to('BoardViewController', 'show', array('project_id' => $this->project['id']), '', true),
+                 'list' => $this->helper->url->to('TaskListController', 'show', array('project_id' => $this->project['id']), '', true),
+             );
++            
++            // Add public board URL if public access is enabled
++            if (!empty($this->project['is_public']) && !empty($this->project['token'])) {
++                $this->project['url']['public_board'] = $this->helper->url->to('BoardViewController', 'readonly', array('token' => $this->project['token']), '', true);
++                $this->project['url']['rss_feed'] = $this->helper->url->to('FeedController', 'project', array('token' => $this->project['token']), '', true);
++                $this->project['url']['ical_feed'] = $this->helper->url->to('ICalendarController', 'project', array('token' => $this->project['token']), '', true);
++            }
+         }
+ 
+         return $this->project;

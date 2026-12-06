@@ -1,0 +1,10 @@
+### tests/lib/ActualizeMutexTest.php
+PHPUnit 10.5.63 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.006, Memory: 8.00 MB
+
+OK (1 test, 7 assertions)

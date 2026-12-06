@@ -1,0 +1,86 @@
+diff --git a/app/Model/SubtaskModel.php b/app/Model/SubtaskModel.php
+index ab97494..eeef116 100644
+--- a/app/Model/SubtaskModel.php
++++ b/app/Model/SubtaskModel.php
+@@ -266,8 +266,15 @@ class SubtaskModel extends Base
+      */
+     public function remove($subtaskId)
+     {
++        $subtask = $this->getById($subtaskId);
+         $this->subtaskEventJob->execute($subtaskId, array(self::EVENT_DELETE));
+-        return $this->db->table(self::TABLE)->eq('id', $subtaskId)->remove();
++        $result = $this->db->table(self::TABLE)->eq('id', $subtaskId)->remove();
++
++        if ($result && ! empty($subtask)) {
++            $this->subtaskTimeTrackingModel->updateTaskTimeTracking($subtask['task_id']);
++        }
++
++        return $result;
+     }
+ 
+     /**
+diff --git a/app/Model/SubtaskTimeTrackingModel.php b/app/Model/SubtaskTimeTrackingModel.php
+index 414ffbc..4323563 100644
+--- a/app/Model/SubtaskTimeTrackingModel.php
++++ b/app/Model/SubtaskTimeTrackingModel.php
+@@ -279,7 +279,7 @@ class SubtaskTimeTrackingModel extends Base
+      */
+     public function calculateSubtaskTime($task_id)
+     {
+-        return $this->db
++        $values = $this->db
+                     ->table(SubtaskModel::TABLE)
+                     ->eq('task_id', $task_id)
+                     ->columns(
+@@ -287,5 +287,11 @@ class SubtaskTimeTrackingModel extends Base
+                         'SUM(time_estimated) AS time_estimated'
+                     )
+                     ->findOne();
++
++        // SUM() returns NULL when the task has no subtasks
++        return array(
++            'time_spent' => isset($values['time_spent']) ? (float) $values['time_spent'] : 0,
++            'time_estimated' => isset($values['time_estimated']) ? (float) $values['time_estimated'] : 0,
++        );
+     }
+ }
+diff --git a/tests/units/Model/SubtaskModelTest.php b/tests/units/Model/SubtaskModelTest.php
+index d032b0b..1c3bfea 100644
+--- a/tests/units/Model/SubtaskModelTest.php
++++ b/tests/units/Model/SubtaskModelTest.php
+@@ -113,6 +113,35 @@ class SubtaskModelTest extends Base
+         $this->assertEmpty($subtask);
+     }
+ 
++    public function testRemoveUpdatesTaskTimeTracking()
++    {
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $taskFinderModel = new TaskFinderModel($this->container);
++        $subtaskModel = new SubtaskModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
++        $this->assertEquals(1, $taskCreationModel->create(array('title' => 'test 1', 'project_id' => 1)));
++        $this->assertEquals(1, $subtaskModel->create(array('title' => 'subtask #1', 'task_id' => 1, 'time_spent' => 2, 'time_estimated' => 3)));
++        $this->assertEquals(2, $subtaskModel->create(array('title' => 'subtask #2', 'task_id' => 1, 'time_spent' => 4, 'time_estimated' => 5)));
++
++        $task = $taskFinderModel->getById(1);
++        $this->assertEqualsWithDelta(6, $task['time_spent'], 0.01);
++        $this->assertEqualsWithDelta(8, $task['time_estimated'], 0.01);
++
++        $this->assertTrue($subtaskModel->remove(1));
++
++        $task = $taskFinderModel->getById(1);
++        $this->assertEqualsWithDelta(4, $task['time_spent'], 0.01);
++        $this->assertEqualsWithDelta(5, $task['time_estimated'], 0.01);
++
++        $this->assertTrue($subtaskModel->remove(2));
++
++        $task = $taskFinderModel->getById(1);
++        $this->assertEqualsWithDelta(0, $task['time_spent'], 0.01);
++        $this->assertEqualsWithDelta(0, $task['time_estimated'], 0.01);
++    }
++
+     public function testDuplicate()
+     {
+         $taskCreationModel = new TaskCreationModel($this->container);

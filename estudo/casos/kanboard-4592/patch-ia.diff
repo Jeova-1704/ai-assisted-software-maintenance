@@ -1,0 +1,194 @@
+diff --git a/app/Api/Procedure/TagProcedure.php b/app/Api/Procedure/TagProcedure.php
+index f1c06d0..42dc8f4 100644
+--- a/app/Api/Procedure/TagProcedure.php
++++ b/app/Api/Procedure/TagProcedure.php
+@@ -24,16 +24,34 @@ class TagProcedure extends BaseProcedure
+         return $this->tagModel->getAllByProject($project_id);
+     }
+ 
+-    public function createTag($project_id, $tag)
++    public function createTag($project_id, $tag, $color_id = null)
+     {
+         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'createTag', $project_id);
+-        return $this->tagModel->findOrCreateTag($project_id, $tag);
++
++        if (! $this->isValidColor($color_id)) {
++            return false;
++        }
++
++        return $this->tagModel->findOrCreateTag($project_id, $tag, $this->normalizeColor($color_id));
+     }
+ 
+-    public function updateTag($tag_id, $tag)
++    public function updateTag($tag_id, $tag, $color_id = null)
+     {
+         TagAuthorization::getInstance($this->container)->check($this->getClassName(), 'updateTag', $tag_id);
+-        return $this->tagModel->update($tag_id, $tag);
++
++        if (! $this->isValidColor($color_id)) {
++            return false;
++        }
++
++        if ($color_id === null) {
++            // Keep the current color when no color is provided
++            $current = $this->tagModel->getById($tag_id);
++            $color_id = empty($current) ? null : $current['color_id'];
++        } else {
++            $color_id = $this->normalizeColor($color_id);
++        }
++
++        return $this->tagModel->update($tag_id, $tag, $color_id);
+     }
+ 
+     public function removeTag($tag_id)
+@@ -41,4 +59,28 @@ class TagProcedure extends BaseProcedure
+         TagAuthorization::getInstance($this->container)->check($this->getClassName(), 'removeTag', $tag_id);
+         return $this->tagModel->remove($tag_id);
+     }
++
++    /**
++     * A color is valid when not provided, empty (no color) or a known color id/name
++     */
++    protected function isValidColor($color_id)
++    {
++        if ($color_id === null || $color_id === '') {
++            return true;
++        }
++
++        return is_string($color_id) && $this->colorModel->find($color_id) !== '';
++    }
++
++    /**
++     * Convert a color name or id to a color id, empty values mean "no color"
++     */
++    protected function normalizeColor($color_id)
++    {
++        if ($color_id === null || $color_id === '') {
++            return null;
++        }
++
++        return $this->colorModel->find($color_id);
++    }
+ }
+diff --git a/app/Model/TagModel.php b/app/Model/TagModel.php
+index dc258c4..19e377c 100644
+--- a/app/Model/TagModel.php
++++ b/app/Model/TagModel.php
+@@ -131,14 +131,15 @@ class TagModel extends Base
+      * @access public
+      * @param  int    $project_id
+      * @param  string $tag
++     * @param  string $color_id Color applied only when the tag is created
+      * @return bool|int
+      */
+-    public function findOrCreateTag($project_id, $tag)
++    public function findOrCreateTag($project_id, $tag, $color_id = null)
+     {
+         $tag_id = $this->getIdByName($project_id, $tag);
+ 
+         if (empty($tag_id)) {
+-            $tag_id = $this->create($project_id, $tag);
++            $tag_id = $this->create($project_id, $tag, $color_id);
+         }
+ 
+         return $tag_id;
+diff --git a/tests/integration/TagProcedureTest.php b/tests/integration/TagProcedureTest.php
+index f15efa3..9d6d92c 100644
+--- a/tests/integration/TagProcedureTest.php
++++ b/tests/integration/TagProcedureTest.php
+@@ -18,7 +18,11 @@ class TagProcedureTest extends BaseProcedureTest
+ 
+     public function assertCreateTag()
+     {
+-        $this->assertNotFalse($this->app->createTag($this->projectId, 'some tag'));
++        $tag_id = $this->app->createTag($this->projectId, 'some tag', 'yellow');
++        $this->assertNotFalse($tag_id);
++
++        $tags = $this->app->getTagsByProject($this->projectId);
++        $this->assertEquals('yellow', $tags[0]['color_id']);
+     }
+ 
+     public function assertGetProjectTags()
+@@ -44,6 +48,10 @@ class TagProcedureTest extends BaseProcedureTest
+         $tags = $this->app->getAllTags();
+         $this->assertCount(1, $tags);
+         $this->assertEquals('another tag', $tags[0]['name']);
++
++        $this->assertTrue($this->app->updateTag($tags[0]['id'], 'another tag', 'red'));
++        $tags = $this->app->getAllTags();
++        $this->assertEquals('red', $tags[0]['color_id']);
+     }
+ 
+     public function assertRemoveTag()
+diff --git a/tests/units/Api/Procedure/TagProcedureTest.php b/tests/units/Api/Procedure/TagProcedureTest.php
+new file mode 100644
+index 0000000..9a70425
+--- /dev/null
++++ b/tests/units/Api/Procedure/TagProcedureTest.php
+@@ -0,0 +1,66 @@
++<?php
++
++use Kanboard\Api\Procedure\TagProcedure;
++use Kanboard\Model\ProjectModel;
++use Kanboard\Model\TagModel;
++
++require_once __DIR__.'/../../Base.php';
++
++class TagProcedureTest extends Base
++{
++    public function testCreateTagWithColor()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $tagModel = new TagModel($this->container);
++        $procedure = new TagProcedure($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++
++        $this->assertEquals(1, $procedure->createTag(1, 'Tag 1', 'yellow'));
++        $this->assertEquals(2, $procedure->createTag(1, 'Tag 2', 'Red'));
++        $this->assertEquals(3, $procedure->createTag(1, 'Tag 3'));
++
++        $this->assertEquals('yellow', $tagModel->getById(1)['color_id']);
++        $this->assertEquals('red', $tagModel->getById(2)['color_id']);
++        $this->assertNull($tagModel->getById(3)['color_id']);
++    }
++
++    public function testCreateTagWithInvalidColor()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $tagModel = new TagModel($this->container);
++        $procedure = new TagProcedure($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertFalse($procedure->createTag(1, 'Tag 1', 'not-a-color'));
++        $this->assertEmpty($tagModel->getAll());
++    }
++
++    public function testUpdateTagColor()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $tagModel = new TagModel($this->container);
++        $procedure = new TagProcedure($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $procedure->createTag(1, 'Tag 1', 'yellow'));
++
++        // Without color: name is updated and the color is preserved
++        $this->assertTrue($procedure->updateTag(1, 'Tag 1 renamed'));
++        $tag = $tagModel->getById(1);
++        $this->assertEquals('Tag 1 renamed', $tag['name']);
++        $this->assertEquals('yellow', $tag['color_id']);
++
++        // With color
++        $this->assertTrue($procedure->updateTag(1, 'Tag 1 renamed', 'green'));
++        $this->assertEquals('green', $tagModel->getById(1)['color_id']);
++
++        // Invalid color
++        $this->assertFalse($procedure->updateTag(1, 'Tag 1 renamed', 'not-a-color'));
++        $this->assertEquals('green', $tagModel->getById(1)['color_id']);
++
++        // Empty string removes the color
++        $this->assertTrue($procedure->updateTag(1, 'Tag 1 renamed', ''));
++        $this->assertNull($tagModel->getById(1)['color_id']);
++    }
++}

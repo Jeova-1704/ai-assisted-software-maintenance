@@ -1,0 +1,173 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:54:45+00:00",
+    "files": [
+        {
+            "file": "\/w\/partida\/app\/Core\/Http\/Route.php",
+            "violations": [
+                {
+                    "beginLine": 45,
+                    "endLine": 49,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Route",
+                    "method": "enable",
+                    "description": "The method enable() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 45,
+                    "endLine": 49,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Route",
+                    "method": "enable",
+                    "description": "The method enable() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 61,
+                    "endLine": 84,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Route",
+                    "method": "addRoute",
+                    "description": "The method addRoute() has a Cyclomatic Complexity of 2. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 61,
+                    "endLine": 84,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Route",
+                    "method": "addRoute",
+                    "description": "The method addRoute() has an NPath complexity of 2. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 93,
+                    "endLine": 126,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Route",
+                    "method": "findRoute",
+                    "description": "The method findRoute() has a Cyclomatic Complexity of 7. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 93,
+                    "endLine": 126,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Route",
+                    "method": "findRoute",
+                    "description": "The method findRoute() has an NPath complexity of 10. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 138,
+                    "endLine": 167,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Route",
+                    "method": "findUrl",
+                    "description": "The method findUrl() has a Cyclomatic Complexity of 8. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 138,
+                    "endLine": 167,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Route",
+                    "method": "findUrl",
+                    "description": "The method findUrl() has an NPath complexity of 36. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 176,
+                    "endLine": 187,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Route",
+                    "method": "findParams",
+                    "description": "The method findParams() has a Cyclomatic Complexity of 4. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 176,
+                    "endLine": 187,
+                    "package": "Kanboard\\Core\\Http",
+                    "function": null,
+                    "class": "Route",
+                    "method": "findParams",
+                    "description": "The method findParams() has an NPath complexity of 4. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/w\/partida\/app\/ServiceProvider\/RouteProvider.php",
+            "violations": [
+                {
+                    "beginLine": 25,
+                    "endLine": 263,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "RouteProvider",
+                    "method": "register",
+                    "description": "The method register() has a Cyclomatic Complexity of 2. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 25,
+                    "endLine": 263,
+                    "package": "Kanboard\\ServiceProvider",
+                    "function": null,
+                    "class": "RouteProvider",
+                    "method": "register",
+                    "description": "The method register() has an NPath complexity of 2. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,402 @@
+{
+ "freshrss-6360": {
+  "partida": {
+   "testes": 221,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 221,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 224,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "freshrss-6949": {
+  "partida": {
+   "testes": 285,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 285,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 293,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "freshrss-8252": {
+  "partida": {
+   "testes": 363,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 363,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 365,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "freshrss-8347": {
+  "partida": {
+   "testes": 411,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 411,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 413,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-3811": {
+  "partida": {
+   "testes": 1095,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1095,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1096,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-4163": {
+  "partida": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1102,
+   "falhas": 1,
+   "erros": 0,
+   "passou": false
+  },
+  "suite_do_agente": {
+   "testes": 1104,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-4253": {
+  "partida": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1104,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-4592": {
+  "partida": {
+   "testes": 1096,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1096,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1099,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-4740": {
+  "partida": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1103,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-4748": {
+  "partida": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1103,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-4949": {
+  "partida": {
+   "testes": 1232,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1232,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1236,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-4950": {
+  "partida": {
+   "testes": 1094,
+   "falhas": 0,
+   "erros": 14,
+   "passou": false
+  },
+  "original_no_agente": {
+   "testes": 1094,
+   "falhas": 0,
+   "erros": 14,
+   "passou": false
+  },
+  "suite_do_agente": {
+   "testes": 1096,
+   "falhas": 0,
+   "erros": 14,
+   "passou": false
+  }
+ },
+ "kanboard-4952": {
+  "partida": {
+   "testes": 1110,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1110,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1111,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-5017": {
+  "partida": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1104,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-5087": {
+  "partida": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1104,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-5112": {
+  "partida": {
+   "testes": 1094,
+   "falhas": 0,
+   "erros": 14,
+   "passou": false
+  },
+  "original_no_agente": {
+   "testes": 1094,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1096,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-5250": {
+  "partida": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1104,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-5297": {
+  "partida": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1102,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1103,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-5514": {
+  "partida": {
+   "testes": 1109,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1109,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1110,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ },
+ "kanboard-5895": {
+  "partida": {
+   "testes": 1220,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "original_no_agente": {
+   "testes": 1220,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "suite_do_agente": {
+   "testes": 1229,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  }
+ }
+}

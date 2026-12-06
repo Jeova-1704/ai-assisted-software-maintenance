@@ -1,0 +1,18 @@
+### tests/units/Model/ProjectDuplicationModelTest.php
+PHPUnit 9.6.5 by Sebastian Bergmann and contributors.
+
+.........................                                         25 / 25 (100%)
+
+Time: 00:04.817, Memory: 16.00 MB
+
+OK (25 tests, 288 assertions)
+EXIT=0
+### tests/units/Model/TaskDuplicationModelTest.php
+PHPUnit 9.6.5 by Sebastian Bergmann and contributors.
+
+.....                                                               5 / 5 (100%)
+
+Time: 00:00.973, Memory: 10.00 MB
+
+OK (5 tests, 52 assertions)
+EXIT=0

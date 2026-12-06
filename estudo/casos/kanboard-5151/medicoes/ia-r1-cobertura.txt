@@ -1,0 +1,71 @@
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+..                                                                  2 / 2 (100%)
+
+Time: 00:00.563, Memory: 178.00 MB
+
+OK (2 tests, 16 assertions)
+
+
+Code Coverage Report:    
+  2026-11-11 09:42:30    
+                         
+ Summary:                
+  Classes:  0.00% (0/26) 
+  Methods:  1.23% (2/163)
+  Paths:    4.88% (2/41) 
+  Branches:    4.88% (2/41)
+  Lines:    0.70% (4/572)
+
+Kanboard\Api\Procedure\ActionProcedure
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 31)
+Kanboard\Api\Procedure\AppProcedure
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+Kanboard\Api\Procedure\BaseProcedure
+  Methods:  33.33% ( 1/ 3)   Paths:  16.67% (  1/  6)   Branches:  12.50% (  1/  8)   Lines:  25.00% (  2/  8)
+Kanboard\Api\Procedure\BoardProcedure
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Api\Procedure\CategoryProcedure
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 20)
+Kanboard\Api\Procedure\ColumnProcedure
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 17)
+Kanboard\Api\Procedure\CommentProcedure
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 22)
+Kanboard\Api\Procedure\GroupMemberProcedure
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Api\Procedure\GroupProcedure
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 13)
+Kanboard\Api\Procedure\LinkProcedure
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 18)
+Kanboard\Api\Procedure\MeProcedure
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 22)
+Kanboard\Api\Procedure\ProjectFileProcedure
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 20)
+Kanboard\Api\Procedure\ProjectMetadataProcedure
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  8)
+Kanboard\Api\Procedure\ProjectPermissionProcedure
+  Methods:   0.00% ( 0/ 9)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 20)
+Kanboard\Api\Procedure\ProjectProcedure
+  Methods:   0.00% ( 0/14)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 50)
+Kanboard\Api\Procedure\SubtaskProcedure
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 33)
+Kanboard\Api\Procedure\SubtaskTimeTrackingProcedure
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  8)
+Kanboard\Api\Procedure\SwimlaneProcedure
+  Methods:   0.00% ( 0/11)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 33)
+Kanboard\Api\Procedure\TagProcedure
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  9)
+Kanboard\Api\Procedure\TaskExternalLinkProcedure
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 46)
+Kanboard\Api\Procedure\TaskFileProcedure
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 20)
+Kanboard\Api\Procedure\TaskLinkProcedure
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 10)
+Kanboard\Api\Procedure\TaskMetadataProcedure
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  8)
+Kanboard\Api\Procedure\TaskProcedure
+  Methods:   7.14% ( 1/14)   Paths:   2.86% (  1/ 35)   Branches:   3.03% (  1/ 33)   Lines:   2.33% (  2/ 86)
+Kanboard\Api\Procedure\TaskTagProcedure
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  4)
+Kanboard\Api\Procedure\UserProcedure
+  Methods:   0.00% ( 0/10)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 49)

@@ -1,0 +1,57 @@
+### tests/app/Models/FeedLoadEntriesTest.php
+PHPUnit 9.6.13 by Sebastian Bergmann and contributors.
+
+EEEEEEEEE...                                                      12 / 12 (100%)
+
+Time: 00:00.028, Memory: 8.00 MB
+
+There were 9 errors:
+
+1) FeedLoadEntriesTest::test_authorsToString_alwaysReturnsString with data set "null" (null, '')
+Error: Call to undefined method FreshRSS_Feed::authorsToString()
+
+/w/oficial-at/tests/app/Models/FeedLoadEntriesTest.php:33
+
+2) FeedLoadEntriesTest::test_authorsToString_alwaysReturnsString with data set "empty array" (array(), '')
+Error: Call to undefined method FreshRSS_Feed::authorsToString()
+
+/w/oficial-at/tests/app/Models/FeedLoadEntriesTest.php:33
+
+3) FeedLoadEntriesTest::test_authorsToString_alwaysReturnsString with data set "null author" (array(null), '')
+Error: Call to undefined method FreshRSS_Feed::authorsToString()
+
+/w/oficial-at/tests/app/Models/FeedLoadEntriesTest.php:33
+
+4) FeedLoadEntriesTest::test_authorsToString_alwaysReturnsString with data set "author without name nor email" (array(SimplePie_Author Object (...)), '')
+Error: Call to undefined method FreshRSS_Feed::authorsToString()
+
+/w/oficial-at/tests/app/Models/FeedLoadEntriesTest.php:33
+
+5) FeedLoadEntriesTest::test_authorsToString_alwaysReturnsString with data set "author with empty name" (array(SimplePie_Author Object (...)), '')
+Error: Call to undefined method FreshRSS_Feed::authorsToString()
+
+/w/oficial-at/tests/app/Models/FeedLoadEntriesTest.php:33
+
+6) FeedLoadEntriesTest::test_authorsToString_alwaysReturnsString with data set "author with only tags" (array(SimplePie_Author Object (...)), '')
+Error: Call to undefined method FreshRSS_Feed::authorsToString()
+
+/w/oficial-at/tests/app/Models/FeedLoadEntriesTest.php:33
+
+7) FeedLoadEntriesTest::test_authorsToString_alwaysReturnsString with data set "one author" (array(SimplePie_Author Object (...)), 'Alice')
+Error: Call to undefined method FreshRSS_Feed::authorsToString()
+
+/w/oficial-at/tests/app/Models/FeedLoadEntriesTest.php:33
+
+8) FeedLoadEntriesTest::test_authorsToString_alwaysReturnsString with data set "email fallback" (array(SimplePie_Author Object (...)), 'bob@example.net')
+Error: Call to undefined method FreshRSS_Feed::authorsToString()
+
+/w/oficial-at/tests/app/Models/FeedLoadEntriesTest.php:33
+
+9) FeedLoadEntriesTest::test_authorsToString_alwaysReturnsString with data set "several authors" (array(SimplePie_Author Object (...), SimplePie_Author Object (...), SimplePie_Author Object (...)), 'Alice; Bob')
+Error: Call to undefined method FreshRSS_Feed::authorsToString()
+
+/w/oficial-at/tests/app/Models/FeedLoadEntriesTest.php:33
+
+ERRORS!
+Tests: 12, Assertions: 7, Errors: 9.
+EXIT=2

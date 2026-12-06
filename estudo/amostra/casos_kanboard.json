@@ -1,0 +1,1260 @@
+[
+ {
+  "ordem": "1",
+  "projeto": "kanboard",
+  "issue": "4913",
+  "pr": "5135",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "3",
+  "linhas": "12",
+  "commit_base": "1e304f4ad6e3c9f55f1c766a2d2e1614201e4a64",
+  "commit_merge": "5e4d506b284bb3405662d29a47cc34c234271b70",
+  "fechada": "2023-02-11",
+  "titulo": "`Access Forbidden` while drag/dropping tasks.  Server says `SQL Error: SQLSTATE[HY000]: General error: 5 database is locked`",
+  "corpo": "### Checklist\r\n\r\n- [x] I verified that Kanboard is correctly installed\r\n- [x] I checked that the problem does not come from a plugin\r\n- [x] I checked that the problem is not already reported\r\n\r\n\r\n### Actual behaviour\r\n\r\nOften I get JavaScript error of `Access Forbidden` -- typically when moving tasks on project Board.  When I get this, the task moves back so I have to retry the drag&drop (sometimes several times) until it succeeds.\r\n\r\nThese errors seem to be linked to exceptions in the kanboard container; more details below.\r\n\r\n\r\n### Expected behaviour\r\n\r\nI expect Kanboard to work seamlessly. My previous setup had slower connectivity, but I never got any of these errors. If I recall corrrectly this was the same Kanboard version.\r\n\r\nDifferences from the previous setup:   previous setup was 2 separate Debian 10 hosts (proxy and container -- running under Docker), now it's single host, running both the rev. proxy and the container -- this time using Podman.  Also the /srv (that's where data folder is) is symlinked from a NFS mount.\r\n\r\n\r\n### Steps to reproduce\r\n\r\nJust use project board to drag & drop tasks between columns & swimlanes; I just hit the issue regularly.\r\n\r\n\r\n### Logs\r\n\r\nThis is what appears in `podman logs`:\r\n\r\n    [...]\r\n    [...]\r\n    2021/11/30 16:50:26 [error] 11#11: *5892 FastCGI sent in stderr: \"PHP message: PHP Fatal error:  Uncaught PicoDb\\SQLException: SQL Error: SQLSTATE[HY000]: General error: 5 database is locked in /var/www/app/libs/picodb/lib/PicoDb/StatementHandler.php:351\r\n    Stack trace:\r\n    #0 /var/www/app/libs/picodb/lib/PicoDb/StatementHandler.php(245): PicoDb\\StatementHandler->handleSqlError()\r\n    #1 /var/www/app/libs/picodb/lib/PicoDb/Database.php(257): PicoDb\\StatementHandler->execute()\r\n    #2 /var/www/app/libs/picodb/lib/PicoDb/Table.php(218): PicoDb\\Database->execute()\r\n    #3 /var/www/app/app/Core/Session/SessionHandler.php(62): PicoDb\\Table->update()\r\n    #4 [internal function]: Kanboard\\Core\\Session\\SessionHandler->write()\r\n    #5 [internal function]: session_write_close()\r\n    #6 {main}\r\n      thrown in /var/www/app/libs/picodb/lib/PicoDb/StatementHandler.php on line 351\" while reading response header from upstream, client: 172.16.16.1, server: localhost, request: \"GET /?controller=BoardAjaxController&action=check&project_id=1&timestamp=1638290971&csrf_token=ae9c3aa3bd2ce11ca02541fb14efdc6f9ce359195ff3fc8bf7d4bd71dd8c&_=1638290966210 HTTP/1.1\", upstream: \"fastcgi://unix:/var/run/php-fpm.sock:\", host: \"kbrd.my.domain\"\r\n    PHP message: PHP Fatal error:  Uncaught PicoDb\\SQLException: SQL Error: SQLSTATE[HY000]: General error: 5 database is locked in /var/www/app/libs/picodb/lib/PicoDb/StatementHandler.php:351\"\r\n    Stack trace:\"\r\n    #0 /var/www/app/libs/picodb/lib/PicoDb/StatementHandler.php(245): PicoDb\\StatementHandler->handleSqlError()\"\r\n    #1 /var/www/app/libs/picodb/lib/PicoDb/Database.php(257): PicoDb\\StatementHandler->execute()\"\r\n    #2 /var/www/app/libs/picodb/lib/PicoDb/Table.php(218): PicoDb\\Database->execute()\"\r\n    #3 /var/www/app/app/Core/Session/SessionHandler.php(62): PicoDb\\Table->update()\"\r\n    #4 [internal function]: Kanboard\\Core\\Session\\SessionHandler->write()\"\r\n    #5 [internal function]: session_write_close()\"\r\n    #6 {main}\"\r\n      thrown in /var/www/app/libs/picodb/lib/PicoDb/StatementHandler.php on line 351\"\r\n    2021/11/30 16:50:36 [error] 11#11: *5773 FastCGI sent in stderr: \"PHP message: PHP Fatal error:  Uncaught PicoDb\\SQLException: SQL Error: SQLSTATE[HY000]: General error: 5 database is locked in /var/www/app/libs/picodb/lib/PicoDb/StatementHandler.php:351\r\n    Stack trace:\r\n    #0 /var/www/app/libs/picodb/lib/PicoDb/StatementHandler.php(245): PicoDb\\StatementHandler->handleSqlError()\r\n    #1 /var/www/app/libs/picodb/lib/PicoDb/Database.php(257): PicoDb\\StatementHandler->execute()\r\n    #2 /var/www/app/libs/picodb/lib/PicoDb/Table.php(218): PicoDb\\Database->execute()\r\n    #3 /var/www/app/app/Core/Session/SessionHandler.php(62): PicoDb\\Table->update()\r\n    #4 [internal function]: Kanboard\\Core\\Session\\SessionHandler->write()\r\n    #5 [internal function]: session_write_close()\r\n    #6 {main}\r\n      thrown in /var/www/app/libs/picodb/lib/PicoDb/StatementHandler.php on line 351\" while reading response header from upstream, client: 172.16.16.1, server: localhost, request: \"GET /?controller=UserAjaxController&action=status HTTP/1.1\", upstream: \"fastcgi://unix:/var/run/php-fpm.sock:\", host: \"kbrd.my.domain\"\r\n\r\n\r\nThe 172.16.16.1 is the podman host.  This the wrapper that (re)starts the container:\r\n\r\n    #!/bin/bash\r\n\r\n    KB_DATADIR=\"/srv/kbrd.my.domain/data\"\r\n    KB_PORT=${KB_PORT:-127.0.0.1:9557}\r\n    KB_TAG=${KB_TAG:-v1.2.20}\r\n    KB_TAG_PREFIX=${KB_TAG_PREFIX:-docker.io/kanboard/kanboard}\r\n    KB_CONT_NAME=${KB_CONT_NAME:-kbrd}\r\n\r\n    warn() {\r\n        local msg\r\n        for msg in \"$@\"; do\r\n            echo \"$msg\" >&2\r\n        done\r\n    }\r\n\r\n    warn \\\r\n        \"variables:\" \\\r\n        \" .. KB_DATADIR=$KB_DATADIR\" \\\r\n        \" .. KB_PORT=$KB_PORT\" \\\r\n        \" .. KB_TAG=$KB_TAG\" \\\r\n        \" .. KB_TAG_PREFIX=$KB_TAG_PREFIX\" \\\r\n        \" .. KB_CONT_NAME=$KB_CONT_NAME\"\r\n\r\n    podman stop \"$KB_CONT_NAME\"\r\n    podman rm \"$KB_CONT_NAME\"\r\n\r\n    mkdir -p \"$KB_DATADIR\"\r\n    podman run \\\r\n        --name kbrd \\\r\n        -e PLUGIN_INSTALLER=true \\\r\n        -p $KB_PORT:80 \\\r\n        -v \"$KB_DATADIR:/var/www/app/data:Z\" \\\r\n        -t \"$KB_TAG_PREFIX:$KB_TAG\"\r\n\r\nThe proxy is apache2 vhost, configured like this:\r\n\r\n    <VirtualHost *:80>\r\n        ServerName kbrd.my.domain\r\n        ServerAdmin admin@my.domain\r\n        Redirect permanent / https://kbrd.my.domain/\r\n    </VirtualHost>\r\n\r\n    <VirtualHost *:443>\r\n        ServerName kbrd.my.domain\r\n        ServerAdmin admin@my.domain\r\n\r\n        ProxyPreserveHost On\r\n\r\n        ProxyPass / http://127.0.0.1:9557/\r\n        ProxyPassReverse / http://127.0.0.1:9557/\r\n\r\n        <Proxy *>\r\n            AllowOverride None\r\n        </Proxy>\r\n\r\n        SSLEngine on\r\n        SSLCertificateFile    /etc/letsencrypt/live/kbrd.my.domain/fullchain.pem\r\n        SSLCertificateKeyFile /etc/letsencrypt/live/kbrd.my.domain/privkey.pem\r\n\r\n        ErrorLog /srv/kbrd.my.domain/log/error.log\r\n        LogLevel warn\r\n        CustomLog /srv/kbrd.my.domain/log/access.log combined\r\n    </VirtualHost>\r\n\r\n    # vim: syntax=apache ts=4 sw=4 sts=4 sr noet\r\n\r\nand finally, the unit file:\r\n\r\n    Description=Kanboard Container\r\n    # After=docker.service\r\n    # Requires=docker.service\r\n    Requires=mnt-mountname.mount\r\n\r\n    [Service]\r\n    TimeoutStartSec=0\r\n    Restart=always\r\n    Environment=KB_TAG=v1.2.20\r\n    Environment=KB_CONT_NAME=kbrd\r\n    #ExecStartPre=-/usr/bin/podman stop kbrd\r\n    #ExecStartPre=-/usr/bin/podman rm kbrd\r\n    #ExecStartPre=/usr/bin/podman pull docker.io/kanboard/kanboard:${KB_TAG}\r\n    ExecStart=/srv/kbrd.my.domain/bin/kbrd\r\n\r\n    [Install]\r\n    WantedBy=multi-user.target\r\n\r\nOh, and the /srv is symlinked from a NFS mount.\r\n\r\n    1.2.3.4:/nas/1234/mountname on /mnt/mountname type nfs (rw,relatime,vers=3,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,mountaddr=1.2.3.4,mountvers=3,mountport=50842,mountproto=udp,local_lock=none,addr=1.2.3.4)\r\n\r\n\r\n### Configuration\r\n\r\n- Kanboard version: docker.io/kanboard/kanboard:v1.2.20\r\n- Database type and version: sqlite 3.34.1\r\n- PHP version: 7.4.19\r\n- OS: Linux 5.10.76\r\n- Browser: qutebrowser v2.2.3 and Firefox v94.0\r\n",
+  "rotulos_issue": [],
+  "autor_issue": "AloisMahdal",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/ServiceProvider/DatabaseProvider.php",
+    "status": "modified",
+    "mais": 3,
+    "menos": 2
+   },
+   {
+    "arquivo": "app/constants.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+    "status": "modified",
+    "mais": 6,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "2",
+  "projeto": "kanboard",
+  "issue": "4952",
+  "pr": "5632",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "4",
+  "linhas": "31",
+  "commit_base": "77d53e98bacefc19e3d20848d1445f314f099e56",
+  "commit_merge": "ce713fedcca032b48a81ea9065bb110cdbbbcf2d",
+  "fechada": "2025-03-05",
+  "titulo": "Bulk _add_ tags to tasks, instead of replacing all tags",
+  "corpo": "- [x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development.\r\n- [X] I have read this document: https://docs.kanboard.org/en/latest/developer_guide/faq.html#why-are-you-not-developing-my-feature-request\r\n\r\nWhen editing tasks in bulk, I can _change_ **all** tags, but I cannot just _add_ tags. I would really appreciate this feature.\r\n\r\n\r\n<img width=\"574\" alt=\"Screenshot 2022-02-11 at 09 44 02\" src=\"https://user-images.githubusercontent.com/37446122/153562293-934d4472-64cf-4c62-8b8e-489d4f1ed654.png\">\r\n<img width=\"675\" alt=\"Screenshot 2022-02-11 at 09 47 07\" src=\"https://user-images.githubusercontent.com/37446122/153562301-0043205d-4f6b-49b7-9a01-2efe7c225235.png\">\r\n\r\n",
+  "rotulos_issue": [],
+  "autor_issue": "HerrDings",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controller/TaskBulkChangePropertyController.php",
+    "status": "modified",
+    "mais": 3,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Locale/de_DE/translations.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Locale/de_DE_du/translations.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Model/TaskModificationModel.php",
+    "status": "modified",
+    "mais": 9,
+    "menos": 3
+   },
+   {
+    "arquivo": "app/Model/TaskTagModel.php",
+    "status": "modified",
+    "mais": 7,
+    "menos": 3
+   },
+   {
+    "arquivo": "app/Template/task_bulk_change_property/show.php",
+    "status": "modified",
+    "mais": 4,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "3",
+  "projeto": "kanboard",
+  "issue": "4748",
+  "pr": "5234",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "2",
+  "linhas": "66",
+  "commit_base": "9c5f5a5854c320704f9c239a8369ab0c91110a87",
+  "commit_merge": "38e82fe5e5443a9724b0e8df22213e6f0eb3cb43",
+  "fechada": "2023-04-07",
+  "titulo": "Recurring task: All external links are automatically removed, when a new recurring task is generated",
+  "corpo": "### Actual behaviour\r\nAll external links of a task are automatically removed, when a new recurring task is generated.\r\n\r\n### Expected behaviour\r\nThe new generated recurring task should contain all external links of its ancestor task.\r\n\r\n### Steps to reproduce\r\n\r\n1. Create a new task in any column of a swimlane.\r\n2. Set `Due Date` to any future date.\r\n3. Open the new task and click on `Edit recurrence`\r\n4. Edit recurrence\r\n    1. Set `Generate recurrent task` to `Yes`\r\n    2. Set `Trigger to generate recurrent task` to `When task is closed`\r\n    3. Set `Factor to calculate new due date` to `1`\r\n    4. Set `Timeframe to calculate new due date` to `Day(s)`\r\n    5. Set `Base date to calculate new due date` to `Existing due date`\r\n    6. Click on `Save`\r\n5. Click on `Add external link`\r\n    1. Set `External link` to any valid external link. For example: `https://wiki.gentoo.org/`\r\n    2. Set `Link type` to `Auto`\r\n    3. Click on `Save`\r\n    4. Set `Dependency` to `Related`\r\n    5. Click on `Save`\r\n6. Either `move` the task to a column, which closes the task automatically or click on `Close this task`\r\n7. Click on `Board` or type `vb` on the keyboard\r\n8. Search for the new generated task and open it\r\n9. Take a look at `External links`, which should be empty.\r\n\r\n### Current workaround\r\n\r\nMention links in the task description as `Markdown`, to persist them in recurring tasks: `[<some_description>](<some_external_link)`\r\n\r\n### Screenshots\r\n\r\nNone.\r\n\r\n### Logs\r\n\r\nNone.\r\n\r\n### Configuration\r\n\r\n- Kanboard version: `1.2.18`\r\n- Database type and version: `sqlite 3.27.2`\r\n- PHP version: `7.3.27-1~deb10u1` (Using `NGINX Unit`: `unit` and `unit-php` version `1.22.0-1~buster`)\r\n- OS: `Debian 10 (Buster)`\r\n- Browser: `ungoogled-chromium` version `88.0.4324.182`\r\n\r\n---\r\n\r\nOther meta information of a task might be affected as well.\r\n\r\nMight be related to: #4253",
+  "rotulos_issue": [],
+  "autor_issue": "keks24",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Model/TaskDuplicationModel.php",
+    "status": "modified",
+    "mais": 13,
+    "menos": 1
+   },
+   {
+    "arquivo": "app/Model/TaskRecurrenceModel.php",
+    "status": "modified",
+    "mais": 12,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Action/TaskDuplicateAnotherProjectTest.php",
+    "status": "modified",
+    "mais": 0,
+    "menos": 6
+   },
+   {
+    "arquivo": "tests/units/Base.php",
+    "status": "modified",
+    "mais": 5,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Model/ProjectDuplicationModelTest.php",
+    "status": "modified",
+    "mais": 0,
+    "menos": 18
+   },
+   {
+    "arquivo": "tests/units/Model/TaskProjectDuplicationModelTest.php",
+    "status": "modified",
+    "mais": 0,
+    "menos": 11
+   }
+  ]
+ },
+ {
+  "ordem": "4",
+  "projeto": "kanboard",
+  "issue": "5151",
+  "pr": "5235",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "9c5f5a5854c320704f9c239a8369ab0c91110a87",
+  "commit_merge": "77a32cb1b5df1d66d0e13df63ec5360a42d0c586",
+  "fechada": "2023-04-07",
+  "titulo": "moveTaskPosition does not move closed task",
+  "corpo": "### Checklist\r\n\r\n- [x] I verified that Kanboard is correctly installed\r\n- [x] I verified that the problem does not come from a plugin\r\n- [x] I verified that the problem is not already reported\r\n- [x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n\r\n### Actual behaviour\r\n\r\n\r\nCalling `moveTaskPosition` on a closed task does not move the task but\r\nreturns `true`.\r\n\r\nIn particular, I make a call like this:\r\n\r\n    C = kbrd.Client(..)\r\n\r\n    result = C.execute(\r\n        method='moveTaskPosition',\r\n        kwargs={\r\n            'task_id': 104,\r\n            'project_id': 1,\r\n            'column_id': 4,\r\n            'position': 1,\r\n            'swimlane_id': 341,\r\n        },\r\n    )\r\n\r\n`result` will be `True`, but the task will remain in the same swimlane.\r\n\r\nNote that the swimlane the task is currently in, and the target swimlane\r\nare both actually disabled, but that does not seem to have effect:\r\nre-enabling either or both swimlanes does not fix this, but opened task\r\ncan still be moved between disabled swimlanes.\r\n\r\n(I could get into details of my use case for this; I will assume it's\r\nnot needed for now.)\r\n\r\n\r\n### Expected behaviour\r\n\r\nPreferably, the task should be moved no matter its status.\r\n\r\nAlternatively, the API should raise the failure.\r\n\r\n\r\n### Steps to reproduce\r\n\r\n 1. Create at least 2 swimlanes\r\n 2. Create a task in one of the swimlanes.\r\n 3. Close the task\r\n 4. Try to move it to another swimlane using API.\r\n\r\n\r\n### Logs\r\n\r\nThe action does not produce anything in logs (watched `podman logs -f ..`).\r\n\r\n\r\n### Configuration\r\n\r\n- Kanboard version: docker.io/kanboard/kanboard:v1.2.26\r\n- Database type and version: sqlite-??\r\n- PHP version: 8.1.14\r\n- OS: Debian 11\r\n- Browser: ~\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "AloisMahdal",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Api/Procedure/TaskProcedure.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "5",
+  "projeto": "kanboard",
+  "issue": "5918",
+  "pr": "5921",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "1",
+  "linhas": "44",
+  "commit_base": "73836338ee45d3df19183566440db98baac7dbc4",
+  "commit_merge": "ec3398d0d2b31d5051e2a077f475e286b5dd1228",
+  "fechada": "2026-10-12",
+  "titulo": "[Bug]: API: saveProjectMetadata and removeProjectMetadata are allowed for any project member (not only project managers)",
+  "corpo": "### Bug Summary\n\nIn the JSON-RPC API, any user with the project-member role on a project can write and delete that project’s metadata. A project member can also write the metadata of a project they do not manage. Metadata is project configuration, and plugins store settings in it. A plain member can change or delete those settings through the API. A plugin that expects only managers to write them has no way to enforce that.\n\n### Description\n\nIn the JSON-RPC API, any user with the project-member role on a project can write and delete that project’s metadata. A project member can also write the metadata of another project they're not in. A regular member can change or delete settings through the API, and a Kanboard plugin that expects only managers to write them has no way to enforce that.\n\nCause:\n\napp/ServiceProvider/AuthenticationProvider.php, line 234:\n\n$acl->add('ProjectMetaDataProcedure', array('saveProjectMetadata', 'removeProjectMetadata'), Role::PROJECT_MEMBER);\n\nProjectMetadataProcedure::saveProjectMetadata() and removeProjectMetadata() call ProjectAuthorization::check(). That check passes for anyone whose project role is at least project-member. Nothing else checks the caller.\n\nSuggested fix: change both methods to Role::PROJECT_MANAGER on that line. Reading metadata (getProjectMetadata, getProjectMetadataByName) can stay at member level.\n\n### Steps to Reproduce\n\n1. Create a project and add a user with the project-member role. Do not make them a manager.\n2. Call the API as that user:\n{\"jsonrpc\":\"2.0\",\"method\":\"saveProjectMetadata\",\"id\":1,\"params\":[PROJECT_ID,{\"some_key\":\"changed by member\"}]}\n3. Call getProjectMetadataByName for some_key. The value was saved.\n4. Call removeProjectMetadata with [PROJECT_ID,\"some_key\"]. The key gets deleted.\n\n### Expected Behavior\n\nProject Access Denied for a user who is not a project manager, as with other project configuration calls.\n\n### Actual Behavior\n\nBoth calls actually succeed.\n\n### Version\n\nv1.2.54\n\n### Database\n\nMariaDB\n\n### PHP Version\n\n_No response_\n\n### Browser\n\n_No response_\n\n### Operating System\n\n_No response_\n\n### Relevant Logs or Error Output\n\n```shell\n\n```\n\n### Additional Context\n\n_No response_\n\n### Checklist\n\n- [x] I have searched existing issues to ensure this bug hasn't been reported before.\n- [x] I verified that the problem is not caused by a plugin. Please report the issue to the plugin author if applicable.",
+  "rotulos_issue": [],
+  "autor_issue": "christefano",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/ServiceProvider/AuthenticationProvider.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   },
+   {
+    "arquivo": "tests/integration/ProcedureAuthorizationTest.php",
+    "status": "modified",
+    "mais": 42,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "6",
+  "projeto": "kanboard",
+  "issue": "4789",
+  "pr": "5158",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "1",
+  "linhas": "108",
+  "commit_base": "b138a99ce30fe6b2f483d65a885e0a3c6409e731",
+  "commit_merge": "18ed87cbd3ce7c10e777d727785e0c2ea6791d2f",
+  "fechada": "2023-03-04",
+  "titulo": "Filtering by Category does not show results when the category name is a number",
+  "corpo": "<!-- Please, read the documentation: https://docs.kanboard.org/ -->\r\n\r\n### Actual behaviour\r\n\r\nCreated a category \"123\" and a task belonging to it. Turned on a filter to show \"123\" category only. No results shown.\r\n\r\n### Expected behaviour\r\n\r\nShould show the task created with a Category.\r\n\r\n### Steps to reproduce\r\n\r\nPossibly all categories which are a number, but not sure.\r\nMight be a SQLite specific problem only?\r\n\r\n\r\n### Configuration\r\n\r\n- Kanboard version: 1.2.19\r\n- Database type and version: SQlite 3\r\n- PHP version: 7.3\r\n- OS: Debian 10\r\n- Browser: Safari, Firefox\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "koziserek",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Filter/TaskCategoryFilter.php",
+    "status": "modified",
+    "mais": 3,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Filter/TaskCategoryFilterTest.php",
+    "status": "added",
+    "mais": 105,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "7",
+  "projeto": "kanboard",
+  "issue": "5297",
+  "pr": "5310",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "f5d0555ebd8b88a252c40af1b0283b59b68f7aa6",
+  "commit_merge": "e00e2e37894b68e1eb8a24018b15466e81a93eb5",
+  "fechada": "2023-07-08",
+  "titulo": "Automatic action \"TaskMoveColumnClosed\" does not log column movement",
+  "corpo": "### Checklist\r\n\r\n- [x] I verified that Kanboard is correctly installed\r\n- [x] I verified that the problem does not come from a plugin\r\n- [x] I verified that the problem is not already reported\r\n- [x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n### Actual behaviour\r\n\r\nThe automatic action \"Move task to another column when it is closed\" (\\Kanboard\\Action\\TaskMoveColumnClosed) works, but does not log column movements in the task activity view and task transitions view.\r\n\r\n### Expected behaviour\r\n\r\nColumn movements get logged. Important for analysis.\r\n\r\n### Steps to reproduce\r\n\r\n1. Add automatic action \"Move task to another column when it is closed\" with any destination column\r\n2. Create task in a column other than destination column\r\n3. Close task (automatically moves to destination column then)\r\n4.  Look at the task activities or transitions -> Column movement is not logged\r\n\r\n### Configuration\r\n\r\n- Kanboard version: 1.2.27\r\n- Database type and version: MariaDB 10.3\r\n- PHP version: 7.4\r\n- OS: Linux\r\n- Browser: All\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "h-e-l-l-o-w-o-r-l-d",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Action/TaskMoveColumnClosed.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "8",
+  "projeto": "kanboard",
+  "issue": "4163",
+  "pr": "5237",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "1",
+  "linhas": "15",
+  "commit_base": "77a32cb1b5df1d66d0e13df63ec5360a42d0c586",
+  "commit_merge": "d3948e89a9fa6ea65df66672d0b74028193d7d18",
+  "fechada": "2023-04-07",
+  "titulo": "AUTO-ACTION \"AssignColor ...\" ignored when moving between column and swim lane at once",
+  "corpo": "### Actual behaviour\r\nAs reported long ago [in this issue ](https://github.com/kanboard/kanboard/issues/1365)... it looks like the problem is still not addressed.\r\nIf have a project with 5 columns and 2 swimlanes. In Automatic actions I have setup a couple of \"Assign a color when task is moved to a specific column\"-actions. These only apply, when a task is moved within the same swimlane.\r\nWhen moving a task from swimlane A / column A to Swimlane B / column B no action is triggered.\r\n\r\n### Expected behaviour\r\nAutomatic Actions of the type \"Assign a color ...\" should be triggered regardless \"swimlane-changes\" when moving between columns. \r\n\r\nI'm still new to kanboard so I don't have the skills(yet) to try and fix this myself ... but maybe someone can try and point me in the right direction, where to try and fix this ?\r\n\r\n### Steps to reproduce\r\nSetup a project with at least 2 swimlane and setup at least on Automatic Action of the type \"Assign color when moving ...\"\r\nThen move a task within the same swimlane ... color change will apply!\r\nMove another task from swimlane A / column A to swimlane B / column B ... color change is ignored.\r\n\r\n### Configuration\r\n- Kanboard version: 1.2.8\r\n- Database type and version: mysql 5.6.29\r\n- PHP version: 7.1.19\r\n- OS: Windows Server 2016 with IIS\r\n- Browser: Chrome 73.0.3683.86\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "manne65-hd",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Model/TaskPositionModel.php",
+    "status": "modified",
+    "mais": 9,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Model/TaskPositionModelTest.php",
+    "status": "modified",
+    "mais": 3,
+    "menos": 3
+   }
+  ]
+ },
+ {
+  "ordem": "9",
+  "projeto": "kanboard",
+  "issue": "5250",
+  "pr": "5252",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "463dfbf4fe4286a46c220612debf5f181e98f7b7",
+  "commit_merge": "d8819db5f3df76b9dd31dd9b79a8e58bfb9f09ff",
+  "fechada": "2023-04-21",
+  "titulo": "\"My activity stream\" modal displays contents of Overview instead",
+  "corpo": "### Checklist\r\n\r\n- [x] I verified that Kanboard is correctly installed\r\n- [x] I verified that the problem does not come from a plugin\r\n- [x] I verified that the problem is not already reported\r\n- [x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n<!-- Please, read the documentation: https://docs.kanboard.org/ -->\r\n\r\n### Actual behaviour\r\n\r\nClicking on \"My activity stream\" in the dashboard opens a modal containing the main contents of the \"Overview\" page (project list and tasks for each).\r\n\r\nThis occurs only if URL rewriting is enabled; the URL path is `/dashboard/activity`.  With URL rewriting disabled, the path `/?controller=ActivityController&action=user` correctly displays the user's recent activity.\r\n\r\nThis appears to be an issue introduced after 1.2.27 (on 1.2.27 it works without issue).\r\n\r\n### Expected behaviour\r\n\r\nClicking on \"My activity stream\" displays the user's activity stream.\r\n\r\n### Steps to reproduce\r\n\r\n1. Ensure that `ENABLE_URL_REWRITE` is defined as `true`.\r\n2. Navigate to dashboard.\r\n3. Click \"My activity stream\".\r\n\r\n### Logs\r\n\r\n<details>\r\n<summary>Debug log on performing step 3; SQL queries omitted (click to expand)</summary>\r\n\r\n```\r\n[2023-04-20 14:58:36] [debug] Kanboard\\Core\\Controller\\Runner::executeMiddleware\r\n[2023-04-20 14:58:36] [debug] Subscriber executed: Kanboard\\Subscriber\\BootstrapSubscriber::execute\r\n[2023-04-20 14:58:36] [debug] Kanboard\\Core\\Controller\\BaseMiddleware::next => Kanboard\\Middleware\\AuthenticationMiddleware\r\n[2023-04-20 14:58:36] [debug] Kanboard\\Core\\Controller\\BaseMiddleware::next => Kanboard\\Middleware\\PostAuthenticationMiddleware\r\n[2023-04-20 14:58:36] [debug] Kanboard\\Core\\Controller\\BaseMiddleware::next => Kanboard\\Middleware\\ApplicationAuthorizationMiddleware\r\n[2023-04-20 14:58:36] [debug] Kanboard\\Core\\Controller\\BaseMiddleware::next => Kanboard\\Middleware\\ProjectAuthorizationMiddleware\r\n[2023-04-20 14:58:36] [debug] Kanboard\\Core\\Controller\\Runner::executeController => \\Kanboard\\Controller\\DashboardController::show\r\n[2023-04-20 14:58:36] [debug] APP: nb_queries=51\r\n[2023-04-20 14:58:36] [debug] APP: rendering_time=0.058357000350952\r\n[2023-04-20 14:58:36] [debug] APP: memory_usage=1.63M\r\n[2023-04-20 14:58:36] [debug] APP: uri=/dashboard/activity\r\n[2023-04-20 14:58:36] [debug] ###############################################\r\n```\r\n\r\n</details>\r\n\r\n### Configuration\r\n\r\nInstalled as a Podman container from ghcr.io/kanboard/kanboard\r\n\r\n- Kanboard version: 1.2.28 <!-- provide exact version (not master or main) -->\r\n- Database type and version: SQLite 3.40.1\r\n- PHP version:  8.1.17\r\n- OS: Linux\r\n- Browser: Firefox 111.0\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "nosoop",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/ServiceProvider/RouteProvider.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "10",
+  "projeto": "kanboard",
+  "issue": "5383",
+  "pr": "5384",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "1",
+  "linhas": "22",
+  "commit_base": "61144fd66cd4d38327ad0174c5c137def6707287",
+  "commit_merge": "fe5044c1be320a289f97f31b1cdc854d2cb3873b",
+  "fechada": "2023-12-02",
+  "titulo": "Malformed API response",
+  "corpo": "\r\n### Checklist\r\n\r\n- [ x] I verified that Kanboard is correctly installed\r\n- [ x] I verified that the problem does not come from a plugin\r\n- [ x] I verified that the problem is not already reported\r\n- [ x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n### Actual behavior\r\n\r\nThe project API call \"getProjectByName\" returns a malformed response when searching for a project name that does not exist in the kanboard database. The response string starts with HTML and ends with Json.\r\n\r\n```\r\n<br /><b>Warning</b>:  Trying to access array offset on value of type null in <b>/var/www/app/app/Api/Procedure/ProjectProcedure.php</b> on line <b>25</b><br />{\"jsonrpc\":\"2.0\",\"result\":null,\"id\":\"56b2c799-0d7b-45e9-8922-8618e66b4a6a\"}\r\n```\r\n\r\n### Expected behavior\r\n\r\n```\r\n----------  send request  ---------->\r\n{\r\n  \"jsonrpc\" : \"2.0\",\r\n  \"method\" : \"getProjectByName\",\r\n  \"id\" : \"dc839cf7-9668-4f9c-ab7a-0eb1f8c67533\",\r\n  \"params\" : {\r\n    \"name\" : \"project82fd8d3e-5027-4152-b399-686300fdb6fd\"\r\n  }\r\n}\r\n<----------  get response  ----------\r\n{\r\n  \"jsonrpc\" : \"2.0\",\r\n  \"result\" : null,\r\n  \"id\" : \"dc839cf7-9668-4f9c-ab7a-0eb1f8c67533\"\r\n}\r\n```\r\n\r\n### Steps to reproduce\r\n\r\nIn one of my Unit tests against the project API. I spin up a Docker container kanboard/kanboard:v1.2.18 and start an integration test.\r\n\r\nWhen checking that a given project name does not exist in the database. I get different responses from different Docker container versions.\r\n\r\n#### For Docker container v1.2.18 and lower\r\n\r\nEverything works as expected\r\n\r\n#### For Docker container v1.2.19 to v1.2.21\r\n\r\nA PHP Notice shows in the docker console output.\r\n\r\n```\r\nCreating network \"kanboard_default\" with driver \"bridge\"\r\nCreating kanboard_maven_1\r\nCreating kanboard_kanboard_1\r\nAttaching to kanboard_maven_1, kanboard_kanboard_1\r\nkanboard_1  | Generating a RSA private key\r\nkanboard_1  | ..........................................+++++\r\nkanboard_1  | ................+++++\r\nkanboard_1  | writing new private key to '/etc/nginx/ssl/kanboard.key'\r\nkanboard_1  | -----\r\nkanboard_1  | PHP message: PHP Notice:  Trying to access array offset on value of type null in /var/www/app/app/Api/Procedure/ProjectProcedure.php on line 25\"\r\nkanboard_1  | 2023/11/29 11:56:42 [error] 16#16: *1 FastCGI sent in stderr: \"PHP message: PHP Notice:  Trying to access array offset on value of type null in /var/www/app/app/Api/Procedure/ProjectProcedure.php on line 25\" while reading response header from upstream, client: 172.19.1.1, server: localhost, request: \"POST /jsonrpc.php HTTP/1.1\", upstream: \"fastcgi://unix:/var/run/php-fpm.sock:\", host: \"172.19.1.1\"\r\n```\r\n#### For Docker container 1.2.22\r\n\r\nThe API returns the malformed HTML + Json response which crashes my Java Jason Parser.\r\n\r\n```\r\n<br /><b>Warning</b>:  Trying to access array offset on value of type null in <b>/var/www/app/app/Api/Procedure/ProjectProcedure.php</b> on line <b>25</b><br />{\"jsonrpc\":\"2.0\",\"result\":null,\"id\":\"56b2c799-0d7b-45e9-8922-8618e66b4a6a\"}\r\n```\r\n#### For Docker container 1.2.33\r\n\r\nThe malformed response still exists in the current version.\r\n\r\n### Configuration\r\n\r\n- Kanboard version: see above\r\n- Database type and version: Docker container\r\n- PHP version: Docker container\r\n- OS: Docker container\r\n- Browser: None, API request\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "phoen1x",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Api/Procedure/ProjectProcedure.php",
+    "status": "modified",
+    "mais": 15,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/integration/ProjectProcedureTest.php",
+    "status": "modified",
+    "mais": 7,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "11",
+  "projeto": "kanboard",
+  "issue": "5486",
+  "pr": "5487",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "22",
+  "commit_base": "0a292c1dca3b7aa01c12a185b931c34c45de025c",
+  "commit_merge": "616893832c11edfa72676953f35661deb1e9c3a4",
+  "fechada": "2024-06-12",
+  "titulo": "\"Send by email\" broken since 1.2.36",
+  "corpo": "### Checklist\r\n\r\n- [x] I verified that Kanboard is correctly installed\r\n- [x] I verified that the problem does not come from a plugin\r\n- [x] I verified that the problem is not already reported\r\n- [x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\nI've debugged this a bit, and it seems to fail here: https://github.com/kanboard/kanboard/blob/0a292c1dca3b7aa01c12a185b931c34c45de025c/app/Validator/CommentValidator.php#L31-L32\r\n\r\nIt checks that the form sends a visibility, but there is no such thing in that form.\r\n\r\nThis change was added recently in #5449\r\n\r\n### Actual behaviour\r\n\r\n* Nothing happens and the email form is reshown\r\n\r\n### Expected behaviour\r\n\r\n* An email is sent\r\n\r\n### Steps to reproduce\r\n\r\n* Go to a task\r\n* Go to the comments secions\r\n* Click on \"Send by email\"\r\n* Fill out the form\r\n* Send\r\n\r\n### Configuration\r\n\r\n- Kanboard version: 1.2.37 \r\n- Database type and version: sqlite\r\n- PHP version: 8.1\r\n- OS: Linux\r\n- Browser: Firefox\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "lazka",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Template/comment_mail/create.php",
+    "status": "modified",
+    "mais": 22,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "12",
+  "projeto": "kanboard",
+  "issue": "3811",
+  "pr": "5139",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "1",
+  "linhas": "38",
+  "commit_base": "277357277fc3781e6b1818a5b37efb5c5e9c9961",
+  "commit_merge": "d0941ccd4e4e82f2c138a6641323f1d8bd88fd62",
+  "fechada": "2023-02-14",
+  "titulo": "Tasks do not update time spent-extimated when removing subtasks",
+  "corpo": "This issue is:\r\nBug report\r\n\r\n\r\n### Actual behaviour\r\nWhen I remove a subtask, the parent task does not update time spent and estimated\r\n\r\n### Expected behaviour\r\nParent task should update time spent and estimated\r\n\r\n### Steps to reproduce\r\nCreate a task, and 2 subtask for it, with time spent and estimated.  \r\nRemove one subtask.\r\n\r\n### Configuration\r\n\r\n- Kanboard version: 1.1.1\r\n- Database type and version: mysql 5.5.59-0ubuntu0.14.04.1\r\n- PHP version: 5.5.9-1ubuntu4.24\r\n- OS: ubuntu 14.04\r\n- Browser: Chromium 65.0.3325.181\r\n\r\n### Proposed solution\r\nIn `SubtaskModel->remove` function we can detect main task id and call `$this->subtaskTimeTrackingModel->updateTaskTimeTracking($task['id'])` as in`SubtaskModel->update` function. ",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "luca-bitvark",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Model/SubtaskModel.php",
+    "status": "modified",
+    "mais": 7,
+    "menos": 1
+   },
+   {
+    "arquivo": "tests/units/Model/SubtaskModelTest.php",
+    "status": "modified",
+    "mais": 30,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "13",
+  "projeto": "kanboard",
+  "issue": "5367",
+  "pr": "5900",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "1",
+  "linhas": "52",
+  "commit_base": "cf53b54597b67b60140586c09c2fe6132ead013c",
+  "commit_merge": "69ce6fe26df664d11d6d9b04eaabc2f94789fe17",
+  "fechada": "2026-10-02",
+  "titulo": "Windows IIS: Logging in for the first time fails to redirect to dashboard upon sucessful login",
+  "corpo": "### Checklist\n\n- [x] I verified that Kanboard is correctly installed\n- [X] I verified that the problem does not come from a plugin\n- [X] I verified that the problem is not already reported\n- [X] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\n\n### Actual behaviour\n\nAfter succesfully logging in to Kanbaord for the first time on any web browser, it fails to redirect the user to the dashboard page.\nWhen the correct username and password is entered, no message is displayed on the login page. However, removing the query string from the URL (`?controller=AuthController&action=login`) after logging in redirects the user to their dashboard correctly, and does so presistently for every other login attempt performed on that browser.\n\n### Expected behaviour\n\nAfter logging in with the correct credentials, the page should be redirected to the dashboard page.\n\n### Steps to reproduce\n\n1. Extract Kanbaord to any directory IIS has access to.\n2. Add the website in IIS as a new web application. (I configured it under the Default Web Site application, with the alias \"Kanboard\")\n3. Open the website using the bindings set to the website.\n4. Login as the admin user in any web browser.\n\n### Logs\n\nKanboard debug log when loggin in as admin on new browser - [Github Gist](https://gist.github.com/Mr-Kaos/ef2a01552cbbb0947b8edf1d29ab38c0).\n\n### Configuration\n\n- Kanboard version: 1.2.33\n- Database type and version: sqlite (default), MS SQL Server (2019)\n- PHP version: 8.1, 8.2\n- OS: Windows Server 2016, Windows Server 2019, Windows 10 22H2\n- Browser: Microsoft Edge, Google Chrome, Firefox, Internet Explorer.\n\nThe web servers are accessed locally on a local intranet. No external access is configured. All instances were tested with URL rewrite turned on and off.\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "Mr-Kaos",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Core/Session/SessionManager.php",
+    "status": "modified",
+    "mais": 13,
+    "menos": 1
+   },
+   {
+    "arquivo": "tests/units/Core/Session/SessionManagerTest.php",
+    "status": "added",
+    "mais": 38,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "14",
+  "projeto": "kanboard",
+  "issue": "5931",
+  "pr": "5932",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "5",
+  "linhas": "36",
+  "commit_base": "e197e71af4ff9f371b931ab0338b2b41827e6394",
+  "commit_merge": "c50f1c645a58bf963e8433a23505fadc3f443700",
+  "fechada": "2026-10-23",
+  "titulo": "[Bug]: docker kanboard:v1.2.55 shows picodb deprecation message",
+  "corpo": "### Bug Summary\n\nWhen opening kanboard it shows a message in the header\n\n### Description\n\nI get the following message:\n```\nDeprecated: Constant PDO::MYSQL_ATTR_INIT_COMMAND is deprecated since 8.5, use Pdo\\Mysql::ATTR_INIT_COMMAND instead in /var/www/app/libs/picodb/lib/PicoDb/Driver/Mysql.php on line 86\n```\n\n### Steps to Reproduce\n\n- Pull kanboard:v1.2.55\n- Start it\n- Use it\n\n### Expected Behavior\n\nDoesn't show the message.\n\n### Actual Behavior\n\nShows a deprecation message.\n\n### Version\n\nv1.2.55\n\n### Database\n\nMariaDB\n\n### PHP Version\n\n_No response_\n\n### Browser\n\n_No response_\n\n### Operating System\n\n_No response_\n\n### Relevant Logs or Error Output\n\n```shell\n\n```\n\n### Additional Context\n\n_No response_\n\n### Checklist\n\n- [x] I have searched existing issues to ensure this bug hasn't been reported before.\n- [x] I verified that the problem is not caused by a plugin. Please report the issue to the plugin author if applicable.",
+  "rotulos_issue": [
+   "triage needed"
+  ],
+  "autor_issue": "blubiblub",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Core/Http/Client.php",
+    "status": "modified",
+    "mais": 0,
+    "menos": 3
+   },
+   {
+    "arquivo": "app/Core/Thumbnail.php",
+    "status": "modified",
+    "mais": 0,
+    "menos": 6
+   },
+   {
+    "arquivo": "libs/Captcha/CaptchaBuilder.php",
+    "status": "modified",
+    "mais": 0,
+    "menos": 1
+   },
+   {
+    "arquivo": "libs/jsonrpc/src/JsonRPC/HttpClient.php",
+    "status": "modified",
+    "mais": 0,
+    "menos": 1
+   },
+   {
+    "arquivo": "libs/picodb/lib/PicoDb/Driver/Mysql.php",
+    "status": "modified",
+    "mais": 20,
+    "menos": 5
+   }
+  ]
+ },
+ {
+  "ordem": "15",
+  "projeto": "kanboard",
+  "issue": "3879",
+  "pr": "5899",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "1",
+  "linhas": "82",
+  "commit_base": "9ce6a5edc5b646ef15780cb445bc6d2c39d9898f",
+  "commit_merge": "cf53b54597b67b60140586c09c2fe6132ead013c",
+  "fechada": "2026-09-11",
+  "titulo": "JSON-RPC: batch returns wrong result on error",
+  "corpo": "### Actual behaviour\r\n\r\n1. Make a batch call with several requests.\r\n2. One of the requests should fail.\r\n3. This leads to the whole batch request failure, returning single response instead of the array of responses.\r\n\r\nFor example,  call a batch with `getVersion` and `getProjectById` requests. Project with given `project_id` does not exist:\r\n\r\n```\r\n--> [\r\n    {\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"getVersion\"},\r\n    {\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"getProjectById\", \"params\": {\"project_id\": \"7\"}}\r\n]\r\n```\r\n\r\nServer returns single response with access error:\r\n\r\n```\r\n<-- {\"jsonrpc\": \"2.0\", \"error\": {\"code\": 403, \"message\": \"Forbidden\"}, \"id\": null}\r\n```\r\n\r\n\r\n### Expected behaviour\r\n\r\nAccording to [JSON-RPC spec](http://www.jsonrpc.org/specification#batch) batch should return array of responses even if any of those fail. See their example named \"rpc call Batch\".\r\n\r\nIn my example I would expect something like:\r\n\r\n```\r\n<-- [\r\n    {\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": \"1.2.3\"},\r\n    {\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": 403, \"message\": \"Forbidden\"}}\r\n]\r\n```",
+  "rotulos_issue": [
+   "bug",
+   "triage needed"
+  ],
+  "autor_issue": "dvor",
+  "arquivos_pr": [
+   {
+    "arquivo": "libs/jsonrpc/src/JsonRPC/Request/BatchRequestParser.php",
+    "status": "modified",
+    "mais": 18,
+    "menos": 6
+   },
+   {
+    "arquivo": "tests/units/Api/BatchRequestTest.php",
+    "status": "added",
+    "mais": 58,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "16",
+  "projeto": "kanboard",
+  "issue": "4079",
+  "pr": "5228",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "78",
+  "commit_base": "887c1a959c0f6f08343fe7e04dbf0ac4b711340f",
+  "commit_merge": "e2ad014cde932c8145296afe8669ab7b6c3dbcd3",
+  "fechada": "2023-04-03",
+  "titulo": "URL Rewrite does not rewrite everything",
+  "corpo": "Hi,\r\n\r\nI've activated URL rewriting, it works, for example \"Project Management\" goes to `/projects`.\r\nPerfect.\r\n\r\nHowever, some Kanboard parts are not rewritten.\r\nFor example, \"My activity stream\" is still `/?controller=ActivityController&action=user`\r\n\"My calendar\" is `/?controller=CalendarController&action=user&plugin=Calendar`\r\n\"Project Gantt chart\" is `/?controller=ProjectGanttController&action=show&plugin=Gantt`\r\n\r\nAny reason why ?\r\n\r\nThank you very much 👍\r\n\r\nBen",
+  "rotulos_issue": [
+   "enhancement"
+  ],
+  "autor_issue": "benrubson",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/ServiceProvider/RouteProvider.php",
+    "status": "modified",
+    "mais": 76,
+    "menos": 2
+   }
+  ]
+ },
+ {
+  "ordem": "17",
+  "projeto": "kanboard",
+  "issue": "5393",
+  "pr": "5652",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "4",
+  "commit_base": "4b9cad82c932975a5515573398bb65b879178f46",
+  "commit_merge": "f8c9ebd672efe19aa407793bb5b12965564df31f",
+  "fechada": "2025-05-11",
+  "titulo": "Use creator_id param in task api procedure - creation",
+  "corpo": "The Task API creation procedure doesn't take into account the `creator_id` param, it [overrides](https://github.com/kanboard/kanboard/blob/b628f40a0b7d4eb8ffd4c7a273c11b481120dcf5/app/Api/Procedure/TaskProcedure.php#L104-L106) to the session user id.\r\n\r\nCould be good if the value is not overrided, like this [recently change](https://github.com/kanboard/kanboard/pull/5349).",
+  "rotulos_issue": [],
+  "autor_issue": "kip-13",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Api/Procedure/TaskProcedure.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 2
+   }
+  ]
+ },
+ {
+  "ordem": "18",
+  "projeto": "kanboard",
+  "issue": "5463",
+  "pr": "5464",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "21",
+  "commit_base": "644ad39125b205b1432755d3b614a79068590d2c",
+  "commit_merge": "50b5362c7890751e588cc1179aceec4d4974a172",
+  "fechada": "2024-05-03",
+  "titulo": "[v1.2.36] Commenting buggy",
+  "corpo": "### Checklist\r\n\r\n- [x] I verified that Kanboard is correctly installed\r\n- [x] I verified that the problem does not come from a plugin\r\n- [x] I verified that the problem is not already reported\r\n- [x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n<!-- Please, read the documentation: https://docs.kanboard.org/ -->\r\n\r\n### Actual behaviour\r\n\r\nWhen I want to add a comment via the `Add a comment` modal after e.g. pressing `c` to open it, the comment cannot be saved and the modal stays open. Also the edit cursors in the text box jumps to the start of the text.\r\n\r\n### Expected behaviour\r\n\r\nWhen I add a comment via the comment modal I want the comment to be saved and shown after hitting the \"Save\" button.\r\n\r\n### Steps to reproduce\r\n\r\n- Update Kanboard to version v1.2.36 (or switch to the commit by `git checkout tags/v1.2.36`)\r\n- Open any task you might have in the database (or create a new task)\r\n- Press `c` to open the comment modal or use `Add a comment` from the left sitebar\r\n- Enter text and hit `Save`\r\n\r\n### Logs\r\n\r\nUnfortunately there are no logs. Yet I plan to investigate the issue as well on my own. In the meantime maybe @YannisHoareau can help as well, since they added the new comment features, right?\r\n\r\n### Configuration\r\n\r\nSince I tested it on my webspace and locally on my machine I basically tested on two different kinds of versions for DB, PHP and Linux OS.\r\n\r\n- Kanboard version: v1.2.36\r\n- Database type and version: MariaDB 10.2 and MariaDB 10.11.4\r\n- PHP version: 8.1.28 and 8.2.0\r\n- OS: Linux 6.1.67 and 4.15.0\r\n- Browser: Firefox\r\n",
+  "rotulos_issue": [
+   "bug",
+   "triage needed"
+  ],
+  "autor_issue": "Tagirijus",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Template/comment/create.php",
+    "status": "modified",
+    "mais": 21,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "19",
+  "projeto": "kanboard",
+  "issue": "5526",
+  "pr": "5534",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "5",
+  "commit_base": "19013defc8448a2c90a30e969746259e7bf0154c",
+  "commit_merge": "41382f6ff8316e7c80b21a8b4f3eb3e1b85089ca",
+  "fechada": "2024-08-16",
+  "titulo": "Error uploading avatar in PNG format",
+  "corpo": "### Steps to reproduce\r\nDownload avatar in PNG format. \r\n\r\n\r\n### Logs\r\n`FastCGI sent in stderr: \"PHP message: PHP Warning:  imagecreatefromstring(): gd-png: libpng warning: iCCP: profile 'sRGB IEC61966-2.1': 'desc': ICC profile tag start not a multiple of 4 in /var/www/app/app/Core/Thumbnail.php on line 78\" while reading response header from upstream, client: 172.17.0.1, server: localhost, request: \"GET /?controller=AvatarFileController&action=image&user_id=1&hash=7de071c73a181d35fc9169dcf8f197fd&size=48 HTTP/2.0\", upstream: \"fastcgi://unix:/var/run/php-fpm.sock:\", host: \"\"`\r\n\r\n### Configuration\r\n\r\n- Kanboard version: 1.2.38\r\n- Database type and version:  sqlite 3.45.3\r\n- PHP version: 8.3.9\r\n- OS: Linux 5.15.153.1-microsoft-standard-WSL2 (Docker)\r\n\r\n**As a result, the avatar is not displayed.**",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "dodedov",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Core/Thumbnail.php",
+    "status": "modified",
+    "mais": 3,
+    "menos": 2
+   }
+  ]
+ },
+ {
+  "ordem": "20",
+  "projeto": "kanboard",
+  "issue": "4253",
+  "pr": "5173",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "2",
+  "linhas": "66",
+  "commit_base": "ce3e8ca6bb28c6e4ceaee1a5425c2940f71b2443",
+  "commit_merge": "59a4c7f73bd32e6646cf32331546dd1f6e0c4ead",
+  "fechada": "2023-03-25",
+  "titulo": "Duplicating / Cloning project loses some data out of tasks",
+  "corpo": "### Actual behaviour\r\n\r\nI have set up a project with lots of tasks, many of which have lists of subtasks and external links to resources on the internet.\r\n\r\nWhen I duplicate this project (all the checkboxes are ticked during duplication process), it duplicates the tasks, the subtasks... but not the external links.\r\n\r\n### Expected behaviour\r\n\r\nWhen duplicating a project with everything turned on, EVERYTHING should be duplicated into the new project.  Specifically, the external links on tasks should go across too.\r\n\r\n### Steps to reproduce\r\n\r\n1. Create a new project\r\n2. Create a task in the project\r\n3. Create an external link in the new task\r\n4. Go to project configuration\r\n5. Click \"Duplicate\" in the left pane\r\n6. Turn on all the checkboxes\r\n7. Open the task in the cloned project, notice that it does not have any external links\r\n\r\n### Screenshots\r\n![Screenshot from 2019-07-29 21-14-05](https://user-images.githubusercontent.com/16192343/62075772-482eeb00-b246-11e9-9623-b711aca1eef5.png)\r\n![Screenshot from 2019-07-29 21-15-36](https://user-images.githubusercontent.com/16192343/62075773-48c78180-b246-11e9-89cf-b3cc5fc2f4ef.png)\r\n![Screenshot from 2019-07-29 21-15-58](https://user-images.githubusercontent.com/16192343/62075775-48c78180-b246-11e9-9147-1e41bd78c23e.png)\r\n![Screenshot from 2019-07-29 21-16-11](https://user-images.githubusercontent.com/16192343/62075777-49601800-b246-11e9-9722-2ab1b396c2a3.png)\r\n\r\n\r\n### Logs\r\n\r\n\r\n### Configuration\r\n\r\n    Application version: 1.2.9\r\n    PHP version: 7.2.20-1+0~20190710.23+debian8~1.gbp2428c5\r\n    PHP SAPI: fpm-fcgi\r\n    OS version: Linux 4.9.0-0.bpo.9-amd64\r\n    Database driver: mysql\r\n    Database version: 10.1.40-MariaDB-1~jessie\r\n    Browser: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101 Firefox/68.0\r\n\r\n",
+  "rotulos_issue": [
+   "enhancement"
+  ],
+  "autor_issue": "jpretori",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Model/FileModel.php",
+    "status": "modified",
+    "mais": 8,
+    "menos": 3
+   },
+   {
+    "arquivo": "app/Model/TaskProjectDuplicationModel.php",
+    "status": "modified",
+    "mais": 18,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Action/TaskDuplicateAnotherProjectTest.php",
+    "status": "modified",
+    "mais": 6,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Model/ProjectDuplicationModelTest.php",
+    "status": "modified",
+    "mais": 18,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Model/TaskFileModelTest.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   },
+   {
+    "arquivo": "tests/units/Model/TaskProjectDuplicationModelTest.php",
+    "status": "modified",
+    "mais": 11,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "21",
+  "projeto": "kanboard",
+  "issue": "4989",
+  "pr": "5653",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "24",
+  "commit_base": "4ed723007add51ea295e8a31ba79e7636dfefef5",
+  "commit_merge": "ee4e59079d5c53acfd817452395e1cc8542d1e33",
+  "fechada": "2025-05-11",
+  "titulo": "Add \"low priority\" and \"high priority\" parameters to the API request \"createProject\"",
+  "corpo": "Hi,\r\n\r\nI'm currently working on a SCRUM environment, and I wrote a script to automatically generate our model or sprints using KanBoard's API.\r\n\r\nEverything works fine (project configuration, roles, columns, task transfer, etc) except one thing : we cannot configure the low and high priority.\r\n\r\nOur team works with priority from 0 to 5, and the default max is 3. \r\n\r\nIs it possible to add those parameters (\"low priority\" and \"high priority\") in the project creation API path?\r\n\r\nThanks for you're help,\r\nHave a good day\r\n\r\n",
+  "rotulos_issue": [],
+  "autor_issue": "ridasiak",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Api/Procedure/ProjectProcedure.php",
+    "status": "modified",
+    "mais": 15,
+    "menos": 3
+   },
+   {
+    "arquivo": "app/Model/ProjectModel.php",
+    "status": "modified",
+    "mais": 3,
+    "menos": 3
+   }
+  ]
+ },
+ {
+  "ordem": "22",
+  "projeto": "kanboard",
+  "issue": "4950",
+  "pr": "5111",
+  "estrato": "facil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "7c0a239ec399124207b86fcd6b22ade38c5c7574",
+  "commit_merge": "8902c1448d5dc05604628438368569aafd3cc2f2",
+  "fechada": "2023-01-06",
+  "titulo": "Wildcard-Search not working properly",
+  "corpo": "### Checklist\r\n\r\n- [x] I verified that Kanboard is correctly installed\r\n- [x] I verified that the problem does not come from a plugin\r\n- [x] I verified that the problem is not already reported\r\n- [x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n### Actual behaviour\r\n\r\nSearch for \"tag:UC*\" does not find tasks with tag \"UC: ExampleUseCase\".\r\n\r\n### Expected behaviour\r\n\r\nSearch for \"tag:UC*\" finds tasks with tag \"UC: ExampleUseCase\".\r\n\r\nTo my understanding, wildcards should work like this, [according to documentation](https://docs.kanboard.org/en/latest/user_guide/search.html#search-by-external-reference). Please consider this a feature request if I got anything wrong and wildcard-search is not supposed to work that way.\r\n\r\n### Steps to reproduce\r\n\r\n1. Create a task with tag \"UC: ExampleUseCase\"\r\n2. Search for \"tag:UC*\" and note that the search returns no results.\r\n\r\n### Configuration\r\n\r\n- Kanboard version: Kanboard v1.2.21 (running in Docker)\r\n- Database type and version: sqlite 3.36.0\r\n- PHP version: PHP 7.4.27\r\n- OS: MacOS Monterey 12.2 (Client), Ubuntu Server 20.04.3 LTS / Docker (Server)\r\n- Browser: Safari 15.3 (17612.4.9.1.5) AND Firefox 96.0.3 (64-bit)\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "HerrDings",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Filter/TaskTagFilter.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "23",
+  "projeto": "kanboard",
+  "issue": "5087",
+  "pr": "5242",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "7",
+  "commit_base": "ae7bc0b74d782df5e7442b91f6975d15d8e0c8ea",
+  "commit_merge": "0b1c2011ed88d5b0b1a319112bd08a944ae876aa",
+  "fechada": "2023-04-12",
+  "titulo": "Translations will be lost when notifying users in a notification plugin",
+  "corpo": "### Checklist\r\n\r\n- [x] I verified that Kanboard is correctly installed\r\n- [x] I verified that the problem does not come from a plugin\r\n- [x] I verified that the problem is not already reported\r\n- [x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n### Actual behaviour\r\nTranslations will be unloaded before notifying users. But only translations in folder `app/Locale` will be reloaded after that. The translations in a plugin are lost.\r\n\r\n`app/Model/UserNotificationModel.php` :\r\n```php\r\npublic function sendUserNotification(array $user, $event_name, array $event_data)\r\n{\r\n    Translator::unload();\r\n\r\n    // Use the user language otherwise use the application language (do not use the session language)\r\n    if (! empty($user['language'])) {\r\n        Translator::load($user['language']);\r\n    } else {\r\n        Translator::load($this->configModel->get('application_language', 'en_US'));\r\n    }\r\n\r\n    foreach ($this->userNotificationTypeModel->getSelectedTypes($user['id']) as $type) {\r\n        $this->userNotificationTypeModel->getType($type)->notifyUser($user, $event_name, $event_data);\r\n    }\r\n\r\n    // Restore locales\r\n    $this->languageModel->loadCurrentLanguage();\r\n}\r\n```\r\n\r\n`app/Core/Translator.php`:\r\n```php\r\npublic static function load($language, $path = '')\r\n{\r\n    if ($path === '') {\r\n        $path = self::getDefaultFolder();\r\n    }\r\n\r\n    $filename = implode(DIRECTORY_SEPARATOR, array($path, $language, 'translations.php'));\r\n\r\n    if (file_exists($filename)) {\r\n        self::$locales = array_merge(self::$locales, require($filename));\r\n    }\r\n}\r\n```\r\n```php\r\npublic static function getDefaultFolder()\r\n{\r\n    return implode(DIRECTORY_SEPARATOR, array(__DIR__, '..', 'Locale'));\r\n}\r\n```",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "greyaz",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Core/Translator.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 2
+   },
+   {
+    "arquivo": "app/Model/UserNotificationModel.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "24",
+  "projeto": "kanboard",
+  "issue": "5017",
+  "pr": "5247",
+  "estrato": "media",
+  "papel": "reserva",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "1",
+  "linhas": "32",
+  "commit_base": "e06c6656bc156aad0092ab29e6dad12ff542e880",
+  "commit_merge": "d3f38d1bf2f445d6cc0812907c05cf288f573bc1",
+  "fechada": "2023-04-19",
+  "titulo": "Task link does not work in comment or task description",
+  "corpo": "# Hi,\r\n\r\nin the latest kanboard, with all plugins disabled, i cannot create a link from #<number> when clicking on the hover popup. when entering # i can see different tasks, but when clicking the text, no link is inserted :-( dont the same with @ to insert users, it shows up and works accordingly\r\n\r\n![grafik](https://user-images.githubusercontent.com/5631071/170846000-acc41d6a-7876-4078-9172-8f7cac2b4daf.png)\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "vmario89",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Core/Markdown.php",
+    "status": "modified",
+    "mais": 22,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Helper/TextHelperTest.php",
+    "status": "modified",
+    "mais": 10,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "25",
+  "projeto": "kanboard",
+  "issue": "4358",
+  "pr": "5940",
+  "estrato": "media",
+  "papel": "reserva",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "1",
+  "linhas": "64",
+  "commit_base": "81f9ab1d84ac0d723c22ec5d0b957ce528380d43",
+  "commit_merge": "1fcd9f697b88e1681fc142f79f9e454a7a16dd54",
+  "fechada": "2026-10-28",
+  "titulo": "When searching for user, give option to search by email",
+  "corpo": "When I invite a new user to join my Kanboard, I invite by email. I do not know which username they then use to sign up. When I try to add them to a board, I cannot search for them unless I know their username.",
+  "rotulos_issue": [],
+  "autor_issue": "19007361",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Filter/UserNameFilter.php",
+    "status": "modified",
+    "mais": 9,
+    "menos": 2
+   },
+   {
+    "arquivo": "tests/units/Filter/UserNameFilterTest.php",
+    "status": "added",
+    "mais": 53,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "26",
+  "projeto": "kanboard",
+  "issue": "4592",
+  "pr": "5140",
+  "estrato": "facil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "8",
+  "commit_base": "d0941ccd4e4e82f2c138a6641323f1d8bd88fd62",
+  "commit_merge": "31408f53aa60dee599949372aa243a3ccf2afe8a",
+  "fechada": "2023-02-15",
+  "titulo": "No way to assign color_id to a Tag via the API",
+  "corpo": "<!-- Please, read the documentation: https://docs.kanboard.org/ -->\r\n<!-- Ask questions on the Forum: https://kanboard.discourse.group/ -->\r\n\r\n### Actual behaviour\r\nAs per the [official doc](\r\nhttps://docs.kanboard.org/en/latest/api/tags_procedures.html#createtag), when trying to create a Tag via the API, the request has to look like so:\r\n\r\n```\r\n{\"jsonrpc\":\"2.0\",\"method\":\"createTag\",\"id\":1775436017,\"params\":[33,\"some tag\"]}\r\n```\r\nTherefore, it is not possible to also assign a color to a Tag via the API, only through the webUI.\r\n\r\nAs a side note, i implemented the request to use named parameters, not a list, and it also worked:\r\n\r\n```\r\n{\r\n    \"jsonrpc\": \"2.0\",\r\n    \"method\": \"createTag\",\r\n    \"id\": 1775436017,\r\n    \"params\": {\r\n        \"project_id\": 33\r\n        \"tag\": 'some tag\"\r\n    }\r\n}\r\n```\r\n\r\n### Expected behaviour\r\nThe way i expected it to work is to be able to add an optional field, called `color_id` (just as the getTag method returns this field):\r\n\r\n```\r\n{\"jsonrpc\":\"2.0\",\"method\":\"createTag\",\"id\":1775436017,\"params\":[33,\"some tag\", \"yellow\"]}\r\n```\r\n\r\nOr, again, using named parameters:\r\n\r\n```\r\n{\r\n    \"jsonrpc\": \"2.0\",\r\n    \"method\": \"createTag\",\r\n    \"id\": 1775436017,\r\n    \"params\": {\r\n        \"project_id\": 33\r\n        \"tag\": 'some tag\"\r\n        \"color_id\": 'yellow\"    \r\n    }\r\n}\r\n```\r\n\r\n- Kanboard version: v1.2.15\r\n- Database type and version:  mysql, 10.5.5-MariaDB-1:10.5.5+maria~focal\r\n- PHP version: 7.3.19\r\n- OS:  Linux 5.4.55-1-pve\r\n- Browser: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0",
+  "rotulos_issue": [],
+  "autor_issue": "mircea-pavel-anton",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Api/Procedure/TagProcedure.php",
+    "status": "modified",
+    "mais": 4,
+    "menos": 4
+   }
+  ]
+ },
+ {
+  "ordem": "27",
+  "projeto": "kanboard",
+  "issue": "5779",
+  "pr": "5822",
+  "estrato": "facil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "6695d6c6f89f57a651659e7d16287f1befa322fa",
+  "commit_merge": "6dd262d9783c03d4f138da41767c3fc79d5891a1",
+  "fechada": "2026-05-25",
+  "titulo": "Undefined variable in /app/Template/project_view/show.php on line 49",
+  "corpo": "Hey,\n\nI have an Issue with Kanboard Project Description view. The error says\n\n```\nWarning: Undefined variable $values in /var/www/app/app/Template/project_view/show.php on line 49\nWarning: Undefined variable $errors in /var/www/app/app/Template/project_view/show.php on line 49\n```\nI located this Line in this Repo but don't know enough php to understand the underlying problem.\nhttps://github.com/kanboard/kanboard/blob/86c0684f3610132b6c0628d56b29ceeaeca9d11b/app/Template/project_view/show.php#L49C99-L49C105\n\n\nI run Kanboard in Docker these are the configurations from the settings page:\n\n```\nVersion: v1.2.50\nPHP Version: 8.4.17\nPHP SAPI: fpm-fcgi\nHTTP-Client: cURL\nOS Version: Linux 6.8.0-52-generic\nDatenbanktreiber: sqlite\nDatenbank Version: 3.51.2\n```\n\nAny help would be appreciated. \nFor the moment I deleted the line in show.php, but would like to know the implications and possible drawbacks.\n\nkind regards,\nKevin",
+  "rotulos_issue": [],
+  "autor_issue": "kblase",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Template/project_view/show.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "28",
+  "projeto": "kanboard",
+  "issue": "5167",
+  "pr": "5259",
+  "estrato": "media",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "4",
+  "commit_base": "89821c759e93431671d80b4293d21c82704e04e9",
+  "commit_merge": "65a5f0f47de11021c24a987bd5d8a246362513d2",
+  "fechada": "2023-05-08",
+  "titulo": "Broken 'Hide this column' operation on a column in main Board view",
+  "corpo": "### Checklist\r\n\r\n- [x ] I verified that Kanboard is correctly installed\r\n- [x ] I verified that the problem does not come from a plugin\r\n- [x ] I verified that the problem is not already reported\r\n- [x ] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n<!-- Please, read the documentation: https://docs.kanboard.org/ -->\r\n\r\n### Actual behaviour\r\nSee: Fix board column header alignment [#4922 ](https://github.com/kanboard/kanboard/pull/4922)\r\nHi,\r\nI think this commit and subsequent merge operation has introduced kind of a problem related to \r\n'**Hide this column**' operation on a column in main Board view.\r\nChecking the [commit found here](https://github.com/kanboard/kanboard/commit/e745f8a23504368d456a879cc67e9bf2279e72ae) I can quickly see that \r\nfor `app/Template/board/table_column.php` and `app/Template/board/table_column_first.php` files, \r\nCSS class `board-column-expanded` is **replaced** with a brand new `board-column-expanded-header` CSS class.\r\n\r\nThe real problem became apparent when we take a look at [Kanboard.BoardColumnView.prototype.hideColumn method](https://github.com/kanboard/kanboard/blob/0216a3136b386ba05e2ce8339942f8490aca0f6b/assets/js/src/BoardColumnView.js#L44-L64) \r\n``` php\r\nKanboard.BoardColumnView.prototype.hideColumn = function(columnId) {\r\n    $(\".board-column-\" + columnId + \" .board-column-expanded\").hide();\r\n    $(\".board-column-\" + columnId + \" .board-column-collapsed\").show();\r\n    $(\".board-column-header-\" + columnId + \" .board-column-expanded\").hide();\r\n    $(\".board-column-header-\" + columnId + \" .board-column-collapsed\").show();\r\n\r\n    $(\".board-column-header-\" + columnId).each(function() {\r\n        $(this).removeClass(\"board-column-compact\");\r\n        $(this).addClass(\"board-column-header-collapsed\");\r\n    });\r\n\r\n    $(\".board-column-\" + columnId).each(function() {\r\n        $(this).addClass(\"board-column-task-collapsed\");\r\n    });\r\n\r\n    $(\".board-column-\" + columnId + \" .board-rotation\").each(function() {\r\n        $(this).css(\"width\", $(\".board-column-\" + columnId + \"\").height());\r\n    });\r\n\r\n    localStorage.setItem(\"hidden_column_\" + columnId, 1);\r\n};\r\n```\r\nand [Kanboard.BoardColumnView.prototype.showColumn method](https://github.com/kanboard/kanboard/blob/0216a3136b386ba05e2ce8339942f8490aca0f6b/assets/js/src/BoardColumnView.js#L66-L80) \r\n```\r\nKanboard.BoardColumnView.prototype.showColumn = function(columnId) {\r\n    $(\".board-column-\" + columnId + \" .board-column-expanded\").show();\r\n    $(\".board-column-\" + columnId + \" .board-column-collapsed\").hide();\r\n    $(\".board-column-header-\" + columnId + \" .board-column-expanded\").show();\r\n    $(\".board-column-header-\" + columnId + \" .board-column-collapsed\").hide();\r\n\r\n    $(\".board-column-header-\" + columnId).removeClass(\"board-column-header-collapsed\");\r\n    $(\".board-column-\" + columnId).removeClass(\"board-column-task-collapsed\");\r\n\r\n    if (localStorage.getItem(\"horizontal_scroll\") == 0) {\r\n        $(\".board-column-header-\" + columnId).addClass(\"board-column-compact\");\r\n    }\r\n\r\n    localStorage.removeItem(\"hidden_column_\" + columnId);\r\n};\r\n```\r\n in '_[assets/js/src/BoardColumnView.js](https://github.com/kanboard/kanboard/blob/main/assets/js/src/BoardColumnView.js)_' file.\r\n \r\n On lines no: **45**, **47** and respectively **67** and **69**, as are they numbered in the already linked file, \r\n there are `jquery` operations executed based on _`board-column-expanded`_ CSS class selector.\r\n I am new related to all **Kanboard** code and I don't know the full implications related.\r\n \r\n **My quick FIX** was to '**add**'  - _not to replace back_ - the old CSS class _`board-column-expanded`_ \r\n needed by the `javascript` methods already mentioned.\r\n \r\n**In** [file app/Template/board/table_column.php](https://github.com/kanboard/kanboard/blob/main/app/Template/board/table_column.php) I have changed line no 17 from\r\n `<div class=\"board-column-expanded-header\">` to `<div class=\"board-column-expanded board-column-expanded-header\">`.\r\n\r\n**Similarly in** [file app/Template/board/table_column_first.php](https://github.com/kanboard/kanboard/blob/main/app/Template/board/table_column_first.php) I have changed line no 10 from\r\n`<div class=\"board-column-expanded-header\">` to `<div class=\"board-column-expanded board-column-expanded-header\">`.\r\n\r\nHope this is helpful for somebody, thanks for all the hard work. VV\r\n\r\n_Originally posted by @almmos in https://github.com/kanboard/kanboard/issues/4922#issuecomment-1460733094_\r\n\r\n### Steps to reproduce\r\n\r\n\r\n### Screenshots\r\n\r\n<!-- If applicable, add screenshots to help explain your problem. -->\r\n![image](https://user-images.githubusercontent.com/95509326/224066055-63b27f1d-23d2-4996-ad50-3e3a1ccbb17c.png)\r\n\r\n### Logs\r\n\r\n\r\n### Configuration\r\n\r\n- Kanboard version: <!-- provide exact version (not master or main) -->\r\nv1.2.22 from FreeBSD packages system\r\nv1.2.27 from github\r\n- Database type and version: Sqlite 3.41.0\r\n- PHP version: 8.0.28\r\n- OS: FreeBSD 13.1-RELEASE-p6\r\n- Browser: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/110.0            ",
+  "rotulos_issue": [
+   "ui/ux issues"
+  ],
+  "autor_issue": "almmos",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Template/board/table_column.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   },
+   {
+    "arquivo": "app/Template/board/table_column_first.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "29",
+  "projeto": "kanboard",
+  "issue": "5642",
+  "pr": "5692",
+  "estrato": "media",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "6",
+  "commit_base": "15f04fa70fc8dd6d96a2164380e68afd42e43247",
+  "commit_merge": "8a564309abf8f7821447a138b51f953096ab7cbb",
+  "fechada": "2025-07-19",
+  "titulo": "[Bug]: login fails with warning about array offset on null",
+  "corpo": "### Bug Summary\n\nI try to login through oauth plugin and I get: Trying to access array offset on null in /var/www/app/app/Core/User/UserProfile.php on line 56\n\n### Description\n\nI try to login through oauth plugin and I get a warning \nWarning: Trying to access array offset on null in /var/www/app/app/Core/User/UserProfile.php on line 56\nand an error External authentication failed\n\nthis might be an issue with the plugin but the error is not in the plugin code? so I wanted to file it here\n\nI run it in a k3s cluster\n\n### Steps to Reproduce\n\nclick oauth2 login\n\n### Expected Behavior\n\nthe user is logged in\n\n### Actual Behavior\n\nerror and warnings are thrown as described\n\n### Version\n\nV1.2.44\n\n### Database\n\npostgres\n\n### PHP Version\n\n_No response_\n\n### Browser\n\n_No response_\n\n### Operating System\n\n_No response_\n\n### Relevant Logs or Error Output\n\n```shell\n\n```\n\n### Additional Context\n\n_No response_\n\n### Checklist\n\n- [x] I have searched existing issues to ensure this bug hasn't been reported before.\n- [x] I verified that the problem is not caused by a plugin. Please report the issue to the plugin author if applicable.",
+  "rotulos_issue": [],
+  "autor_issue": "fboerman",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Core/User/UserProfile.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 2
+   },
+   {
+    "arquivo": "app/Core/User/UserSync.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "30",
+  "projeto": "kanboard",
+  "issue": "5265",
+  "pr": "5266",
+  "estrato": "facil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "10",
+  "commit_base": "dfd3b4899bfb760190ee1d8819da0aa86f899bf3",
+  "commit_merge": "4121940ff1466b0c06fdebc35cc8dbd1f9c9213e",
+  "fechada": "2023-05-25",
+  "titulo": "Warning: filemtime() in AssetHelper.php",
+  "corpo": "Warning on top of every  page with docker image `6fa2b5ca20e0`\r\n~~~php\r\nWarning: filemtime(): stat failed for /var/www/app/assets/css/app.min.css in /var/www/app/app/Helper/AssetHelper.php on line 41\r\n~~~\r\n\r\nInfos of docker image, see ...\r\n~~~bash\r\ndocker image inspect kanboard/kanboard:latest > image_inspect.txt\r\n~~~\r\n[image_inspect.txt](https://github.com/kanboard/kanboard/files/11552312/image_inspect.txt)\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "frastr",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Core/User/UserSession.php",
+    "status": "modified",
+    "mais": 8,
+    "menos": 2
+   }
+  ]
+ },
+ {
+  "ordem": "31",
+  "projeto": "kanboard",
+  "issue": "5112",
+  "pr": "5122",
+  "estrato": "media",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "6",
+  "commit_base": "3824e6e9aa29017e96caae10670546db85dd9ed7",
+  "commit_merge": "32667285a8942a5c147ce308a8635fcdc84ce6b9",
+  "fechada": "2023-01-13",
+  "titulo": "Getting \"Invalid date\" when running on PHP version 8.2",
+  "corpo": "### Checklist\r\n\r\n- [x] I verified that Kanboard is correctly installed\r\n- [x] I verified that the problem does not come from a plugin\r\n- [x] I verified that the problem is not already reported\r\n- [x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n### Actual behaviour\r\n\r\nApplication settings are configured as follows:\r\n- *Date format:* `Y/m/d`\r\n- *Time format:* `H:i`\r\n\r\nWhen trying to save the date of `2022/12/26 18:42` (the time as of now), the UI shows \"Invalid Date\" below either the due date field, or the start date field. This persists if changing either field to `2022-12-26 18:42` (which, appears to be acceptable per the documentation and code).\r\n\r\n### Expected behaviour\r\n\r\nThe date is accepted without issue.\r\n\r\n### Steps to reproduce\r\n\r\nSee above. Changing the webserver to use PHP 8.1 does not have this issue at all (with no other changes), hence I suspect the issue has something to do with how PHP 8.2 is interacting with dates (and/or, related to some date lib this app is using). In PHP docs, I see there is some backwards incompatible changes related to dates ([ref - \"Migrating from PHP 8.1.x to 8.2.x\"](https://www.php.net/manual/en/migration82.incompatible.php#migration82.incompatible.date)), but not sure if this is exactly why.\r\n\r\n### Configuration\r\n\r\n- **Kanboard version:** `1.2.25`\r\n- **PHP version:** `8.2`\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "ChrisCarini",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Core/DateParser.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 1
+   },
+   {
+    "arquivo": "libs/SimpleValidator/Validators/Date.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "33",
+  "projeto": "kanboard",
+  "issue": "5164",
+  "pr": "5561",
+  "estrato": "facil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "4",
+  "commit_base": "8de45f5ee7adabbe0da52f110ca3bc344e492a79",
+  "commit_merge": "d9304a57cdee7fca9615385b8040f246d4e13a9b",
+  "fechada": "2024-09-27",
+  "titulo": "Wrong column name refered as id - schema version 90",
+  "corpo": "### Checklist\r\n\r\n- [x ] I verified that Kanboard is correctly installed\r\n- [x ] I verified that the problem does not come from a plugin\r\n- [x ] I verified that the problem is not already reported\r\n- [x ] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n<!-- Please, read the documentation: https://docs.kanboard.org/ -->\r\n\r\n### Actual behaviour\r\n**Trying to manually install and run Kanboard, when accessing the service for the first time - the login page - I receive the following output:**\r\nInternal Error: Unable to run SQL migrations: Running migration \\Schema\\version_1, Running migration \\Schema\\version_2, Running migration \\Schema\\version_3, Running migration \\Schema\\version_4, Running migration \\Schema\\version_5, Running migration \\Schema\\version_6, Running migration \\Schema\\version_7, Running migration \\Schema\\version_8, Running migration \\Schema\\version_9, Running migration \\Schema\\version_10, Running migration \\Schema\\version_11, Running migration \\Schema\\version_12, Running migration \\Schema\\version_13, Running migration \\Schema\\version_14, Running migration \\Schema\\version_15, Running migration \\Schema\\version_16, Running migration \\Schema\\version_17, Running migration \\Schema\\version_18, Running migration \\Schema\\version_19, Running migration \\Schema\\version_20, Running migration \\Schema\\version_21, Running migration \\Schema\\version_22, Running migration \\Schema\\version_23, Running migration \\Schema\\version_24, Running migration \\Schema\\version_25, Running migration \\Schema\\version_26, Running migration \\Schema\\version_27, Running migration \\Schema\\version_28, Running migration \\Schema\\version_29, Running migration \\Schema\\version_30, Running migration \\Schema\\version_31, Running migration \\Schema\\version_32, Running migration \\Schema\\version_33, Running migration \\Schema\\version_34, Running migration \\Schema\\version_35, Running migration \\Schema\\version_36, Running migration \\Schema\\version_37, Running migration \\Schema\\version_38, Running migration \\Schema\\version_39, Running migration \\Schema\\version_40, Running migration \\Schema\\version_41, Running migration \\Schema\\version_42, Running migration \\Schema\\version_43, Running migration \\Schema\\version_44, Running migration \\Schema\\version_45, Running migration \\Schema\\version_46, Running migration \\Schema\\version_47, Running migration \\Schema\\version_48, Running migration \\Schema\\version_52, Running migration \\Schema\\version_53, Running migration \\Schema\\version_54, Running migration \\Schema\\version_55, Running migration \\Schema\\version_56, Running migration \\Schema\\version_57, Running migration \\Schema\\version_58, Running migration \\Schema\\version_59, Running migration \\Schema\\version_60, Running migration \\Schema\\version_61, Running migration \\Schema\\version_62, Running migration \\Schema\\version_63, Running migration \\Schema\\version_64, Running migration \\Schema\\version_65, Running migration \\Schema\\version_66, Running migration \\Schema\\version_67, Running migration \\Schema\\version_68, Running migration \\Schema\\version_69, Running migration \\Schema\\version_70, Running migration \\Schema\\version_71, Running migration \\Schema\\version_72, Running migration \\Schema\\version_73, Running migration \\Schema\\version_74, Running migration \\Schema\\version_75, Running migration \\Schema\\version_76, Running migration \\Schema\\version_77, Running migration \\Schema\\version_78, Running migration \\Schema\\version_79, Running migration \\Schema\\version_80, Running migration \\Schema\\version_81, Running migration \\Schema\\version_82, Running migration \\Schema\\version_83, Running migration \\Schema\\version_84, Running migration \\Schema\\version_85, Running migration \\Schema\\version_86, Running migration \\Schema\\version_87, Running migration \\Schema\\version_88, Running migration \\Schema\\version_89, Running migration \\Schema\\version_90, SQLSTATE[HY000]: General error: 1 no such column: id (You may have to fix it manually)\r\n\r\n**On a subsequent reload of the page the error returned is limited to:**\r\nInternal Error: Unable to run SQL migrations: Running migration \\Schema\\version_90, SQLSTATE[HY000]: General error: 1 no such column: id (You may have to fix it manually)\r\n\r\n<!-- A clear and concise description of what the bug is. -->\r\n**Possible FIX**\r\nThe migration script return an error in [**php function**](https://github.com/kanboard/kanboard/blob/main/app/Schema/Sqlite.php#L447-L474) \"version_90\" related to adding a new '**role**' column in '**project_has_users**' table.\r\nThe script is trying to update existing records with some value for the new column and on [**line 466**](https://github.com/kanboard/kanboard/blob/main/app/Schema/Sqlite.php#L466) is preparing the required SQL statement using '**id**' name in WHERE clause referring a non existing column in '**project_has_users**' table.\r\nI suppose the correct column to be referred to is '**user_id**'.\r\nSame error is encountered few lines down, on [**line 471**](https://github.com/kanboard/kanboard/blob/main/app/Schema/Sqlite.php#L471): '$row['id'],'. Here the reference is again to the same non existing column 'id' and I think this also must be change to '**user_id**'.\r\n\r\nApplying the already mentioned modification, allow me to access Kanboard login page without any more problems.\r\n\r\n**Important questions I don't have answer for:**\r\nWhy this error is revealed long time after the version 90 of the schema is in place?\r\nIs this related to a new or reviewed way on catching exception and handling them?\r\n### Expected behaviour\r\nTo access the Kanboard login page without any problems\r\n<!-- A clear and concise description of what you expected to happen. -->\r\n\r\n### Steps to reproduce\r\n\r\n\r\n### Screenshots\r\n\r\n<!-- If applicable, add screenshots to help explain your problem. -->\r\n\r\n### Logs\r\n\r\n\r\n### Configuration\r\n\r\n- Kanboard version: <!-- provide exact version (not master or main) -->\r\nv1.2.22 from FreeBSD packages system\r\nv1.2.27 from github\r\n- Database type and version: Sqlite 3.41.0\r\n- PHP version: 8.0.28\r\n- OS: FreeBSD 13.1-RELEASE-p6\r\n- Browser: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/110.0\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "almmos",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Schema/Sqlite.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 2
+   }
+  ]
+ },
+ {
+  "ordem": "34",
+  "projeto": "kanboard",
+  "issue": "5810",
+  "pr": "5814",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "5",
+  "linhas": "320",
+  "commit_base": "a12dbfe2bc2598a3dd03e5c274f41663eda784af",
+  "commit_merge": "15563982be7ab8d941881530bb2c8ab0ab1187a8",
+  "fechada": "2026-05-14",
+  "titulo": "[Feature]: Improve task text search across title, description, and comments",
+  "corpo": "### Feature Summary\n\nImprove task text search so users can search across title, description, and comments.\n\n### What problem does this feature solve?\n\nToday, unqualified task search matches the title only. That makes it hard to find tasks when the relevant text is in the description or in a comment.\n\nThere is historical discussion in #3100 about title-vs-description search behavior, but that issue is closed and did not cover comments or configuration options.\n\nFor my use case, comments are essential. Searching comments is what makes this meaningfully different from simpler task tools. The advanced search syntax already allows field-specific filters such as `comment:\"...\"`, but those work as narrowing tools. They do not solve the broader expectation of “search this task text everywhere relevant”.\n\n### Proposed Solution\n\nRelated previous discussion: #3100\n\nThere seem to be three reasonable implementation options:\n\n1. Toggleable setting\n\nAdd an application setting that controls the default behavior of unqualified task search.\n\n- disabled: current behavior, title-only\n- enabled: bare search matches across title, description, and comments\n\nThis preserves backward compatibility while allowing administrators to opt into the broader and more intuitive search behavior.\n\n2. `text:`\n\nAdd an explicit operator such as `text:` (or `any:`) that searches across:\n\n- task title\n- task description\n- task comments\n\nThis is less disruptive than changing the default, but it requires users to remember and type a special operator just to get the expected “search task text” behavior.\n\n3. Change default\n\nChange unqualified search globally so a plain search term matches across title, description, and comments for every installation.\n\nThis is the simplest user-facing behavior, but it is also the most behavior-changing option for existing users.\n\n### Alternatives Considered\n\nCurrent workaround:\n\n- `desc:\"text\"` for descriptions\n- `comment:\"text\"` for comments\n\nHowever, this is not equivalent to a single broad text search because the filters are field-specific and combine with `AND`.\n\nA local patch or plugin can solve this for one installation, but it would be useful to have an upstream-supported approach.\n\n### Additional Context\n\nThe main use case is finding a string regardless of whether it appears in:\n\n- the task title\n- the task description\n- a task comment\n\nMy preferred solution is option 1: a toggleable setting. That keeps backward compatibility for existing installations while allowing administrators to make bare search behave the way many users would naturally expect.\n\nIf maintainers prefer a narrower first step, option 2 (`text:`) would still be useful, but it is less desirable than a configurable default.\n",
+  "rotulos_issue": [],
+  "autor_issue": "topherbuckley",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controller/UserModificationController.php",
+    "status": "modified",
+    "mais": 11,
+    "menos": 1
+   },
+   {
+    "arquivo": "app/Filter/TaskSearchFilter.php",
+    "status": "added",
+    "mais": 85,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Model/UserMetadataModel.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/ServiceProvider/FilterProvider.php",
+    "status": "modified",
+    "mais": 9,
+    "menos": 1
+   },
+   {
+    "arquivo": "app/Template/user_modification/show.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Controller/UserModificationControllerTest.php",
+    "status": "added",
+    "mais": 66,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Filter/TaskSearchFilterTest.php",
+    "status": "added",
+    "mais": 62,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Model/TaskFinderModelTest.php",
+    "status": "modified",
+    "mais": 69,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Model/UserMetadataTest.php",
+    "status": "modified",
+    "mais": 13,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "37",
+  "projeto": "kanboard",
+  "issue": "4949",
+  "pr": "5945",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "1",
+  "linhas": "186",
+  "commit_base": "5bd2adb459208ded59fdc4ec652f4f6b3cef8d57",
+  "commit_merge": "a6c924fad3c8dada54be43ba43e2b8596e7d928d",
+  "fechada": "2026-10-30",
+  "titulo": "Case-Sensitivity in Search for Special Characters (ä, ü, ö, etc.)",
+  "corpo": "### Checklist\r\n\r\n- [x] I verified that Kanboard is correctly installed\r\n- [x] I verified that the problem does not come from a plugin\r\n- [x] I verified that the problem is not already reported\r\n- [x] I understand that Kanboard is in maintenance mode. It doesn't mean it's abandoned, but there is no significant feature development\r\n\r\n<!-- Please, read the documentation: https://docs.kanboard.org/ -->\r\n\r\n### Actual behaviour\r\n\r\nSearch is case insensitive, **except** for ä,ü,ö,...\r\n\r\n### Expected behaviour\r\n\r\nSearch is case insensitive for **all** characters\r\n\r\n### Steps to reproduce\r\n\r\n1. Create new Task with Title \"Änderung Config\"\r\n2. Search for \"config\" and \"Config\". Note: Your task is found with both search strings. Hence search is not case sensitive.\r\n3. Search for \"Änderung\" and \"änderung\". Note: Your task is _only_ found with the first search string. Hence special Characters break case-insensitivity\r\n\r\n### Configuration\r\n\r\n- Kanboard version: Kanboard v1.2.21 (running in Docker)\r\n- Database type and version: sqlite 3.36.0\r\n- PHP version: PHP 7.4.27\r\n- OS: MacOS Monterey 12.2 (Client), Ubuntu Server 20.04.3 LTS / Docker (Server)\r\n- Browser: Safari 15.3 (17612.4.9.1.5) AND Firefox 96.0.3 (64-bit)\r\n",
+  "rotulos_issue": [
+   "bug"
+  ],
+  "autor_issue": "HerrDings",
+  "arquivos_pr": [
+   {
+    "arquivo": "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+    "status": "modified",
+    "mais": 87,
+    "menos": 1
+   },
+   {
+    "arquivo": "libs/picodb/tests/SqliteDriverTest.php",
+    "status": "modified",
+    "mais": 9,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Core/SqliteLikeTest.php",
+    "status": "added",
+    "mais": 55,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/units/Filter/TaskSearchFilterTest.php",
+    "status": "modified",
+    "mais": 34,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "40",
+  "projeto": "kanboard",
+  "issue": "5895",
+  "pr": "5927",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "3",
+  "linhas": "52",
+  "commit_base": "ba3422107ddd7d0ce465872565a85dfcca14aaaa",
+  "commit_merge": "e037ebdfaba1055d53faf8503916a87d737a37c0",
+  "fechada": "2026-10-20",
+  "titulo": "[Feature]: `createTaskFile`/`createProjectFile` cannot set the uploader: Add optional `creator_id`",
+  "corpo": "### Feature Summary\n\nAdd an optional `creator_id` parameter to `createTaskFile` and `createProjectFile`, validated the same way `createTask` already validates `owner_id`/`creator_id`.\n\n### What problem does this feature solve?\n\n`FileModel::create()` always sets `user_id` from `$this->userSession->getId() ?: 0`. Via the Application API (global token) there's no session, so uploaded files get `user_id = 0` and show no \"Uploaded by\" attribution in the UI — unlike files uploaded through the web UI. There's no parameter anywhere in `createTaskFile` → `uploadContent` → create to override this.\n\nOriginally reported in #2645 (2016), closed with no resolution. Still true in 1.2.54.\n\n## Use case\n\nWe have a bridge service running, that imports (creates/updates) cards from another system. It would be nice being able to mark attachments as belonging to an user – just like we already do for the tasks themselves.\n\n### Proposed Solution\n\n## Precedent\n\n`createTask` solves the identical problem for `owner_id`/`creator_id`:\n\n```php\nif ($owner_id !== 0 && ! $this->projectPermissionModel->isAssignable($project_id, $owner_id)) {\n    return false;\n}\n```\nand\n```php\nif ($creator_id !== 0 && ! $this->projectPermissionModel->isAssignable($project_id, $creator_id)) {\n    return false;\n}\n```\n\nBoth validated against project membership via `isAssignable()`, no session special-casing. Introduced by commit f8c9ebd672efe19aa407793bb5b12965564df31f, \"fix(api): allow and validate creator ID assignment in task creation\" (direct commit to `app/Api/Procedure/TaskProcedure.php`, no associated PR found).\n\n## Proposed patches\n\nAttached: a 6-commit series against `kanboard/kanboard` plus 1 commit against `kanboard/documentation`. Applied via `git am` to a fresh v1.2.54 clone and verified against a live instance (Apache + mod_php + sqlite, matching `.github/workflows/integration_tests.yml`):\n\n1. [`FileModel::create()`: optional `$creator_id` param, falls back to current behavior when `0`.](https://github.com/user-attachments/files/31823663/0001-feat-file-add-optional-creator_id-to-FileModel-creat.patch)\n2. [`FileModel::uploadContent()`: pass the parameter through.](https://github.com/user-attachments/files/31823660/0002-feat-file-thread-creator_id-through-FileModel-upload.patch)\n3. [`TaskFileProcedure::createTaskFile()`: accepts `creator_id`, validated via `projectPermissionModel->isAssignable()`, identical to `createTask`. An invalid ID is logged server-side and thrown to the client as `JsonRPC\\Exception\\ResponseException` (code 422, with `creator_id`/`project_id` in getData()) rather than a bare `false`. The error code was chosen deliberately over the JSON-RPC-reserved `-32602`, since the reference client's `ResponseParser` special-cases `-32602` into a generic `InvalidArgumentException` and silently drops the data field.](https://github.com/user-attachments/files/31823661/0003-feat-api-accept-and-validate-creator_id-in-createTas.patch)\n4. [`ProjectFileProcedure::createProjectFile()`: dito (parity)](https://github.com/user-attachments/files/31823665/0004-feat-api-accept-and-validate-creator_id-in-createPro.patch)\n5. [Unit tests covering explicit `creator_id` on `FileModel::create()`/`uploadContent()`.](https://github.com/user-attachments/files/31823664/0005-test-cover-explicit-creator_id-on-FileModel-create-u.patch)\n6. [Integration tests covering both the accepted and rejected `creator_id` cases via the live API, following the existing assignability-test style in `SubtaskProcedureTest.php`.](https://github.com/user-attachments/files/31823659/0006-test-cover-creator_id-on-createTaskFile-createProjec.patch)\n7. [(docs repo) Document the new parameter.](https://github.com/user-attachments/files/31823662/0001-docs-document-creator_id-on-createTaskFile-createPro.patch)\n\nThe error response was made more descriptive on purpose. Today an API client has basically no way to tell error classes/reasons apart, since `false` is the only real error signal. With the added code here, I didn't want to continue that pattern and actually tell the API client, where things fell apart. If you prefer a plain `false`, please let me know and I can change that.\n\nIf you want PRs over the patches attached here, let me know and I'll open them.\n\nNote: Anthropic's Sonnet 5 model was used to formulate the patches, since I didn't have time to dig through the Kanboard code base in detail. If you want a \"pure human\" implementation, I'd out here an can just provide the ticket itself then. I don't have real time available for this relatively minor issue.\n\n### Alternatives Considered\n\nThere are no alternatives, if you want to have the attribution for files. At least none that I can see.\n\n### Additional Context\n\n_No response_\n\n### Checklist\n\n- [x] I have searched existing issues to ensure this feature hasn't been requested before.\n- [x] I understand that feature requests are not guaranteed to be implemented.",
+  "rotulos_issue": [],
+  "autor_issue": "TheRealCuran",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Api/Procedure/ProjectFileProcedure.php",
+    "status": "modified",
+    "mais": 6,
+    "menos": 2
+   },
+   {
+    "arquivo": "app/Api/Procedure/TaskFileProcedure.php",
+    "status": "modified",
+    "mais": 6,
+    "menos": 2
+   },
+   {
+    "arquivo": "app/Model/FileModel.php",
+    "status": "modified",
+    "mais": 7,
+    "menos": 4
+   },
+   {
+    "arquivo": "tests/integration/ProjectFileProcedureTest.php",
+    "status": "modified",
+    "mais": 12,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/integration/TaskFileProcedureTest.php",
+    "status": "modified",
+    "mais": 13,
+    "menos": 0
+   }
+  ]
+ }
+]

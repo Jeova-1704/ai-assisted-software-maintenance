@@ -1,0 +1,67 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 4949,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/4949",
+ "titulo": "Case-Sensitivity in Search for Special Characters (ä, ü, ö, etc.)",
+ "issue_criada": "2022-02-10T14:52:49Z",
+ "issue_editada": null,
+ "pr_humano": 5945,
+ "commit_merge": "a6c924fad3c8dada54be43ba43e2b8596e7d928d",
+ "commit_partida": "5bd2adb459208ded59fdc4ec652f4f6b3cef8d57",
+ "estrato": "dificil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+  "libs/picodb/tests/SqliteDriverTest.php",
+  "tests/units/Core/SqliteLikeTest.php",
+  "tests/units/Filter/TaskSearchFilterTest.php"
+ ],
+ "testes_humanos": [
+  "libs/picodb/tests/SqliteDriverTest.php",
+  "tests/units/Core/SqliteLikeTest.php",
+  "tests/units/Filter/TaskSearchFilterTest.php"
+ ],
+ "c1_confirmado": true,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1232,
+  "assercoes": 181054,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 1
+ },
+ "testes_humanos_unitarios": [
+  "tests/units/Core/SqliteLikeTest.php",
+  "tests/units/Filter/TaskSearchFilterTest.php"
+ ],
+ "fail_to_pass": {
+  "falha_na_partida": true,
+  "passa_no_merge": true
+ },
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:28:05.173293+00:00",
+   "fim": "2026-11-11T05:41:51.187912+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 4,
+   "custo_usd_informado": 0.4643856,
+   "arquivos_alterados": [
+    "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+    "tests/units/Core/SqliteLikeTest.php",
+    "tests/units/Filter/TaskSearchFilterTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+### tests/units/Action/TaskMoveColumnCategoryChangeTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/partida-at/tests/units.sqlite.xml
+
+[41;37mF[0m
+
+Time: 00:00.115, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) KanboardTests\units\Action\TaskMoveColumnCategoryChangeTest::testCategoryUpdateMovesOpenAndClosedTasksThroughEvents
+Failed asserting that 1 matches expected 2.
+
+/w/partida-at/tests/units/Action/TaskMoveColumnCategoryChangeTest.php:41
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 13[0m[37;41m, Failures: 1[0m[37;41m.[0m
+EXIT=1

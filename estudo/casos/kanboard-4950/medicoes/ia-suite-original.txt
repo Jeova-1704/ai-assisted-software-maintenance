@@ -1,0 +1,198 @@
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+.............................................................   61 / 1094 (  5%)
+.............................................................  122 / 1094 ( 11%)
+..............................EEE..E...E.....................  183 / 1094 ( 16%)
+.............................................................  244 / 1094 ( 22%)
+.............................................................  305 / 1094 ( 27%)
+.............................................................  366 / 1094 ( 33%)
+...EE........................................................  427 / 1094 ( 39%)
+...........................................................W.  488 / 1094 ( 44%)
+
+Deprecated: Creation of dynamic property Kanboard\Core\Helper::$asset is deprecated in /w/ia/tests/units/Helper/HookHelperTest.php on line 116
+.............................................................  549 / 1094 ( 50%)
+................................................[error] ActionParameter::duplicateParameters => unable to resolve column_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorColumn 2
+..[error] ActionParameter::duplicateParameters => unable to resolve project_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskDuplicateAnotherProject 1
+..[error] ActionParameter::duplicateParameters => unable to resolve user_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+.[error] ActionParameter::duplicateParameters => unable to resolve owner_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignSpecificUser 1
+..[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+.[error] ActionParameter::duplicateParameters => unable to resolve category_id=
+[error] Action::duplicate => skip action \Kanboard\Action\TaskAssignColorCategory 1
+.....  610 / 1094 ( 55%)
+.............................................................  671 / 1094 ( 61%)
+.............................................................  732 / 1094 ( 66%)
+.......W.[error] File not uploaded: 7
+.[error] test
+W.....................E............................  793 / 1094 ( 72%)
+.............................................................  854 / 1094 ( 78%)
+.............................EE.....................W.[error] File not uploaded: 7
+.[error] test
+W.[error] test
+...[error] test
+.  915 / 1094 ( 83%)
+W...........................EE...............................  976 / 1094 ( 89%)
+..............E...................................W..W....... 1037 / 1094 ( 94%)
+.............[info] Saving user photo from LDAP profile
+..........................................E.     1094 / 1094 (100%)
+
+Time: 01:51.371, Memory: 58.00 MB
+
+There were 14 errors:
+
+1) DateParserTest::testGetTimestampFromDefaultFormats
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/tests/units/Core/DateParserTest.php:112
+
+2) DateParserTest::testGetTimestampFromUserDateFormats
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/tests/units/Core/DateParserTest.php:129
+
+3) DateParserTest::testGetTimestampFromAnotherUserDateFormats
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/tests/units/Core/DateParserTest.php:146
+
+4) DateParserTest::testGetIsoDate
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/app/Core/DateParser.php:254
+/w/ia/tests/units/Core/DateParserTest.php:179
+
+5) DateParserTest::testConvert
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/app/Core/DateParser.php:318
+/w/ia/tests/units/Core/DateParserTest.php:219
+
+6) TaskExportTest::testExport
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/app/Export/TaskExport.php:58
+/w/ia/app/Export/TaskExport.php:32
+/w/ia/tests/units/Export/TaskExportTest.php:43
+
+7) TransitionExportTest::testExport
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/app/Model/TransitionModel.php:100
+/w/ia/app/Export/TransitionExport.php:27
+/w/ia/tests/units/Export/TransitionExportTest.php:32
+
+8) ProjectModelTest::testProjectDate
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/app/Core/DateParser.php:254
+/w/ia/app/Model/ProjectModel.php:471
+/w/ia/tests/units/Model/ProjectModelTest.php:95
+
+9) TaskCreationModelTest::testDateDue
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/app/Core/DateParser.php:318
+/w/ia/app/Model/TaskCreationModel.php:63
+/w/ia/app/Model/TaskCreationModel.php:32
+/w/ia/tests/units/Model/TaskCreationModelTest.php:256
+
+10) TaskCreationModelTest::testDateStarted
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/app/Core/DateParser.php:318
+/w/ia/app/Model/TaskCreationModel.php:64
+/w/ia/app/Model/TaskCreationModel.php:32
+/w/ia/tests/units/Model/TaskCreationModelTest.php:284
+
+11) TaskModificationModelTest::testChangeDueDate
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/app/Core/DateParser.php:318
+/w/ia/app/Model/TaskModificationModel.php:101
+/w/ia/app/Model/TaskModificationModel.php:28
+/w/ia/tests/units/Model/TaskModificationModelTest.php:197
+
+12) TaskModificationModelTest::testChangeStartedDate
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/app/Core/DateParser.php:318
+/w/ia/app/Model/TaskModificationModel.php:102
+/w/ia/app/Model/TaskModificationModel.php:28
+/w/ia/tests/units/Model/TaskModificationModelTest.php:222
+
+13) TransitionTest::testGetAllByProject
+Trying to access array offset on false
+
+/w/ia/app/Core/DateParser.php:207
+/w/ia/app/Core/DateParser.php:183
+/w/ia/app/Model/TransitionModel.php:100
+/w/ia/tests/units/Model/TransitionTest.php:108
+
+14) TaskValidatorTest::testStartAndDueDateFields
+Trying to access array offset on false
+
+/w/ia/libs/SimpleValidator/Validators/Date.php:38
+/w/ia/libs/SimpleValidator/Validators/Date.php:21
+/w/ia/libs/SimpleValidator/Validator.php:22
+/w/ia/app/Validator/TaskValidator.php:81
+/w/ia/tests/units/Validator/TaskValidatorTest.php:72
+
+--
+
+There were 8 warnings:
+
+1) HookHelperTest::testMultipleHooks
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+2) ProjectFileTest::testUploadFiles
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+3) ProjectFileTest::testUploadFilesWithObjectStorageError
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+4) TaskFileModelTest::testUploadFiles
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+5) TaskFileModelTest::testUploadFilesWithObjectStorageError
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+6) TaskFileModelTest::testRemoveImage
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+7) UserNotificationTest::testReadWriteSettings
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+8) UserNotificationTest::testSendNotifications
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+ERRORS!
+Tests: 1094, Assertions: 148699, Errors: 14, Warnings: 8.
+EXIT=2

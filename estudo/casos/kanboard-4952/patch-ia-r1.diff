@@ -1,0 +1,112 @@
+diff --git a/app/Controller/TaskBulkChangePropertyController.php b/app/Controller/TaskBulkChangePropertyController.php
+index f8248ab..5791765 100644
+--- a/app/Controller/TaskBulkChangePropertyController.php
++++ b/app/Controller/TaskBulkChangePropertyController.php
+@@ -48,7 +48,13 @@ class TaskBulkChangePropertyController extends BaseController
+             }
+ 
+             if (isset($values['change_tags']) && $values['change_tags'] == 1) {
+-                $changes['tags'] = $values['tags'];
++                $tags = isset($values['tags']) ? (array) $values['tags'] : [];
++
++                if (isset($values['add_tags']) && $values['add_tags'] == 1) {
++                    $this->taskTagModel->add($project['id'], $taskID, $tags);
++                } else {
++                    $changes['tags'] = $tags;
++                }
+             }
+ 
+             if (isset($values['change_due_date']) && $values['change_due_date'] == 1) {
+diff --git a/app/Locale/fr_FR/translations.php b/app/Locale/fr_FR/translations.php
+index 7bd3cb8..6c857e3 100644
+--- a/app/Locale/fr_FR/translations.php
++++ b/app/Locale/fr_FR/translations.php
+@@ -1464,4 +1464,5 @@ return array(
+     'Color invalid' => 'Couleur invalide',
+     'This value must be greater or equal to %d' => 'Cette valeur doit être supérieure ou égale à %d',
+     'Add a BOM at the beginning of the file (required for Microsoft Excel)' => 'Ajouter un BOM au début du fichier (requis pour Microsoft Excel)',
++    'Add tags without removing existing ones' => 'Ajouter des libellés sans supprimer ceux existants',
+ );
+diff --git a/app/Locale/pt_BR/translations.php b/app/Locale/pt_BR/translations.php
+index a5bae1e..4de84b0 100644
+--- a/app/Locale/pt_BR/translations.php
++++ b/app/Locale/pt_BR/translations.php
+@@ -1465,4 +1465,5 @@ return array(
+     'Color invalid' => 'Cor inválida',
+     'This value must be greater or equal to %d' => 'Esse valor deve ser maior ou igual a %d',
+     'Add a BOM at the beginning of the file (required for Microsoft Excel)' => 'Adicionar BOM ao início do arquivo (obrigatório para Microsoft Excel)',
++    'Add tags without removing existing ones' => 'Adicionar etiquetas sem remover as existentes',
+ );
+diff --git a/app/Model/TaskTagModel.php b/app/Model/TaskTagModel.php
+index 94c6f07..73957ec 100644
+--- a/app/Model/TaskTagModel.php
++++ b/app/Model/TaskTagModel.php
+@@ -106,6 +106,23 @@ class TaskTagModel extends Base
+             $this->dissociateTags($task_id, $task_tags, $tags);
+     }
+ 
++    /**
++     * Add a list of tags to a task without removing existing tags
++     *
++     * @access public
++     * @param  integer  $project_id
++     * @param  integer  $task_id
++     * @param  string[] $tags
++     * @return boolean
++     */
++    public function add($project_id, $task_id, array $tags)
++    {
++        $task_tags = $this->getList($task_id);
++        $tags = array_unique(array_filter($tags));
++
++        return $this->associateTags($project_id, $task_id, $task_tags, $tags);
++    }
++
+     /**
+      * Associate a tag to a task
+      *
+diff --git a/app/Template/task_bulk_change_property/show.php b/app/Template/task_bulk_change_property/show.php
+index 1ff0e72..581506e 100644
+--- a/app/Template/task_bulk_change_property/show.php
++++ b/app/Template/task_bulk_change_property/show.php
+@@ -50,6 +50,7 @@
+         </div>
+         <div class="bulk-change-inputs">
+             <?= $this->task->renderTagField($project) ?>
++            <?= $this->form->checkbox('add_tags', t('Add tags without removing existing ones'), 1, isset($values['add_tags']) && $values['add_tags'] == 1) ?>
+         </div>
+     </fieldset>
+ 
+diff --git a/tests/units/Model/TaskTagModelTest.php b/tests/units/Model/TaskTagModelTest.php
+index 0334e73..802827a 100644
+--- a/tests/units/Model/TaskTagModelTest.php
++++ b/tests/units/Model/TaskTagModelTest.php
+@@ -65,6 +65,28 @@ class TaskTagModelTest extends Base
+         $this->assertEquals(1, $tags[3]['project_id']);
+     }
+ 
++    public function testAddTagsKeepsExistingTags()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $taskTagModel = new TaskTagModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
++
++        $this->assertTrue($taskTagModel->save(1, 1, array('Tag A', 'Tag B')));
++        $this->assertTrue($taskTagModel->add(1, 1, array('Tag B', '', 'Tag C', 'Tag C')));
++
++        $tags = $taskTagModel->getTagsByTask(1);
++        $this->assertCount(3, $tags);
++        $this->assertEquals('Tag A', $tags[0]['name']);
++        $this->assertEquals('Tag B', $tags[1]['name']);
++        $this->assertEquals('Tag C', $tags[2]['name']);
++
++        $this->assertTrue($taskTagModel->add(1, 1, array()));
++        $this->assertCount(3, $taskTagModel->getTagsByTask(1));
++    }
++
+     public function testGetTagsForTasks()
+     {
+         $projectModel = new ProjectModel($this->container);

@@ -1,0 +1,237 @@
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+..................                                                18 / 18 (100%)
+
+Time: 00:05.415, Memory: 176.00 MB
+
+OK (18 tests, 80 assertions)
+
+
+Code Coverage Report:       
+  2026-11-11 05:54:55       
+                            
+ Summary:                   
+  Classes:  1.04% (1/96)    
+  Methods:  8.55% (43/503)  
+  Paths:    7.81% (64/819)  
+  Branches:   25.04% (150/599)
+  Lines:    7.33% (142/1936)
+
+Kanboard\Core\Action\ActionManager
+  Methods:  14.29% ( 1/ 7)   Paths:   2.63% (  1/ 38)   Branches:   2.13% (  1/ 47)   Lines:   5.00% (  2/ 40)
+Kanboard\Core\Base
+  Methods:  66.67% ( 2/ 3)   Paths:  66.67% (  2/  3)   Branches:  66.67% (  2/  3)   Lines:  66.67% (  2/  3)
+Kanboard\Core\Cache\BaseCache
+  Methods: 100.00% ( 1/ 1)   Paths: 100.00% (  2/  2)   Branches: 100.00% (  3/  3)   Lines: 100.00% (  8/  8)
+Kanboard\Core\Cache\FileCache
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 15)
+Kanboard\Core\Cache\MemoryCache
+  Methods:  75.00% ( 3/ 4)   Paths:  80.00% (  4/  5)   Branches:  85.71% (  6/  7)   Lines:  75.00% (  3/  4)
+Kanboard\Core\Controller\AccessForbiddenException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\Controller\BaseException
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  4)
+Kanboard\Core\Controller\BaseMiddleware
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+Kanboard\Core\Controller\PageNotFoundException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\Controller\Runner
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 34)
+Kanboard\Core\Csv
+  Methods:   0.00% ( 0/10)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 42)
+Kanboard\Core\DateParser
+  Methods:  88.89% (16/18)   Paths:  52.08% ( 25/ 48)   Branches:  97.06% ( 66/ 68)   Lines:  98.21% ( 55/ 56)
+Kanboard\Core\Event\EventManager
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 17)
+Kanboard\Core\ExternalLink\ExternalLinkManager
+  Methods:   0.00% ( 0/ 9)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 35)
+Kanboard\Core\ExternalLink\ExternalLinkProviderNotFound
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\ExternalTask\AccessForbiddenException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\ExternalTask\ExternalTaskException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\ExternalTask\ExternalTaskManager
+  Methods:   0.00% ( 0/ 4)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 10)
+Kanboard\Core\ExternalTask\NotFoundException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\ExternalTask\ProviderNotFoundException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\Filter\Lexer
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 31)
+Kanboard\Core\Filter\LexerBuilder
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 30)
+Kanboard\Core\Filter\OrCriteria
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  9)
+Kanboard\Core\Filter\QueryBuilder
+  Methods:   0.00% ( 0/ 8)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 11)
+Kanboard\Core\Group\GroupManager
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 11)
+Kanboard\Core\Helper
+  Methods:  50.00% ( 2/ 4)   Paths:  50.00% (  2/  4)   Branches:  50.00% (  2/  4)   Lines:  62.50% (  5/  8)
+Kanboard\Core\Http\Client
+  Methods:   0.00% ( 0/12)   Paths:   0.00% (  0/373)   Branches:   0.00% (  0/ 66)   Lines:   0.00% (  0/115)
+Kanboard\Core\Http\ClientException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\Http\InvalidStatusException
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+Kanboard\Core\Http\OAuth2
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 33)
+Kanboard\Core\Http\RememberMeCookie
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 16)
+Kanboard\Core\Http\Request
+  Methods:   0.00% ( 0/28)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 50)
+Kanboard\Core\Http\Response
+  Methods:   0.00% ( 0/25)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 91)
+Kanboard\Core\Http\Route
+  Methods:   0.00% ( 0/ 5)   Paths:   0.00% (  0/ 60)   Branches:   0.00% (  0/ 42)   Lines:   0.00% (  0/ 47)
+Kanboard\Core\Http\Router
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/ 15)   Branches:   0.00% (  0/ 17)   Lines:   0.00% (  0/ 21)
+Kanboard\Core\Ldap\Client
+  Methods:   0.00% ( 0/13)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 48)
+Kanboard\Core\Ldap\ClientException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\Ldap\ConnectionException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\Ldap\Entries
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  8)
+Kanboard\Core\Ldap\Entry
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 11)
+Kanboard\Core\Ldap\Group
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 20)
+Kanboard\Core\Ldap\Query
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 17)
+Kanboard\Core\Ldap\User
+  Methods:   0.00% ( 0/21)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 73)
+Kanboard\Core\Log\Base
+  Methods:  40.00% ( 2/ 5)   Paths:  28.57% (  2/  7)   Branches:  25.00% (  2/  8)   Lines:  25.00% (  2/  8)
+Kanboard\Core\Log\File
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  4)
+Kanboard\Core\Log\Logger
+  Methods:  25.00% ( 1/ 4)   Paths:  23.53% (  4/ 17)   Branches:  55.17% ( 16/ 29)   Lines:  54.55% ( 12/ 22)
+Kanboard\Core\Log\Stderr
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  1)
+Kanboard\Core\Log\Stdout
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  1)
+Kanboard\Core\Log\Syslog
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 20)
+Kanboard\Core\Log\System
+  Methods:   0.00% ( 0/ 1)   Paths:   0.00% (  0/  1)   Branches:   0.00% (  0/  1)   Lines:   0.00% (  0/  1)
+Kanboard\Core\Mail\Client
+  Methods:  14.29% ( 1/ 7)   Paths:   7.14% (  1/ 14)   Branches:   4.55% (  1/ 22)   Lines:   9.09% (  2/ 22)
+Kanboard\Core\Mail\Transport\Mail
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 15)
+Kanboard\Core\Mail\Transport\Sendmail
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  1)
+Kanboard\Core\Mail\Transport\Smtp
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  9)
+Kanboard\Core\Markdown
+  Methods:   0.00% ( 0/ 5)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 29)
+Kanboard\Core\ObjectStorage\FileStorage
+  Methods:  12.50% ( 1/ 8)   Paths:   3.70% (  1/ 27)   Branches:   3.33% (  1/ 30)   Lines:   3.23% (  1/ 31)
+Kanboard\Core\ObjectStorage\ObjectStorageException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\Paginator
+  Methods:   0.00% ( 0/26)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 95)
+Kanboard\Core\Plugin\Base
+  Methods:   0.00% ( 0/10)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 12)
+Kanboard\Core\Plugin\Directory
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  6)
+Kanboard\Core\Plugin\Hook
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 16)
+Kanboard\Core\Plugin\Installer
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 38)
+Kanboard\Core\Plugin\Loader
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 31)
+Kanboard\Core\Plugin\PluginException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\Plugin\PluginInstallerException
+  Methods:  ( 0/ 0)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:  (  0/  0)
+Kanboard\Core\Plugin\SchemaHandler
+  Methods:   0.00% ( 0/ 6)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 23)
+Kanboard\Core\Plugin\Version
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  9)
+Kanboard\Core\Queue\JobHandler
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 23)
+Kanboard\Core\Queue\QueueManager
+  Methods:   0.00% ( 0/ 3)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/ 11)   Lines:   0.00% (  0/ 14)
+Kanboard\Core\Security\AccessMap
+  Methods:  57.14% ( 4/ 7)   Paths:  35.00% (  7/ 20)   Branches:  58.06% ( 18/ 31)   Lines:  54.55% ( 18/ 33)
+Kanboard\Core\Security\AuthenticationManager
+  Methods:  11.11% ( 1/ 9)   Paths:   2.94% (  1/ 34)   Branches:   2.38% (  1/ 42)   Lines:   4.76% (  2/ 42)
+Kanboard\Core\Security\Authorization
+  Methods:  50.00% ( 1/ 2)   Paths:  50.00% (  1/  2)   Branches:  50.00% (  1/  2)   Lines:  33.33% (  1/  3)
+Kanboard\Core\Security\Role
+  Methods:   0.00% ( 0/ 4)   Paths:   0.00% (  0/ 12)   Branches:   0.00% (  0/ 13)   Lines:   0.00% (  0/  9)
+Kanboard\Core\Security\Token
+  Methods:  12.50% ( 1/ 8)   Paths:   9.09% (  1/ 11)   Branches:   7.14% (  1/ 14)   Lines:   5.00% (  1/ 20)
+Kanboard\Core\Session\FlashMessage
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 13)
+Kanboard\Core\Session\SessionHandler
+  Methods:   0.00% ( 0/ 7)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 14)
+Kanboard\Core\Session\SessionManager
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 29)
+Kanboard\Core\Template
+  Methods:  20.00% ( 1/ 5)   Paths:   5.00% (  1/ 20)   Branches:   7.14% (  1/ 14)   Lines:   7.14% (  1/ 14)
+Kanboard\Core\Thumbnail
+  Methods:   0.00% ( 0/ 8)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 56)
+Kanboard\Core\Tool
+  Methods:  50.00% ( 2/ 4)   Paths:   8.70% (  2/ 23)   Branches:  46.67% ( 14/ 30)   Lines:  44.00% ( 11/ 25)
+Kanboard\Core\Translator
+  Methods:  22.22% ( 2/ 9)   Paths:  21.05% (  4/ 19)   Branches:  37.50% (  9/ 24)   Lines:  30.56% ( 11/ 36)
+Kanboard\Core\User\Avatar\AvatarManager
+  Methods:  33.33% ( 1/ 3)   Paths:  14.29% (  1/  7)   Branches:  10.00% (  1/ 10)   Lines:  14.29% (  2/ 14)
+Kanboard\Core\User\GroupSync
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 11)
+Kanboard\Core\User\UserManager
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 11)
+Kanboard\Core\User\UserProfile
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 19)
+Kanboard\Core\User\UserProperty
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 18)
+Kanboard\Core\User\UserSession
+  Methods:   0.00% ( 0/19)   Paths:   4.44% (  2/ 45)   Branches:   7.55% (  4/ 53)   Lines:   6.82% (  3/ 44)
+Kanboard\Core\User\UserSync
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 18)
+SimpleValidator\Validators\Alpha
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+SimpleValidator\Validators\AlphaNumeric
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+SimpleValidator\Validators\Base
+  Methods:   0.00% ( 0/ 4)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+SimpleValidator\Validators\Date
+  Methods:   0.00% ( 0/ 3)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 14)
+SimpleValidator\Validators\Email
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 20)
+SimpleValidator\Validators\Equals
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+SimpleValidator\Validators\Exists
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 11)
+SimpleValidator\Validators\GreaterThan
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+SimpleValidator\Validators\InArray
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  5)
+SimpleValidator\Validators\Integer
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+SimpleValidator\Validators\Ip
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+SimpleValidator\Validators\Length
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+SimpleValidator\Validators\MaxLength
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  6)
+SimpleValidator\Validators\MinLength
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  6)
+SimpleValidator\Validators\NotEmpty
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+SimpleValidator\Validators\NotEquals
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  7)
+SimpleValidator\Validators\NotInArray
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+SimpleValidator\Validators\Numeric
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  3)
+SimpleValidator\Validators\Range
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  9)
+SimpleValidator\Validators\Required
+  Methods:   0.00% ( 0/ 1)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/  1)
+SimpleValidator\Validators\Unique
+  Methods:   0.00% ( 0/ 2)   Paths:  (  0/  0)   Branches:  (  0/  0)   Lines:   0.00% (  0/ 16)

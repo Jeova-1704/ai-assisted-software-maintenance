@@ -1,0 +1,33 @@
+### tests/app/Models/FeverDAOTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+EEE                                                                 3 / 3 (100%)
+
+Time: 00:00.009, Memory: 4.00 MB
+
+There were 3 errors:
+
+1) FeverDAOTest::test_findEntries_includesImageEnclosuresInContent
+include(/w/partida-at/app/Models/FeverDAO.php): Failed to open stream: No such file or directory
+
+/w/partida-at/lib/lib_rss.php:61
+/w/partida-at/lib/lib_rss.php:61
+/w/partida-at/tests/app/Models/FeverDAOTest.php:67
+
+2) FeverDAOTest::test_findEntries_includesThumbnailInContent
+include(/w/partida-at/app/Models/FeverDAO.php): Failed to open stream: No such file or directory
+
+/w/partida-at/lib/lib_rss.php:61
+/w/partida-at/lib/lib_rss.php:61
+/w/partida-at/tests/app/Models/FeverDAOTest.php:81
+
+3) FeverDAOTest::test_findEntries_sameContentAsEntryFromFullRow
+include(/w/partida-at/app/Models/FeverDAO.php): Failed to open stream: No such file or directory
+
+/w/partida-at/lib/lib_rss.php:61
+/w/partida-at/lib/lib_rss.php:61
+/w/partida-at/tests/app/Models/FeverDAOTest.php:97
+
+ERRORS!
+Tests: 3, Assertions: 0, Errors: 3.
+EXIT=2

@@ -1,0 +1,1559 @@
+[
+ {
+  "ordem": "1",
+  "projeto": "freshrss",
+  "issue": "7880",
+  "pr": "8195",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "64",
+  "commit_base": "e6f4fe048114143fb93c02bb105eedbba777f664",
+  "commit_merge": "947a8c015af1b93f6860fd0631299ddefe5bbd23",
+  "fechada": "2025-11-13",
+  "titulo": "[Feature] Improve \"Retry-After\" feature to give users more control, especially for RSSHub 改进“Retry-After”功能以给予用户更多控制权，特别是针对RSSHub用户",
+  "corpo": "### Is your feature request related to a problem? Please describe.\n\nYes. The strict \"Retry-After\" mechanism introduced in v1.27.0 for handling 429/503 errors has unintentionally caused major issues for users of self-hosted services like RSSHub.\n\nRSSHub, due to its web-scraping nature, can have frequent but short-lived failures, returning a 503 error. The new feature \"punishes\" a single failure by putting the entire RSSHub domain into a long cooldown period that **cannot be manually overridden by the user.**\n\nThis means even after I fix my RSSHub instance, I am locked out from updating *any* of my feeds from that source. Clicking \"update\" does nothing, which feels like a bug and is extremely frustrating. My FreshRSS experience was much better before version 1.27.0.\n\n是的。自 1.27.0 版本起为处理 429/503 错误而引入的严格“Retry-After”机制，无意中为依赖 RSSHub 这类自托管服务的用户带来了严重问题。\n\nRSSHub 由于其网络抓取的本质，可能会频繁地出现短暂的失败并返回 503 错误。这个新功能会因为一次失败，就将整个 RSSHub 域名置于一个漫长的、且**用户无法手动覆盖**的冷却期中。\n\n这意味着，即使在我修复了我的 RSSHub 服务后，我仍然被锁定，无法更新**任何**来自该来源的订阅。点击“更新”按钮毫无反应，这感觉就像一个 bug，并且极其令人沮丧。在 1.27.0 版本之前，我的使用体验要好得多。\n\n### Use case\n\n_No response_\n\n### Describe the solution you’d like\n\nPlease give control back to the administrator. I suggest one of the following solutions:\n\n1.  **A \"Force Refresh\" option:** Add a button or command that allows manually refreshing a feed while ignoring the cooldown period. This is the most needed feature.\n2.  **A setting to disable the feature:** Provide a global or per-domain setting to disable this strict backoff behavior for users who understand the risks (e.g., for their own self-hosted services).\n\n请将控制权交还给管理员。我建议以下解决方案之一：\n\n1.  **一个“强制刷新”选项：** 增加一个按钮或命令，允许在手动更新时忽略冷却期。这是最需要的功能。\n2.  **一个禁用该功能的设置：** 提供一个全局或针对特定域名的设置，允许那些了解风险的用户（例如，针对他们自己的自托管服务）禁用这种严格的退避行为。\n\n### Describe alternatives you’ve considered\n\nDowngrade to FreshRSS v1.26.3\n\n降级到 FreshRSS v1.26.3 版本。\n\n### Additional context\n\n_No response_",
+  "rotulos_issue": [
+   "Feature Request",
+   "RSS standard"
+  ],
+  "autor_issue": "notylou",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Utils/httpUtil.php",
+    "status": "modified",
+    "mais": 4,
+    "menos": 1
+   },
+   {
+    "arquivo": "lib/Minz/Request.php",
+    "status": "modified",
+    "mais": 42,
+    "menos": 17
+   }
+  ]
+ },
+ {
+  "ordem": "2",
+  "projeto": "freshrss",
+  "issue": "7368",
+  "pr": "7610",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "15",
+  "commit_base": "ee7538d4e9e3cba743020b03abf6cfbac05a7661",
+  "commit_merge": "80c9623f8fdbbd3ee4eb3df2c1d7e69d12aa464a",
+  "fechada": "2025-05-31",
+  "titulo": "[Bug] GReader API: default category duplication",
+  "corpo": "### Describe the bug\n\nWhen using the GReader API to create a new feed with explicitly specifying the default category, FreshRSS creates a new default category and links the new feed to this duplicate.\n\nWhen the default folder isn't specified, FreshRSS adds the new feed to the already existing category and doesn't duplicate it.\n\nThe thing is, default category id is based on the UI language. For example, I receive mine in french:\n\n```json\n{\n      \"id\": \"user/-/label/Sans catégorie\",\n      \"type\": \"folder\"\n}\n```\n\nIf I switch UI language to english:\n\n```json\n{\n      \"id\": \"user/-/label/Uncategorized\",\n      \"type\": \"folder\"\n}\n```\n\nSo it's not possible to exclude the default category from the API call, as its id will be never the same.\n\nIt is worth noting that this behavior only occurs with the default category and not user created ones.\n\n### To Reproduce\n\n1. Make an API call with `reader/api/0/subscription/edit` , specify the default category with the parameter `a`\n2. The new feed will appear in a default category duplicate\n\n### Expected behavior\n\nCreating a feed with the API call and specifying the default category should not create duplicates.\n\n### FreshRSS version\n\n1.25.0\n\n### System information\n\n- Database version: MySQL 15.1\n- PHP version: PHP 8.3.16\n- Installation type: git\n- Web server type: Apache\n- Device: Android Emulator 35.3.11 with API 34 image\n\n### Additional context\n\n_No response_",
+  "rotulos_issue": [
+   "API :handshake:",
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "Shinokuni",
+  "arquivos_pr": [
+   {
+    "arquivo": "p/api/greader.php",
+    "status": "modified",
+    "mais": 9,
+    "menos": 6
+   }
+  ]
+ },
+ {
+  "ordem": "3",
+  "projeto": "freshrss",
+  "issue": "6491",
+  "pr": "6492",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "4",
+  "linhas": "5",
+  "commit_base": "3e7054bddd57805b265b91f89ef6dc2ba2a1eaea",
+  "commit_merge": "3cd90a2b1f1ad4f55b494de2019d2ed915bb79c6",
+  "fechada": "2024-05-25",
+  "titulo": "[Bug] 1.24.0 broke cookie transmission",
+  "corpo": "### Describe the bug\r\n\r\nHi, \r\nsince updating to 1.24.0 one of my feeds (the only one that needs \"consent\" cookies) is not working anymore. I am using CSS Selectors for filtering the content. Since the update, the only page that is visible to the scraper is the consent banner. I had these problems with the feed in the past, and figured out that I only need the Cookie \"golem_consent20=cmp|220101\" to make the banner disappear. That is still the case as of today with that website, but somehow FreshRSS seems to not transfer the cookie anymore.\r\n\r\nFeed URL: https://rss.golem.de/rss.php?feed=RSS2.0\r\nArticle CSS selector: header.cluster-header figure.hero, header.cluster-header p, .formatted\r\nUse Cookies when fetching: golem_consent20=cmp|220101\r\nAccept cookies = disabled, not neccessary\r\nFeed-Export: [f_12 Golem.de.opml.zip](https://github.com/FreshRSS/FreshRSS/files/15442366/f_12.Golem.de.opml.zip)\r\n\r\n\r\n### To Reproduce\r\n\r\n1. Import attached file\r\n2. Click on Preview next to the Article CSS selectors\r\n3. Preview states: cannot find the selectors \r\n4. If I limit my selectors to \"body\" I can see the cookie banner in the preview\r\n\r\n### Expected behavior\r\n\r\nArticle scraping should work. \r\n\r\n### FreshRSS version\r\n\r\n1.24.0\r\n\r\n### Environment information\r\n\r\nNot relevant\r\n\r\n### Additional context\r\n\r\n_No response_",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "rom-1",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/Entry.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   },
+   {
+    "arquivo": "app/Models/Feed.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "lib/favicons.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "lib/lib_rss.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "4",
+  "projeto": "freshrss",
+  "issue": "7718",
+  "pr": "7719",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "5",
+  "commit_base": "fbcf0b00fa5400bf31b227d172167f4d1070393e",
+  "commit_merge": "fe9ef3b5063b89ffe9f18e7a729007be484c398d",
+  "fechada": "2025-07-26",
+  "titulo": "[Bug] Enclosures are not updated in item attributes",
+  "corpo": "### Describe the bug\n\nWhen the upstream feed updates the list and properties of enclosures (in my case, specifically, URLs with frequently updated access tokens), the new properties are present in cache, but never updated in the item's database entry.\n\nWhile enclosures are designed to provide a way to pre-fetch and cache attachments to feed items, this is not done by FreshRSS. This means that, for example, an enclosure can contain a link that will become invalid, and the media will be unreachable.\n\n### To Reproduce\n\n1. Subscribe to a feed\n2. Fetch items on the feed and retrieve at least one with an `<enclosure>`\n3. Wait until the feed updates properties in the `<enclosure>` of the item (e.g. URL)\n4. When displayed or viewed in database, the enclosures show outdated information\n\n### Expected behavior\n\nWhen an item is fetched, the enclosures attributes are updated, just like the content is.\n\n### FreshRSS version\n\n1.26.3\n\n### System information\n\n- Database version: PostgreSQL 15.13\n- PHP version: 8.2.28\n- Installation type: Docker\n- Web server type: nginx\n- Device: all\n- OS: Debian 12\n- Browser: all (at least Firefox and latest Chromiun, but probably irrelevant)\n\n### Additional context\n\ni checked some [best practices](https://www.rssboard.org/rss-profile#element-channel-item-enclosure) around `<enclosure>` to see if it even made sense to update them, and it does not seem to be a discouraged practice.",
+  "rotulos_issue": [
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "Lymkwi",
+  "arquivos_pr": [
+   {
+    "arquivo": "CHANGELOG.md",
+    "status": "modified",
+    "mais": 2,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Models/Entry.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "5",
+  "projeto": "freshrss",
+  "issue": "7652",
+  "pr": "7730",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "8385eadf49ddb5e6f46fc34155aec66005d9350b",
+  "commit_merge": "a7e29fa2587e97f026a6f894d8c9e5917ee99148",
+  "fechada": "2025-07-14",
+  "titulo": "[Bug] Favicon doesn't display in user query with a single feed",
+  "corpo": "### Describe the bug\n\nIf you have a user query that looks like this (displays a single feed):\n\n![Image](https://github.com/user-attachments/assets/689de3f5-f477-4910-af86-2a80fdc66030)\n\nthe favicon will not display correctly on the shared HTML page (sometimes the icon is a globe instead of this one):\n\n![Image](https://github.com/user-attachments/assets/75dc2733-3ec6-40d8-bda6-ef7b49f22370)\n\nnote that the url is incorrect too (example.net)\n\nin reality, the feed does have a favicon:\n\n![Image](https://github.com/user-attachments/assets/5640a304-d5cd-45d2-ac64-bf5911ce1e01)\n\nThis does not happen when I'm sharing a category, favorites, labels or main stream.\n\n\n\n\n\n### To Reproduce\n\nN/A\n\n### Expected behavior\n\n N/A\n\n### FreshRSS version\n\n1.26.4-dev\n\n### System information\n\n- Database version: [e.g. SQLite, PostgreSQL 17] SQLite 3.45.3\n- PHP version: [e.g. PHP 8.2] PHP 8.3.14\n- Installation type: [e.g. Docker, Docker image source, git, Yunohost] git\n- Web server type: [e.g. Apache, nginx] nginx/1.28.0\n- Device: [e.g. iPhone13]\n- OS: [e.g. Ubuntu 24.04, Win11, MacOS14]\n- Browser: [e.g. Firefox 134]\n\n### Additional context\n\n_No response_",
+  "rotulos_issue": [
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "Inverle",
+  "arquivos_pr": [
+   {
+    "arquivo": "p/api/query.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "6",
+  "projeto": "freshrss",
+  "issue": "8367",
+  "pr": "8368",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "7c0370b4eacdd62c06c7324a39f092361e84a2bc",
+  "commit_merge": "579f945af7e22315e6aea7b1000ce146f078db10",
+  "fechada": "2025-12-29",
+  "titulo": "[Bug] Label Management Filter Actions get replaced",
+  "corpo": "### Describe the bug\n\nAfter the update to Version 1.28 the syntax of my filters has been changed.\nThere seems to be a new syntax for filters when working with intitle and 'composed keywords'\nI am trying to follow that syntax but FreshRSS automaticly changes it after pressing submit.\n\n### To Reproduce\n\n1. Create a new label\n2. Add Filter actions\n`intitle:OneWord OR intitle:'two words'`\n4. Press submit and it changes to\n`intitle:OneWord OR (intitle:\"two words\")`\n5. Press submit again it changes to\n`intitle:OneWord OR (intitle:&quot;two words&quot;)`\n6. And so on and so forth\n\n### Expected behavior\n\n_No response_\n\n### FreshRSS version\n\n1.28\n\n### System information\n\nI am using the linuxserver freshrss docker image.\n\n### Additional context\n\n_No response_",
+  "rotulos_issue": [
+   "Search :mag:",
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "Zwennsn",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/tagController.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "7",
+  "projeto": "freshrss",
+  "issue": "5934",
+  "pr": "5935",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "18",
+  "commit_base": "803fa8fdb50c8b98efed2b89a7adf3eb6df189d9",
+  "commit_merge": "b46ea88c3580bea1b303e02602b9ec94d5303776",
+  "fechada": "2023-12-10",
+  "titulo": "[BUG] Cannot open `archiving settings` page.",
+  "corpo": "**Describe the bug**\r\nArchiving settings not shown.\r\n\r\n**To Reproduce**\r\nSteps to reproduce the behavior:\r\n1. Go to 'Settings - Archiving'\r\n\r\n**Screenshots**\r\nBlank page.\r\n\r\n**Environment information (please complete the following information):**\r\n- OS: `Windows 10 19044`\r\n- Browser: `Firefox 115.5.0esr`\r\n- FreshRSS version: `freshrss:edge-alpine -> 1.22.2-dev`\r\n- Database version: `postgres:14-alpine`\r\n- Installation type: `docker @ Debian 12`\r\n\r\n**Additional context**\r\nOriginal logs:\r\n```\r\nfreshrss-freshrss-1     | [Sun Dec 10 09:15:18.399994 2023] [php:error] [pid 2229] [client 172.18.0.1:0] PHP Fatal error:  Uncaught TypeError: preg_match(): Argument #2 ($subject) must be of type string, bool given in /var/www/FreshRSS/app/Controllers/configureController.php:262\\nStack trace:\\n#0 /var/www/FreshRSS/app/Controllers/configureController.php(262): preg_match()\\n#1 /var/www/FreshRSS/lib/Minz/Dispatcher.php(120): FreshRSS_configure_Controller->archivingAction()\\n#2 /var/www/FreshRSS/lib/Minz/Dispatcher.php(51): Minz_Dispatcher->launchAction()\\n#3 /var/www/FreshRSS/lib/Minz/FrontController.php(61): Minz_Dispatcher->run()\\n#4 /var/www/FreshRSS/p/i/index.php(59): Minz_FrontController->run()\\n#5 {main}\\n  thrown in /var/www/FreshRSS/app/Controllers/configureController.php on line 262\r\nfreshrss-freshrss-1     | 172.18.0.1 - - [10/Dec/2023:09:15:18 +0000] \"GET /i/?c=configure&a=archiving HTTP/1.1\" 500 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/115.0\"\r\n```\r\nReplace the newlines:\r\n```\r\n\"GET /i/?c=configure&a=archiving HTTP/1.1\" 500 - \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/115.0\"\r\n\r\nPHP Fatal error:  Uncaught TypeError: preg_match(): Argument #2 ($subject) must be of type string, bool given in /var/www/FreshRSS/app/Controllers/configureController.php:262\r\nStack trace:\r\n#0 /var/www/FreshRSS/app/Controllers/configureController.php(262): preg_match()\r\n#1 /var/www/FreshRSS/lib/Minz/Dispatcher.php(120): FreshRSS_configure_Controller->archivingAction()\r\n#2 /var/www/FreshRSS/lib/Minz/Dispatcher.php(51): Minz_Dispatcher->launchAction()\r\n#3 /var/www/FreshRSS/lib/Minz/FrontController.php(61): Minz_Dispatcher->run()\r\n#4 /var/www/FreshRSS/p/i/index.php(59): Minz_FrontController->run()\r\n#5 {main}\r\n  thrown in /var/www/FreshRSS/app/Controllers/configureController.php on line 262\r\n```\r\n\r\nThe source says:\r\n```php\r\n$keepPeriod = FreshRSS_Context::$user_conf->archiving['keep_period'];\r\nif (preg_match('/^PT?(?P<count>\\d+)[YMWDH]$/', $keepPeriod, $matches)) {\r\n```\r\nI have no knowledge to PHP, but how can I find `$user_conf`?\r\nI did not find similar keywords like `keep_period` in DB nor Browser storage...",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "sgqy",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/configureController.php",
+    "status": "modified",
+    "mais": 9,
+    "menos": 7
+   },
+   {
+    "arquivo": "app/Models/UserConfiguration.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "8",
+  "projeto": "freshrss",
+  "issue": "9188",
+  "pr": "9190",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "c7b43285a3edfc44c2b3a5a092b1381030995f3a",
+  "commit_merge": "ae672979c2157032254e0231109c8d8098eee81c",
+  "fechada": "2026-08-09",
+  "titulo": "[Bug] can not add more than 2 user queries",
+  "corpo": "### Describe the bug\n\nAt some point, I had 3 queries. I deleted one, and now every time i add a new query, whether from the button in the search dialog, or in the new user query dialog, it simply replaces the most recent user query i saved.\nSeems like it's lost track of how many queries it has saved, or something.\n\nself hosting with docker.\n\n### To Reproduce\n\n1. add one user query \"foo\"\n2. add another \"bar\"\n3. add a third \"baz\"\n4. remove \"foo\"\n5. add a new \"foo2\"\n6. notice \"foo2\" replaced \"baz\"\n\n### Expected behavior\n\n_No response_\n\n### FreshRSS version\n\n1.29.1 \n\n### System information\n\n- Database version: [e.g. SQLite, PostgreSQL 17]\n- PHP version: [e.g. PHP 8.2]\n- Installation type: [e.g. Docker, Docker image source, git, Yunohost]\n- Web server type: [e.g. Apache, nginx]\n- Device: [e.g. iPhone13]\n- OS: [e.g. Ubuntu 24.04, Win11, MacOS14]\n- Browser: [e.g. Firefox 134]\n\n### Additional context\n\n_No response_",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "HankoDobringer",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/configureController.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "9",
+  "projeto": "freshrss",
+  "issue": "9485",
+  "pr": "9486",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "14",
+  "commit_base": "bf0bedae1c0362cec26ed12b8a753054bba2e3ed",
+  "commit_merge": "f436b43c82e6b9ddf680989cb1ac2e024ca28de9",
+  "fechada": "2026-10-22",
+  "titulo": "[Bug] BIGINT considered as string on a 32-bit platform",
+  "corpo": "### Describe the bug\n\nI've just updated to the last version and I get BIGINT converted as string errors.\nI'm unable to login.\n\nMore or less the same issue as before in the previous ticket\n\ncf.\n\nhttps://github.com/FreshRSS/FreshRSS/issues/7374\n\nhttps://github.com/Alkarex/FreshRSS/commit/d8fe1b7692a5f8f0204a30714855f2dab1a65762\n\n```\nPHP Fatal error:  Uncaught TypeError: FreshRSS_Feed::_error(): Argument #1 ($value) must be of type int, string given, called in /var/www/FreshRSS/app/Models/FeedDAO.php on line 731 and defined in /var/www/FreshRSS/app/Models/Feed.php:567\n\n^B\nStack trace:\n\n#0 /var/www/FreshRSS/app/Models/FeedDAO.php(731): FreshRSS_Feed->_error()\n\n#1 /var/www/FreshRSS/app/Models/FeedDAO.php(469): FreshRSS_FeedDAO::daoToFeeds()\n\n#2 /var/www/FreshRSS/app/Controllers/feedController.php(479): FreshRSS_FeedDAO->listFeedsOrderUpdate()\n\n#3 /var/www/FreshRSS/app/Controllers/feedController.php(1005): FreshRSS_feed_Controller::actualizeFeeds()\n\n#4 /var/www/FreshRSS/lib/Minz/Dispatcher.php(122): FreshRSS_feed_Controller->actualizeAction()\n\n#5 /var/www/FreshRSS/lib/Minz/Dispatcher.php(48): Minz_Dispatcher->launchAction()\n\n#6 /var/www/FreshRSS/lib/Minz/FrontController.php(63): Minz_Dispatcher->run()\n\n#7 /var/www/FreshRSS/app/actualize_script.php(129): Minz_FrontController->run()\n```\n\n\nThis time, I had to edit:\n\n- Feed.php line 567\n`     public function _error(int $value): void`\nto\n`     public function _error(int|string $value): void`\n\n- Category.php line 76\n`     public function _error(bool|int $value): void`\nto\n`     public function _error(bool|int|string $value): void`\n\n\nthis fixes the problem for now.\n\n### To Reproduce\n\n1. Same steps as the old linked bug on a 32-bit NAS\n\n### Expected behavior\n\nAble to login \n\n### FreshRSS version\n\nlast\n\n### System information\n\n- Database version: PostgreSQL 15\n- PHP version: PHP 8.4.27\n- Installation type: Docker\n- Device: WD NAS 32-bit\n- OS: Linux freshrss-app 4.14.22-armada-18.09.3 #1 SMP Thu Oct 27 08:17:33 UTC 2022 ga-18.09.3 Build-31 armv7l GNU/Linux Debian 13.7\n### Additional context\n\n\nThis time, I had to edit:\n\n- Feed.php line 567\n`     public function _error(int $value): void`\nto\n`     public function _error(int|string $value): void`\n\n\n- Category.php line 76\n`     public function _error(bool|int $value): void`\nto\n`     public function _error(bool|int|string $value): void`\n\n\nthis fixes the problem for now.",
+  "rotulos_issue": [
+   "Bug (unconfirmed)",
+   "php"
+  ],
+  "autor_issue": "darodi",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/Category.php",
+    "status": "modified",
+    "mais": 5,
+    "menos": 1
+   },
+   {
+    "arquivo": "app/Models/Feed.php",
+    "status": "modified",
+    "mais": 6,
+    "menos": 2
+   }
+  ]
+ },
+ {
+  "ordem": "10",
+  "projeto": "freshrss",
+  "issue": "6088",
+  "pr": "6450",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "21",
+  "commit_base": "fa731db2861fef5cd0911a1566bed4328a12ab78",
+  "commit_merge": "e0cc121c7a556126b6c4968cb9efac47ee1382b5",
+  "fechada": "2024-05-12",
+  "titulo": "[BUG] Not working after update to 1.23.1",
+  "corpo": "**Describe the bug**\r\nI was on the last freshrss/freshrss:arm release and upgraded to freshrss/freshrss:latest in docker. Now new feeds won't download and the console is very buggy. Trying to update read status doesn't persist after page refresh. Looking in the docker logs I see:\r\n\r\n```\r\nFatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in /var/www/FreshRSS/lib/Minz/Request.php on line 331\r\n```\r\n\r\nI did find https://github.com/FreshRSS/FreshRSS/blob/edge/lib/Minz/Request.php#L331 but couldn't really understand why that might be timing out.\r\n\r\nAny suggestions for how this might be fixed?\r\n\r\n**To Reproduce**\r\nSteps to reproduce the behavior:\r\n1. After having upgraded I can reproduce behavior by clicking the read/unread envelope and then refreshing.\r\n2. I also get \"Bad Gateway\" sometimes when trying to click around in admin or logs in freshrss web\r\n\r\n**Expected behavior**\r\nTo be able to update feeds and refresh.\r\n\r\n**Environment information (please complete the following information):**\r\n- Device: laptop\r\n- OS: Linux Mint\r\n- Browser: Firefox\r\n- FreshRSS version: 1.23.1\r\n- Database version: not sure, I think whatever is packaged in latest docker image\r\n- PHP version: as above\r\n- Installation type: docker image on a raspberry pi\r\n\r\n**Additional context**\r\nI upgraded to try to use the html/xpath scraping feed. I don't know if it was working properly before I tried to create an html/xpath feed but that feed never worked and when I try to delete it I can still see it show up in the \"feeds with errors\" view of the subscription management page.\r\n",
+  "rotulos_issue": [
+   "Docker 🐋",
+   "Bug (unconfirmed)",
+   "Support"
+  ],
+  "autor_issue": "lelanophilus",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/DatabaseDAO.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Models/FeedDAO.php",
+    "status": "modified",
+    "mais": 13,
+    "menos": 7
+   }
+  ]
+ },
+ {
+  "ordem": "11",
+  "projeto": "freshrss",
+  "issue": "6788",
+  "pr": "6790",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "4",
+  "commit_base": "af37d88d859b4301018c4a0351574d485903bd32",
+  "commit_merge": "af0498fe679fe00f4b0ea07bb55c15e6deca8840",
+  "fechada": "2024-09-09",
+  "titulo": "[Bug] Mark as read not working on tag generated from scraped content",
+  "corpo": "### Describe the bug\n\nI am scraping the site https://magdalene.substack.com/archive. Although it does have a feed, there is no way to differentiate between paid and free content so I have included the following:\r\nxpath for finding news items: //div[@class='portable-archive-list']/div/div/div/div\r\nxpath for item tags: concat(\"#paid_is_\", boolean(descendant::svg[contains(@class, 'lucide lucide-lock ')]))\r\nThis assigns #paid_is_true to articles that are paid, and #paid_is_false to articles that are free. It works as expected.\r\n\r\nIf I search on #paid_is_true, or use it as a user query, the paid articles are found correctly. However, if I put the same tag in Mark as Read, all of the articles come through. Is there some way to generate a tag via scraping and have it searched on when loading articles? \n\n### To Reproduce\n\nInput feed as described. \r\n\r\n![Screenshot 2024-09-08 at 8 00 35 AM](https://github.com/user-attachments/assets/ce9eab7e-38b8-4d65-9878-10912128f956)\r\n![Screenshot 2024-09-08 at 8 01 31 AM](https://github.com/user-attachments/assets/695d87bd-d036-4656-a418-88ac148d2aca)\r\n![Screenshot 2024-09-08 at 8 02 07 AM](https://github.com/user-attachments/assets/ce353356-9478-4ae1-8fe0-b911d4dc3063)\r\n![Screenshot 2024-09-08 at 8 02 39 AM](https://github.com/user-attachments/assets/902dcd24-125e-45c8-a837-3db04d29cb94)\r\n\n\n### Expected behavior\n\nPaid articles should be marked as read but they are not. Additionally, I have tired negating the #paid_is_false tag. This marks all as read, which seems to suggest that FreshRSS does not see these tags.\n\n### FreshRSS version\n\n1.24.3\n\n### Environment information\n\n- Database version: [e.g. Mysql 5.7, SQLite]\r\n- PHP version: [e.g. PHP 8.1]\r\n- Installation type: [e.g. Docker, Docker image source, git, Yunohost]\r\n-Web server type: [e.g. Apache, nginx]\r\n- Device: [e.g. iPhone13]\r\n- OS: [e.g. Ubuntu 22.04, Win10, MacOS14]\r\n- Browser: [e.g. Firefox 124]\n\n### Additional context\n\n_No response_",
+  "rotulos_issue": [
+   "Search :mag:",
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "prank-arum",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/Entry.php",
+    "status": "modified",
+    "mais": 4,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "12",
+  "projeto": "freshrss",
+  "issue": "6949",
+  "pr": "6950",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "6",
+  "commit_base": "af5d8b8b481521c112fed801b1c8aae3b205edf7",
+  "commit_merge": "493b8d5ce202c1276ca0968ea80e41a666add36c",
+  "fechada": "2024-10-29",
+  "titulo": "[Bug] Some User Query searches in mark-as-read not being marked as read",
+  "corpo": "### Describe the bug\n\nSometime between 24a4fcb5c3a001ee9810d7140f107160472fc1d5 (merge of https://github.com/FreshRSS/FreshRSS/pull/6886) and 6c58b90518c30a165db1ee8ea34e0f3d12c6c898 (merge of https://github.com/FreshRSS/FreshRSS/pull/6936), `search:` being used as part of per-feed mark-as-read stopped working consistently.\r\n\r\nAfter updating and converting all escaped parentheses in all regex patterns to be unescaped (for the relevant PR), some, but not all, of the `search:` are not being applied from the per-feed mark-as-read.  This is verifiable as a mark-as-read bug because a few days later the exact mark-as-read pattern can be copy-pasted into the manual search box for the feed and unread entries published after the update are found matching the pattern (SQLite backend is used so the syntax is the same, and every line of the mark-as-read feed is manually ended with ` OR` specifically so it can be easily copy-pasted).   \r\n\r\nThis can be narrowed down to a few specific User Queries, but there appears to be nothing unique about the patterns that work vs the ones that don't.\r\n\r\nPatterns that work properly list no unread Entries in the manual search but do list read Entries.  Patterns that don't work list unread Entries in the manual search.  \n\n### To Reproduce\n\n1. Define some User Queries to match a common set of terms\r\n2. List `search:` for those User Queries in the per-feed mark-as-read\r\n3. As a matter of convenience end every line in the mark-as-read with ` OR` so it can by copy-pasted into the manual search box to run the equivalent.\r\n4. Note the date and time the mark-as-read was updated for the feed\r\n5. Wait a few days\r\n6. Copy the mark-as-read filter pattern for the feed\r\n7. Open the manual search for just unread entries on the one feed\r\n8. Paste in the mark-as-read filter pattern\r\n9. Notice there are a number of unread entries matching the mark-as-read pattern that have been added since the mark-as-read pattern was updated (error)\n\n### Expected behavior\n\nThe pattern in the per-feed mark-as-read marks the matching entries as read.  Copy-pasting the mark-as-read filter to the manual search of the feed should find no new unread entries from after the mark-as-read filter was updated. \n\n### FreshRSS version\n\n1.25.0-dev\n\n### Environment information\n\n- Database version: SQLite\r\n- PHP version: 8.3.10\r\n- Installation type: Docker\r\n- Web server type: whatever is built into the Alpine Dockerfile.\r\n- Device: PC or Android Pixel Fold\r\n- OS: N/A (OpenSUSE MicroOS)\r\n- Browser: Firefox 131.0.2\n\n### Additional context\n\nSome of the `search:` seem to work and others don't.  I can't see anything unique between the ones that do and don't work.\r\n\r\nNotably, the exact copy-paste of the mark-as-read filter into the manual search is finding unread entries in the feed that were posted well after the mark-as-read filter was setup (days later in fact).\r\n\r\n\r\nHere's the full mark-as-read pattern for one of the feeds having a problem:\r\n```\r\nsearch:'Meets Visit' OR\r\nsearch:'Art' OR\r\nsearch:'Death' OR\r\nsearch:'Entertainment' OR\r\nsearch:'In Review' OR\r\nsearch:'History' OR\r\nsearch:'Interview' OR\r\nsearch:'Opinion' OR\r\nsearch:'Podcast' OR\r\nsearch:'Sports' OR\r\nsearch:'Timeline' OR\r\nsearch:'You' OR\r\nsearch:'Financial' OR\r\nsearch:'Common AP'\r\n```\r\nOf these, the following are actually marking entries as read:\r\n```\r\nsearch:'Meets Visit' OR\r\nsearch:'Death' OR\r\nsearch:'Entertainment' OR\r\nsearch:'In Review' OR\r\nsearch:'Interview' OR\r\nsearch:'Opinion' OR\r\nsearch:'Podcast' OR\r\nsearch:'Timeline' OR\r\nsearch:'You' OR\r\nsearch:'Common AP'\r\n```\r\nWhile these are not:\r\n```\r\nsearch:'Art OR\r\nsearch:'History' OR\r\nsearch:'Sports' OR\r\nsearch:'Financial' OR\r\n```\r\n---\r\n\r\nThe patterns that aren't working to mark as read, but do work when used directly are:\r\n`search:'Art'`:\r\n```\r\nintitle:/(?<!\\b(to) )(?<!\\b(for|the) )(?<!\\b(help) )\\bart(ist(s|ic))\\b/i OR #/\\bart(ist(s|ic)?|s)?\\b/i OR intitle:'AP Photos' OR intitle:'photo collection' OR intitle:'photos of the week' OR intitle:'photo book' OR intitle:'photos:' OR #/(?<!vis-)photo(s|graph)/i OR intitle:/\\bin pictures\\b/i OR intitle:/^In Images\\b/i OR inurl:/\\/arts?\\//i\r\n```\r\n\r\n`search:'History'`:\r\n```\r\nintitle:/today in history/i OR intitle:/\\bon this day\\b/i OR intitle:/\\byears? on\\b/i OR intitle:/\\byear in review\\b/i OR intitle:/\\breview of the year\\b/i\r\n```\r\n\r\n`search:'Sports'`:\r\n```\r\n( intitle:/\\b(N[.]?(F|H)[.]?L[.]?|N[.]?B[.]?A[.]?|M[.]?L[.]?B[.]?|N[.]?C[.]?A[.]?A[.]?)\\b(?! legend )/i !intitle:/\\b(judge|case|indicted|indictment)\\b/i ) OR intitle:/(Europa|Premier) League/i OR inurl:'/sports/' OR #/\\bsports?\\b/i OR #/(Europa|Premier) League/i OR inurl:'/soccer/' OR inurl:'/football/' OR inurl:'/baseball/' OR inurl:'/tennis/' OR inurl:'/golf/' OR #soccer OR #football OR #baseball OR #tennis OR #golf\r\n```\r\n\r\n`search:'Financial'`:\r\n```\r\nintitle:/\\b(board|chairman) of\\b/i OR  intitle:/\\bequity\\b/i OR intitle:/\\b(financ(e|ial)s?|quarters?|stocks?|bonds?|markets|futures)\\b/i OR  intitle:/\\b(stock|bond) market\\b/i OR  #finance OR #financial OR #stock OR #bond OR #market OR #futures OR  intitle:/(first|second|third|fourth) quarters?/i OR  intitle:/\\bfunding round\\b/i OR  intitle:/\\b(net|gross) sales/i OR  intitle:/\\b(revenue|stake|valuation|valued at)\\b/i OR  intitle:/\\bseries [A-Z]\\b/i OR  intitle:/\\b(up|down|rise(s| of)|falls?) [0-9]+%/i OR  intitle:/\\byear (over|on) year\\b/i OR  intitle:/\\bYoY\\b/i OR  intitle:/\\by\\/y\\b/i OR  intitle:/\\bIPO\\b/ OR  intitle:/[$€£][0-9.]+( per |\\/)share\\b/i OR  intitle:/\\bstock buyback\\b/i OR  intitle:/([$€£]|&pound;)[0-9.]+(M|B)? ((funding|series) )?round\\b/i OR intitle:/\\bunion/i OR #/\\bunion/i\r\n```\r\n\r\n---\r\n\r\nThese are the patterns that are working:  \r\n`search:'Meets Visit'`:\r\n```\r\nintitle:/\\bme(t|ets)\\b/i OR intitle:/\\b(to|will) meet\\b/i OR intitle:/\\bvisit(s|ed)\\b/i OR intitle:/\\b(to|will) visit\\b/i  OR intitle:/\\barrives (in|at)\\b/i OR  intitle:/\\bwill arrive (in|at)\\b/i OR intitle:/\\b will head to\\b/i OR intitle:/\\bhead(s|ed) to\\b/i\r\n````\r\n\r\n`search:'Death'`:\r\n```\r\nintitle:/\\bdies($| at\\b)/i or intitle:/\\bdead at\\b/i OR #/obituar(y|ies)/i OR #/^deaths$/i OR intitle:/\\btribute to\\b/i OR intitle:/remember(ed|ing)/i OR intitle:/\\bRequiem\\b/i OR #/\\brequiem\\b/i\r\n```\r\n\r\n`search:'Entertainment'`:\r\n```\r\n#/\\bmovies\\b/i OR #/\\bentertainment\\b/i OR inurl:'/style/' OR inurl:'/books/' OR inurl:'/theater/' OR inurl:'/television/' OR inurl:'/movies/'\r\n```\r\n\r\n`search:'In Review'`:\r\n```\r\nintitle:/\\bago today\\b/i OR intitle:/(decades?|years?|months?|quarters?) (ago|past)/i OR ( intitle:/([0-9]+|reviewing|remembering) (decades?|years?|months?|quarters?)/i !intitle:/\\b(given|sentenced|condemned)\\b/i ) OR intitle:/\\b(on|from) 20[0-2][0-9]/i OR intitle:/\\bin review\\b/i OR intitle:/\\bremember(s|ed|ing)\\b/i OR intitle:/\\breview (of )?the (month|year|week)/i OR intitle:/(^|\\bon )this (day|week|month)\\b/i\r\n```\r\n\r\n`search:'Interview'`:\r\n```\r\nintitle:/^Meet\\b/i OR intitle:/\\bopens up about\\b/i OR ( intitle:/\\b([A-Z][a-z]+ ){2}(?i)(explains|discusses|jokes|chats)\\b/ !intitle:/\\b(judge|courts?|justice|client|president|prime minister)\\b/i ) OR intitle:/\\bchat about\\b/i\r\n```\r\n\r\n`search:'Opinion'`:\r\n```\r\ninurl:/\\/opinions?\\//i OR #opinion OR intitle:/\\bopinion\\b/i\r\n```\r\n\r\n`search:'Podcast'`:\r\n```\r\ninurl:/\\/podcast(s|er)?\\//i OR #podcast OR intitle:/\\bpodcast(s|er)\\b/i\r\n```\r\n\r\n`search:'Timeline'`:\r\n```\r\nintitle:/\\btimeline\\b/i\r\n```\r\n\r\n`search:'You'`:\r\n```\r\nintitle:/\\byour?\\b(?!(.*?((\\W['\"])|([\"'](\\W|$)))))/i\r\n```\r\n\r\n`search:'Common AP'`:\r\n```\r\nintitle:'What We Know' OR  intitle:/[?]/ OR  intitle:/^Takeaways from\\b/i OR  #lifestyle OR  intitle:/^A look at\\b/i OR  intitle:/\\bExplainer\\b/i OR intitle:/^(this|these)\\b/i OR  intitle:/^(who|what|why|how)\\b/i OR intitle:/^stock market today:/i OR intitle:/\\bthings to know about\\b/i OR intitle:/AP Decision Notes: what to expect in\\b/i\r\n```",
+  "rotulos_issue": [
+   "Search :mag:",
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "mtalexan",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/BooleanSearch.php",
+    "status": "modified",
+    "mais": 3,
+    "menos": 3
+   }
+  ]
+ },
+ {
+  "ordem": "13",
+  "projeto": "freshrss",
+  "issue": "8347",
+  "pr": "8357",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "3",
+  "linhas": "59",
+  "commit_base": "40533684bb255264fec76296aed3ea4d35cd5317",
+  "commit_merge": "7c0370b4eacdd62c06c7324a39f092361e84a2bc",
+  "fechada": "2025-12-27",
+  "titulo": "[Bug] Counting of category feeds is incorrect in the sidebar",
+  "corpo": "### Describe the bug\n\nAfter upgrading to 1.28.0, the counting of the category feeds is wrong. The counting of unread articles per feeds is correct, but the counting of the categories are off. Not sure if that counts any other already read articles though.\n\nSee this example below.\n\n<img width=\"280\" height=\"156\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/91c834ce-c4b5-48df-964d-4250d2c98a90\" />\n\n### To Reproduce\n\n1. Open FreshRSS on a browser\n2. Observe the left panel\n\n### Expected behavior\n\nShould not change from 1.27, and only sum up the counts of the unread articles from each category.\n\n### FreshRSS version\n\n1.28.0\n\n### System information\n\n- Installation type: Docker, FreshRSS image\n- OS: Archlinux\n- Browser: Firefox 146.0.1 (64 bits)\n\n### Additional context\n\nAs always, thanks for your work on FreshRSS, and merry Xmax ;p",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "Jucgshu",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/Category.php",
+    "status": "modified",
+    "mais": 29,
+    "menos": 17
+   },
+   {
+    "arquivo": "app/Models/CategoryDAO.php",
+    "status": "modified",
+    "mais": 8,
+    "menos": 3
+   },
+   {
+    "arquivo": "app/Models/Context.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "14",
+  "projeto": "freshrss",
+  "issue": "8441",
+  "pr": "8443",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "3",
+  "linhas": "8",
+  "commit_base": "307b527279aa3d3911a5bf411433df4be2093022",
+  "commit_merge": "db16450b93e300c22867823a27fa5c02f59f03db",
+  "fechada": "2026-01-17",
+  "titulo": "[Bug] Some feeds break the article list",
+  "corpo": "### Describe the bug\n\nI have some feeds (generated by https://framagit.org/fiat-tux/rss/telerama-rss) which, when having articles in the article list, break the display.\n\nAll articles following one of the article of that feed get thrown out of the `#global` section thus completely breaking the formatting.\n\nThere was no such issue before 1.28.\n\nFeed throw only some warning on feed validator and the description part is valid HTML as well.\n\n### To Reproduce\n\nA little difficult to provide publicly as feed contains full article content that require a subscription. But I can send the feed content on demand.\n\n### Expected behavior\n\n_No response_\n\n### FreshRSS version\n\n1.28.0\n\n### System information\n\n- Database version: PostgreSQL 18\n- PHP version: PHP 8.4\n- Installation type: Docker from official image\n- Web server type: Apache\n- Browser: Firefox 147\n\n### Additional context\n\n_No response_",
+  "rotulos_issue": [
+   "SimplePie :cake:",
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "X-dark",
+  "arquivos_pr": [
+   {
+    "arquivo": "lib/composer.json",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   },
+   {
+    "arquivo": "lib/simplepie/simplepie/src/File.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   },
+   {
+    "arquivo": "lib/simplepie/simplepie/src/Item.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   },
+   {
+    "arquivo": "lib/simplepie/simplepie/src/Sanitize.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "15",
+  "projeto": "freshrss",
+  "issue": "5209",
+  "pr": "5214",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "3",
+  "commit_base": "73b4fd74a4dd1259e2cefb06b41e86658f98ee5f",
+  "commit_merge": "9b424a8fd89975c54a5bb458cad73d8dc96afa70",
+  "fechada": "2023-03-19",
+  "titulo": "[BUG] Images in enclosure in the Fever API",
+  "corpo": "**Describe the bug**\r\nThe `html` field of articles in the Fever API had image enclosure attached to the article content, for feeds that had images as enclosures, but not in the content.\r\n\r\nThis is no longer the case for articles fetched after upgrading to 1.21.0, when syncing with the Fever API, but still works when syncing with the Google Reader API.\r\n\r\n**To Reproduce**\r\n- Refresh the feed on 1.21.0\r\n- Sync with Fever API\r\n\r\n**Expected behavior**\r\nThe article content should be the same in the FreshRSS and Google Reader APIs.\r\n\r\n**Environment information (please complete the following information):**\r\n- Example feed: https://www.digi24.ro/rss\r\n- FreshRSS version: 1.21.0\r\n\r\n**Additional context**\r\nFiery Feeds dev here - I'm going to switch to the Google Reader API soonish, if that is relevant for prioritisation :)\r\n",
+  "rotulos_issue": [
+   "API :handshake:",
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "voidstern",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/Entry.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "p/api/fever.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "16",
+  "projeto": "freshrss",
+  "issue": "7604",
+  "pr": "7606",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "10",
+  "commit_base": "648eddaf130d53a4908f573ccb08c4a1dd0518e9",
+  "commit_merge": "5f45df3168d7733c401c13d12f97ff8030211f0a",
+  "fechada": "2025-05-23",
+  "titulo": "[Bug] Feeds don't render html/css correctly",
+  "corpo": "### Describe the bug\n\nHi\n\nI use kill the newsletter feed, here as an example with Garmin (GPS/Watch manufaturer) Newsletter, also have this issue with other feeds.\n\nWhen loading the feed through kill the newsletter (here an example: https://kill-the-newsletter.com/feeds/bgnybxntmbhhgl744t70.xml)\n\nThe Newsletter shows up weird and mostly white with the text also being white.\n\nUsing this feed rendere it seems to display much better with black text:\nhttps://rss.app/feed/qCnpyOE5kP18vH5q?utm_source=rssviewer&utm_medium=website\n\n\n\n### To Reproduce\n\n1. Create a new Kill My Newsletter\n2. Subscribe with Garmin Newsletter (https://www.garmin.com/en-US/c/wearables-smartwatches/)\n3. Wait a couple of Newsletters\n4. See a barely readable text as color is white\n5. Image:\n\n![Image](https://github.com/user-attachments/assets/b6257573-4b40-4a82-ae5d-1a26b518cacb)\n\n\nImage from another Feed reader using same feed:\n\n![Image](https://github.com/user-attachments/assets/125a0b11-1685-428f-8a73-bd1fe868737e)\n\n### Expected behavior\n\nA much better readable experience.\n\n\n\n### FreshRSS version\n\n1.16.2\n\n### System information\n\n- Database version: PostgreSQL\n- PHP version: 8.2\n- Installation type: Manual\n- Web server type: Nginx\n- Device: Dell Laptop\n- OS: Windows 11\n- Browser: Firefox 138.0.2\n- Theme: Nord by @joelchrono12 with Dark Mode\n\n### Additional context\n\nThis issues has now happened with mutiple newsletters, so I made a report here.\nI initially thought it's an issue with kill the newsletter, but as other readers show it fine, it seems to be a problem with freshrss?\n\nSeems like Dark Mode is the problem, deavticating makes the text appear black again.\nThough would still be nice if that issue could get fixed :)",
+  "rotulos_issue": [
+   "Feed problem :newspaper_roll:",
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "CrazyWolf13",
+  "arquivos_pr": [
+   {
+    "arquivo": "lib/lib_rss.php",
+    "status": "modified",
+    "mais": 6,
+    "menos": 4
+   }
+  ]
+ },
+ {
+  "ordem": "17",
+  "projeto": "freshrss",
+  "issue": "8364",
+  "pr": "26",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "91",
+  "commit_base": "1559ef13bf6950e1d6db5c21b37ff55619e871ed",
+  "commit_merge": "89e43274e0b52a6e98a25f404e5fc6fdfe9c1f19",
+  "fechada": "2025-12-29",
+  "titulo": "[Bug] No update avaiable for 1.27.1",
+  "corpo": "### Describe the bug\n\nWhen trying to upgrade from 1.27.1 it shows no update available, though on github I see a new release and also some issues about 1.28.0.\n\nIt should be available to default branch, no?\n\n### To Reproduce\n\n1. Go to Settings\n2. Go t Updates\n3. Click check for updates\n4. See no new update, despite me being on an outdated version\n\n### Expected behavior\n\n<img width=\"839\" height=\"382\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/fead37e8-5277-4b44-8862-0fdc63645c31\" />\n\n### FreshRSS version\n\n1.27.1\n\n### System information\n\n- Database version: psql (PostgreSQL) 17.6 (Debian 17.6-0+deb13u1)\n- PHP version: PHP 8.4.16\n- Installation type: source from git\n- Web server type: Apache\n- Device: -\n- OS: Debian 13\n- Browser: Firefox 146.0.1\n\n### Additional context\nOr am I missing something and this release is just not yet generally available?",
+  "rotulos_issue": [
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "CrazyWolf13",
+  "arquivos_pr": null
+ },
+ {
+  "ordem": "18",
+  "projeto": "freshrss",
+  "issue": "5053",
+  "pr": "5054",
+  "estrato": "facil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "26",
+  "commit_base": "4f316b2ed397bb331ef89f2cd2d8ce92a725ccba",
+  "commit_merge": "4ad66c24bfd96a5f5a71eec895e9d3085d67f4a0",
+  "fechada": "2023-01-30",
+  "titulo": "openlog error after update to php 8.1",
+  "corpo": "**Describe the bug**\r\nI upgraded php version from 7.2 to 8.1. After this the freshrss page breaks, showing this error in my server log:\r\n```\r\nmod_fcgid: stderr: PHP Fatal error:  Uncaught Error: Call to undefined function openlog() in freshrss/lib/lib_rss.php:23\r\nmod_fcgid: stderr: Stack trace:\r\nmod_fcgid: stderr: #0 freshrss/p/index.php(3): require()\r\nmod_fcgid: stderr: #1 {main}\r\nmod_fcgid: stderr:   thrown in freshrss/lib/lib_rss.php on line 23\r\n```\r\n\r\n**Expected behavior**\r\n-\r\n\r\n**Environment information (please complete the following information):**\r\n- Device: pc\r\n- OS: Manjaro\r\n- Browser: Chrome, Firefox\r\n- FreshRSS version: 1.20.2\r\n- Database version: mysql\r\n- PHP version: 7.2 / 8.1\r\n- Installation type: shared hosting\r\n\r\n**Additional context**\r\nDowngrade of php back to version 7.x solves the problem.\r\n",
+  "rotulos_issue": [
+   "Duplicate ‼",
+   "Support"
+  ],
+  "autor_issue": "tobip",
+  "arquivos_pr": [
+   {
+    "arquivo": "lib/lib_rss.php",
+    "status": "modified",
+    "mais": 21,
+    "menos": 5
+   }
+  ]
+ },
+ {
+  "ordem": "19",
+  "projeto": "freshrss",
+  "issue": "5432",
+  "pr": "5433",
+  "estrato": "facil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "1c47483da7b787cccb9430c7288863111404d56e",
+  "commit_merge": "df865d7900eb1a142a81df857f840b9b261e5e68",
+  "fechada": "2023-05-30",
+  "titulo": "[Feature] Update Linkding sharing to pass title",
+  "corpo": "**Is your feature request related to a problem? Please describe.**\r\nLinkding now supports passing the title to new bookmarks, following this PR: https://github.com/sissbruecker/linkding/pull/479\r\n\r\n**Describe the solution you’d like**\r\nThe Linkding sharing integration should now pass the title to new bookmarks\r\n\r\n**Describe alternatives you’ve considered**\r\nN/A\r\n\r\n**Additional context**\r\nI'll create a PR shortly, just wanted a ticket number for the change\r\n",
+  "rotulos_issue": [],
+  "autor_issue": "acbgbca",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/shares.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "20",
+  "projeto": "freshrss",
+  "issue": "5018",
+  "pr": "5020",
+  "estrato": "facil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "daaa391e33c5d92e3dd91bb0b81ac420abed7097",
+  "commit_merge": "f31c310a6dff79eab182c669f2886e06a235993d",
+  "fechada": "2023-01-20",
+  "titulo": "[BUG] Lemmy share produce an incorrect url",
+  "corpo": "**Describe the bug**\r\nWhen I share to a Lemmy instance, the \"name\" attribute should be called \"title\" to populate the title of the post\r\n\r\n**To Reproduce**\r\nSteps to reproduce the behavior:\r\n1. Go to Main app\r\n2. Click on an article\r\n3. Scroll down to end of article\r\n4. Click on share\r\n5. Select the lemmy instance\r\n6. See the new post with Title empty because \"title\" attribute is not set\r\n\r\n**Expected behavior**\r\nThe product link should not be this one\r\n- https://lemmy.ml/create_post?url=[URL]&name=[TITLE]\r\nbut this one\r\n- https://lemmy.ml/create_post?url=[URL]&title=[TITLE]\r\n\r\n**Screenshots**\r\n![Immagine.png](https://i.ibb.co/5xJYQgf/Immagine.png)\r\n![Immagine.png](https://i.ibb.co/hKbK2Jd/Immagine.png)\r\n\r\n**Environment information (please complete the following information):**\r\n- Device: Web\r\n- OS: Windows 10/Manjaro\r\n- Browser: Firefox 109.0\r\n- FreshRSS version: 1.18.1-dev\r\n- Database version: Mysql 5.7\r\n- PHP version: PHP 7.4\r\n- Installation type: CPanel\r\n\r\n**Additional context**\r\nNone\r\n",
+  "rotulos_issue": [
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "FrancescoCeliento",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/shares.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "21",
+  "projeto": "freshrss",
+  "issue": "5982",
+  "pr": "5988",
+  "estrato": "facil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "9",
+  "commit_base": "8b090ee4a3c43b69eaa789b62a9f582bd2d99fe3",
+  "commit_merge": "65c6c2d5cb62111b4c95b0b4370edc176ee4d959",
+  "fechada": "2023-12-28",
+  "titulo": "[BUG]Export/Import always times out after update",
+  "corpo": "**Describe the bug**\r\nThe export/Import functionality is always timing out upon update to V1.23.0\r\n\r\n**To Reproduce**\r\nSteps to reproduce the behavior:\r\n1. Go to 'Export/Import feature'\r\n2. Click on 'Export'\r\n3. Timeout happens\r\n\r\n**Expected behavior**\r\nExport should start for the OPML, instead of timing out.\r\n\r\n**Screenshots**\r\n![image](https://github.com/FreshRSS/FreshRSS/assets/60728004/9552fe9c-75f3-4688-a30b-69321fce24be)\r\n\r\n**Environment information (please complete the following information):**\r\n- Device: Laptop / Smartphone\r\n- OS: Windows 11 / Zorin 17 / Android 13\r\n- Browser: [Librewolf 121.0-1 / Mull 121.X]\r\n- FreshRSS version: [1.23.0]\r\n- Database version: [5.7.44 - MySQL Community Server (GPL)]\r\n- PHP version: [PHP 8.1]\r\n- Installation type: [e.g. cPanel Shared Hosting]\r\n\r\n**Additional context**\r\nAnother BUG is also being raised of feed posts not loading beyond 24 hours time separately.\r\nExtensions currently active are:\r\n'TinyTinyRSS API' => true,\r\n'Invidious Video Feed' => true,\r\n'Black List' => false,\r\n'RSS-Bridge' => true,\r\n'Comics in feed' => false\r\n\r\nThis same error comes in log here too: SQL error searchById|category|toGReader|include [\"HY000\",2014,\"Cannot execute queries while other unbuffered queries are active. Consider using PDOStatement::fetchAll(). Alternatively, if your code is only ever going to run against mysql, you may enable query buffering by setting the PDO::MYSQL_ATTR_USE_BUFFERED_QUERY attribute.\"] ",
+  "rotulos_issue": [
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "vdbhb59",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Services/ExportService.php",
+    "status": "modified",
+    "mais": 5,
+    "menos": 4
+   }
+  ]
+ },
+ {
+  "ordem": "22",
+  "projeto": "freshrss",
+  "issue": "8650",
+  "pr": "8655",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "21",
+  "commit_base": "1a337ecdfbfa0b634951047e72fdb7ff7225b330",
+  "commit_merge": "bca9a5586e8e5be9a0d0c186ee23016490b06c7b",
+  "fechada": "2026-04-02",
+  "titulo": "[Feature] Have a hook to modify the order in which feeds are updated",
+  "corpo": "### Is your feature request related to a problem? Please describe.\n\nWhen the feeds are updated, the ones to a given site can be clumped together. I'm seeing this mostly due to rate limiting.  \nOn a given run the feeds of YT, for example, try to be updated, some succeed, then YT rate limits us and the rest are skipped/error out. Other feeds to other sites get updated properly.  \nOn the next run the YT feeds are first to be updated since their \"lastUpdate\" value is older (as queried by `FreshRSS_FeedDAO::listFeedsOrderUpdate()`), which makes reaching the rate limit easier.  \n\n### Use case\n\nI have several feeds on each of a few sites (e.g. YT and reddit), which have low rate limits on a short fixed window (I think it's between 5 and 10 minutes).  \nDue to the amount of feeds (plus some slow sites) I have, the actualize script can take more than 10 minutes.  \nThis makes the refreshed rate limit not be used at the end of the run and have to wait until the next run of the script.    \n\n### Describe the solution you’d like\n\nI'd like to be able to control those clumps of feeds, which can vary per site due to different configurations on the rate limit window.  \nSo, an extension that processed and reorders the list of feeds to be updated is what I'm thinking.  \nI have in mind two reorder strategies to test:\n- Alternate to other sites after X number of feeds to a single site.  \n- Move some fraction of the feeds to the same site to the end of the queue.  \n\n### Describe alternatives you’ve considered\n\nThe extensions [AutoTTL](https://github.com/mgnsk/FreshRSS-AutoTTL) and [RateLimiter](https://github.com/pe1uca/xExtension-RateLimiter) help mitigate this issue.  \nStill, AutoTTL only makes it happen less often, since there a MaxTTL in which all feeds must be updated at once. And RateLimiter mostly helps on not wasting time on http request we know will fail, and not putting the feeds on an error state.  \n\n### Additional context\n\nThe hook I have in mind would update the variable `$feeds` to modify the behavior of this foreach    \nhttps://github.com/FreshRSS/FreshRSS/blob/31711076286a54e202e069c71762bdd7822e184a/app/Controllers/feedController.php#L470-L474  ",
+  "rotulos_issue": [
+   "Extension :electric_plug:",
+   "Feature Request"
+  ],
+  "autor_issue": "pe1uca",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/feedController.php",
+    "status": "modified",
+    "mais": 7,
+    "menos": 0
+   },
+   {
+    "arquivo": "docs/en/developers/03_Backend/05_Extensions.md",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "docs/fr/developers/03_Backend/05_Extensions.md",
+    "status": "modified",
+    "mais": 4,
+    "menos": 1
+   },
+   {
+    "arquivo": "lib/Minz/HookType.php",
+    "status": "modified",
+    "mais": 5,
+    "menos": 3
+   }
+  ]
+ },
+ {
+  "ordem": "23",
+  "projeto": "freshrss",
+  "issue": "7681",
+  "pr": "7682",
+  "estrato": "facil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "13",
+  "commit_base": "a6948218fb1c66fe146c7651555e5a1f791c8112",
+  "commit_merge": "bea9ca12adf58896a95959c4a1fbb48f4bbc144b",
+  "fechada": "2025-06-21",
+  "titulo": "[Bug] User config save seems to be unsafe",
+  "corpo": "### Describe the bug\n\nThis isn't the first time this happens but is quite random. Today I restarted my docker containers and upon restarting freshrss, I couldn't log in and got an `Error during context user init!` page.\n\nAfter investigating a big, I see that the `config.php` file of my users disappeared and the `config.php.bak.php` has the time of the container restart : \n```bash\nxxxx@DS920:/volume1/DockerData/FreshRSS/config/users$ ll rakambda\ntotal 1.1M\ndrwxrwxr-x 1 docker.freshrss 33    70 Jun 20 18:51 .\ndrwxrwxr-x 1 docker.freshrss 33    84 Mar 28 20:12 ..\n-rw-rw-r-- 1              33 33  4.6K Jun 20 18:50 config.php.bak.php\ndrwxrwxr-x 1 docker.freshrss 33    34 Dec  7  2024 extensions\n-rw-rwxr-- 1 docker.freshrss 33 1020K Jun 20 18:50 log.txt\n```\n\nThe backup of an hour before the restart shows the file being present : \n```bash\nxxxx@DS920:/volume1/DockerData/#snapshot/GMT+02-2025.06.20-16.00.02/FreshRSS/config/users$ ll rakambda\ntotal 1.1M\ndrwxrwxr-x 1 docker.freshrss 33    90 Jun 20 15:40 .\ndrwxrwxr-x 1 docker.freshrss 33    84 Mar 28 20:12 ..\n-rw-r--r-- 1              33 33  4.6K Jun 20 15:40 config.php\n-rw-r--r-- 1              33 33  4.6K Jun 20 15:35 config.php.bak.php\ndrwxrwxr-x 1 docker.freshrss 33    34 Dec  7  2024 extensions\n-rw-rwxr-- 1 docker.freshrss 33 1020K Jun 20 15:40 log.txt\n```\n\nAlso i was using freshrss through the website seconds before the restart and wasn't getting the error page.\n\n\nI'm not totally sure this is where the issue is, but looking at the save function, it seems to be able to cause the issue (and from the github research seems to be the only place with a `.bak`) : https://github.com/FreshRSS/FreshRSS/blob/a6948218fb1c66fe146c7651555e5a1f791c8112/lib/Minz/Configuration.php#L204-L211\n\nIf the `rename` happens but the `file_put_contents` never completes or fails, then we're left with a missing `config.php` file.\n\nI wonder if there is an intentional reason for the rename to be used ?\n\nA simple copy `config.php` -> `config.php.bak.php` could be done and then `file_put_contents` is made atomically ? This would allow the original `config.php` file to still be present if the write never happens.\n\n---\n\nNote: Restoring the `config/users` folder from the backup solved the issue.\n\nNote: I tried to look around the user logs  and `_` logs but didn't seem to find anything related to this issue. No logs were made around the time of the reboot (maybe it didn't get the time to be written?). Maybe I'll try to set the logs in debug mode in case it happens again. But as it has a random aspect don't know when it may happen.\n\n### To Reproduce\n\n1. Trigger a user config save\n2. Somehow manage to stop the app while the save is still ongoing\n\n### Expected behavior\n\nUser config not disapeparing\n\n### FreshRSS version\n\n1.26.3\n\n### System information\n\n- Database version: MariaDB Docker / 11.4.5-MariaDB-log - Alpine Linux\n- PHP version: 8.2.28\n- Installation type: Docker `freshrss/freshrss:latest` `f9efa6d86798`\n- Web server type: Synology NAS - nginx reverse proxy\n- Device: PC\n- OS: Win11\n- Browser: Vivaldi 7.5.3731.3\n\n### Additional context\n\nDocker compose entry : \n\n```yaml\n  freshrss:\n    <<: *default\n    image: \"freshrss/freshrss:latest\"\n    container_name: \"fresh-rss\"\n    depends_on:\n      mariadb:\n        condition: service_healthy\n        restart: false\n      rss-hub:\n        condition: service_started\n        restart: false\n      loki:\n        condition: service_started\n        restart: false\n    env_file:\n      - \"/volume1/docker/FreshRSS/container.env\"\n    volumes:      \n      - \"/volume1/docker/FreshRSS/constants.local.php:/var/www/constants.local.php\"\n      - \"/volume1/DockerData/FreshRSS/cache:/cache\"\n      - \"/volume1/DockerData/FreshRSS/config:/var/www/FreshRSS/data\"\n      - \"/volume1/DockerData/FreshRSS/extensions:/var/www/FreshRSS/extensions\"\n    ports:\n      - \"8218:8080\"\n    logging: *loggingLoki\n```\n\ncontainer.env : \n```\nTZ=Europe/Paris\nLOG_LEVEL=info\n\nLISTEN=8080\nCRON_MIN=*/5\nFRESHRSS_ENV=production\n```\n\nconstants.local.php : \n```php\n<?php\ndefine('MAX_LOG_SIZE', 104857600);\n```",
+  "rotulos_issue": [
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "Rakambda",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/userController.php",
+    "status": "modified",
+    "mais": 12,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "24",
+  "projeto": "freshrss",
+  "issue": "5227",
+  "pr": "5228",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "4",
+  "linhas": "135",
+  "commit_base": "59c1405c7d4d014ff693ef6f44400ea06318dc69",
+  "commit_merge": "1ee2a3d72d97df34b5531ae6787f996ac8d62a2b",
+  "fechada": "2023-03-26",
+  "titulo": "[BUG] Fatal error:  Uncaught TypeError: FreshRSS_FeedDAO::searchById(): Argument",
+  "corpo": "**Describe the bug**\r\n```\r\nFatal error:  Uncaught TypeError: FreshRSS_FeedDAO::searchById(): Argument #1 ($id) must be of type int, null given, called in foo\\bar\\app\\Controllers\\statsController.php on line 208 and defined in foo\\bar\\app\\Models\\FeedDAO.php:287\r\nStack trace:\r\n#0 foo\\bar\\app\\Controllers\\statsController.php(208): FreshRSS_FeedDAO->searchById(NULL)\r\n#1 foo\\bar\\lib\\Minz\\Dispatcher.php(119): FreshRSS_stats_Controller->repartitionAction()\r\n#2 foo\\bar\\lib\\Minz\\Dispatcher.php(48): Minz_Dispatcher->launchAction('repartitionActi...')\r\n#3 foo\\bar\\lib\\Minz\\FrontController.php(58): Minz_Dispatcher->run()\r\n#4 foo\\bar\\p\\i\\index.php(57): Minz_FrontController->run()\r\n#5 {main}\r\n  thrown in foo\\bar\\app\\Models\\FeedDAO.php on line 287\r\n```\r\n\r\n**To Reproduce**\r\nSteps to reproduce the behavior:\r\n1. Go to `Articles repartition`\r\n![grafik](https://user-images.githubusercontent.com/1645099/227783254-444ef1d8-817c-403b-8b7e-0aa3a913addf.png)\r\n2. see the error\r\n\r\n\r\n**Expected behavior**\r\nsee the content of `Articles repartition` without an error\r\n\r\n\r\n**Environment information (please complete the following information):**\r\n- FreshRSS version: current 1.21.1-dev\r\n",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "math-GH",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/statsController.php",
+    "status": "modified",
+    "mais": 5,
+    "menos": 2
+   },
+   {
+    "arquivo": "app/Models/StatsDAO.php",
+    "status": "modified",
+    "mais": 35,
+    "menos": 66
+   },
+   {
+    "arquivo": "app/Models/StatsDAOPGSQL.php",
+    "status": "modified",
+    "mais": 7,
+    "menos": 13
+   },
+   {
+    "arquivo": "app/Models/StatsDAOSQLite.php",
+    "status": "modified",
+    "mais": 5,
+    "menos": 2
+   }
+  ]
+ },
+ {
+  "ordem": "25",
+  "projeto": "freshrss",
+  "issue": "6905",
+  "pr": "8996",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "sim",
+  "arquivos_producao": "2",
+  "linhas": "38",
+  "commit_base": "310bcb5e902e5dea757fd8ea86c6d3e5cb87a19d",
+  "commit_merge": "271257be42cb0c13e28958d63e90120645509a5c",
+  "fechada": "2026-07-07",
+  "titulo": "Statistics: `Articles repartition` should specify date or else it is misleading",
+  "corpo": "### Discussed in https://github.com/FreshRSS/FreshRSS/discussions/6903\r\n\r\n<div type='discussions-op-text'>\r\n\r\n<sup>Originally posted by **lamyergeier** October 15, 2024</sup>\r\n# Reference Image\r\n\r\n- For feed URL: <https://0pointer.net/blog/index.rss20>\r\n\r\n![image](https://github.com/user-attachments/assets/de483e73-270b-4b1f-83d4-19e0c6ffdf76)\r\n\r\n# Issue\r\n\r\nFor a particular feed, it seems that it has been posting on an average 1.74 messages. But this is misleading as the following image shows that there are only 2 entries in this year of 2024:\r\n\r\n![image](https://github.com/user-attachments/assets/58ad706b-ef7a-48a5-9afb-e462495cddb1)\r\n\r\n# Solution\r\n\r\nLet user enter the date from which the statistics are computed!\r\n</div>",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞",
+   "UX"
+  ],
+  "autor_issue": "math-GH",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/statsController.php",
+    "status": "modified",
+    "mais": 9,
+    "menos": 3
+   },
+   {
+    "arquivo": "app/Models/StatsDAO.php",
+    "status": "modified",
+    "mais": 8,
+    "menos": 0
+   },
+   {
+    "arquivo": "tests/app/Models/StatsDAOTest.php",
+    "status": "added",
+    "mais": 18,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "26",
+  "projeto": "freshrss",
+  "issue": "5252",
+  "pr": "5253",
+  "estrato": "facil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "2",
+  "commit_base": "0f5e321c0b2e368adf493e1e466bec0ff900dcbd",
+  "commit_merge": "4e2bbf820aa905100aa0c14c7276b491c92b1971",
+  "fechada": "2023-04-03",
+  "titulo": "[BUG] Subscription to feeds not possible anymore",
+  "corpo": "**Describe the bug**\r\nIt is not possible to add any new feeds.\r\n\r\n**To Reproduce**\r\nSteps to reproduce the behavior:\r\nTry to add/subscribe a feed via subscription management.\r\n\r\n**Expected behavior**\r\nFeed should be subscribed.\r\n\r\n**Screenshots**\r\nIf applicable, add screenshots to help explain your problem.\r\n\r\n**Environment information (please complete the following information):**\r\n- Device: Arch Linux Desktop\r\n- OS: Ubuntu 20.04.6\r\n- Browser: Firefox 111.0.1\r\n- FreshRSS version: Your current version of FreshRSS is 1.21.1-dev. \r\n- Database version: MariaDB 10.3.38\r\n- PHP version: 7.4.3\r\n- Installation type: Git Development Version\r\n",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "ddeimeke",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/feedController.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "28",
+  "projeto": "freshrss",
+  "issue": "6236",
+  "pr": "6247",
+  "estrato": "media",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "6",
+  "commit_base": "9d48121e052183bbb93aca7dead4cb5cf0629428",
+  "commit_merge": "1fb0cdfd069c480b0910aba7b95b47c62adae55a",
+  "fechada": "2024-03-31",
+  "titulo": "[BUG] Setting the filter action breaks the feed source settings",
+  "corpo": "**Describe the bug**\r\nSetting a filter to mark as read unnecessary articles will break the feed source settings.\r\n\r\n**To Reproduce**\r\nSteps to reproduce the behavior:\r\n1. Add feed https://www.hoxsin.co.jp/news/:\r\n    - feed source type: HTML + XPATH\r\n    - item: `//ul[@class=\"article-list\"]/li`\r\n    - item title: `descendant::a`\r\n    - item contents: `.`\r\n    - item link: `descendant::a/@href`\r\n    - item datetime: `descendant::time`\r\n    - custom date/time format: `Y/m/d`\r\n    - item unique id: `descendant::a/@href`\r\n2. At this point, the feed can be fetched right.\r\n3. Set and save filter action:\r\n    - `intitle:'委託者証拠金'`\r\n4. At this point, the feed can no longer be fetched and the feed source settings are broken.\r\n\r\n**Expected behavior**\r\nFeed settings are remained, unnecessary articles are filtered and marked as read, and unfiltered articles can be fetched in an unread state.\r\n\r\n**Screenshots**\r\n\r\n**Environment information (please complete the following information):**\r\n- OS: Windows 10 Version 22H2 (Build 19045.4046)\r\n- Browser: Vivaldi 6.5.3206.63\r\n- Server OS: Ubuntu 22.04\r\n- FreshRSS version: 1.23.1\r\n- Database version: SQLite\r\n- PHP version: PHP 8.2.7\r\n- Installation type: Docker\r\n\r\n**Additional context**",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "hkcomori",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Services/ImportService.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 2
+   },
+   {
+    "arquivo": "lib/Minz/Request.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "29",
+  "projeto": "freshrss",
+  "issue": "7013",
+  "pr": "7017",
+  "estrato": "media",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "54",
+  "commit_base": "278181572e56283827aac10a66bb554f4b57b0a1",
+  "commit_merge": "a466e945cdc1d266118b592831a73b09b9e34344",
+  "fechada": "2024-11-23",
+  "titulo": "[Bug] GReader API: adding multiple feeds w/ categories",
+  "corpo": "### Describe the bug\n\nHey, thank you for all your work. I noticed that when adding multiple feeds in a single request it's not possible to assign a category to both. For example, only the 2nd feed will be assigned to `testtag2` (the 1st feed will be uncategorized) given the following:\r\n\r\n```\r\ncurl 'https://rss.mysite.com/api/greader.php/reader/api/0/subscription/edit' \\\r\n  --data-raw 'ac=subscribe&s=feed%2Fhttps%3A%2F%2Ffeeds.arstechnica.com%2Farstechnica%2Ftechnology-lab&t=ars+techlab&a=user%2F-%2Flabel%2Ftesttag1&s=feed%2Fhttps%3A%2F%2Ffeeds.arstechnica.com%2Farstechnica%2Fgadgets&t=ars+gadets&a=user%2F-%2Flabel%2Ftesttag2'\r\n```\r\n\r\nSame behavior if only one `a` param is sent.\n\n### To Reproduce\n\ncURL provided above\n\n### Expected behavior\n\nIdeally, the `a` (category) param would be treated as an array, similar to `$streamNames` and `$titles`. I suppose the next best thing would be to at least be able to apply a single category to all feeds in the request, though that feels a bit inconsistent.\n\n### FreshRSS version\n\n1.24.3\n\n### Environment information\n\n- Installation type: Docker\n\n### Additional context\n\n_No response_",
+  "rotulos_issue": [
+   "API :handshake:"
+  ],
+  "autor_issue": "bhj",
+  "arquivos_pr": [
+   {
+    "arquivo": "p/api/greader.php",
+    "status": "modified",
+    "mais": 32,
+    "menos": 22
+   }
+  ]
+ },
+ {
+  "ordem": "30",
+  "projeto": "freshrss",
+  "issue": "8291",
+  "pr": "8948",
+  "estrato": "media",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "41",
+  "commit_base": "13c2b688063abf13612a14246329a69e3fc85004",
+  "commit_merge": "c90e48fd62f1c903a159fc6c58f33ba9813c43c5",
+  "fechada": "2026-07-04",
+  "titulo": "[Feature] Fetched articles count on actualize_script output",
+  "corpo": "### Is your feature request related to a problem? Please describe.\n\nIt would be nice if `actualize_script.php` could display the fetched articles per feed on the output.\n\n### Use case\n\nAs I run FreshRSS on a hosted server and update the feeds with with a systemd timer triggered 2 times per week, I could then setup a script in `ExecStartPost` to mail me a report with the contents of `journalctl -t FreshRSS --since=today` and have a nice report of activities\n\n### Describe the solution you’d like\n\nSomething like\n```\nFreshRSS starting feeds actualization at YYYY-MM-DDTHH:MM:SS+00:00\nFreshRSS actualize joeuser…\nFreshRSS SimplePie GET 200 https://example.com/feed\nFreshRSS fetched 50 articles with 25 new from FriendlyFeedName (https://example.com/feed)\n…\nFreshRSS actualization done [...]\n```\nor any other output layout you see fit 😄 \n\n### Describe alternatives you’ve considered\n\nNone as only FreshRSS can provide the needed info\n\n### Additional context\n\n_No response_",
+  "rotulos_issue": [
+   "Feature Request"
+  ],
+  "autor_issue": "NealPierceGH",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/actualize_script.php",
+    "status": "modified",
+    "mais": 40,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "31",
+  "projeto": "freshrss",
+  "issue": "6837",
+  "pr": "6838",
+  "estrato": "media",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "1",
+  "linhas": "31",
+  "commit_base": "ec9f9a43ed0521b23ab9e3d78da4678e5942b268",
+  "commit_merge": "292f34a5aaebb1def9d3267fcf5613670afa424c",
+  "fechada": "2024-09-29",
+  "titulo": "Add sharing service for Telegram",
+  "corpo": "Do you know how could I achieve the same sharing functionality you added for Whatsapp, but for Telegram?\r\n\r\n_Originally posted by @arseru in https://github.com/FreshRSS/FreshRSS/issues/6395#issuecomment-2373915643_\r\n            ",
+  "rotulos_issue": [],
+  "autor_issue": "math-GH",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/i18n/cs/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/de/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/el/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/en-us/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/en/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/es/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/fa/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/fr/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/he/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/hu/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/id/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/it/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/ja/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/ko/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/lv/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/nl/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/oc/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/pl/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/pt-br/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/ru/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/sk/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/tr/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/zh-cn/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/i18n/zh-tw/gen.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/shares.php",
+    "status": "modified",
+    "mais": 6,
+    "menos": 0
+   },
+   {
+    "arquivo": "docs/en/users/08_sharing_services.md",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   }
+  ]
+ },
+ {
+  "ordem": "34",
+  "projeto": "freshrss",
+  "issue": "7737",
+  "pr": "7738",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "3",
+  "linhas": "81",
+  "commit_base": "5f61e426dc90b7b697a46da009af2fc88eed3ad0",
+  "commit_merge": "01eae00ca2a5532b18682dfc55c83fce8725ee30",
+  "fechada": "2025-07-19",
+  "titulo": "[Bug] Feeds with Websub forcibly update the feed URL, breaking flaresolverr (not sure if this is a bug or FR)",
+  "corpo": "### Describe the bug\n\nI have a few feeds that are behind Cloudflare, and for those, I use https://github.com/ravenscroftj/freshrss-flaresolverr-extension . In effect, it means that I set my feed URL to something like https://freshrss.mydomain.com/api/cloudsolver.php?feed=https://www.theirsite.com/feed/ and I can  now get the contents of the feed.\n\nMy problem is that one of those feeds also offers websub, and this forces the feed URL back to https://www.theirsite.com/feed/, thus undo my work. No further updates work until I change it back, at which point I get one.\n\nIt would be nice if I could disable this on a per-feed level (I know I can disable websub in general, but that'd be a shame, since I have a few hundred feeds in total, and only one is broken!)\n\nI realize that this may be specific to the existence of the freshrss-flaresolver extension, but I assume it would happen with any proxy of the form `https://foo/?url=https://original`\n\n### To Reproduce\n\n1. Install the freshrss-flaresolver extension\n2. Add the feed for www.dansdeals.com/feed proxied via the extension\n3. Trigger or wait for an update\n4. See that the feed URL has gone back to www.dansdeals.com/feed\n\nLogs and docker compose are below\n\n### Expected behavior\n\n_No response_\n\n### FreshRSS version\n\n1.26.3\n\n### System information\n\n- Database version: mariadb 10\n- PHP version: whatever is in the docker image\n- Installation type: docker compose with latest docker image\n- Web server type: whatever is in the docker image\n- Device: Macbook\n- OS: OS X\n- Browser: Safari\n\n### Additional context\n\nFull log snippet:\n```\nFreshRSS[14410]: FreshRSS Favicon GET https://freshrss.mikeage.net/api/cloudsolver.php?feed=https://www.dansdeals.com/feed/\n109.186.221.122 - - [16/Jul/2025:08:17:13 +0300] \"GET /api/cloudsolver.php?feed=https://www.dansdeals.com/feed/ HTTP/1.1\" 200 233499 \"-\" \"FreshRSS/1.26.3 (Linux; https://freshrss.org)\"\n109.186.221.122 - - [16/Jul/2025:08:17:16 +0300] \"GET /api/cloudsolver.php?feed=https://www.dansdeals.com/feed/ HTTP/1.1\" 200 233499 \"-\" \"FreshRSS/1.26.3 (Linux; https://freshrss.org)\"\nFreshRSS[14410]: FreshRSS Favicon GET https://freshrss.mikeage.net/\n109.186.221.122 - - [16/Jul/2025:08:17:27 +0300] \"GET / HTTP/1.1\" 302 - \"-\" \"FreshRSS/1.26.3 (Linux; https://freshrss.org)\"\nFreshRSS[35]: FreshRSS SimplePie GET 200 https://freshrss.mikeage.net/api/cloudsolver.php?feed=https://www.dansdeals.com/feed/\n109.186.221.122 - - [16/Jul/2025:08:17:28 +0300] \"GET /i/?rid=687735e79fe5c HTTP/1.1\" 200 2482 \"-\" \"FreshRSS/1.26.3 (Linux; https://freshrss.org)\"\nFreshRSS[14410]: FreshRSS Favicon GET https://freshrss.mikeage.net/favicon.ico\n192.118.35.101 - - [16/Jul/2025:08:17:13 +0300] \"GET /f.php?c5fbeded HTTP/1.1\" 200 18102 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15\"\nFreshRSS[35]: [mikeage] [Wed, 16 Jul 2025 08:17:28 +0300] [warning] --- JSON not found for WebSub: https://freshrss.mikeage.net/api/cloudsolver.php?feed=https://www.dansdeals.com/feed/\nFreshRSS[35]: [mikeage] [Wed, 16 Jul 2025 08:17:28 +0300] [warning] --- Error while WebSub unsubscribing from https://freshrss.mikeage.net/api/cloudsolver.php?feed=https://www.dansdeals.com/feed/\nFreshRSS[35]: [mikeage] [Wed, 16 Jul 2025 08:17:28 +0300] [warning] --- WebSub lease ends at 2024-09-12T17:22:03+03:00 and needs renewal: https://www.dansdeals.com/feed/\nFreshRSS[35]: [mikeage] [Wed, 16 Jul 2025 08:17:28 +0300] [warning] --- WebSub lease ends at 2024-09-12T17:22:03+03:00 and needs renewal: https://www.dansdeals.com/feed/\nFreshRSS[35]: [mikeage] [Wed, 16 Jul 2025 08:17:28 +0300] [warning] --- WebSub subscribe to https://www.dansdeals.com/feed/ via hub https://www.dansdeals.com/feed/?c=9a4ca3d0-4189-46a5-ad16-beffcf4f79c2 with callback https://freshrss.mikeage.net/api/pshb.php?k=720c8528ede87b08ef6ca29f676d8bc257baa6ed: 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,\"Noto Sans\",sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}.h2{line-height:2.25rem;font-size:1.5rem;font-weight:500}@media (width <= 720px){.h2{line-height:1.5rem;font-size:1.25rem}}#challenge-error-text{background-image:url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+\");background-repeat:no-repeat;background-size:contain;padding-left:34px}@media (prefers-color-scheme: dark){body{background-color:#222;color:#d9d9d9}}</style><meta http-equiv=\"refresh\" content=\"360\"></head><body><div class=\"main-wrapper\" role=\"main\"><div class=\"main-content\"><noscript><div class=\"h2\"><span id=\"challenge-error-text\">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script type=\"689aa4ee432bad81f3c57a15-text/javascript\">(function(){window._cf_chl_opt = {cvId: '3',cZone: 'www.dansdeals.com',cType: 'managed',cRay: '95ff088f9d45dbc8',cH: 'gqTiHYt33ef.jyJtTTt5C8GWFDOqGvZRAK._hkOj1bc-1752643048-1.2.1.1-CHXomf26EfBMycuMaxpe0P9pNzgJ_4u_2b8v7fdGZFWZ0tU6zbUHDZavUrcvOM3y',cUPMDTk:\"/feed/?c=9a4ca3d0-4189-46a5-ad16-beffcf4f79c2&__cf_chl_tk=IhMbv05akYHsxBpsWENNNP8asBD1tbU7zw9MliHwQzU-1752643048-1.0.1.1-q74XvC272zyVppcHK53VFftYb8GpQNCJlASdNRFQcwo\",cFPWv: 'g',cITimeS: '1752643048',cTplC:0,cTplV:5,cTplB: 'cf',fa:\"/feed/?c=9a4ca3d0-4189-46a5-ad16-beffcf4f79c2&__cf_chl_f_tk=IhMbv05akYHsxBpsWENNNP8asBD1tbU7zw9MliHwQzU-1752643048-1.0.1.1-q74XvC272zyVppcHK53VFftYb8GpQNCJlASdNRFQcwo\",md: 'Lbu5dZwCJBvsgSPAfUMH5Ks9lQGsokilAK0fqT_0g9I-1752643048-1.2.1.1-U52AsA3kb1NRiuUGVpoYD2WSvXmX41utbKVHmQbjA7UU6PZRs2LDYumcE.xlFAHMc.0Q4qOlSn8gNaTpGF5oZWj62N7eRsNvlwMJJrTpRXuOVS3UNrItozSO4lcNfP08EBz4.s6z_dB0jjIk0NvLL0OUev4KuUlX2qOCv3UCALyy7owMxEOoglcoYn6p3f0ZNzmBDyzf1u4Qbtip2grLZd_0g5Un8ov0dAtEt.ifNXtll8WBmQ5TCvW_BQDtFKLEWiMA16KcdnI_YPSzKX75o.pVTWlBx3TlBFVtegSuOJeTTwU03An2EGcWxktYrps0ZGOYejKJUTmVQ_eoBoQNLy.sMyMatu8Cxdkybr_c9Aw33Z4zbytwOixEhP7T.hJurwyF9MxdfPaaHDX.WOtv1LbIr6IAl7FnJMsLxNwdHcOIWVI7gYuhByRWUBkFdloQ5ojvBzQTuEQ.P7Bb0h.OJREJKOUin51FiIloM38pm4ck.FIBAOu4bOfaMFpggOhW3OSoced8pr_nDCH1bQjuvkDpxJL4gDCP0ZC7kB2MV4cMyzMZIr926_dKf6Ic7_5pHVYtENq2__sMzU08C2XQSz9qL3E.9AHzLRCdlhZAVycHb__Rqlx3.ltlk_F3GdXBbLRBHjQL5rBZEYxKLYw.gteMxp9bdxOg_3pBeYgEXvk5VOHcNFlgTSATw96u1c64F_X8tZkw6egzRO.3JCtP.jRDFKZ0431qNgjg8qzwWxGHqgDQ8acT.MSXSLznj42D9gfCLGvRJqS_hMsi4h1urdJrH_IV09T0HhUhDQzj6ZftpfWu096RFm1dJVVIRoNIF6xYj1OjM_8i9_gJREWRFg9t.CDkOAoRYlWgbgJzRaaCG0z.YVlqXAPwmO2KzNdjE9wXwnx3_PpuKkG.A1fUtIM8oXEg9zgpNRWHjwWPF98hNS3.7_rCoOaDnLVIGjj0U0VAQfu.AhcHEbmBfu5A0gxjqVnR5w5MtKnyj7s9sakJrOWsQD81MDGFY.MNfFxXWalLJKq0.ijiJjnU6ltGGzLb3Qakr0NsPH.8lWj7OcIaha_SoiamTBF8nIPoi8vy0y..jI.DB8fsj3utZMoCfbpOm2MSzcLj3xG7E_eE7GwLHcmJH9eRqGL4_lBxzY1ovf99NhnQnBEQahB9MFL3zMr0kpz4HTkjgYg4evGegedf2tH0ddtU_4FvWVI_51Gl',mdrd: '',};var a = document.createElement('script');a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=95ff088f9d45dbc8';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,\"/feed/?c=9a4ca3d0-4189-46a5-ad16-beffcf4f79c2&__cf_chl_rt_tk=IhMbv05akYHsxBpsWENNNP8asBD1tbU7zw9MliHwQzU-1752643048-1.0.1.1-q74XvC272zyVppcHK53VFftYb8GpQNCJlASdNRFQcwo\"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script><script src=\"/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js\" data-cf-settings=\"689aa4ee432bad81f3c57a15-|49\" defer></script></body></html>\nFreshRSS[35]: [mikeage] [Wed, 16 Jul 2025 08:17:28 +0300] [warning] --- Error while WebSub subscribing to https://www.dansdeals.com/feed/\n```\n\nHere is my docker-compose, but not my .env file:\n\n```yaml\n---\nservices:\n    flaresolverr:\n        image: ghcr.io/flaresolverr/flaresolverr:latest\n        restart: unless-stopped\n        environment:\n            - LOG_LEVEL=info\n        ports:\n            - 8191:8191\n    freshrss:\n        image: freshrss/freshrss:latest\n        restart: unless-stopped\n        volumes:\n            - /opt/freshrss/data:/var/www/FreshRSS/data\n            - /opt/freshrss/extensions:/var/www/FreshRSS/extensions\n        environment:\n            TZ: Asia/Jerusalem\n            CRON_MIN: 23,53\n            SERVER_DNS: https://freshrss.mikeage.net\n            DB_HOST: mariadb\n            DB_BASE: ${DB_BASE}\n            DB_USER: ${DB_USER}\n            DB_PASSWORD: ${DB_PASSWORD}\n        ports:\n            - 8086:80\n        post_start:\n            - command: chmod g+w /var/www/FreshRSS/p/api\n    mariadb:\n        image: mariadb:10\n        restart: unless-stopped\n        environment:\n            - MYSQL_DATABASE=${DB_BASE}\n            - MYSQL_USER=${DB_USER}\n            - MYSQL_PASSWORD=${DB_PASSWORD}\n            - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}\n        volumes:\n            - /opt/freshrss/db:/var/lib/mysql\n```",
+  "rotulos_issue": [
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "mikeage",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/feedController.php",
+    "status": "modified",
+    "mais": 23,
+    "menos": 18
+   },
+   {
+    "arquivo": "app/Models/Feed.php",
+    "status": "modified",
+    "mais": 4,
+    "menos": 0
+   },
+   {
+    "arquivo": "p/api/pshb.php",
+    "status": "modified",
+    "mais": 28,
+    "menos": 8
+   }
+  ]
+ },
+ {
+  "ordem": "42",
+  "projeto": "freshrss",
+  "issue": "5081",
+  "pr": "5082",
+  "estrato": "media",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "4",
+  "commit_base": "e899e4edd97c296a29b2a8da2c2e3b598622c36e",
+  "commit_merge": "64d68a691c031a235631589e8af2f3dc6c7eddf3",
+  "fechada": "2023-02-08",
+  "titulo": "[Feature] Allow to disable global proxy in specific feeds",
+  "corpo": "First of all, thanks for FreshRSS!\r\n\r\nI have a proxy set on my instalation, on `config.php`. However, AFAIK, there isn't a way to disable it for specific feeds.\r\n\r\nIn the feed configuration, selecting \"NONE\" has no effect (will still use that global proxy), and I'm left with overriding that proxy address with another one.\r\n\r\nMy current workaround is to install a small proxy server on the same host and override the proxy address on those specific feeds configuration.\r\n\r\nThis feature may be useful, for example, to access resources on the same host (such as RSS Bridge), or if that feed doesn't play well with the proxy.\r\n\r\nBest regards!",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "rc2dev",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/feedController.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   },
+   {
+    "arquivo": "app/Controllers/subscriptionController.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "46",
+  "projeto": "freshrss",
+  "issue": "7006",
+  "pr": "7007",
+  "estrato": "media",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "2",
+  "linhas": "22",
+  "commit_base": "0f4bcdad9b3bde1cf7724069e774eff198a7169c",
+  "commit_merge": "278181572e56283827aac10a66bb554f4b57b0a1",
+  "fechada": "2024-11-21",
+  "titulo": "[Feature] Extension events for post feed data fetch",
+  "corpo": "**Is your feature request related to a problem? Please describe.**\r\nI'm trying to implement something suggested in #6556  \r\nA `sleep` or some sort of pause to the update is a simple solution but has little to no flexibility.  \r\nI'm thinking on processing the potential headers some sites send to improve how many feeds can be updated in a given period of time.  \r\n\r\n**Describe the solution you’d like**\r\nAn event `feed_after_actualize` or `simplepie_after_init` which should allow me to get the headers of the request made to the feed.  \r\n\r\n**Describe alternatives you’ve considered**\r\nSince the extension would already be using `feed_before_actualize` to cancel the update, also could be to manually call the feed's URL to process the headers in this event.  \r\n\r\n**Additional context**\r\nNone.  ",
+  "rotulos_issue": [
+   "Extension :electric_plug:"
+  ],
+  "autor_issue": "pe1uca",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/Feed.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "docs/en/developers/03_Backend/05_Extensions.md",
+    "status": "modified",
+    "mais": 4,
+    "menos": 1
+   },
+   {
+    "arquivo": "docs/fr/developers/03_Backend/05_Extensions.md",
+    "status": "modified",
+    "mais": 4,
+    "menos": 2
+   },
+   {
+    "arquivo": "lib/Minz/ExtensionManager.php",
+    "status": "modified",
+    "mais": 7,
+    "menos": 3
+   }
+  ]
+ },
+ {
+  "ordem": "54",
+  "projeto": "freshrss",
+  "issue": "9281",
+  "pr": "9282",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "4",
+  "linhas": "26",
+  "commit_base": "a1e96a4f69bda96b022e97e766f665a2c9cfaf2d",
+  "commit_merge": "2cabd29d1b207cd0d2c5611e7b258b4a6b2e1d54",
+  "fechada": "2026-09-10",
+  "titulo": "[Bug] ERR_TOO_MANY_REDIRECTS with 1.30.0",
+  "corpo": "### Describe the bug\n\nClean install of 1.30.0 on my shared hosting provider (ionos), as soon as I hit 'Complete Installation' (using sqlite as db) all I can get are ERR_TOO_MANY_REDIRECTS error. Clearing cookies does not help.\n\n1.29.1 worked.\n\n### To Reproduce\n\n1. Install on shared-hosting\n\n\n### Expected behavior\n\n_No response_\n\n### FreshRSS version\n\n1.30.0\n\n### System information\n\n- Database version: SQLite\n- PHP version: 8.5.10\n- Installation type: shared host\n- Web server type: Apache\n- Device:  unknown\n- OS: Debian\n- Browser: Chrome, Edge, Firefox\n\n### Additional context\n\n_No response_",
+  "rotulos_issue": [
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "patman62",
+  "arquivos_pr": [
+   {
+    "arquivo": "lib/Minz/FrontController.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 2
+   },
+   {
+    "arquivo": "lib/Minz/Request.php",
+    "status": "modified",
+    "mais": 19,
+    "menos": 0
+   },
+   {
+    "arquivo": "p/api/index.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   },
+   {
+    "arquivo": "p/api/query.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "59",
+  "projeto": "freshrss",
+  "issue": "6331",
+  "pr": "6334",
+  "estrato": "dificil",
+  "papel": "titular",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "3",
+  "linhas": "30",
+  "commit_base": "c47b7852353086a3fcb04db9d3bbc28e2ad1e52c",
+  "commit_merge": "5ca0b893b987c2b251666adc09f1d188fc3b0017",
+  "fechada": "2024-04-26",
+  "titulo": "Apply *mark as read* to updated articles too",
+  "corpo": "### Discussed in https://github.com/FreshRSS/FreshRSS/discussions/6330\r\n\r\n<div type='discussions-op-text'>\r\n\r\n<sup>Originally posted by **hkcomori** April 18, 2024</sup>\r\nWhen 'Mark updated articles as unread' triggered, the filter action is not applied.\r\nIn my usecase, I set it for articles not wanted to see, so I expect only articles that were not filtered to be unread.\r\n\r\nHow about your use cases?</div>",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "Alkarex",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/feedController.php",
+    "status": "modified",
+    "mais": 7,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Models/Entry.php",
+    "status": "modified",
+    "mais": 13,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Models/FilterActionsTrait.php",
+    "status": "modified",
+    "mais": 8,
+    "menos": 2
+   }
+  ]
+ },
+ {
+  "ordem": "61",
+  "projeto": "freshrss",
+  "issue": "8206",
+  "pr": "8207",
+  "estrato": "dificil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "3",
+  "linhas": "46",
+  "commit_base": "e69f9a2cd5a5b984b9d5f68be7a38ac97ddcbf51",
+  "commit_merge": "45471871ddc4bae6c1c36f2daa9091b85e458e8c",
+  "fechada": "2025-11-15",
+  "titulo": "[Bug] Long update times due to cache counter",
+  "corpo": "### Describe the bug\n\nMy purge policy is set to never delete articles (from the defaults of only 200 or up to 3 months old)  \nWhen the `actualize_script` is run the instance comes to a halt, the UI can't receive response from the backend and the disk usage goes to 100%.   \n\nAfter looking at postgresql query logs I found out this is the query which takes a long time to complete.  \n```sql\nUPDATE pe1uca_feed\nSET \"cache_nbEntries\"=(SELECT COUNT(e1.id) FROM pe1uca_entry e1 WHERE e1.id_feed=pe1uca_feed.id),\n\"cache_nbUnreads\"=(SELECT COUNT(e2.id) FROM pe1uca_entry e2 WHERE e2.id_feed=pe1uca_feed.id AND e2.is_read=0);\n```\n\nWhen the table `_entry` is small it works fine, but in my case it contains 1.2 million records which can take between 10 and 30 seconds to complete.  \nNot sure if the fact that I have almost 300 feeds also affects this query.  \n\n### To Reproduce\n\n1. Set up an instance\n2. Have hundreds of feeds\n3. Have millions of entries\n4. See the disk usage of the server spike when the `actualize_script` is run.   \n  The UI also gets affected, and we can see the spinning icon of read and favorite icons hang in there for a while.  \n  The network tab of the browser console shows the request to mark as read/unread and favorite waiting for a response.  \n\n### Expected behavior\n\nThe actualize script should not block the UI.  \n\n### FreshRSS version\n\n1.26.3\n\n### System information\n\n- Database version: PostgreSQL 17\n- PHP version: [e.g. PHP 8.2]\n- Installation type: Docker compose (image: freshrss/freshrss:1.26.3)\n- Browser:Firefox 144\n\n### Additional context\n\nMaybe this query can be optimized to only update the cache for the feeds that have been recently updated? Ideally only those updated during the current actualize run, or on the last X hours/minutes.  \n\nI see the `_feed` table has a `lastUpdate` field, but IIRC this is the time at which it was last fetched from source, regardless of new entries. So, not sure if it's possible to only update the cache only for feeds that got new entries during the current actualize run to further optimize the cache update.  ",
+  "rotulos_issue": [
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "pe1uca",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/FeedDAO.php",
+    "status": "modified",
+    "mais": 4,
+    "menos": 4
+   },
+   {
+    "arquivo": "app/Models/FeedDAOPGSQL.php",
+    "status": "modified",
+    "mais": 36,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Models/FeedDAOSQLite.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 1
+   }
+  ]
+ },
+ {
+  "ordem": "65",
+  "projeto": "freshrss",
+  "issue": "3970",
+  "pr": "6285",
+  "estrato": "dificil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "3",
+  "linhas": "24",
+  "commit_base": "b37404cce7a73d1ca52405a70dbe8929135584a3",
+  "commit_merge": "90fbb524ce5a8c5a87d808278289b013300b0aba",
+  "fechada": "2024-04-21",
+  "titulo": "[BUG] errors on page: delete my user account",
+  "corpo": "**Describe the bug**\r\nError 1:\r\nUser: non-admin user\r\nPage: Profil\r\nError: JavaScript error\r\nHow to reproduce: just load the page. Nothing to do\r\n\r\n![grafik](https://user-images.githubusercontent.com/1645099/141013100-f979dfc8-695c-4930-965c-66d9950f34f6.png)\r\n\r\nError 2:\r\nUser: non-admin user\r\nPage: Profil\r\nError: cannot delete my account\r\n\r\nSub error 2.1: with wrong password: no message, that the password is wrong\r\nSub error 2.2: with correct password: no message. just reloads the page.\r\n\r\n\r\n\r\n\r\n\r\n**Environment information (please complete the following information):**\r\n- Browser:  Firefox 93\r\n- FreshRSS version: 1.19.0-dev (did not check 1.18.1)\r\n- Installation type: web server (on XAMP Error 3 throws a 404 error page)\r\n\r\n\r\n",
+  "rotulos_issue": [
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "math-GH",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/userController.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Models/UserDAO.php",
+    "status": "modified",
+    "mais": 1,
+    "menos": 0
+   },
+   {
+    "arquivo": "lib/Minz/ModelPdo.php",
+    "status": "modified",
+    "mais": 17,
+    "menos": 4
+   }
+  ]
+ },
+ {
+  "ordem": "66",
+  "projeto": "freshrss",
+  "issue": "4338",
+  "pr": "5038",
+  "estrato": "dificil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "4",
+  "linhas": "20",
+  "commit_base": "1aab0459fa4080ad16e8bb872b117c24bc7f3318",
+  "commit_merge": "2f027545226eca238a6a80021cb3ac0e60b51696",
+  "fechada": "2023-01-26",
+  "titulo": "[BUG] Long Feed URLs get truncated ",
+  "corpo": "**Describe the bug**\r\nI am using RSSBridge to generate some feeds. RSSBridge can produce lengthy URLs. I create one feed url composed of 482 characters but when used in FreshRSS it gets truncated to 475 characters. I noticed the mysql database field allows 511 as length. Somewhere else in the code, the feed url is being truncated. I have manually pasted the url in mysql and the feed works.\r\n\r\n**To Reproduce**\r\nSteps to reproduce the behavior:\r\n1. Produce a url with more than 475 characters\r\n2. create a new feed\r\n3. After creation, check feed url to see that it gets truncated.\r\n\r\n**Expected behavior**\r\nFeed URL will get truncated to 475 characters\r\n\r\n\r\n**Environment information (please complete the following information):**\r\n- Device: x86 pc\r\n- OS: Ubuntu 20.04\r\n- Browser: Firefox\r\n- FreshRSS version: 1.19.2\r\n- Database version: 10.3.34-MariaDB\r\n- PHP version: 7.4\r\n\r\n**Suggestion**\r\nSolve truncation problem and possibly increase length of Feed URL for compatibility with the useful RSSBridge \r\n",
+  "rotulos_issue": [
+   "Feed problem :newspaper_roll:",
+   "Bug (confirmed) 🐞"
+  ],
+  "autor_issue": "aauro",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/FeedDAO.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 2
+   },
+   {
+    "arquivo": "app/SQL/install.sql.mysql.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 3
+   },
+   {
+    "arquivo": "app/SQL/install.sql.pgsql.php",
+    "status": "modified",
+    "mais": 2,
+    "menos": 2
+   },
+   {
+    "arquivo": "app/SQL/install.sql.sqlite.php",
+    "status": "modified",
+    "mais": 3,
+    "menos": 4
+   }
+  ]
+ },
+ {
+  "ordem": "72",
+  "projeto": "freshrss",
+  "issue": "1868",
+  "pr": "7583",
+  "estrato": "dificil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "3",
+  "linhas": "55",
+  "commit_base": "14fc3e9b6467254c59781c14cc533ddc804d9414",
+  "commit_merge": "1ef354a63e7a9de98f90961acb7d45f1d9aa893e",
+  "fechada": "2025-10-17",
+  "titulo": "[Feature Request] FeedMe: Show only the main feed",
+  "corpo": "I've already asked the developer of FeedMe for that, but he told me he can't do anything about it.\r\n\r\nIf I hide a feed from the main feed in FreshRSS, I would like to hide it in FeedMe under All Items.\r\nBut I would still like to have the opportunity to read about the category of the feed and to see the number of articles.\r\n\r\nIs that possible? Can you implement that?",
+  "rotulos_issue": [
+   "API :handshake:",
+   "Feature Request"
+  ],
+  "autor_issue": "Trapton",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Models/Entry.php",
+    "status": "modified",
+    "mais": 8,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Models/EntryDAO.php",
+    "status": "modified",
+    "mais": 4,
+    "menos": 4
+   },
+   {
+    "arquivo": "p/api/greader.php",
+    "status": "modified",
+    "mais": 32,
+    "menos": 7
+   }
+  ]
+ },
+ {
+  "ordem": "75",
+  "projeto": "freshrss",
+  "issue": "6109",
+  "pr": "6117",
+  "estrato": "dificil",
+  "papel": "reserva",
+  "tem_teste_humano": "nao",
+  "arquivos_producao": "5",
+  "linhas": "59",
+  "commit_base": "84d88d4b5dbd12130344a02fa8dd2cfb2b55b96a",
+  "commit_merge": "bfd277065c7bfd28779c585549dd9e9e577eabdf",
+  "fechada": "2024-02-26",
+  "titulo": "Equal Filters in \"user queries\" and \"my labels\" do not reliably produce the same results",
+  "corpo": "**Description**\r\n\r\nI am testing the new \"my labels\" feature. Therefore I copied working filters from \"user queries\" to \"my labels\". By comparing the results during the last 2 days I realized that the same filter doesn't produce constantly the same results.\r\n\r\n**To Reproduce**\r\n\r\nSteps to reproduce the behavior:\r\n\r\n1. Create a subscription | Website URL: https://www.nzz.ch/startseite/, Category: Tageszeitung\r\n2. Create another subscription | Website URL: https://www.srf.ch/news/, Category: Tageszeitung\r\n3. Create a \"user query\" | Name: Wissenschaft, Expression: inurl:nzz.ch/wissenschaft/ OR inurl:srf.ch/wissen/, Type: Tageszeitung\r\n4. Create a \"my labels\" | Name: Wissenschaft, Filter actions: inurl:nzz.ch/wissenschaft/ OR inurl:srf.ch/wissen/\r\n\r\n**Expected behavior**\r\n\r\nThe same filter lists the same feeds under \"user queries\" and \"my labels\".\r\n\r\n**Screenshots**\r\n\r\n[My labels](https://www.dropbox.com/scl/fi/pvn5sp8hi0cvaki10gjgl/my-filters.jpg?rlkey=4oi97rpadb2ct4vy2ipml8jtd&dl=0)\r\n\r\n[User queries](https://www.dropbox.com/scl/fi/mvag34ui5hdu4g3nwmvlt/user-queries.jpg?rlkey=c5aqfsenf48npdz51dv1451jc&dl=0)\r\n\r\n**Environment information:**\r\n\r\n- Raspberry-Pi 4, 8 GB\r\n- Docker image freshrss/freshrss:edge - currently 1.23.2-dev\r\n- Docker image postgres:16-alpine\r\n\r\n**Additional context**\r\n\r\nThe above is just an example. The bug has been reproduced with other filters.\r\n",
+  "rotulos_issue": [
+   "Bug (unconfirmed)"
+  ],
+  "autor_issue": "domalex",
+  "arquivos_pr": [
+   {
+    "arquivo": "app/Controllers/feedController.php",
+    "status": "modified",
+    "mais": 14,
+    "menos": 10
+   },
+   {
+    "arquivo": "app/Controllers/javascriptController.php",
+    "status": "modified",
+    "mais": 4,
+    "menos": 0
+   },
+   {
+    "arquivo": "app/Models/EntryDAO.php",
+    "status": "modified",
+    "mais": 23,
+    "menos": 1
+   },
+   {
+    "arquivo": "app/actualize_script.php",
+    "status": "modified",
+    "mais": 0,
+    "menos": 1
+   },
+   {
+    "arquivo": "cli/actualize-user.php",
+    "status": "modified",
+    "mais": 4,
+    "menos": 2
+   }
+  ]
+ }
+]

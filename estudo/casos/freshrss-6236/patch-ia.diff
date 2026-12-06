@@ -1,0 +1,132 @@
+diff --git a/app/Services/ImportService.php b/app/Services/ImportService.php
+index 2c7d64f..5c6cea8 100644
+--- a/app/Services/ImportService.php
++++ b/app/Services/ImportService.php
+@@ -183,7 +183,7 @@ class FreshRSS_Import_Service {
+ 			if (isset($feed_elt['frss:filtersActionRead'])) {
+ 				$feed->_filtersAction(
+ 					'read',
+-					preg_split('/\R/', $feed_elt['frss:filtersActionRead']) ?: []
++					preg_split('/\R/u', $feed_elt['frss:filtersActionRead']) ?: []
+ 				);
+ 			}
+ 
+@@ -268,7 +268,7 @@ class FreshRSS_Import_Service {
+ 				$curl_params[CURLOPT_FOLLOWLOCATION] = (bool)$feed_elt['frss:CURLOPT_FOLLOWLOCATION'];
+ 			}
+ 			if (isset($feed_elt['frss:CURLOPT_HTTPHEADER'])) {
+-				$curl_params[CURLOPT_HTTPHEADER] = preg_split('/\R/', $feed_elt['frss:CURLOPT_HTTPHEADER']) ?: [];
++				$curl_params[CURLOPT_HTTPHEADER] = preg_split('/\R/u', $feed_elt['frss:CURLOPT_HTTPHEADER']) ?: [];
+ 			}
+ 			if (isset($feed_elt['frss:CURLOPT_MAXREDIRS'])) {
+ 				$curl_params[CURLOPT_MAXREDIRS] = (int)$feed_elt['frss:CURLOPT_MAXREDIRS'];
+diff --git a/lib/Minz/Request.php b/lib/Minz/Request.php
+index 662dc6d..8529702 100644
+--- a/lib/Minz/Request.php
++++ b/lib/Minz/Request.php
+@@ -120,7 +120,9 @@ class Minz_Request {
+ 	 */
+ 	public static function paramTextToArray(string $key, array $default = []): array {
+ 		if (isset(self::$params[$key]) && is_string(self::$params[$key])) {
+-			return preg_split('/\R/', self::$params[$key]) ?: [];
++			// The `u` (UTF-8) modifier is required: otherwise `\R` also matches the byte 0x85 (NEL),
++			// which is part of many UTF-8 multi-byte characters (e.g. `者` = E8 80 85), corrupting the text.
++			return preg_split('/\R/u', self::$params[$key]) ?: [];
+ 		}
+ 		return $default;
+ 	}
+diff --git a/tests/app/Models/TmpExploreTest.php b/tests/app/Models/TmpExploreTest.php
+new file mode 100644
+index 0000000..20ff454
+--- /dev/null
++++ b/tests/app/Models/TmpExploreTest.php
+@@ -0,0 +1,20 @@
++<?php
++declare(strict_types=1);
++
++class TmpExploreTest extends PHPUnit\Framework\TestCase {
++	public function test_explore(): void {
++		$feed = new FreshRSS_Feed('https://example.net/', false);
++		$feed->_kind(FreshRSS_Feed::KIND_HTML_XPATH);
++		$feed->_attribute('xpath', ['item' => '//ul[@class="article-list"]/li', 'itemTitle' => 'descendant::a', 'itemTimeFormat' => 'Y/m/d']);
++		$feed->_filtersAction('read', ["intitle:'委託者証拠金'", '']);
++		$json = json_encode($feed->attributes(), JSON_UNESCAPED_SLASHES);
++		fwrite(STDERR, var_export($json, true) . "\n");
++		$feed2 = new FreshRSS_Feed('https://example.net/', false);
++		$feed2->_attributes((string)$json);
++		fwrite(STDERR, var_export($feed2->attributes(), true) . "\n");
++		$feed2->_filtersAction('read', ["intitle:'委託者証拠金'"]);
++		fwrite(STDERR, var_export(json_encode($feed2->attributes(), JSON_UNESCAPED_SLASHES), true) . "\n");
++		fwrite(STDERR, var_export(array_map(fn($b) => $b->getRawInput(), $feed2->filtersAction('read')), true) . "\n");
++		self::assertTrue(true);
++	}
++}
+diff --git a/tests/lib/Minz/RequestTest.php b/tests/lib/Minz/RequestTest.php
+new file mode 100644
+index 0000000..0474179
+--- /dev/null
++++ b/tests/lib/Minz/RequestTest.php
+@@ -0,0 +1,63 @@
++<?php
++declare(strict_types=1);
++
++class RequestTest extends PHPUnit\Framework\TestCase {
++
++	protected function tearDown(): void {
++		Minz_Request::_params([]);
++	}
++
++	/** @return array<string,array{string,array<string>}> */
++	public function provideTextToArray(): array {
++		return [
++			'LF' => ["a\nb", ['a', 'b']],
++			'CRLF' => ["a\r\nb\r\n", ['a', 'b', '']],
++			'CR' => ["a\rb", ['a', 'b']],
++			// `者` is E8 80 85 in UTF-8: the 0x85 byte must not be taken for a NEL line break
++			'UTF-8 with 0x85 byte' => ["intitle:'委託者証拠金'\r\nintitle:者", ["intitle:'委託者証拠金'", 'intitle:者']],
++			'UTF-8 NEL' => ["a\u{0085}b", ['a', 'b']],
++		];
++	}
++
++	/**
++	 * @dataProvider provideTextToArray
++	 * @param array<string> $expected
++	 */
++	public function test_paramTextToArray(string $input, array $expected): void {
++		Minz_Request::_param('text', $input);
++		$lines = Minz_Request::paramTextToArray('text');
++		self::assertSame($expected, $lines);
++		foreach ($lines as $line) {
++			self::assertTrue(mb_check_encoding($line, 'UTF-8'));
++		}
++	}
++
++	/**
++	 * Regression test for https://github.com/FreshRSS/FreshRSS/issues/6236
++	 * Saving a filter action containing a UTF-8 character with a 0x85 byte was corrupting all the feed attributes,
++	 * including the HTML+XPath settings.
++	 */
++	public function test_filterActionsWithUtf8KeepFeedAttributes(): void {
++		$xpath = [
++			'item' => '//ul[@class="article-list"]/li',
++			'itemTitle' => 'descendant::a',
++			'itemTimeFormat' => 'Y/m/d',
++		];
++		$feed = new FreshRSS_Feed('https://example.net/', false);
++		$feed->_kind(FreshRSS_Feed::KIND_HTML_XPATH);
++		$feed->_attribute('xpath', $xpath);
++
++		Minz_Request::_param('filteractions_read', "intitle:'委託者証拠金'\r\n");
++		$feed->_filtersAction('read', Minz_Request::paramTextToArray('filteractions_read'));
++
++		// Same JSON encoding than FreshRSS_FeedDAO::updateFeed()
++		$json = json_encode($feed->attributes(), JSON_UNESCAPED_SLASHES);
++		self::assertIsString($json);
++
++		$reloaded = new FreshRSS_Feed('https://example.net/', false);
++		$reloaded->_attributes($json);
++		self::assertSame($xpath, $reloaded->attributeArray('xpath'));
++		$filters = array_map(static fn(FreshRSS_BooleanSearch $s) => $s->getRawInput(), $reloaded->filtersAction('read'));
++		self::assertSame(["intitle:'委託者証拠金'"], $filters);
++	}
++}

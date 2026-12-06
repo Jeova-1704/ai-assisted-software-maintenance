@@ -1,0 +1,22 @@
+### tests/app/Models/ShareTest.php
+PHPUnit 9.6.7 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.005, Memory: 4.00 MB
+
+There was 1 failure:
+
+1) ShareTest::test_linkding_url_contains_link_and_title
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'https://linkding.example.net/bookmarks/new?url=https%3A%2F%2Fexample.org%2Farticle%3Fa%3D1%26b%3D2&title=Hello%20%26%20welcome&auto_close'
++'https://linkding.example.net/bookmarks/new?url=https%3A%2F%2Fexample.org%2Farticle%3Fa%3D1%26b%3D2&auto_close'
+
+/w/partida-at/tests/app/Models/ShareTest.php:21
+
+FAILURES!
+Tests: 1, Assertions: 2, Failures: 1.
+EXIT=1

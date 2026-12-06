@@ -1,0 +1,17 @@
+### tests/units/Model/TaskStatusModelTest.php
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+.E..                                                                4 / 4 (100%)
+
+Time: 00:00.669, Memory: 10.00 MB
+
+There was 1 error:
+
+1) TaskStatusModelTest::testCloseByColumnAcrossAllSwimlanes
+Error: Call to undefined method Kanboard\Model\TaskStatusModel::closeTasksByColumn()
+
+/w/oficial-at/tests/units/Model/TaskStatusModelTest.php:85
+
+ERRORS!
+Tests: 4, Assertions: 66, Errors: 1.
+EXIT=2

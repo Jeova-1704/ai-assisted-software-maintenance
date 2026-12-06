@@ -1,0 +1,18 @@
+### tests/units/Core/DateParserTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+..................                                                18 / 18 (100%)
+
+Time: 00:02.664, Memory: 14.00 MB
+
+OK (18 tests, 80 assertions)
+EXIT=0
+### tests/units/Validator/TaskValidatorTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+......                                                              6 / 6 (100%)
+
+Time: 00:01.008, Memory: 10.00 MB
+
+OK (6 tests, 37 assertions)
+EXIT=0

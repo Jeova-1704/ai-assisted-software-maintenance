@@ -1,0 +1,95 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:30:11+00:00",
+    "files": [
+        {
+            "file": "\/w\/partida\/app\/Filter\/UserNameFilter.php",
+            "violations": [
+                {
+                    "beginLine": 15,
+                    "endLine": 18,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "UserNameFilter",
+                    "method": "getAttributes",
+                    "description": "The method getAttributes() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 15,
+                    "endLine": 18,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "UserNameFilter",
+                    "method": "getAttributes",
+                    "description": "The method getAttributes() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 26,
+                    "endLine": 34,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "UserNameFilter",
+                    "method": "apply",
+                    "description": "The method apply() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 26,
+                    "endLine": 34,
+                    "package": "Kanboard\\Filter",
+                    "function": null,
+                    "class": "UserNameFilter",
+                    "method": "apply",
+                    "description": "The method apply() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        },
+        {
+            "file": "\/w\/partida\/app\/User\/DatabaseBackendUserProvider.php",
+            "violations": [
+                {
+                    "beginLine": 25,
+                    "endLine": 42,
+                    "package": "Kanboard\\User",
+                    "function": null,
+                    "class": "DatabaseBackendUserProvider",
+                    "method": "find",
+                    "description": "The method find() has a Cyclomatic Complexity of 2. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 25,
+                    "endLine": 42,
+                    "package": "Kanboard\\User",
+                    "function": null,
+                    "class": "DatabaseBackendUserProvider",
+                    "method": "find",
+                    "description": "The method find() has an NPath complexity of 2. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

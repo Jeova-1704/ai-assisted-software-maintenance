@@ -1,0 +1,4 @@
+testes_ia: tests/app/Controllers/configureControllerTest.php 
+prod_ia: app/Controllers/configureController.php 
+prod_oficial: app/Controllers/configureController.php app/Models/UserConfiguration.php 
+testes_oficiais: 

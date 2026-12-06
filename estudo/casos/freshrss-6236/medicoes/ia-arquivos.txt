@@ -1,0 +1,4 @@
+testes_ia: tests/app/Models/TmpExploreTest.php tests/lib/Minz/RequestTest.php 
+prod_ia: app/Services/ImportService.php lib/Minz/Request.php 
+prod_oficial: app/Services/ImportService.php lib/Minz/Request.php 
+testes_oficiais: 

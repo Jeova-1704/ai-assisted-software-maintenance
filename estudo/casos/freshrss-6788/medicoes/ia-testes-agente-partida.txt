@@ -1,0 +1,48 @@
+### tests/app/Models/EntryTest.php
+PHPUnit 10.5.32 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+.FF.F                                                               5 / 5 (100%)
+
+Time: 00:00.018, Memory: 8.00 MB
+
+There were 3 failures:
+
+1) EntryTest::test_tags_areNormalised with data set #1 (['#tag1', ' #tag2 '], ['tag1', 'tag2'])
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'tag1',
+-    1 => 'tag2',
++    0 => '#tag1',
++    1 => ' #tag2 ',
+ ]
+
+/w/partida-at/tests/app/Models/EntryTest.php:25
+
+2) EntryTest::test_tags_areNormalised with data set #2 (['##tag1', '', '#', 'tag1'], ['tag1'])
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'tag1',
++    0 => '##tag1',
++    1 => '',
++    2 => '#',
++    3 => 'tag1',
+ ]
+
+/w/partida-at/tests/app/Models/EntryTest.php:25
+
+3) EntryTest::test_matches_tagWithHashPrefix
+Failed asserting that false is true.
+
+/w/partida-at/tests/app/Models/EntryTest.php:37
+
+FAILURES!
+Tests: 5, Assertions: 5, Failures: 3.
+EXIT=1

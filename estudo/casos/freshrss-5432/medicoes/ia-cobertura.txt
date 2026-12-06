@@ -1,0 +1,161 @@
+PHPUnit 9.6.7 by Sebastian Bergmann and contributors.
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.020, Memory: 6.00 MB
+
+OK (1 test, 2 assertions)
+
+
+Code Coverage Report:      
+  2026-11-11 05:08:25      
+                           
+ Summary:                  
+  Classes:  0.00% (0/62)   
+  Methods:  0.00% (0/694)  
+  Lines:    0.00% (0/37358)
+
+FreshRSS
+  Methods:   0.00% ( 0/ 8)   Lines:   0.00% (  0/ 99)
+FreshRSS_ActionController
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_AlreadySubscribed_Exception
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  3)
+FreshRSS_Auth
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/123)
+FreshRSS_BadUrl_Exception
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  1)
+FreshRSS_BooleanSearch
+  Methods:   0.00% ( 0/10)   Lines:   0.00% (  0/137)
+FreshRSS_Category
+  Methods:   0.00% ( 0/23)   Lines:   0.00% (  0/110)
+FreshRSS_CategoryDAO
+  Methods:   0.00% ( 0/23)   Lines:   0.00% (  0/278)
+FreshRSS_CategoryDAOSQLite
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  6)
+FreshRSS_Context
+  Methods:   0.00% ( 0/16)   Lines:   0.00% (  0/223)
+FreshRSS_Context_Exception
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_DAO_Exception
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_DatabaseDAO
+  Methods:   0.00% ( 0/19)   Lines:   0.00% (  0/213)
+FreshRSS_DatabaseDAOPGSQL
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 49)
+FreshRSS_DatabaseDAOSQLite
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 44)
+FreshRSS_Days
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_EntriesGetter_Exception
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_Entry
+  Methods:   0.00% ( 0/49)   Lines:   0.00% (  0/489)
+FreshRSS_EntryDAO
+  Methods:   0.00% ( 0/39)   Lines:   0.00% (  0/823)
+FreshRSS_EntryDAOPGSQL
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 26)
+FreshRSS_EntryDAOSQLite
+  Methods:   0.00% ( 0/12)   Lines:   0.00% (  0/141)
+FreshRSS_Export_Service
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 73)
+FreshRSS_Factory
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 33)
+FreshRSS_Feed
+  Methods:   0.00% ( 0/66)   Lines:   0.00% (  0/571)
+FreshRSS_FeedDAO
+  Methods:   0.00% ( 0/30)   Lines:   0.00% (  0/354)
+FreshRSS_FeedDAOSQLite
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  6)
+FreshRSS_FeedNotAdded_Exception
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  3)
+FreshRSS_Feed_Exception
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_FilterAction
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 16)
+FreshRSS_FormAuth
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 48)
+FreshRSS_Import_Service
+  Methods:   0.00% ( 0/ 8)   Lines:   0.00% (  0/189)
+FreshRSS_Log
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/  6)
+FreshRSS_LogDAO
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/ 20)
+FreshRSS_ReadingMode
+  Methods:   0.00% ( 0/11)   Lines:   0.00% (  0/ 43)
+FreshRSS_Search
+  Methods:   0.00% ( 0/57)   Lines:   0.00% (  0/270)
+FreshRSS_Share
+  Methods:   0.00% ( 0/21)   Lines:   0.00% (  0/109)
+FreshRSS_StatsDAO
+  Methods:   0.00% ( 0/21)   Lines:   0.00% (  0/129)
+FreshRSS_StatsDAOPGSQL
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 27)
+FreshRSS_StatsDAOSQLite
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 25)
+FreshRSS_SystemConfiguration
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  2)
+FreshRSS_Tag
+  Methods:   0.00% ( 0/11)   Lines:   0.00% (  0/ 26)
+FreshRSS_TagDAO
+  Methods:   0.00% ( 0/24)   Lines:   0.00% (  0/234)
+FreshRSS_TagDAOPGSQL
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  1)
+FreshRSS_TagDAOSQLite
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  6)
+FreshRSS_Themes
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/106)
+FreshRSS_UserConfiguration
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  2)
+FreshRSS_UserDAO
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 25)
+FreshRSS_UserQuery
+  Methods:   0.00% ( 0/19)   Lines:   0.00% (  0/ 92)
+FreshRSS_User_Mailer
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/ 21)
+FreshRSS_View
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_ViewJavascript
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_ViewStats
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_ZipMissing_Exception
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_Zip_Exception
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  3)
+FreshRSS_api_Controller
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 23)
+FreshRSS_auth_Controller
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/123)
+FreshRSS_category_Controller
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/119)
+FreshRSS_configure_Controller
+  Methods:   0.00% ( 0/11)   Lines:   0.00% (  0/229)
+FreshRSS_entry_Controller
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/104)
+FreshRSS_error_Controller
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/ 43)
+FreshRSS_extension_Controller
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/116)
+FreshRSS_feed_Controller
+  Methods:   0.00% ( 0/14)   Lines:   0.00% (  0/531)
+FreshRSS_fever_Util
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 28)
+FreshRSS_importExport_Controller
+  Methods:   0.00% ( 0/12)   Lines:   0.00% (  0/380)
+FreshRSS_index_Controller
+  Methods:   0.00% ( 0/10)   Lines:   0.00% (  0/174)
+FreshRSS_javascript_Controller
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 35)
+FreshRSS_password_Util
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 10)
+FreshRSS_stats_Controller
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/133)
+FreshRSS_subscription_Controller
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/219)
+FreshRSS_tag_Controller
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 68)
+FreshRSS_update_Controller
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/184)
+FreshRSS_user_Controller
+  Methods:   0.00% ( 0/20)   Lines:   0.00% (  0/358)

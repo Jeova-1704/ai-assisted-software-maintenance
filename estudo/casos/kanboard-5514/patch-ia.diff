@@ -1,0 +1,31 @@
+diff --git a/app/Model/CurrencyModel.php b/app/Model/CurrencyModel.php
+index 244226c..be1d3f6 100644
+--- a/app/Model/CurrencyModel.php
++++ b/app/Model/CurrencyModel.php
+@@ -46,6 +46,7 @@ class CurrencyModel extends Base
+             'MXN' => t('MXN - Mexican Peso'),
+             'NOK' => t('NOK - Norwegian Krone'),
+             'NZD' => t('NZD - New Zealand Dollar'),
++            'PEN' => t('PEN - Peruvian Sol'),
+             'RSD' => t('RSD - Serbian dinar'),
+             'RUB' => t('RUB - Russian Ruble'),
+             'SEK' => t('SEK - Swedish Krona'),
+diff --git a/tests/units/Model/CurrencyTest.php b/tests/units/Model/CurrencyTest.php
+index 1f0d412..a30e342 100644
+--- a/tests/units/Model/CurrencyTest.php
++++ b/tests/units/Model/CurrencyTest.php
+@@ -13,6 +13,14 @@ class CurrencyTest extends Base
+         $this->assertArrayHasKey('EUR', $currencies);
+     }
+ 
++    public function testGetCurrenciesIncludesPeruvianSol()
++    {
++        $currencyModel = new CurrencyModel($this->container);
++        $currencies = $currencyModel->getCurrencies();
++        $this->assertArrayHasKey('PEN', $currencies);
++        $this->assertEquals('PEN - Peruvian Sol', $currencies['PEN']);
++    }
++
+     public function testGetAll()
+     {
+         $currencyModel = new CurrencyModel($this->container);

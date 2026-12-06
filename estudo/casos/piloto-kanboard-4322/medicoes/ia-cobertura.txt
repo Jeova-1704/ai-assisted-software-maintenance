@@ -1,0 +1,26 @@
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14 with Xdebug 3.3.2
+Configuration: /w/ia/tests/units.sqlite.xml
+
+....                                                                4 / 4 (100%)
+
+Time: 00:01.785, Memory: 316.00 MB
+
+OK (4 tests, 40 assertions)
+
+
+Code Coverage Report:
+  2026-11-11 04:04:06
+
+ Summary:
+  Classes:  0.00% (0/50)
+  Methods:  4.22% (13/308)
+  Paths:    4.24% (18/425)
+  Branches:    9.81% (46/469)
+  Lines:    5.72% (61/1066)
+
+Kanboard\Action\Base
+  Methods:  69.23% ( 9/13)   Paths:  38.89% ( 14/ 36)   Branches:  86.96% ( 40/ 46)   Lines:  87.80% ( 36/ 41)
+Kanboard\Action\TaskMoveColumnCategoryChange
+  Methods:  66.67% ( 4/ 6)   Paths:  57.14% (  4/  7)   Branches:  75.00% (  6/  8)   Lines:  83.33% ( 25/ 30)

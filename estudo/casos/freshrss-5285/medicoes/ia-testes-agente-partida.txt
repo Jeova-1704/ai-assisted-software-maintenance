@@ -1,0 +1,32 @@
+### tests/app/Models/ShareTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+FEF                                                                 3 / 3 (100%)
+
+Time: 00:00.009, Memory: 4.00 MB
+
+There was 1 error:
+
+1) ShareTest::testBufferShareUrl
+Error: __clone method called on non-object
+
+/w/partida-at/tests/app/Models/ShareTest.php:19
+
+--
+
+There were 2 failures:
+
+1) ShareTest::testBufferShareIsRegistered
+Failed asserting that null is an instance of class "FreshRSS_Share".
+
+/w/partida-at/tests/app/Models/ShareTest.php:12
+
+2) ShareTest::testBufferShareHasTranslatedName
+/w/partida-at/app/i18n/cz/gen.php
+Failed asserting that an array has the key 'buffer'.
+
+/w/partida-at/tests/app/Models/ShareTest.php:35
+
+ERRORS!
+Tests: 3, Assertions: 2, Errors: 1, Failures: 2.
+EXIT=2

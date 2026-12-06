@@ -1,0 +1,24 @@
+### tests/app/Models/ShareTest.php
+PHPUnit 10.5.63 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+FF.                                                                 3 / 3 (100%)
+
+Time: 00:00.013, Memory: 8.00 MB
+
+There were 2 failures:
+
+1) ShareTest::testNextcloudBookmarksIsAvailable
+Failed asserting that null is an instance of class FreshRSS_Share.
+
+/w/partida-at/tests/app/Models/ShareTest.php:12
+
+2) ShareTest::testNextcloudBookmarksUrl
+Failed asserting that null is an instance of class FreshRSS_Share.
+
+/w/partida-at/tests/app/Models/ShareTest.php:21
+
+FAILURES!
+Tests: 3, Assertions: 35, Failures: 2.
+EXIT=1

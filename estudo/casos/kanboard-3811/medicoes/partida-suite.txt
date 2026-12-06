@@ -1,0 +1,40 @@
+....................................................W.[error] File not uploaded: 7
+.[error] test
+W.[error] test
+...[error] test
+.  915 / 1095 ( 83%)
+W............................................................  976 / 1095 ( 89%)
+...................................................W..W...... 1037 / 1095 ( 94%)
+..............[info] Saving user photo from LDAP profile
+............................................    1095 / 1095 (100%)
+
+Time: 01:52.301, Memory: 58.00 MB
+
+There were 8 warnings:
+
+1) HookHelperTest::testMultipleHooks
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+2) ProjectFileTest::testUploadFiles
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+3) ProjectFileTest::testUploadFilesWithObjectStorageError
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+4) TaskFileModelTest::testUploadFiles
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+5) TaskFileModelTest::testUploadFilesWithObjectStorageError
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+6) TaskFileModelTest::testRemoveImage
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+7) UserNotificationTest::testReadWriteSettings
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+8) UserNotificationTest::testSendNotifications
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+WARNINGS!
+Tests: 1095, Assertions: 148875, Warnings: 8.

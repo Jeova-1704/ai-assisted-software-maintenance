@@ -1,0 +1,11 @@
+### tests/app/Models/EntryDAOTest.php
+PHPUnit 10.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.016, Memory: 8.00 MB
+
+OK (1 test, 4 assertions)
+EXIT=0

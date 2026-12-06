@@ -1,0 +1,63 @@
+### tests/units/Filter/TaskTextFilterTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/partida-at/tests/units.estudo.xml
+
+[31;1mE[0m[31;1mE[0m[31;1mE[0m[41;37mF[0m.[41;37mF[0m                                                              6 / 6 (100%)
+
+Time: 00:01.204, Memory: 20.00 MB
+
+There were 3 errors:
+
+1) KanboardTests\units\Filter\TaskTextFilterTest::testMatchTitleDescriptionAndComments
+Error: Class "Kanboard\Filter\TaskTextFilter" not found
+
+/w/partida-at/tests/units/Filter/TaskTextFilterTest.php:36
+/w/partida-at/tests/units/Filter/TaskTextFilterTest.php:48
+
+2) KanboardTests\units\Filter\TaskTextFilterTest::testNoMatch
+Error: Class "Kanboard\Filter\TaskTextFilter" not found
+
+/w/partida-at/tests/units/Filter/TaskTextFilterTest.php:36
+/w/partida-at/tests/units/Filter/TaskTextFilterTest.php:54
+
+3) KanboardTests\units\Filter\TaskTextFilterTest::testMatchTaskId
+Error: Class "Kanboard\Filter\TaskTextFilter" not found
+
+/w/partida-at/tests/units/Filter/TaskTextFilterTest.php:36
+/w/partida-at/tests/units/Filter/TaskTextFilterTest.php:60
+
+--
+
+There were 2 failures:
+
+1) KanboardTests\units\Filter\TaskTextFilterTest::testTextAttributeWithLexer
+Failed asserting that two arrays are equal.
+--- Expected
++++ Actual
+@@ @@
+ Array (
+-    0 => 1
+-    1 => 2
+-    2 => 3
+ )
+
+/w/partida-at/tests/units/Filter/TaskTextFilterTest.php:68
+
+2) KanboardTests\units\Filter\TaskTextFilterTest::testDefaultSearchMatchesAllTextWhenSettingEnabled
+Failed asserting that two arrays are equal.
+--- Expected
++++ Actual
+@@ @@
+ Array (
+     0 => 1
+-    1 => 2
+-    2 => 3
+ )
+
+/w/partida-at/tests/units/Filter/TaskTextFilterTest.php:91
+
+[37;41mERRORS![0m
+[37;41mTests: 6[0m[37;41m, Assertions: 52[0m[37;41m, Errors: 3[0m[37;41m, Failures: 2[0m[37;41m.[0m
+EXIT=2

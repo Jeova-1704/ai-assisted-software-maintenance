@@ -1,0 +1,24 @@
+### tests/app/Models/ShareTest.php
+PHPUnit 10.5.63 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+.F.                                                                 3 / 3 (100%)
+
+Time: 00:00.022, Memory: 8.00 MB
+
+There was 1 failure:
+
+1) ShareTest::testNextcloudBookmarksUrl
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'https://cloud.example.net/index.php/apps/bookmarks/bookmarklet?url=https%3A%2F%2Fexample.org%2Farticle%3Fa%3D1%26b%3D2&amp;title=Hello%20world%20%26%20co'
++'https://cloud.example.net/apps/bookmarks/bookmarklet?url=https%3A%2F%2Fexample.org%2Farticle%3Fa%3D1%26b%3D2&amp;title=Hello%20world%20%26%20co'
+
+/w/oficial-at/tests/app/Models/ShareTest.php:28
+
+FAILURES!
+Tests: 3, Assertions: 41, Failures: 1.
+EXIT=1

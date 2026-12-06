@@ -1,0 +1,27 @@
+### tests/units/Core/JsonRpcBatchTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/oficial-at/tests/units.estudo.xml
+
+.[41;37mF[0m..                                                                4 / 4 (100%)
+
+Time: 00:00.712, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) KanboardTests\units\Core\JsonRpcBatchTest::testBatchIgnoresForbiddenNotification
+Failed asserting that two arrays are equal.
+--- Expected
++++ Actual
+@@ @@
+ Array (
+     0 => [...]
++    1 => [...]
+ )
+
+/w/oficial-at/tests/units/Core/JsonRpcBatchTest.php:52
+
+[37;41mFAILURES![0m
+[37;41mTests: 4[0m[37;41m, Assertions: 4[0m[37;41m, Failures: 1[0m[37;41m.[0m
+EXIT=1

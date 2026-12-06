@@ -1,0 +1,57 @@
+### tests/units/Core/TranslatorTest.php
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+.F..                                                                4 / 4 (100%)
+
+Time: 00:00.693, Memory: 10.00 MB
+
+There was 1 failure:
+
+1) TranslatorTest::testAdditionalFoldersAreReloadedAfterUnload
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'Ma chaîne de plugin'
++'My plugin string'
+
+/w/oficial-at/tests/units/Core/TranslatorTest.php:37
+
+FAILURES!
+Tests: 4, Assertions: 9, Failures: 1.
+EXIT=1
+### tests/units/Model/UserNotificationTest.php
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+.W..WF                                                              6 / 6 (100%)
+
+Time: 00:00.971, Memory: 12.00 MB
+
+There were 2 warnings:
+
+1) UserNotificationTest::testReadWriteSettings
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+2) UserNotificationTest::testSendNotifications
+The at() matcher has been deprecated. It will be removed in PHPUnit 10. Please refactor your test to not rely on the order in which methods are invoked.
+
+--
+
+There was 1 failure:
+
+1) UserNotificationTest::testSendUserNotificationKeepsPluginTranslations
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 (
+-    0 => 'Ma chaîne de plugin'
++    0 => 'My plugin string'
+     1 => 'Oui'
+ )
+
+/w/oficial-at/tests/units/Model/UserNotificationTest.php:270
+
+FAILURES!
+Tests: 6, Assertions: 65, Failures: 1, Warnings: 2.
+EXIT=1

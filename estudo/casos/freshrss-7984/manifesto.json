@@ -1,0 +1,53 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 7984,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/7984",
+ "titulo": "[Bug] Linkding sharing has broken link",
+ "issue_criada": "2025-09-19T15:27:44Z",
+ "issue_editada": null,
+ "pr_humano": 7985,
+ "commit_merge": "caecc5decf427a29ff2b947ded420ff0ecc21731",
+ "commit_partida": "16c5d84166220175bd48308221e658204f9a28da",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/shares.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 305,
+  "assercoes": 614,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T06:01:48.728053+00:00",
+   "fim": "2026-11-11T06:03:22.931113+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 20,
+   "custo_usd_informado": 0.254408,
+   "arquivos_alterados": [
+    "app/shares.php",
+    "tests/app/Models/ShareTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

@@ -1,0 +1,91 @@
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+....                                                                4 / 4 (100%)
+
+Time: 00:00.283, Memory: 12.00 MB
+
+OK (4 tests, 7 assertions)
+
+
+Code Coverage Report:     
+  2026-11-11 05:07:57     
+                          
+ Summary:                 
+  Classes:  0.00% (0/34)  
+  Methods:  0.39% (1/255) 
+  Lines:    0.36% (5/1374)
+
+Minz_ActionController
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 22)
+Minz_ActionException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  4)
+Minz_Configuration
+  Methods:   0.00% ( 0/12)   Lines:   0.00% (  0/ 54)
+Minz_ConfigurationException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_ConfigurationNamespaceException
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+Minz_ConfigurationParamException
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+Minz_ControllerNotActionControllerException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_ControllerNotExistException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_CurrentPagePaginationException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  2)
+Minz_Dispatcher
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 55)
+Minz_Error
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 35)
+Minz_Exception
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  6)
+Minz_Extension
+  Methods:   0.00% ( 0/34)   Lines:   0.00% (  0/112)
+Minz_ExtensionException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  5)
+Minz_ExtensionManager
+  Methods:   0.00% ( 0/14)   Lines:   0.00% (  0/104)
+Minz_FileNotExistException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_FrontController
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 48)
+Minz_Helper
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  5)
+Minz_Log
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 54)
+Minz_Mailer
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 38)
+Minz_Migrator
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 93)
+Minz_Model
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+Minz_ModelArray
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 30)
+Minz_ModelPdo
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 76)
+Minz_PDOConnectionException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_Paginator
+  Methods:   0.00% ( 0/15)   Lines:   0.00% (  0/ 59)
+Minz_Pdo
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 21)
+Minz_PdoMysql
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/  6)
+Minz_PdoPgsql
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/  6)
+Minz_PdoSqlite
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/  6)
+Minz_PermissionDeniedException
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+Minz_Request
+  Methods:   2.33% ( 1/43)   Lines:   0.56% (  1/180)
+Minz_Session
+  Methods:   0.00% ( 0/13)   Lines:   0.00% (  0/ 57)
+Minz_Translate
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 90)
+Minz_Url
+  Methods:   0.00% ( 0/ 6)   Lines:   5.56% (  4/ 72)
+Minz_User
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  4)
+Minz_View
+  Methods:   0.00% ( 0/29)   Lines:   0.00% (  0/103)

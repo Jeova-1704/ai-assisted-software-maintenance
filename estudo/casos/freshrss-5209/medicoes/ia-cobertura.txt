@@ -1,0 +1,103 @@
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:00.023, Memory: 6.00 MB
+
+OK (3 tests, 8 assertions)
+
+
+Code Coverage Report:     
+  2026-11-11 05:06:49     
+                          
+ Summary:                 
+  Classes:  0.00% (0/40)  
+  Methods:  0.00% (0/641) 
+  Lines:    0.00% (0/6295)
+
+FeverAPI
+  Methods:   0.00% ( 0/22)   Lines:   0.00% (  0/212)
+FreshRSS_ActionController
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_Auth
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/124)
+FreshRSS_BooleanSearch
+  Methods:   0.00% ( 0/10)   Lines:   0.00% (  0/137)
+FreshRSS_Category
+  Methods:   0.00% ( 0/23)   Lines:   0.00% (  0/111)
+FreshRSS_CategoryDAO
+  Methods:   0.00% ( 0/23)   Lines:   0.00% (  0/307)
+FreshRSS_CategoryDAOSQLite
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  6)
+FreshRSS_ConfigurationSetter
+  Methods:   0.00% ( 0/62)   Lines:   0.00% (  0/182)
+FreshRSS_Context
+  Methods:   0.00% ( 0/16)   Lines:   0.00% (  0/231)
+FreshRSS_DatabaseDAO
+  Methods:   0.00% ( 0/19)   Lines:   0.00% (  0/212)
+FreshRSS_DatabaseDAOPGSQL
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 58)
+FreshRSS_DatabaseDAOSQLite
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 43)
+FreshRSS_Days
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+FreshRSS_Entry
+  Methods:   0.00% ( 0/47)   Lines:   0.00% (  0/485)
+FreshRSS_EntryDAO
+  Methods:   0.00% ( 0/38)   Lines:   0.00% (  0/846)
+FreshRSS_EntryDAOPGSQL
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 26)
+FreshRSS_EntryDAOSQLite
+  Methods:   0.00% ( 0/12)   Lines:   0.00% (  0/148)
+FreshRSS_Factory
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 40)
+FreshRSS_Feed
+  Methods:   0.00% ( 0/66)   Lines:   0.00% (  0/577)
+FreshRSS_FeedDAO
+  Methods:   0.00% ( 0/30)   Lines:   0.00% (  0/367)
+FreshRSS_FeedDAOSQLite
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  6)
+FreshRSS_FeverDAO
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/ 37)
+FreshRSS_FilterAction
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 16)
+FreshRSS_FormAuth
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 48)
+FreshRSS_Log
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/  6)
+FreshRSS_LogDAO
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 17)
+FreshRSS_ReadingMode
+  Methods:   0.00% ( 0/11)   Lines:   0.00% (  0/ 43)
+FreshRSS_Search
+  Methods:   0.00% ( 0/57)   Lines:   0.00% (  0/266)
+FreshRSS_Share
+  Methods:   0.00% ( 0/21)   Lines:   0.00% (  0/100)
+FreshRSS_StatsDAO
+  Methods:   0.00% ( 0/21)   Lines:   0.00% (  0/138)
+FreshRSS_StatsDAOPGSQL
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 30)
+FreshRSS_StatsDAOSQLite
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 25)
+FreshRSS_SystemConfiguration
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+FreshRSS_Tag
+  Methods:   0.00% ( 0/11)   Lines:   0.00% (  0/ 27)
+FreshRSS_TagDAO
+  Methods:   0.00% ( 0/23)   Lines:   0.00% (  0/257)
+FreshRSS_TagDAOPGSQL
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  1)
+FreshRSS_TagDAOSQLite
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  6)
+FreshRSS_Themes
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/106)
+FreshRSS_UserConfiguration
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  3)
+FreshRSS_UserDAO
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 25)
+FreshRSS_UserQuery
+  Methods:   0.00% ( 0/19)   Lines:   0.00% (  0/ 93)
+FreshRSS_View
+  Methods:  ( 0/ 0)   Lines:  (  0/  0)
+GReaderAPI
+  Methods:   0.00% ( 0/28)   Lines:   0.00% (  0/687)

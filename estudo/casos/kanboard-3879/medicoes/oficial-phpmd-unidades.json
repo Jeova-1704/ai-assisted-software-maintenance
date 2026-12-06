@@ -1,0 +1,64 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T05:23:41+00:00",
+    "files": [
+        {
+            "file": "\/w\/oficial\/libs\/jsonrpc\/src\/JsonRPC\/Request\/BatchRequestParser.php",
+            "violations": [
+                {
+                    "beginLine": 22,
+                    "endLine": 46,
+                    "package": "JsonRPC\\Request",
+                    "function": null,
+                    "class": "BatchRequestParser",
+                    "method": "parse",
+                    "description": "The method parse() has a Cyclomatic Complexity of 5. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 22,
+                    "endLine": 46,
+                    "package": "JsonRPC\\Request",
+                    "function": null,
+                    "class": "BatchRequestParser",
+                    "method": "parse",
+                    "description": "The method parse() has an NPath complexity of 8. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 63,
+                    "endLine": 66,
+                    "package": "JsonRPC\\Request",
+                    "function": null,
+                    "class": "BatchRequestParser",
+                    "method": "isBatchRequest",
+                    "description": "The method isBatchRequest() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 63,
+                    "endLine": 66,
+                    "package": "JsonRPC\\Request",
+                    "function": null,
+                    "class": "BatchRequestParser",
+                    "method": "isBatchRequest",
+                    "description": "The method isBatchRequest() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

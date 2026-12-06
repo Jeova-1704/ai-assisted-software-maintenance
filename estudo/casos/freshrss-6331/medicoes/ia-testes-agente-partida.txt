@@ -1,0 +1,32 @@
+### tests/app/Models/EntryFilterActionsTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+EEEE                                                                4 / 4 (100%)
+
+Time: 00:00.022, Memory: 6.00 MB
+
+There were 4 errors:
+
+1) EntryFilterActionsTest::test_applyCustomFilterActions_marksUpdatedMatchingEntryAsRead
+Error: Call to undefined method FreshRSS_Entry::applyCustomFilterActions()
+
+/w/partida-at/tests/app/Models/EntryFilterActionsTest.php:44
+
+2) EntryFilterActionsTest::test_applyCustomFilterActions_keepsUpdatedNonMatchingEntryUnread
+Error: Call to undefined method FreshRSS_Entry::applyCustomFilterActions()
+
+/w/partida-at/tests/app/Models/EntryFilterActionsTest.php:50
+
+3) EntryFilterActionsTest::test_applyCustomFilterActions_doesNotApplyReadUponReception
+Error: Call to undefined method FreshRSS_Entry::applyCustomFilterActions()
+
+/w/partida-at/tests/app/Models/EntryFilterActionsTest.php:58
+
+4) EntryFilterActionsTest::test_applyCustomFilterActions_appliesUserLevelFilters
+Error: Call to undefined method FreshRSS_Entry::applyCustomFilterActions()
+
+/w/partida-at/tests/app/Models/EntryFilterActionsTest.php:65
+
+ERRORS!
+Tests: 4, Assertions: 0, Errors: 4.
+EXIT=2

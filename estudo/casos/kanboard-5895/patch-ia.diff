@@ -1,0 +1,284 @@
+diff --git a/app/Api/Procedure/ProjectFileProcedure.php b/app/Api/Procedure/ProjectFileProcedure.php
+index 232019d..2cbfc7d 100644
+--- a/app/Api/Procedure/ProjectFileProcedure.php
++++ b/app/Api/Procedure/ProjectFileProcedure.php
+@@ -48,12 +48,17 @@ class ProjectFileProcedure extends BaseProcedure
+         return '';
+     }
+ 
+-    public function createProjectFile($project_id, $filename, $blob)
++    public function createProjectFile($project_id, $filename, $blob, $creator_id = 0)
+     {
+         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'createProjectFile', $project_id);
+ 
++        $creator_id = (int) $creator_id;
++        if ($creator_id !== 0 && ! $this->projectPermissionModel->isAssignable($project_id, $creator_id)) {
++            return false;
++        }
++
+         try {
+-            return $this->projectFileModel->uploadContent($project_id, $filename, $blob);
++            return $this->projectFileModel->uploadContent($project_id, $filename, $blob, true, $creator_id);
+         } catch (ObjectStorageException $e) {
+             $this->logger->error(__METHOD__.': '.$e->getMessage());
+             return false;
+diff --git a/app/Api/Procedure/TaskFileProcedure.php b/app/Api/Procedure/TaskFileProcedure.php
+index b8aeac4..5491849 100644
+--- a/app/Api/Procedure/TaskFileProcedure.php
++++ b/app/Api/Procedure/TaskFileProcedure.php
+@@ -44,10 +44,15 @@ class TaskFileProcedure extends BaseProcedure
+         return '';
+     }
+ 
+-    public function createTaskFile($project_id, $task_id, $filename, $blob)
++    public function createTaskFile($project_id, $task_id, $filename, $blob, $creator_id = 0)
+     {
+         ProjectAuthorization::getInstance($this->container)->check($this->getClassName(), 'createTaskFile', $project_id);
+ 
++        $creator_id = (int) $creator_id;
++        if ($creator_id !== 0 && ! $this->projectPermissionModel->isAssignable($project_id, $creator_id)) {
++            return false;
++        }
++
+         if (!$this->taskFinderModel->exists($task_id)) {
+             return false;
+         }
+@@ -60,7 +65,7 @@ class TaskFileProcedure extends BaseProcedure
+         TaskAuthorization::getInstance($this->container)->check($this->getClassName(), 'createTaskFile', $task_id);
+ 
+         try {
+-            return $this->taskFileModel->uploadContent($task_id, $filename, $blob);
++            return $this->taskFileModel->uploadContent($task_id, $filename, $blob, true, $creator_id);
+         } catch (ObjectStorageException $e) {
+             $this->logger->error(__METHOD__.': '.$e->getMessage());
+             return false;
+diff --git a/app/Model/FileModel.php b/app/Model/FileModel.php
+index 4b5d54c..bb8430d 100644
+--- a/app/Model/FileModel.php
++++ b/app/Model/FileModel.php
+@@ -158,17 +158,20 @@ abstract class FileModel extends Base
+      * @param  string  $name           Filename
+      * @param  string  $path           Path on the disk
+      * @param  integer $size           File size
++     * @param  integer $creator_id     Uploader user id (0 = current session user)
+      * @return bool|integer
+      */
+-    public function create($foreign_key_id, $name, $path, $size)
++    public function create($foreign_key_id, $name, $path, $size, $creator_id = 0)
+     {
++        $creator_id = (int) $creator_id;
++
+         $values = array(
+             $this->getForeignKey() => $foreign_key_id,
+             'name' => substr($name, 0, 255),
+             'path' => $path,
+             'is_image' => $this->isImage($name) ? 1 : 0,
+             'size' => $size,
+-            'user_id' => $this->userSession->getId() ?: 0,
++            'user_id' => $creator_id ?: ($this->userSession->getId() ?: 0),
+             'date' => time(),
+         );
+ 
+@@ -350,9 +353,10 @@ abstract class FileModel extends Base
+      * @param  string  $originalFilename
+      * @param  string  $data
+      * @param  bool    $isEncoded
++     * @param  integer $creator_id  Uploader user id (0 = current session user)
+      * @return bool|int
+      */
+-    public function uploadContent($id, $originalFilename, $data, $isEncoded = true)
++    public function uploadContent($id, $originalFilename, $data, $isEncoded = true, $creator_id = 0)
+     {
+         try {
+             if ($isEncoded) {
+@@ -375,7 +379,8 @@ abstract class FileModel extends Base
+                 $id,
+                 $originalFilename,
+                 $destinationFilename,
+-                strlen($data)
++                strlen($data),
++                $creator_id
+             );
+         } catch (ObjectStorageException $e) {
+             $this->logger->error($e->getMessage());
+diff --git a/tests/units/Api/Procedure/FileProcedureCreatorTest.php b/tests/units/Api/Procedure/FileProcedureCreatorTest.php
+new file mode 100644
+index 0000000..8694d79
+--- /dev/null
++++ b/tests/units/Api/Procedure/FileProcedureCreatorTest.php
+@@ -0,0 +1,106 @@
++<?php
++
++namespace KanboardTests\units\Api\Procedure;
++
++use Kanboard\Api\Procedure\ProjectFileProcedure;
++use Kanboard\Api\Procedure\TaskFileProcedure;
++use Kanboard\Core\Security\Role;
++use Kanboard\Model\ProjectFileModel;
++use Kanboard\Model\ProjectModel;
++use Kanboard\Model\ProjectUserRoleModel;
++use Kanboard\Model\TaskCreationModel;
++use Kanboard\Model\TaskFileModel;
++use Kanboard\Model\UserModel;
++use KanboardTests\units\Base;
++
++#[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
++class FileProcedureCreatorTest extends Base
++{
++    protected function setUp(): void
++    {
++        parent::setUp();
++
++        $this->container['objectStorage'] = $this
++            ->getMockBuilder('\Kanboard\Core\ObjectStorage\FileStorage')
++            ->setConstructorArgs([sys_get_temp_dir()])
++            ->onlyMethods(array('put', 'moveFile', 'remove', 'moveUploadedFile'))
++            ->getMock();
++
++        $userModel = new UserModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++        $projectUserRoleModel = new ProjectUserRoleModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++
++        $this->assertEquals(2, $userModel->create(array('username' => 'member')));
++        $this->assertEquals(3, $userModel->create(array('username' => 'outsider')));
++        $this->assertEquals(4, $userModel->create(array('username' => 'viewer')));
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
++        $this->assertTrue($projectUserRoleModel->addUser(1, 2, Role::PROJECT_MEMBER));
++        $this->assertTrue($projectUserRoleModel->addUser(1, 4, Role::PROJECT_VIEWER));
++
++        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
++    }
++
++    public function testCreateTaskFileWithoutCreator()
++    {
++        $procedure = new TaskFileProcedure($this->container);
++        $fileModel = new TaskFileModel($this->container);
++
++        $this->assertEquals(1, $procedure->createTaskFile(1, 1, 'test.txt', base64_encode('test')));
++        $this->assertEquals(0, $fileModel->getById(1)['user_id']);
++    }
++
++    public function testCreateTaskFileWithAssignableCreator()
++    {
++        $procedure = new TaskFileProcedure($this->container);
++        $fileModel = new TaskFileModel($this->container);
++
++        $this->assertEquals(1, $procedure->createTaskFile(1, 1, 'test.txt', base64_encode('test'), 2));
++        $this->assertEquals(2, $fileModel->getById(1)['user_id']);
++
++        // String IDs (as JSON clients may send) are accepted too
++        $this->assertEquals(2, $procedure->createTaskFile(1, 1, 'test.txt', base64_encode('test'), '2'));
++        $this->assertEquals(2, $fileModel->getById(2)['user_id']);
++    }
++
++    public function testCreateTaskFileWithNonAssignableCreator()
++    {
++        $procedure = new TaskFileProcedure($this->container);
++        $fileModel = new TaskFileModel($this->container);
++
++        $this->assertFalse($procedure->createTaskFile(1, 1, 'test.txt', base64_encode('test'), 3));
++        $this->assertFalse($procedure->createTaskFile(1, 1, 'test.txt', base64_encode('test'), 4));
++        $this->assertFalse($procedure->createTaskFile(1, 1, 'test.txt', base64_encode('test'), 999));
++        $this->assertEmpty($fileModel->getAll(1));
++    }
++
++    public function testCreateProjectFileWithoutCreator()
++    {
++        $procedure = new ProjectFileProcedure($this->container);
++        $fileModel = new ProjectFileModel($this->container);
++
++        $this->assertEquals(1, $procedure->createProjectFile(1, 'test.txt', base64_encode('test')));
++        $this->assertEquals(0, $fileModel->getById(1)['user_id']);
++    }
++
++    public function testCreateProjectFileWithAssignableCreator()
++    {
++        $procedure = new ProjectFileProcedure($this->container);
++        $fileModel = new ProjectFileModel($this->container);
++
++        $this->assertEquals(1, $procedure->createProjectFile(1, 'test.txt', base64_encode('test'), 2));
++        $this->assertEquals(2, $fileModel->getById(1)['user_id']);
++    }
++
++    public function testCreateProjectFileWithNonAssignableCreator()
++    {
++        $procedure = new ProjectFileProcedure($this->container);
++        $fileModel = new ProjectFileModel($this->container);
++
++        $this->assertFalse($procedure->createProjectFile(1, 'test.txt', base64_encode('test'), 3));
++        $this->assertFalse($procedure->createProjectFile(1, 'test.txt', base64_encode('test'), 4));
++        $this->assertFalse($procedure->createProjectFile(1, 'test.txt', base64_encode('test'), 999));
++        $this->assertEmpty($fileModel->getAll(1));
++    }
++}
+diff --git a/tests/units/Model/TaskFileModelTest.php b/tests/units/Model/TaskFileModelTest.php
+index 2d6161d..067d745 100644
+--- a/tests/units/Model/TaskFileModelTest.php
++++ b/tests/units/Model/TaskFileModelTest.php
+@@ -6,6 +6,7 @@ use KanboardTests\units\Base;
+ use Kanboard\Model\TaskFileModel;
+ use Kanboard\Model\TaskCreationModel;
+ use Kanboard\Model\ProjectModel;
++use Kanboard\Model\UserModel;
+ 
+ #[\PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations]
+ class TaskFileModelTest extends Base
+@@ -86,6 +87,56 @@ class TaskFileModelTest extends Base
+         $this->assertEquals(1, $file['user_id']);
+     }
+ 
++    public function testCreationWithExplicitCreator()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $fileModel = new TaskFileModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $userModel = new UserModel($this->container);
++
++        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
++        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
++        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
++        $this->assertEquals(1, $fileModel->create(1, 'test', '/tmp/foo', 10, 2));
++
++        $file = $fileModel->getById(1);
++        $this->assertEquals(2, $file['user_id']);
++    }
++
++    public function testCreationWithExplicitCreatorOverridesSession()
++    {
++        $_SESSION['user'] = array('id' => 1);
++
++        $projectModel = new ProjectModel($this->container);
++        $fileModel = new TaskFileModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $userModel = new UserModel($this->container);
++
++        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
++        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
++        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
++        $this->assertEquals(1, $fileModel->create(1, 'test', '/tmp/foo', 10, 2));
++        $this->assertEquals(2, $fileModel->create(1, 'test', '/tmp/foo', 10));
++
++        $this->assertEquals(2, $fileModel->getById(1)['user_id']);
++        $this->assertEquals(1, $fileModel->getById(2)['user_id']);
++    }
++
++    public function testUploadFileContentWithExplicitCreator()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $fileModel = new TaskFileModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $userModel = new UserModel($this->container);
++
++        $this->assertEquals(2, $userModel->create(array('username' => 'user1')));
++        $this->assertEquals(1, $projectModel->create(array('name' => 'test')));
++        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test')));
++        $this->assertEquals(1, $fileModel->uploadContent(1, 'test.doc', base64_encode('test'), true, 2));
++
++        $this->assertEquals(2, $fileModel->getById(1)['user_id']);
++    }
++
+     public function testGetAll()
+     {
+         $projectModel = new ProjectModel($this->container);

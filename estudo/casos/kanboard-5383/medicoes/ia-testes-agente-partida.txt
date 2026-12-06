@@ -1,0 +1,42 @@
+### tests/units/Api/Procedure/ProjectProcedureTest.php
+PHPUnit 9.6.13 by Sebastian Bergmann and contributors.
+
+EEE.EE                                                              6 / 6 (100%)
+
+Time: 00:00.741, Memory: 10.00 MB
+
+There were 5 errors:
+
+1) ProjectProcedureTest::testGetProjectByNameWhenProjectDoesNotExist
+Trying to access array offset on null
+
+/w/partida-at/app/Api/Procedure/ProjectProcedure.php:25
+/w/partida-at/tests/units/Api/Procedure/ProjectProcedureTest.php:15
+
+2) ProjectProcedureTest::testGetProjectByIdentifierWhenProjectDoesNotExist
+Trying to access array offset on null
+
+/w/partida-at/app/Api/Procedure/ProjectProcedure.php:32
+/w/partida-at/tests/units/Api/Procedure/ProjectProcedureTest.php:21
+
+3) ProjectProcedureTest::testGetProjectByEmailWhenProjectDoesNotExist
+Trying to access array offset on null
+
+/w/partida-at/app/Api/Procedure/ProjectProcedure.php:39
+/w/partida-at/tests/units/Api/Procedure/ProjectProcedureTest.php:27
+
+4) ProjectProcedureTest::testGetProjectByNameWhenProjectDoesNotExistWithUserSession
+Trying to access array offset on null
+
+/w/partida-at/app/Api/Procedure/ProjectProcedure.php:25
+/w/partida-at/tests/units/Api/Procedure/ProjectProcedureTest.php:47
+
+5) ProjectProcedureTest::testGetSwimlaneByIdWhenSwimlaneDoesNotExist
+Trying to access array offset on null
+
+/w/partida-at/app/Api/Procedure/SwimlaneProcedure.php:31
+/w/partida-at/tests/units/Api/Procedure/ProjectProcedureTest.php:53
+
+ERRORS!
+Tests: 6, Assertions: 3, Errors: 5.
+EXIT=2

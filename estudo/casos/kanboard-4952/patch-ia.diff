@@ -1,0 +1,89 @@
+diff --git a/app/Controller/TaskBulkChangePropertyController.php b/app/Controller/TaskBulkChangePropertyController.php
+index f8248ab..f6f1418 100644
+--- a/app/Controller/TaskBulkChangePropertyController.php
++++ b/app/Controller/TaskBulkChangePropertyController.php
+@@ -48,7 +48,17 @@ class TaskBulkChangePropertyController extends BaseController
+             }
+ 
+             if (isset($values['change_tags']) && $values['change_tags'] == 1) {
+-                $changes['tags'] = $values['tags'];
++                $tags = isset($values['tags']) ? (array) $values['tags'] : [];
++
++                if (isset($values['add_tags']) && $values['add_tags'] == 1) {
++                    $task = $this->taskFinderModel->getById($taskID);
++
++                    if (! empty($task)) {
++                        $this->taskTagModel->add($task['project_id'], $taskID, $tags);
++                    }
++                } else {
++                    $changes['tags'] = $tags;
++                }
+             }
+ 
+             if (isset($values['change_due_date']) && $values['change_due_date'] == 1) {
+diff --git a/app/Model/TaskTagModel.php b/app/Model/TaskTagModel.php
+index 94c6f07..73957ec 100644
+--- a/app/Model/TaskTagModel.php
++++ b/app/Model/TaskTagModel.php
+@@ -106,6 +106,23 @@ class TaskTagModel extends Base
+             $this->dissociateTags($task_id, $task_tags, $tags);
+     }
+ 
++    /**
++     * Add a list of tags to a task without removing existing tags
++     *
++     * @access public
++     * @param  integer  $project_id
++     * @param  integer  $task_id
++     * @param  string[] $tags
++     * @return boolean
++     */
++    public function add($project_id, $task_id, array $tags)
++    {
++        $task_tags = $this->getList($task_id);
++        $tags = array_unique(array_filter($tags));
++
++        return $this->associateTags($project_id, $task_id, $task_tags, $tags);
++    }
++
+     /**
+      * Associate a tag to a task
+      *
+diff --git a/app/Template/task_bulk_change_property/show.php b/app/Template/task_bulk_change_property/show.php
+index 1ff0e72..b22ab87 100644
+--- a/app/Template/task_bulk_change_property/show.php
++++ b/app/Template/task_bulk_change_property/show.php
+@@ -50,6 +50,7 @@
+         </div>
+         <div class="bulk-change-inputs">
+             <?= $this->task->renderTagField($project) ?>
++            <?= $this->form->checkbox('add_tags', t('Add tags instead of replacing existing ones'), 1, false) ?>
+         </div>
+     </fieldset>
+ 
+diff --git a/tests/units/Model/TaskTagModelTest.php b/tests/units/Model/TaskTagModelTest.php
+index 0334e73..0d7e105 100644
+--- a/tests/units/Model/TaskTagModelTest.php
++++ b/tests/units/Model/TaskTagModelTest.php
+@@ -154,4 +154,21 @@ class TaskTagModelTest extends Base
+         $this->assertEquals('T3', $tags[1]['name']);
+         $this->assertEquals(1, $tags[1]['project_id']);
+     }
++
++    public function testAddTagsKeepsExistingTags()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $taskTagModel = new TaskTagModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test', 'tags' => array('A', 'B'))));
++
++        $this->assertTrue($taskTagModel->add(1, 1, array('', 'B', 'C', 'C')));
++
++        $this->assertEquals(array('A', 'B', 'C'), array_values($taskTagModel->getList(1)));
++
++        $this->assertTrue($taskTagModel->add(1, 1, array()));
++        $this->assertEquals(array('A', 'B', 'C'), array_values($taskTagModel->getList(1)));
++    }
+ }

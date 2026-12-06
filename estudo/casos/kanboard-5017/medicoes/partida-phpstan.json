@@ -1,0 +1,1 @@
+{"totals":{"errors":0,"file_errors":1},"files":{"/w/partida/app/Core/Markdown.php":{"errors":1,"messages":[{"message":"Parameter #1 $task_id of method Kanboard\\Core\\Markdown::buildTaskLink() expects int, string given.","line":61,"ignorable":true,"identifier":"argument.type"}]}},"errors":[]}

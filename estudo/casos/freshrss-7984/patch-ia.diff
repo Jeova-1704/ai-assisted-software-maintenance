@@ -1,0 +1,48 @@
+diff --git a/app/shares.php b/app/shares.php
+index 3717d48..bf9b1ef 100644
+--- a/app/shares.php
++++ b/app/shares.php
+@@ -125,7 +125,7 @@ return [
+ 	'linkding' => [
+ 		'url' => '~URL~/bookmarks/new?url=~LINK~&amp;title=~TITLE~&amp;auto_close',
+ 		'transform' => ['rawurlencode'],
+-		'help' => 'https://github.com/sissbruecker/linkding/blob/master/docs/how-to.md',
++		'help' => 'https://linkding.link/how-to/',
+ 		'form' => 'advanced',
+ 		'method' => 'GET',
+ 	],
+diff --git a/tests/app/Models/ShareTest.php b/tests/app/Models/ShareTest.php
+new file mode 100644
+index 0000000..72de7c8
+--- /dev/null
++++ b/tests/app/Models/ShareTest.php
+@@ -0,0 +1,29 @@
++<?php
++declare(strict_types=1);
++
++final class ShareTest extends \PHPUnit\Framework\TestCase {
++
++	public static function setUpBeforeClass(): void {
++		Minz_Translate::init('en');	// Also loads the `_t()` function used by FreshRSS_Share
++		FreshRSS_Share::load(APP_PATH . '/shares.php');
++	}
++
++	/**
++	 * Regression test for https://github.com/FreshRSS/FreshRSS/issues/7984
++	 * The former help page `docs/how-to.md` was removed from the Linkding repository.
++	 */
++	public static function test_linkding_help_pointsToOfficialDocumentation(): void {
++		$share = FreshRSS_Share::get('linkding');
++		self::assertNotNull($share);
++		self::assertSame('https://linkding.link/how-to/', $share->help());
++	}
++
++	public static function test_advancedShares_haveHelpUrl(): void {
++		foreach (FreshRSS_Share::enum() as $type => $share) {
++			if ($share->formType() !== 'advanced') {
++				continue;
++			}
++			self::assertNotSame('', $share->help(), "Share `$type` uses an advanced form and must provide a help URL");
++		}
++	}
++}

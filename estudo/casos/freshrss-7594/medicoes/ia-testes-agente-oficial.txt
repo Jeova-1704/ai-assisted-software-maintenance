@@ -1,0 +1,140 @@
+### tests/lib/Minz/LogTest.php
+PHPUnit 10.5.64 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+...FFFF.EEEEEEEEEEEE                                              20 / 20 (100%)
+
+Time: 00:00.040, Memory: 8.00 MB
+
+There were 12 errors:
+
+1) LogTest::testParseLevel with data set #0 ('error', 3)
+Error: Call to undefined method Minz_Log::parseLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:106
+
+2) LogTest::testParseLevel with data set #1 ('ERROR', 3)
+Error: Call to undefined method Minz_Log::parseLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:106
+
+3) LogTest::testParseLevel with data set #2 ('warning', 4)
+Error: Call to undefined method Minz_Log::parseLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:106
+
+4) LogTest::testParseLevel with data set #3 (' Warning ', 4)
+Error: Call to undefined method Minz_Log::parseLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:106
+
+5) LogTest::testParseLevel with data set #4 ('warn', 4)
+Error: Call to undefined method Minz_Log::parseLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:106
+
+6) LogTest::testParseLevel with data set #5 ('notice', 5)
+Error: Call to undefined method Minz_Log::parseLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:106
+
+7) LogTest::testParseLevel with data set #6 ('info', 6)
+Error: Call to undefined method Minz_Log::parseLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:106
+
+8) LogTest::testParseLevel with data set #7 ('debug', 7)
+Error: Call to undefined method Minz_Log::parseLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:106
+
+9) LogTest::testParseLevel with data set #8 ('', null)
+Error: Call to undefined method Minz_Log::parseLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:106
+
+10) LogTest::testParseLevel with data set #9 ('invalid', null)
+Error: Call to undefined method Minz_Log::parseLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:106
+
+11) LogTest::testSyslogIsFilteredByLogLevel
+Error: Call to undefined method Minz_Log::configuredLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:111
+
+12) LogTest::testSyslogWithoutLogLevelIsNotConfigured
+Error: Call to undefined method Minz_Log::configuredLevel()
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:119
+
+--
+
+There were 4 failures:
+
+1) LogTest::testLogLevelWarningInDevelopment
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'warning',
+-    1 => 'error',
++    0 => 'debug',
++    1 => 'notice',
++    2 => 'warning',
++    3 => 'error',
+ ]
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:65
+
+2) LogTest::testLogLevelErrorInProduction
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'error',
++    0 => 'warning',
++    1 => 'error',
+ ]
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:70
+
+3) LogTest::testLogLevelDebugInProduction
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'debug',
+-    1 => 'notice',
+-    2 => 'warning',
+-    3 => 'error',
++    0 => 'warning',
++    1 => 'error',
+ ]
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:75
+
+4) LogTest::testLogLevelNoticeInDevelopment
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'notice',
+-    1 => 'warning',
+-    2 => 'error',
++    0 => 'debug',
++    1 => 'notice',
++    2 => 'warning',
++    3 => 'error',
+ ]
+
+/w/oficial-at/tests/lib/Minz/LogTest.php:80
+
+ERRORS!
+Tests: 20, Assertions: 28, Errors: 12, Failures: 4.
+EXIT=2

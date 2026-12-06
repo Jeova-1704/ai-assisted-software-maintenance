@@ -1,0 +1,232 @@
+PHPUnit 9.6.3 by Sebastian Bergmann and contributors.
+
+E                                                                   1 / 1 (100%)
+
+Time: 00:00.812, Memory: 174.00 MB
+
+There was 1 error:
+
+1) TagProcedureTest::testAll
+Error: Undefined constant "API_URL"
+
+/w/ia/tests/integration/BaseProcedureTest.php:40
+/w/ia/tests/integration/BaseProcedureTest.php:32
+
+ERRORS!
+Tests: 1, Assertions: 0, Errors: 1.
+
+
+Code Coverage Report:     
+  2026-11-11 05:29:31     
+                          
+ Summary:                 
+  Classes:  0.00% (0/103) 
+  Methods:  0.00% (0/715) 
+  Lines:    0.00% (0/4202)
+
+Kanboard\Api\Procedure\ActionProcedure
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 31)
+Kanboard\Api\Procedure\AppProcedure
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/  7)
+Kanboard\Api\Procedure\BaseProcedure
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/  8)
+Kanboard\Api\Procedure\BoardProcedure
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  5)
+Kanboard\Api\Procedure\CategoryProcedure
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 20)
+Kanboard\Api\Procedure\ColumnProcedure
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 17)
+Kanboard\Api\Procedure\CommentProcedure
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 22)
+Kanboard\Api\Procedure\GroupMemberProcedure
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/  5)
+Kanboard\Api\Procedure\GroupProcedure
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 13)
+Kanboard\Api\Procedure\LinkProcedure
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 18)
+Kanboard\Api\Procedure\MeProcedure
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 22)
+Kanboard\Api\Procedure\ProjectFileProcedure
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 20)
+Kanboard\Api\Procedure\ProjectMetadataProcedure
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/  8)
+Kanboard\Api\Procedure\ProjectPermissionProcedure
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 20)
+Kanboard\Api\Procedure\ProjectProcedure
+  Methods:   0.00% ( 0/14)   Lines:   0.00% (  0/ 50)
+Kanboard\Api\Procedure\SubtaskProcedure
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 33)
+Kanboard\Api\Procedure\SubtaskTimeTrackingProcedure
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/  8)
+Kanboard\Api\Procedure\SwimlaneProcedure
+  Methods:   0.00% ( 0/11)   Lines:   0.00% (  0/ 33)
+Kanboard\Api\Procedure\TagProcedure
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 23)
+Kanboard\Api\Procedure\TaskExternalLinkProcedure
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 46)
+Kanboard\Api\Procedure\TaskFileProcedure
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 20)
+Kanboard\Api\Procedure\TaskLinkProcedure
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 10)
+Kanboard\Api\Procedure\TaskMetadataProcedure
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/  8)
+Kanboard\Api\Procedure\TaskProcedure
+  Methods:   0.00% ( 0/14)   Lines:   0.00% (  0/ 88)
+Kanboard\Api\Procedure\TaskTagProcedure
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  4)
+Kanboard\Api\Procedure\UserProcedure
+  Methods:   0.00% ( 0/10)   Lines:   0.00% (  0/ 49)
+Kanboard\Model\ActionModel
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 55)
+Kanboard\Model\ActionParameterModel
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 52)
+Kanboard\Model\AvatarFileModel
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 38)
+Kanboard\Model\BoardModel
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 30)
+Kanboard\Model\CategoryModel
+  Methods:   0.00% ( 0/12)   Lines:   0.00% (  0/ 52)
+Kanboard\Model\ColorModel
+  Methods:   0.00% ( 0/ 8)   Lines:   0.00% (  0/ 30)
+Kanboard\Model\ColumnModel
+  Methods:   0.00% ( 0/15)   Lines:   0.00% (  0/ 56)
+Kanboard\Model\ColumnMoveRestrictionModel
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 79)
+Kanboard\Model\ColumnRestrictionModel
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 83)
+Kanboard\Model\CommentModel
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 61)
+Kanboard\Model\ConfigModel
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 11)
+Kanboard\Model\CurrencyModel
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 39)
+Kanboard\Model\CustomFilterModel
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 47)
+Kanboard\Model\FileModel
+  Methods:   0.00% ( 0/16)   Lines:   0.00% (  0/105)
+Kanboard\Model\GroupMemberModel
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 29)
+Kanboard\Model\GroupModel
+  Methods:   0.00% ( 0/10)   Lines:   0.00% (  0/ 22)
+Kanboard\Model\InviteModel
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 28)
+Kanboard\Model\LanguageModel
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/129)
+Kanboard\Model\LastLoginModel
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/ 26)
+Kanboard\Model\LinkModel
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 41)
+Kanboard\Model\MetadataModel
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 42)
+Kanboard\Model\NotificationModel
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 22)
+Kanboard\Model\NotificationTypeModel
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 17)
+Kanboard\Model\PasswordResetModel
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 17)
+Kanboard\Model\PredefinedTaskDescriptionModel
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 14)
+Kanboard\Model\ProjectActivityModel
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/ 22)
+Kanboard\Model\ProjectDailyColumnStatsModel
+  Methods:   0.00% ( 0/11)   Lines:   0.00% (  0/ 66)
+Kanboard\Model\ProjectDailyStatsModel
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 22)
+Kanboard\Model\ProjectDuplicationModel
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 71)
+Kanboard\Model\ProjectFileModel
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/  5)
+Kanboard\Model\ProjectGroupRoleModel
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 64)
+Kanboard\Model\ProjectMetadataModel
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/  6)
+Kanboard\Model\ProjectModel
+  Methods:   0.00% ( 0/32)   Lines:   0.00% (  0/163)
+Kanboard\Model\ProjectNotificationModel
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/ 14)
+Kanboard\Model\ProjectNotificationTypeModel
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 11)
+Kanboard\Model\ProjectPermissionModel
+  Methods:   0.00% ( 0/10)   Lines:   0.00% (  0/ 68)
+Kanboard\Model\ProjectRoleModel
+  Methods:   0.00% ( 0/ 8)   Lines:   0.00% (  0/101)
+Kanboard\Model\ProjectRoleRestrictionModel
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 60)
+Kanboard\Model\ProjectTaskDuplicationModel
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/  5)
+Kanboard\Model\ProjectTaskPriorityModel
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 12)
+Kanboard\Model\ProjectUserRoleModel
+  Methods:   0.00% ( 0/12)   Lines:   0.00% (  0/ 82)
+Kanboard\Model\RememberMeSessionModel
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 49)
+Kanboard\Model\SettingModel
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 33)
+Kanboard\Model\SubtaskModel
+  Methods:   0.00% ( 0/16)   Lines:   0.00% (  0/100)
+Kanboard\Model\SubtaskPositionModel
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/ 12)
+Kanboard\Model\SubtaskStatusModel
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 25)
+Kanboard\Model\SubtaskTaskConversionModel
+  Methods:   0.00% ( 0/ 1)   Lines:   0.00% (  0/ 21)
+Kanboard\Model\SubtaskTimeTrackingModel
+  Methods:   0.00% ( 0/12)   Lines:   0.00% (  0/114)
+Kanboard\Model\SwimlaneModel
+  Methods:   0.00% ( 0/19)   Lines:   0.00% (  0/157)
+Kanboard\Model\TagDuplicationModel
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 21)
+Kanboard\Model\TagModel
+  Methods:   0.00% ( 0/10)   Lines:   0.00% (  0/ 56)
+Kanboard\Model\TaskAnalyticModel
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/ 17)
+Kanboard\Model\TaskCreationModel
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 36)
+Kanboard\Model\TaskDuplicationModel
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 42)
+Kanboard\Model\TaskExternalLinkModel
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 22)
+Kanboard\Model\TaskFileModel
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 12)
+Kanboard\Model\TaskFinderModel
+  Methods:   0.00% ( 0/19)   Lines:   0.00% (  0/189)
+Kanboard\Model\TaskLinkModel
+  Methods:   0.00% ( 0/11)   Lines:   0.00% (  0/118)
+Kanboard\Model\TaskMetadataModel
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  2)
+Kanboard\Model\TaskModel
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/ 15)
+Kanboard\Model\TaskModificationModel
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 33)
+Kanboard\Model\TaskPositionModel
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/125)
+Kanboard\Model\TaskProjectDuplicationModel
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 16)
+Kanboard\Model\TaskProjectMoveModel
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/ 17)
+Kanboard\Model\TaskRecurrenceModel
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 53)
+Kanboard\Model\TaskReorderModel
+  Methods:   0.00% ( 0/ 5)   Lines:   0.00% (  0/ 50)
+Kanboard\Model\TaskStatusModel
+  Methods:   0.00% ( 0/ 8)   Lines:   0.00% (  0/ 32)
+Kanboard\Model\TaskTagModel
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 43)
+Kanboard\Model\TimezoneModel
+  Methods:   0.00% ( 0/ 3)   Lines:   0.00% (  0/  7)
+Kanboard\Model\TransitionModel
+  Methods:   0.00% ( 0/ 4)   Lines:   0.00% (  0/ 57)
+Kanboard\Model\UserLockingModel
+  Methods:   0.00% ( 0/ 6)   Lines:   0.00% (  0/ 23)
+Kanboard\Model\UserMetadataModel
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  2)
+Kanboard\Model\UserModel
+  Methods:   0.00% ( 0/25)   Lines:   0.00% (  0/102)
+Kanboard\Model\UserNotificationFilterModel
+  Methods:   0.00% ( 0/11)   Lines:   0.00% (  0/ 38)
+Kanboard\Model\UserNotificationModel
+  Methods:   0.00% ( 0/ 9)   Lines:   0.00% (  0/ 52)
+Kanboard\Model\UserNotificationTypeModel
+  Methods:   0.00% ( 0/ 2)   Lines:   0.00% (  0/  7)
+Kanboard\Model\UserUnreadNotificationModel
+  Methods:   0.00% ( 0/ 7)   Lines:   0.00% (  0/ 19)

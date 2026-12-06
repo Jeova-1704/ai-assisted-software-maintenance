@@ -1,0 +1,29 @@
+### tests/app/Models/ShareTest.php
+PHPUnit 10.5.34 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+FFF                                                                 3 / 3 (100%)
+
+Time: 00:00.011, Memory: 8.00 MB
+
+There were 3 failures:
+
+1) ShareTest::test_telegram_isRegistered
+Failed asserting that null is not null.
+
+/w/partida-at/tests/app/Models/ShareTest.php:13
+
+2) ShareTest::test_telegram_url_encodesLinkAndTitle
+Failed asserting that null is not null.
+
+/w/partida-at/tests/app/Models/ShareTest.php:24
+
+3) ShareTest::test_telegram_hasTranslation
+Failed asserting that null is not null.
+
+/w/partida-at/tests/app/Models/ShareTest.php:37
+
+FAILURES!
+Tests: 3, Assertions: 3, Failures: 3.
+EXIT=1

@@ -1,0 +1,22 @@
+### tests/units/Filter/TaskTagFilterTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+....FF.                                                             7 / 7 (100%)
+
+Time: 00:01.444, Memory: 12.00 MB
+
+There were 2 failures:
+
+1) TaskTagFilterTest::testWithWildcard
+Failed asserting that actual size 0 matches expected size 2.
+
+/w/oficial-at/tests/units/Filter/TaskTagFilterTest.php:147
+
+2) TaskTagFilterTest::testWithWildcardThroughLexer
+Failed asserting that actual size 0 matches expected size 1.
+
+/w/oficial-at/tests/units/Filter/TaskTagFilterTest.php:166
+
+FAILURES!
+Tests: 7, Assertions: 55, Failures: 2.
+EXIT=1

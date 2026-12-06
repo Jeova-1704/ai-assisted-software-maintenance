@@ -1,0 +1,12 @@
+### tests/units/Model/TaskRecurrenceModelTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-at/tests/units.sqlite.xml
+
+.....                                                               5 / 5 (100%)
+
+Time: 00:00.638, Memory: 20.00 MB
+
+[30;42mOK (5 tests, 52 assertions)[0m
+EXIT=0

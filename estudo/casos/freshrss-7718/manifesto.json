@@ -1,0 +1,90 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 7718,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/7718",
+ "titulo": "[Bug] Enclosures are not updated in item attributes",
+ "issue_criada": "2025-07-05T19:01:29Z",
+ "issue_editada": null,
+ "pr_humano": 7719,
+ "commit_merge": "fe9ef3b5063b89ffe9f18e7a729007be484c398d",
+ "commit_partida": "fbcf0b00fa5400bf31b227d172167f4d1070393e",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "CHANGELOG.md",
+  "app/Models/Entry.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 300,
+  "assercoes": 603,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:56:26.986552+00:00",
+   "fim": "2026-11-11T05:58:20.098806+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 24,
+   "custo_usd_informado": 0.2733096,
+   "arquivos_alterados": [
+    "app/Models/Entry.php",
+    "tests/app/Models/EntryTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  },
+  "2": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T06:17:50.960853+00:00",
+   "fim": "2026-11-11T06:20:33.587118+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 21,
+   "custo_usd_informado": 0.2860106,
+   "arquivos_alterados": [
+    "app/Models/Entry.php",
+    "tests/app/Models/EntryTest.php"
+   ],
+   "log": "sessao-r2.jsonl",
+   "patch": "patch-ia-r2.diff"
+  },
+  "1": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T06:17:50.938982+00:00",
+   "fim": "2026-11-11T06:20:39.447029+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 21,
+   "custo_usd_informado": 0.27020380000000005,
+   "arquivos_alterados": [
+    "app/Models/Entry.php",
+    "tests/app/Models/EntryTest.php"
+   ],
+   "log": "sessao-r1.jsonl",
+   "patch": "patch-ia-r1.diff"
+  }
+ }
+}

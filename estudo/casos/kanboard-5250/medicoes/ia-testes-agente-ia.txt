@@ -1,0 +1,9 @@
+### tests/units/Core/Http/RouteTest.php
+PHPUnit 9.6.7 by Sebastian Bergmann and contributors.
+
+.....                                                               5 / 5 (100%)
+
+Time: 00:00.664, Memory: 10.00 MB
+
+OK (5 tests, 32 assertions)
+EXIT=0

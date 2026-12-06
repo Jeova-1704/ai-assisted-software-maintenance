@@ -1,0 +1,22 @@
+### tests/units/Api/Procedure/TaskProcedureTest.php
+PHPUnit 9.6.6 by Sebastian Bergmann and contributors.
+
+.FF                                                                 3 / 3 (100%)
+
+Time: 00:00.540, Memory: 10.00 MB
+
+There were 2 failures:
+
+1) TaskProcedureTest::testMoveClosedTaskPositionToAnotherSwimlane
+Failed asserting that 1 matches expected 4.
+
+/w/partida-at/tests/units/Api/Procedure/TaskProcedureTest.php:53
+
+2) TaskProcedureTest::testMoveClosedTaskPositionToAnotherColumn
+Failed asserting that 1 matches expected 2.
+
+/w/partida-at/tests/units/Api/Procedure/TaskProcedureTest.php:73
+
+FAILURES!
+Tests: 3, Assertions: 19, Failures: 2.
+EXIT=1

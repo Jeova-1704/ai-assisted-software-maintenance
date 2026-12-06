@@ -1,0 +1,316 @@
+diff --git a/app/Models/DatabaseDAO.php b/app/Models/DatabaseDAO.php
+index bf9cbb2..0f06f38 100644
+--- a/app/Models/DatabaseDAO.php
++++ b/app/Models/DatabaseDAO.php
+@@ -19,6 +19,10 @@ class FreshRSS_DatabaseDAO extends Minz_ModelPdo {
+ 	//https://dev.mysql.com/doc/refman/8.0/en/innodb-restrictions.html
+ 	const LENGTH_INDEX_UNICODE = 191;
+ 
++	//MySQL InnoDB maximum index length for latin1 (767 bytes, compatible with the COMPACT row format)
++	//Used e.g. for the maximum length of feed URLs
++	const LENGTH_INDEX_LATIN1 = 766;
++
+ 	public function create(): string {
+ 		require(APP_PATH . '/SQL/install.sql.' . $this->pdo->dbType() . '.php');
+ 		$db = FreshRSS_Context::$system_conf->db;
+@@ -185,11 +189,20 @@ class FreshRSS_DatabaseDAO extends Minz_ModelPdo {
+ 		return $ok;
+ 	}
+ 
++	/**
++	 * Increase the maximum length of feed URLs for databases created before FreshRSS 1.21
++	 */
++	public function ensureFeedUrlLength(): bool {
++		$feedDAO = FreshRSS_Factory::createFeedDao();
++		return $feedDAO->updateUrlLength();
++	}
++
+ 	public function minorDbMaintenance() {
+ 		$catDAO = FreshRSS_Factory::createCategoryDao();
+ 		$catDAO->resetDefaultCategoryName();
+ 
+ 		$this->ensureCaseInsensitiveGuids();
++		$this->ensureFeedUrlLength();
+ 	}
+ 
+ 	private static function stdError($error): bool {
+diff --git a/app/Models/DatabaseDAOPGSQL.php b/app/Models/DatabaseDAOPGSQL.php
+index 6ff7062..1ef26f0 100644
+--- a/app/Models/DatabaseDAOPGSQL.php
++++ b/app/Models/DatabaseDAOPGSQL.php
+@@ -8,6 +8,7 @@ class FreshRSS_DatabaseDAOPGSQL extends FreshRSS_DatabaseDAOSQLite {
+ 	//PostgreSQL error codes
+ 	const UNDEFINED_COLUMN = '42703';
+ 	const UNDEFINED_TABLE = '42P01';
++	const STRING_DATA_RIGHT_TRUNCATION = '22001';
+ 
+ 	public function tablesAreCorrect(): bool {
+ 		$db = FreshRSS_Context::$system_conf->db;
+diff --git a/app/Models/Feed.php b/app/Models/Feed.php
+index a63c2b3..12ace27 100644
+--- a/app/Models/Feed.php
++++ b/app/Models/Feed.php
+@@ -262,7 +262,7 @@ class FreshRSS_Feed extends Minz_Model {
+ 		if ($validate) {
+ 			$value = checkUrl($value);
+ 		}
+-		if ($value == '') {
++		if ($value == '' || !FreshRSS_FeedDAO::isUrlLengthValid($value)) {
+ 			throw new FreshRSS_BadUrl_Exception($value);
+ 		}
+ 		$this->url = $value;
+diff --git a/app/Models/FeedDAO.php b/app/Models/FeedDAO.php
+index 5993f50..52ee790 100644
+--- a/app/Models/FeedDAO.php
++++ b/app/Models/FeedDAO.php
+@@ -19,6 +19,34 @@ class FreshRSS_FeedDAO extends Minz_ModelPdo implements FreshRSS_Searchable {
+ 		return false;
+ 	}
+ 
++	/**
++	 * Increase the maximum length of the feed URL column (v1.21.0).
++	 * Previous versions were limited to 511 bytes.
++	 */
++	public function updateUrlLength(): bool {
++		$sql = '';
++		switch ($this->pdo->dbType()) {
++			case 'mysql':
++				include(APP_PATH . '/SQL/install.sql.mysql.php');
++				$sql = $GLOBALS['SQL_UPDATE_FEED_URL_LENGTH'];
++				break;
++			case 'pgsql':
++				$sql = 'ALTER TABLE `_feed` ALTER COLUMN "url" TYPE VARCHAR(' . FreshRSS_DatabaseDAO::LENGTH_INDEX_LATIN1 . ')';
++				break;
++			default:
++				return true;	// SQLite does not enforce the length of VARCHAR
++		}
++		if ($this->pdo->inTransaction()) {
++			$this->pdo->commit();
++		}
++		try {
++			return $this->pdo->exec($sql) !== false;
++		} catch (Exception $e) {
++			Minz_Log::error(__method__ . ' error: ' . $e->getMessage());
++		}
++		return false;
++	}
++
+ 	protected function autoUpdateDb(array $errorInfo) {
+ 		if (isset($errorInfo[0])) {
+ 			if ($errorInfo[0] === FreshRSS_DatabaseDAO::ER_BAD_FIELD_ERROR || $errorInfo[0] === FreshRSS_DatabaseDAOPGSQL::UNDEFINED_COLUMN) {
+@@ -29,10 +57,27 @@ class FreshRSS_FeedDAO extends Minz_ModelPdo implements FreshRSS_Searchable {
+ 					}
+ 				}
+ 			}
++			if ($errorInfo[0] === FreshRSS_DatabaseDAOPGSQL::STRING_DATA_RIGHT_TRUNCATION && $this->pdo->dbType() === 'pgsql' &&
++				stripos($errorInfo[2] ?? '', 'character varying(511)') !== false) {
++				return $this->updateUrlLength();	//v1.21.0
++			}
++		}
++		if (isset($errorInfo[1]) && $errorInfo[1] == FreshRSS_DatabaseDAO::ER_DATA_TOO_LONG) {
++			if (stripos($errorInfo[2] ?? '', "'url'") !== false) {
++				return $this->updateUrlLength();	//v1.21.0
++			}
+ 		}
+ 		return false;
+ 	}
+ 
++	/**
++	 * Ensure that a (HTML-encoded) feed URL fits in the database without being truncated.
++	 * A truncated URL is broken, so it must be refused instead of being silently cut.
++	 */
++	public static function isUrlLengthValid(string $url): bool {
++		return strlen($url) <= FreshRSS_DatabaseDAO::LENGTH_INDEX_LATIN1;
++	}
++
+ 	/** @return int|false */
+ 	public function addFeed(array $valuesTmp) {
+ 		$sql = 'INSERT INTO `_feed` (url, kind, category, name, website, description, `lastUpdate`, priority, `pathEntries`, `httpAuth`, error, ttl, attributes)
+@@ -40,6 +85,11 @@ class FreshRSS_FeedDAO extends Minz_ModelPdo implements FreshRSS_Searchable {
+ 		$stm = $this->pdo->prepare($sql);
+ 
+ 		$valuesTmp['url'] = safe_ascii($valuesTmp['url']);
++		if (!self::isUrlLengthValid($valuesTmp['url'])) {
++			Minz_Log::error('Feed URL is too long (' . strlen($valuesTmp['url']) . ' bytes, maximum ' .
++				FreshRSS_DatabaseDAO::LENGTH_INDEX_LATIN1 . '): ' . $valuesTmp['url']);
++			return false;
++		}
+ 		$valuesTmp['website'] = safe_ascii($valuesTmp['website']);
+ 		if (!isset($valuesTmp['pathEntries'])) {
+ 			$valuesTmp['pathEntries'] = '';
+@@ -49,7 +99,7 @@ class FreshRSS_FeedDAO extends Minz_ModelPdo implements FreshRSS_Searchable {
+ 		}
+ 
+ 		$values = array(
+-			substr($valuesTmp['url'], 0, 511),
++			$valuesTmp['url'],
+ 			$valuesTmp['kind'] ?? FreshRSS_Feed::KIND_RSS,
+ 			$valuesTmp['category'],
+ 			mb_strcut(trim($valuesTmp['name']), 0, FreshRSS_DatabaseDAO::LENGTH_INDEX_UNICODE, 'UTF-8'),
+@@ -139,6 +189,11 @@ class FreshRSS_FeedDAO extends Minz_ModelPdo implements FreshRSS_Searchable {
+ 		}
+ 		if (isset($valuesTmp['url'])) {
+ 			$valuesTmp['url'] = safe_ascii($valuesTmp['url']);
++			if (!self::isUrlLengthValid($valuesTmp['url'])) {
++				Minz_Log::error('Feed URL is too long (' . strlen($valuesTmp['url']) . ' bytes, maximum ' .
++					FreshRSS_DatabaseDAO::LENGTH_INDEX_LATIN1 . '): ' . $valuesTmp['url']);
++				return false;
++			}
+ 		}
+ 		if (isset($valuesTmp['website'])) {
+ 			$valuesTmp['website'] = safe_ascii($valuesTmp['website']);
+diff --git a/app/SQL/install.sql.mysql.php b/app/SQL/install.sql.mysql.php
+index d85bd3d..be5e935 100644
+--- a/app/SQL/install.sql.mysql.php
++++ b/app/SQL/install.sql.mysql.php
+@@ -18,7 +18,7 @@ ENGINE = INNODB;
+ 
+ CREATE TABLE IF NOT EXISTS `_feed` (
+ 	`id` INT NOT NULL AUTO_INCREMENT,	-- v0.7
+-	`url` VARCHAR(511) CHARACTER SET latin1 COLLATE latin1_bin NOT NULL,
++	`url` VARCHAR(766) CHARACTER SET latin1 COLLATE latin1_bin NOT NULL,	-- 1.21.0, Maximum for UNIQUE is 767B FreshRSS_DatabaseDAO::LENGTH_INDEX_LATIN1
+ 	`kind` SMALLINT DEFAULT 0,	-- 1.20.0
+ 	`category` INT DEFAULT 0,	-- 1.20.0
+ 	`name` VARCHAR(191) NOT NULL,
+@@ -122,6 +122,10 @@ $GLOBALS['SQL_DROP_TABLES'] = <<<'SQL'
+ DROP TABLE IF EXISTS `_entrytag`, `_tag`, `_entrytmp`, `_entry`, `_feed`, `_category`;
+ SQL;
+ 
++$GLOBALS['SQL_UPDATE_FEED_URL_LENGTH'] = <<<'SQL'
++ALTER TABLE `_feed` MODIFY `url` VARCHAR(766) CHARACTER SET latin1 COLLATE latin1_bin NOT NULL;	-- v1.21.0
++SQL;
++
+ $GLOBALS['SQL_UPDATE_GUID_LATIN1_BIN'] = <<<'SQL'
+ ALTER TABLE `_entrytmp` MODIFY `guid` VARCHAR(760) CHARACTER SET latin1 COLLATE latin1_bin NOT NULL;	-- v1.12
+ ALTER TABLE `_entry` MODIFY `guid` VARCHAR(760) CHARACTER SET latin1 COLLATE latin1_bin NOT NULL;
+diff --git a/app/SQL/install.sql.pgsql.php b/app/SQL/install.sql.pgsql.php
+index c4da2af..ea4fe33 100644
+--- a/app/SQL/install.sql.pgsql.php
++++ b/app/SQL/install.sql.pgsql.php
+@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS `_category` (
+ 
+ CREATE TABLE IF NOT EXISTS `_feed` (
+ 	"id" SERIAL PRIMARY KEY,
+-	"url" VARCHAR(511) UNIQUE NOT NULL,
++	"url" VARCHAR(766) UNIQUE NOT NULL,	-- 1.21.0
+ 	"kind" SMALLINT DEFAULT 0, -- 1.20.0
+ 	"category" INT DEFAULT 0,	-- 1.20.0
+ 	"name" VARCHAR(255) NOT NULL,
+diff --git a/app/SQL/install.sql.sqlite.php b/app/SQL/install.sql.sqlite.php
+index ccf256d..aaa0ec0 100644
+--- a/app/SQL/install.sql.sqlite.php
++++ b/app/SQL/install.sql.sqlite.php
+@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS `category` (
+ 
+ CREATE TABLE IF NOT EXISTS `feed` (
+ 	`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+-	`url` VARCHAR(511) NOT NULL,
++	`url` VARCHAR(766) NOT NULL,	-- 1.21.0
+ 	`kind` SMALLINT DEFAULT 0,	-- 1.20.0
+ 	`category` INTEGER DEFAULT 0,	-- 1.20.0
+ 	`name` VARCHAR(255) NOT NULL,
+diff --git a/tests/app/Models/FeedDAOTest.php b/tests/app/Models/FeedDAOTest.php
+new file mode 100644
+index 0000000..8dc1478
+--- /dev/null
++++ b/tests/app/Models/FeedDAOTest.php
+@@ -0,0 +1,99 @@
++<?php
++
++/**
++ * Regression tests for long feed URLs, e.g. as produced by RSS-Bridge.
++ * Feed URLs are stored HTML-encoded (`&` becomes `&amp;`), so a URL of less than 511 characters
++ * could previously exceed 511 bytes once encoded, and was then silently truncated.
++ */
++class FeedDAOTest extends PHPUnit\Framework\TestCase {
++
++	/** @var Minz_PdoSqlite */
++	private $pdo;
++
++	/** @var FreshRSS_FeedDAO */
++	private $feedDAO;
++
++	public function setUp(): void {
++		if (!extension_loaded('pdo_sqlite')) {
++			$this->markTestSkipped('The pdo_sqlite extension is required.');
++		}
++		Minz_Session::init('FreshRSS', true);	// Volatile session: no cookies nor HTTP headers
++		Minz_Session::_param('currentUser', 'phpunit-nonexistent-user');	// Avoid touching real user files
++
++		$this->pdo = new Minz_PdoSqlite('sqlite::memory:');
++		include(APP_PATH . '/SQL/install.sql.sqlite.php');
++		$this->pdo->exec($GLOBALS['SQL_CREATE_TABLES']);
++		$this->feedDAO = new FreshRSS_FeedDAO('phpunit-nonexistent-user', $this->pdo);
++	}
++
++	/**
++	 * Builds a URL like the one in the bug report: 482 characters, including 9 `&`.
++	 */
++	private static function longRawUrl(): string {
++		$url = 'https://rss-bridge.example.net/?action=display&bridge=XPathBridge';
++		for ($i = 1; $i <= 7; $i++) {
++			$url .= '&param' . $i . '=' . str_repeat(chr(ord('a') + $i), 40);
++		}
++		$url .= '&q=';
++		return $url . str_repeat('z', 482 - strlen($url));
++	}
++
++	private function addFeed(string $url) {
++		return $this->feedDAO->addFeed([
++			'url' => $url,
++			'category' => 1,
++			'name' => 'Long URL',
++			'website' => '',
++			'description' => null,
++			'lastUpdate' => 0,
++			'httpAuth' => '',
++		]);
++	}
++
++	public function testLongRawUrlFixture() {
++		$rawUrl = self::longRawUrl();
++		$this->assertSame(482, strlen($rawUrl));
++		$this->assertSame(9, substr_count($rawUrl, '&'));
++		$this->assertGreaterThan(511, strlen(Minz_Helper::htmlspecialchars_utf8($rawUrl)));
++	}
++
++	public function testAddFeedDoesNotTruncateLongUrl() {
++		// Same processing as when a user subscribes to a feed from the Web interface
++		$url = checkUrl(Minz_Helper::htmlspecialchars_utf8(self::longRawUrl()));
++		$this->assertIsString($url);
++
++		$feed = new FreshRSS_Feed($url);
++		$this->assertSame($url, $feed->url());
++
++		$id = $this->addFeed($feed->url());
++		$this->assertNotFalse($id);
++
++		$stored = $this->feedDAO->searchById($id);
++		$this->assertInstanceOf(FreshRSS_Feed::class, $stored);
++		$this->assertSame($url, $stored->url());
++		$this->assertSame(self::longRawUrl(), htmlspecialchars_decode($stored->url(), ENT_QUOTES));
++		$this->assertInstanceOf(FreshRSS_Feed::class, $this->feedDAO->searchByUrl($url));
++	}
++
++	public function testUpdateFeedDoesNotTruncateLongUrl() {
++		$id = $this->addFeed('https://example.net/feed.xml');
++		$this->assertNotFalse($id);
++
++		$url = Minz_Helper::htmlspecialchars_utf8(self::longRawUrl());
++		$this->assertNotFalse($this->feedDAO->updateFeed((int)$id, ['url' => $url]));
++		$this->assertSame($url, $this->feedDAO->searchById($id)->url());
++	}
++
++	public function testMaximumUrlLength() {
++		$base = 'https://example.net/?q=';
++		$this->assertTrue(FreshRSS_FeedDAO::isUrlLengthValid(
++			$base . str_repeat('a', FreshRSS_DatabaseDAO::LENGTH_INDEX_LATIN1 - strlen($base))));
++		$this->assertFalse(FreshRSS_FeedDAO::isUrlLengthValid(
++			$base . str_repeat('a', FreshRSS_DatabaseDAO::LENGTH_INDEX_LATIN1 + 1 - strlen($base))));
++	}
++
++	public function testFeedRefusesTooLongUrlInsteadOfTruncating() {
++		$this->expectException(FreshRSS_BadUrl_Exception::class);
++		new FreshRSS_Feed('https://example.net/?q=' . str_repeat('a', FreshRSS_DatabaseDAO::LENGTH_INDEX_LATIN1));
++	}
++}

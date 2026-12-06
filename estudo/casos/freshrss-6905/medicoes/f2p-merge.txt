@@ -1,0 +1,10 @@
+### tests/app/Models/StatsDAOTest.php
+PHPUnit 10.5.63 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:00.004, Memory: 6.00 MB
+
+OK (3 tests, 3 assertions)

@@ -1,0 +1,26 @@
+### tests/units/Model/TaskTagModelTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+EF....                                                              6 / 6 (100%)
+
+Time: 00:00.492, Memory: 10.00 MB
+
+There was 1 error:
+
+1) TaskTagModelTest::testAppendKeepsExistingTags
+Error: Call to undefined method Kanboard\Model\TaskTagModel::append()
+
+/w/partida-at/tests/units/Model/TaskTagModelTest.php:22
+
+--
+
+There was 1 failure:
+
+1) TaskTagModelTest::testSaveWithDuplicatedTags
+Failed asserting that false is true.
+
+/w/partida-at/tests/units/Model/TaskTagModelTest.php:43
+
+ERRORS!
+Tests: 6, Assertions: 60, Errors: 1, Failures: 1.
+EXIT=2

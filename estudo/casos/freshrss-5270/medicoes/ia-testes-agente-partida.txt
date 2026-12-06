@@ -1,0 +1,38 @@
+### tests/lib/Minz/UrlTest.php
+PHPUnit 9.5.27 by Sebastian Bergmann and contributors.
+
+EFE.                                                                4 / 4 (100%)
+
+Time: 00:00.009, Memory: 4.00 MB
+
+There were 2 errors:
+
+1) UrlTest::testSerializeNullReturnsEmptyString
+TypeError: Minz_Url::serialize(): Argument #1 ($url) must be of type array, null given, called in /w/partida-at/tests/lib/Minz/UrlTest.php on line 9
+
+/w/partida-at/lib/Minz/Url.php:131
+/w/partida-at/tests/lib/Minz/UrlTest.php:9
+
+2) UrlTest::testSerializeOriginalRequestWhenNotSet
+TypeError: Minz_Url::serialize(): Argument #1 ($url) must be of type array, null given, called in /w/partida-at/tests/lib/Minz/UrlTest.php on line 19
+
+/w/partida-at/lib/Minz/Url.php:131
+/w/partida-at/tests/lib/Minz/UrlTest.php:19
+
+--
+
+There was 1 failure:
+
+1) UrlTest::testSerializeEmptyArrayReturnsEmptyString
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-''
++'W10='
+
+/w/partida-at/tests/lib/Minz/UrlTest.php:13
+
+ERRORS!
+Tests: 4, Assertions: 4, Errors: 2, Failures: 1.
+EXIT=2

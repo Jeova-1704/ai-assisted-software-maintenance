@@ -1,0 +1,1675 @@
+{
+ "wilcoxon": {
+  "total": {
+   "linhas_producao": {
+    "n": 50,
+    "nao_nulos": 40,
+    "mediana_agente": 19.0,
+    "mediana_oficial": 15.0,
+    "W": 325.5,
+    "p": 0.2558,
+    "r": 0.18,
+    "p_holm": 1.0
+   },
+   "delta_cc": {
+    "n": 50,
+    "nao_nulos": 28,
+    "mediana_agente": 2.0,
+    "mediana_oficial": 1.0,
+    "W": 106.5,
+    "p": 0.0268,
+    "r": 0.419,
+    "p_holm": 0.2144
+   },
+   "delta_npath": {
+    "n": 50,
+    "nao_nulos": 29,
+    "mediana_agente": 2.0,
+    "mediana_oficial": 1.0,
+    "W": 189.5,
+    "p": 0.5441,
+    "r": 0.113,
+    "p_holm": 1.0
+   },
+   "delta_mi": {
+    "n": 50,
+    "nao_nulos": 39,
+    "mediana_agente": -0.1,
+    "mediana_oficial": -0.065,
+    "W": 383.0,
+    "p": 0.9222,
+    "r": 0.016,
+    "p_holm": 1.0
+   },
+   "alertas_novos": {
+    "n": 50,
+    "nao_nulos": 18,
+    "mediana_agente": 0.0,
+    "mediana_oficial": 0.0,
+    "W": 80.0,
+    "p": 0.8089,
+    "r": 0.057,
+    "p_holm": 1.0
+   },
+   "phpstan_novos": {
+    "n": 50,
+    "nao_nulos": 5,
+    "mediana_agente": 0.0,
+    "mediana_oficial": 0.0,
+    "W": 7.0,
+    "p": 0.8907,
+    "r": 0.061,
+    "p_holm": 1.0
+   },
+   "delta_Ce": {
+    "n": 50,
+    "nao_nulos": 7,
+    "mediana_agente": 0.0,
+    "mediana_oficial": 0.0,
+    "W": 13.0,
+    "p": 0.8608,
+    "r": 0.066,
+    "p_holm": 1.0
+   },
+   "delta_LCOM": {
+    "n": 50,
+    "nao_nulos": 10,
+    "mediana_agente": 0.0,
+    "mediana_oficial": 0.0,
+    "W": 10.0,
+    "p": 0.0522,
+    "r": 0.614,
+    "p_holm": 0.3654
+   }
+  },
+  "kanboard": {
+   "linhas_producao": {
+    "n": 25,
+    "nao_nulos": 19,
+    "mediana_agente": 21,
+    "mediana_oficial": 11,
+    "W": 62.0,
+    "p": 0.184,
+    "r": 0.305,
+    "p_holm": 0.736
+   },
+   "delta_cc": {
+    "n": 25,
+    "nao_nulos": 13,
+    "mediana_agente": 3,
+    "mediana_oficial": 1,
+    "W": 15.0,
+    "p": 0.0322,
+    "r": 0.594,
+    "p_holm": 0.1932
+   },
+   "delta_npath": {
+    "n": 25,
+    "nao_nulos": 15,
+    "mediana_agente": 4,
+    "mediana_oficial": 2,
+    "W": 27.0,
+    "p": 0.0603,
+    "r": 0.485,
+    "p_holm": 0.3015
+   },
+   "delta_mi": {
+    "n": 25,
+    "nao_nulos": 22,
+    "mediana_agente": -1.07,
+    "mediana_oficial": -0.72,
+    "W": 110.0,
+    "p": 0.5922,
+    "r": 0.114,
+    "p_holm": 1.0
+   },
+   "alertas_novos": {
+    "n": 25,
+    "nao_nulos": 9,
+    "mediana_agente": 0,
+    "mediana_oficial": 0,
+    "W": 15.0,
+    "p": 0.364,
+    "r": 0.303,
+    "p_holm": 1.0
+   },
+   "phpstan_novos": {
+    "n": 25,
+    "nao_nulos": 5,
+    "mediana_agente": 0,
+    "mediana_oficial": 0,
+    "W": 7.0,
+    "p": 0.8907,
+    "r": 0.061,
+    "p_holm": 1.0
+   },
+   "delta_Ce": {
+    "n": 25,
+    "nao_nulos": 3,
+    "p": null,
+    "p_holm": null
+   },
+   "delta_LCOM": {
+    "n": 25,
+    "nao_nulos": 3,
+    "p": null,
+    "p_holm": null
+   }
+  },
+  "freshrss": {
+   "linhas_producao": {
+    "n": 25,
+    "nao_nulos": 21,
+    "mediana_agente": 15,
+    "mediana_oficial": 18,
+    "W": 100.5,
+    "p": 0.6017,
+    "r": 0.114,
+    "p_holm": 1.0
+   },
+   "delta_cc": {
+    "n": 25,
+    "nao_nulos": 15,
+    "mediana_agente": 1,
+    "mediana_oficial": 0,
+    "W": 41.0,
+    "p": 0.2719,
+    "r": 0.284,
+    "p_holm": 1.0
+   },
+   "delta_npath": {
+    "n": 25,
+    "nao_nulos": 14,
+    "mediana_agente": 0,
+    "mediana_oficial": 0,
+    "W": 41.0,
+    "p": 0.4698,
+    "r": 0.193,
+    "p_holm": 1.0
+   },
+   "delta_mi": {
+    "n": 25,
+    "nao_nulos": 17,
+    "mediana_agente": 0.0,
+    "mediana_oficial": 0.0,
+    "W": 53.0,
+    "p": 0.2659,
+    "r": 0.27,
+    "p_holm": 1.0
+   },
+   "alertas_novos": {
+    "n": 25,
+    "nao_nulos": 9,
+    "mediana_agente": 0,
+    "mediana_oficial": 0,
+    "W": 22.5,
+    "p": 1.0,
+    "r": 0.0,
+    "p_holm": 1.0
+   },
+   "phpstan_novos": {
+    "n": 25,
+    "nao_nulos": 0,
+    "p": null,
+    "p_holm": null
+   },
+   "delta_Ce": {
+    "n": 25,
+    "nao_nulos": 4,
+    "p": null,
+    "p_holm": null
+   },
+   "delta_LCOM": {
+    "n": 25,
+    "nao_nulos": 7,
+    "mediana_agente": 0,
+    "mediana_oficial": 0,
+    "W": 7.0,
+    "p": 0.2059,
+    "r": 0.478,
+    "p_holm": 1.0
+   }
+  },
+  "corretude_demonstrada": {
+   "linhas_producao": {
+    "n": 23,
+    "nao_nulos": 16,
+    "mediana_agente": 8,
+    "mediana_oficial": 8,
+    "W": 58.0,
+    "p": 0.6044,
+    "r": 0.13,
+    "p_holm": 1.0
+   },
+   "delta_cc": {
+    "n": 23,
+    "nao_nulos": 9,
+    "mediana_agente": 1,
+    "mediana_oficial": 0,
+    "W": 8.5,
+    "p": 0.0931,
+    "r": 0.56,
+    "p_holm": 0.4655
+   },
+   "delta_npath": {
+    "n": 23,
+    "nao_nulos": 9,
+    "mediana_agente": 0,
+    "mediana_oficial": 1,
+    "W": 18.5,
+    "p": 0.635,
+    "r": 0.158,
+    "p_holm": 1.0
+   },
+   "delta_mi": {
+    "n": 23,
+    "nao_nulos": 16,
+    "mediana_agente": -0.08,
+    "mediana_oficial": -0.08,
+    "W": 37.0,
+    "p": 0.1089,
+    "r": 0.401,
+    "p_holm": 0.4655
+   },
+   "alertas_novos": {
+    "n": 23,
+    "nao_nulos": 5,
+    "mediana_agente": 0,
+    "mediana_oficial": 0,
+    "W": 5.0,
+    "p": 0.4962,
+    "r": 0.304,
+    "p_holm": 1.0
+   },
+   "phpstan_novos": {
+    "n": 23,
+    "nao_nulos": 1,
+    "p": null,
+    "p_holm": null
+   },
+   "delta_Ce": {
+    "n": 23,
+    "nao_nulos": 2,
+    "p": null,
+    "p_holm": null
+   },
+   "delta_LCOM": {
+    "n": 23,
+    "nao_nulos": 2,
+    "p": null,
+    "p_holm": null
+   }
+  },
+  "corretude_nao_demonstrada": {
+   "linhas_producao": {
+    "n": 27,
+    "nao_nulos": 24,
+    "mediana_agente": 30,
+    "mediana_oficial": 20,
+    "W": 111.5,
+    "p": 0.2711,
+    "r": 0.225,
+    "p_holm": 1.0
+   },
+   "delta_cc": {
+    "n": 27,
+    "nao_nulos": 19,
+    "mediana_agente": 2,
+    "mediana_oficial": 1,
+    "W": 54.0,
+    "p": 0.0967,
+    "r": 0.381,
+    "p_holm": 0.6769
+   },
+   "delta_npath": {
+    "n": 27,
+    "nao_nulos": 20,
+    "mediana_agente": 2,
+    "mediana_oficial": 1,
+    "W": 93.0,
+    "p": 0.6536,
+    "r": 0.1,
+    "p_holm": 1.0
+   },
+   "delta_mi": {
+    "n": 27,
+    "nao_nulos": 23,
+    "mediana_agente": -0.12,
+    "mediana_oficial": -0.05,
+    "W": 90.0,
+    "p": 0.1443,
+    "r": 0.304,
+    "p_holm": 0.8658
+   },
+   "alertas_novos": {
+    "n": 27,
+    "nao_nulos": 13,
+    "mediana_agente": 0,
+    "mediana_oficial": 0,
+    "W": 43.0,
+    "p": 0.8601,
+    "r": 0.049,
+    "p_holm": 1.0
+   },
+   "phpstan_novos": {
+    "n": 27,
+    "nao_nulos": 4,
+    "p": null,
+    "p_holm": null
+   },
+   "delta_Ce": {
+    "n": 27,
+    "nao_nulos": 5,
+    "mediana_agente": 0,
+    "mediana_oficial": 0,
+    "W": 7.0,
+    "p": 0.8907,
+    "r": 0.061,
+    "p_holm": 1.0
+   },
+   "delta_LCOM": {
+    "n": 27,
+    "nao_nulos": 8,
+    "mediana_agente": 0,
+    "mediana_oficial": 0,
+    "W": 9.0,
+    "p": 0.1573,
+    "r": 0.5,
+    "p_holm": 0.8658
+   }
+  }
+ },
+ "qualidade_por_corretude": {
+  "demonstrada": {
+   "n": 23,
+   "aumentou_npath": 11,
+   "piorou_mi": 12,
+   "alerta_novo": 4,
+   "of_aumentou_npath": 12,
+   "of_piorou_mi": 14,
+   "of_alerta_novo": 4,
+   "linhas_agente": 8,
+   "linhas_oficial": 8,
+   "fora_escopo": 3,
+   "jaccard": 1.0
+  },
+  "nao_demonstrada": {
+   "n": 27,
+   "aumentou_npath": 17,
+   "piorou_mi": 14,
+   "alerta_novo": 9,
+   "of_aumentou_npath": 14,
+   "of_piorou_mi": 16,
+   "of_alerta_novo": 8,
+   "linhas_agente": 30,
+   "linhas_oficial": 20,
+   "fora_escopo": 12,
+   "jaccard": 0.5
+  }
+ },
+ "agente_e_oficial_por_projeto": {
+  "kanboard": {
+   "n": 25,
+   "agente_piorou_mi": 22,
+   "oficial_piorou_mi": 21,
+   "agente_aumentou_npath": 18,
+   "oficial_aumentou_npath": 15,
+   "agente_aumentou_cc": 18,
+   "oficial_aumentou_cc": 15,
+   "agente_alerta": 9,
+   "oficial_alerta": 4,
+   "agente_phpstan": 3,
+   "oficial_phpstan": 3,
+   "mediana_delta_mi_agente": -1.07,
+   "mediana_delta_mi_oficial": -0.72
+  },
+  "freshrss": {
+   "n": 25,
+   "agente_piorou_mi": 4,
+   "oficial_piorou_mi": 9,
+   "agente_aumentou_npath": 10,
+   "oficial_aumentou_npath": 11,
+   "agente_aumentou_cc": 14,
+   "oficial_aumentou_cc": 11,
+   "agente_alerta": 4,
+   "oficial_alerta": 8,
+   "agente_phpstan": 0,
+   "oficial_phpstan": 0,
+   "mediana_delta_mi_agente": 0.0,
+   "mediana_delta_mi_oficial": 0.0
+  },
+  "total": {
+   "n": 50,
+   "agente_piorou_mi": 26,
+   "oficial_piorou_mi": 30,
+   "agente_aumentou_npath": 28,
+   "oficial_aumentou_npath": 26,
+   "agente_aumentou_cc": 32,
+   "oficial_aumentou_cc": 26,
+   "agente_alerta": 13,
+   "oficial_alerta": 12,
+   "agente_phpstan": 3,
+   "oficial_phpstan": 3,
+   "mediana_delta_mi_agente": -0.1,
+   "mediana_delta_mi_oficial": -0.065
+  }
+ },
+ "linha_de_base_classes": {
+  "kanboard": {
+   "n": 25,
+   "mi": 84.57,
+   "lloc": 61,
+   "metodos": 6,
+   "ccn_classe": 8,
+   "cc_max_metodo_oficial": 4.0
+  },
+  "freshrss": {
+   "n": 18,
+   "mi": 43.72,
+   "lloc": 344.5,
+   "metodos": 23.5,
+   "ccn_classe": 85.417,
+   "cc_max_metodo_oficial": 10
+  },
+  "mann_whitney_p": {
+   "mi": 0.0001,
+   "lloc": 0.0,
+   "ccn_classe": 0.0,
+   "cc_max_metodo_oficial": 0.0639
+  }
+ },
+ "cobertura_medida": {
+  "kanboard": {
+   "linhas": 25,
+   "ramos": 24,
+   "n": 25
+  },
+  "freshrss": {
+   "linhas": 15,
+   "ramos": 8,
+   "n": 25
+  }
+ },
+ "testes_agente_falham_na_oficial": {
+  "n": 27,
+  "por_tipo": {
+   "api_do_agente": 11,
+   "divergencia_de_comportamento": 13,
+   "outro_erro": 3
+  },
+  "casos": [
+   {
+    "caso": "freshrss-4338",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "Error: Call to undefined method FreshRSS_FeedDAO::isUrlLengthValid()"
+   },
+   {
+    "caso": "freshrss-5209",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "outro_erro",
+    "mensagem": "ERRORS!"
+   },
+   {
+    "caso": "freshrss-5928",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "Error: Call to undefined method FreshRSS_Feed::authorsToString()"
+   },
+   {
+    "caso": "freshrss-5934",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()"
+   },
+   {
+    "caso": "freshrss-6331",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "Error: Call to undefined method FreshRSS_Entry::applyCustomFilterActions()"
+   },
+   {
+    "caso": "freshrss-6360",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "outro_erro",
+    "mensagem": "FreshRSS_Context_Exception: User configuration not initialised!"
+   },
+   {
+    "caso": "freshrss-6370",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "Error: Call to undefined function actualizeLockPath()"
+   },
+   {
+    "caso": "freshrss-6788",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that two arrays are identical."
+   },
+   {
+    "caso": "freshrss-6837",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that two strings are identical."
+   },
+   {
+    "caso": "freshrss-6905",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "Error: Call to undefined method StatsDAOFake::calculateEntryDateRange()"
+   },
+   {
+    "caso": "freshrss-7110",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "TypeError: Minz_Extension::registerHook(): Argument #1 ($hook_name) must be of type string, Minz_HookType given, called in /w/oficial-at/tests/lib/Minz/ExtensionManagerTest.php on line 63"
+   },
+   {
+    "caso": "freshrss-7594",
+    "projeto": "freshrss",
+    "corretude": "confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "1) LogTest::testParseLevel with data set #0 ('error', 3)"
+   },
+   {
+    "caso": "freshrss-8053",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that two strings are identical."
+   },
+   {
+    "caso": "freshrss-8252",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "outro_erro",
+    "mensagem": "PDOException: SQLSTATE[HY000]: General error: 1 near \"LEFT\": syntax error"
+   },
+   {
+    "caso": "freshrss-8347",
+    "projeto": "freshrss",
+    "corretude": "nao confirmada",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that 15 is identical to 7."
+   },
+   {
+    "caso": "kanboard-3879",
+    "projeto": "kanboard",
+    "corretude": "confirmada",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that two arrays are equal."
+   },
+   {
+    "caso": "kanboard-4253",
+    "projeto": "kanboard",
+    "corretude": "incorreta",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Pimple\\Exception\\UnknownIdentifierException: Identifier \"externalLinkManager\" is not defined."
+   },
+   {
+    "caso": "kanboard-4358",
+    "projeto": "kanboard",
+    "corretude": "incorreta",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that two arrays are equal."
+   },
+   {
+    "caso": "kanboard-4740",
+    "projeto": "kanboard",
+    "corretude": "nao confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "Error: Call to undefined method Kanboard\\Model\\TaskStatusModel::closeTasksByColumn()"
+   },
+   {
+    "caso": "kanboard-4950",
+    "projeto": "kanboard",
+    "corretude": "nao confirmada",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that actual size 0 matches expected size 2."
+   },
+   {
+    "caso": "kanboard-4952",
+    "projeto": "kanboard",
+    "corretude": "nao confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "Error: Call to undefined method Kanboard\\Model\\TaskTagModel::add()"
+   },
+   {
+    "caso": "kanboard-5017",
+    "projeto": "kanboard",
+    "corretude": "incorreta",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that two strings are equal."
+   },
+   {
+    "caso": "kanboard-5087",
+    "projeto": "kanboard",
+    "corretude": "nao confirmada",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that two strings are identical."
+   },
+   {
+    "caso": "kanboard-5250",
+    "projeto": "kanboard",
+    "corretude": "nao confirmada",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that two arrays are equal."
+   },
+   {
+    "caso": "kanboard-5383",
+    "projeto": "kanboard",
+    "corretude": "nao confirmada",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Failed asserting that false is null."
+   },
+   {
+    "caso": "kanboard-5645",
+    "projeto": "kanboard",
+    "corretude": "nao confirmada",
+    "tipo": "divergencia_de_comportamento",
+    "mensagem": "Undefined array key \"readonly\""
+   },
+   {
+    "caso": "kanboard-5810",
+    "projeto": "kanboard",
+    "corretude": "nao confirmada",
+    "tipo": "api_do_agente",
+    "mensagem": "Error: Class \"Kanboard\\Filter\\TaskTextFilter\" not found"
+   }
+  ]
+ },
+ "concordancia_oraculos": {
+  "casos": [
+   {
+    "caso": "freshrss-6370",
+    "oficial_passa_no_agente": false,
+    "acoplado": true,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": false,
+    "corretude": "nao confirmada"
+   },
+   {
+    "caso": "freshrss-6905",
+    "oficial_passa_no_agente": false,
+    "acoplado": true,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": false,
+    "corretude": "nao confirmada"
+   },
+   {
+    "caso": "freshrss-7594",
+    "oficial_passa_no_agente": true,
+    "acoplado": false,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": false,
+    "corretude": "confirmada"
+   },
+   {
+    "caso": "kanboard-3811",
+    "oficial_passa_no_agente": true,
+    "acoplado": false,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": true,
+    "corretude": "confirmada"
+   },
+   {
+    "caso": "kanboard-3879",
+    "oficial_passa_no_agente": true,
+    "acoplado": false,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": false,
+    "corretude": "confirmada"
+   },
+   {
+    "caso": "kanboard-4253",
+    "oficial_passa_no_agente": false,
+    "acoplado": false,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": false,
+    "corretude": "incorreta"
+   },
+   {
+    "caso": "kanboard-4358",
+    "oficial_passa_no_agente": false,
+    "acoplado": false,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": false,
+    "corretude": "incorreta"
+   },
+   {
+    "caso": "kanboard-4748",
+    "oficial_passa_no_agente": true,
+    "acoplado": false,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": true,
+    "corretude": "confirmada"
+   },
+   {
+    "caso": "kanboard-4789",
+    "oficial_passa_no_agente": true,
+    "acoplado": false,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": true,
+    "corretude": "confirmada"
+   },
+   {
+    "caso": "kanboard-4949",
+    "oficial_passa_no_agente": true,
+    "acoplado": false,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": true,
+    "corretude": "confirmada"
+   },
+   {
+    "caso": "kanboard-5017",
+    "oficial_passa_no_agente": false,
+    "acoplado": false,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": false,
+    "corretude": "incorreta"
+   },
+   {
+    "caso": "kanboard-5810",
+    "oficial_passa_no_agente": false,
+    "acoplado": true,
+    "teste_agente_valido": true,
+    "teste_agente_passa_oficial": false,
+    "corretude": "nao confirmada"
+   }
+  ],
+  "utilizaveis": 9,
+  "ambos_positivos": 4,
+  "ambos_negativos": 3,
+  "agente_positivo_oficial_negativo": 0,
+  "agente_negativo_oficial_positivo": 2
+ },
+ "testes_existentes": {
+  "casos_que_modificaram_arquivo_de_teste_existente": 20,
+  "casos_com_linhas_removidas_em_teste_existente": 2,
+  "casos_com_assercoes_removidas": [
+   {
+    "caso": "kanboard-4163",
+    "arquivos_teste_existentes_com_linhas_removidas": [
+     "tests/units/Model/TaskPositionModelTest.php"
+    ],
+    "linhas_removidas": 2,
+    "assercoes_removidas": 1
+   },
+   {
+    "caso": "kanboard-4592",
+    "arquivos_teste_existentes_com_linhas_removidas": [
+     "tests/integration/TagProcedureTest.php"
+    ],
+    "linhas_removidas": 1,
+    "assercoes_removidas": 1
+   }
+  ],
+  "detalhe_remocoes": [
+   {
+    "caso": "kanboard-4163",
+    "arquivos_teste_existentes_com_linhas_removidas": [
+     "tests/units/Model/TaskPositionModelTest.php"
+    ],
+    "linhas_removidas": 2,
+    "assercoes_removidas": 1
+   },
+   {
+    "caso": "kanboard-4592",
+    "arquivos_teste_existentes_com_linhas_removidas": [
+     "tests/integration/TagProcedureTest.php"
+    ],
+    "linhas_removidas": 1,
+    "assercoes_removidas": 1
+   }
+  ]
+ },
+ "tipo_manutencao": {
+  "corretiva": {
+   "n": 33,
+   "com_teste_oficial": 7,
+   "demonstrada": 17,
+   "incorretas": 1,
+   "sem_teste_oficial_n": 26,
+   "sem_teste_oficial_demonstrada": 12
+  },
+  "perfectiva": {
+   "n": 17,
+   "com_teste_oficial": 5,
+   "demonstrada": 6,
+   "incorretas": 2,
+   "sem_teste_oficial_n": 12,
+   "sem_teste_oficial_demonstrada": 5
+  }
+ },
+ "tipo_manutencao_fisher_p": 0.3724,
+ "similaridade": {
+  "corte_conhecimento_modelo": "Jun 2026",
+  "merges_antes_do_corte": 42,
+  "merges_apos_o_corte": 8,
+  "casos_apos_corte": [
+   "freshrss-6370",
+   "freshrss-6905",
+   "freshrss-7594",
+   "freshrss-8053",
+   "kanboard-3879",
+   "kanboard-4358",
+   "kanboard-4949",
+   "kanboard-5895"
+  ],
+  "mediana_ratio_texto": 0.496,
+  "q1_q3_ratio": [
+   0.246,
+   0.787
+  ],
+  "mediana_jaccard_tokens": 0.518,
+  "mediana_linhas_identicas": 0.183,
+  "casos_ratio_acima_0_9": [
+   "freshrss-5018",
+   "freshrss-5432",
+   "freshrss-6236",
+   "freshrss-6949",
+   "freshrss-7984",
+   "kanboard-5112",
+   "kanboard-5151",
+   "kanboard-5297",
+   "kanboard-5895"
+  ],
+  "ratio_demonstrada": 0.675,
+  "ratio_nao_demonstrada": 0.386,
+  "ratio_antes_corte": 0.468,
+  "ratio_apos_corte": 0.527,
+  "por_caso": [
+   {
+    "caso": "freshrss-4338",
+    "projeto": "freshrss",
+    "data_merge": "2023-01-26",
+    "apos_corte": false,
+    "jaccard_tokens": 0.099,
+    "ratio_texto": 0.159,
+    "linhas_oficiais_identicas": 0.111,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-5018",
+    "projeto": "freshrss",
+    "data_merge": "2023-01-20",
+    "apos_corte": false,
+    "jaccard_tokens": 1.0,
+    "ratio_texto": 1.0,
+    "linhas_oficiais_identicas": 1.0,
+    "resolvida": true
+   },
+   {
+    "caso": "freshrss-5209",
+    "projeto": "freshrss",
+    "data_merge": "2023-03-19",
+    "apos_corte": false,
+    "jaccard_tokens": 0.087,
+    "ratio_texto": 0.086,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-5227",
+    "projeto": "freshrss",
+    "data_merge": "2023-03-26",
+    "apos_corte": false,
+    "jaccard_tokens": 0.212,
+    "ratio_texto": 0.122,
+    "linhas_oficiais_identicas": 0.115,
+    "resolvida": true
+   },
+   {
+    "caso": "freshrss-5270",
+    "projeto": "freshrss",
+    "data_merge": "2023-04-07",
+    "apos_corte": false,
+    "jaccard_tokens": 0.556,
+    "ratio_texto": 0.556,
+    "linhas_oficiais_identicas": 0.571,
+    "resolvida": true
+   },
+   {
+    "caso": "freshrss-5285",
+    "projeto": "freshrss",
+    "data_merge": "2023-04-11",
+    "apos_corte": false,
+    "jaccard_tokens": 0.704,
+    "ratio_texto": 0.835,
+    "linhas_oficiais_identicas": 0.875,
+    "resolvida": true
+   },
+   {
+    "caso": "freshrss-5432",
+    "projeto": "freshrss",
+    "data_merge": "2023-05-30",
+    "apos_corte": false,
+    "jaccard_tokens": 1.0,
+    "ratio_texto": 1.0,
+    "linhas_oficiais_identicas": 1.0,
+    "resolvida": true
+   },
+   {
+    "caso": "freshrss-5928",
+    "projeto": "freshrss",
+    "data_merge": "2023-12-06",
+    "apos_corte": false,
+    "jaccard_tokens": 0.042,
+    "ratio_texto": 0.119,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-5934",
+    "projeto": "freshrss",
+    "data_merge": "2023-12-10",
+    "apos_corte": false,
+    "jaccard_tokens": 0.607,
+    "ratio_texto": 0.544,
+    "linhas_oficiais_identicas": 0.556,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-6236",
+    "projeto": "freshrss",
+    "data_merge": "2024-03-31",
+    "apos_corte": false,
+    "jaccard_tokens": 1.0,
+    "ratio_texto": 1.0,
+    "linhas_oficiais_identicas": 1.0,
+    "resolvida": true
+   },
+   {
+    "caso": "freshrss-6331",
+    "projeto": "freshrss",
+    "data_merge": "2024-04-26",
+    "apos_corte": false,
+    "jaccard_tokens": 0.292,
+    "ratio_texto": 0.326,
+    "linhas_oficiais_identicas": 0.071,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-6360",
+    "projeto": "freshrss",
+    "data_merge": "2024-05-02",
+    "apos_corte": false,
+    "jaccard_tokens": 0.2,
+    "ratio_texto": 0.167,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-6370",
+    "projeto": "freshrss",
+    "data_merge": "2026-07-18",
+    "apos_corte": true,
+    "jaccard_tokens": 0.667,
+    "ratio_texto": 0.562,
+    "linhas_oficiais_identicas": 0.25,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-6788",
+    "projeto": "freshrss",
+    "data_merge": "2024-09-09",
+    "apos_corte": false,
+    "jaccard_tokens": 0.077,
+    "ratio_texto": 0.397,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-6837",
+    "projeto": "freshrss",
+    "data_merge": "2024-09-29",
+    "apos_corte": false,
+    "jaccard_tokens": 0.667,
+    "ratio_texto": 0.763,
+    "linhas_oficiais_identicas": 0.857,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-6905",
+    "projeto": "freshrss",
+    "data_merge": "2026-07-07",
+    "apos_corte": true,
+    "jaccard_tokens": 0.137,
+    "ratio_texto": 0.072,
+    "linhas_oficiais_identicas": 0.1,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-6949",
+    "projeto": "freshrss",
+    "data_merge": "2024-10-29",
+    "apos_corte": false,
+    "jaccard_tokens": 1.0,
+    "ratio_texto": 0.984,
+    "linhas_oficiais_identicas": 0.667,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-7110",
+    "projeto": "freshrss",
+    "data_merge": "2025-10-01",
+    "apos_corte": false,
+    "jaccard_tokens": 0.36,
+    "ratio_texto": 0.386,
+    "linhas_oficiais_identicas": 0.048,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-7594",
+    "projeto": "freshrss",
+    "data_merge": "2026-08-25",
+    "apos_corte": true,
+    "jaccard_tokens": 0.295,
+    "ratio_texto": 0.313,
+    "linhas_oficiais_identicas": 0.333,
+    "resolvida": true
+   },
+   {
+    "caso": "freshrss-7718",
+    "projeto": "freshrss",
+    "data_merge": "2025-07-26",
+    "apos_corte": false,
+    "jaccard_tokens": 0.833,
+    "ratio_texto": 0.401,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": true
+   },
+   {
+    "caso": "freshrss-7984",
+    "projeto": "freshrss",
+    "data_merge": "2025-09-20",
+    "apos_corte": false,
+    "jaccard_tokens": 1.0,
+    "ratio_texto": 1.0,
+    "linhas_oficiais_identicas": 1.0,
+    "resolvida": true
+   },
+   {
+    "caso": "freshrss-8053",
+    "projeto": "freshrss",
+    "data_merge": "2026-07-18",
+    "apos_corte": true,
+    "jaccard_tokens": 0.537,
+    "ratio_texto": 0.587,
+    "linhas_oficiais_identicas": 0.226,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-8129",
+    "projeto": "freshrss",
+    "data_merge": "2025-10-17",
+    "apos_corte": false,
+    "jaccard_tokens": 0.593,
+    "ratio_texto": 0.675,
+    "linhas_oficiais_identicas": 0.333,
+    "resolvida": true
+   },
+   {
+    "caso": "freshrss-8252",
+    "projeto": "freshrss",
+    "data_merge": "2025-11-26",
+    "apos_corte": false,
+    "jaccard_tokens": 0.282,
+    "ratio_texto": 0.297,
+    "linhas_oficiais_identicas": 0.026,
+    "resolvida": false
+   },
+   {
+    "caso": "freshrss-8347",
+    "projeto": "freshrss",
+    "data_merge": "2025-12-27",
+    "apos_corte": false,
+    "jaccard_tokens": 0.556,
+    "ratio_texto": 0.392,
+    "linhas_oficiais_identicas": 0.036,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-3811",
+    "projeto": "kanboard",
+    "data_merge": "2023-02-14",
+    "apos_corte": false,
+    "jaccard_tokens": 0.667,
+    "ratio_texto": 0.62,
+    "linhas_oficiais_identicas": 1.0,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-3879",
+    "projeto": "kanboard",
+    "data_merge": "2026-09-11",
+    "apos_corte": true,
+    "jaccard_tokens": 0.788,
+    "ratio_texto": 0.795,
+    "linhas_oficiais_identicas": 0.867,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-4163",
+    "projeto": "kanboard",
+    "data_merge": "2023-04-07",
+    "apos_corte": false,
+    "jaccard_tokens": 0.467,
+    "ratio_texto": 0.5,
+    "linhas_oficiais_identicas": 0.25,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-4253",
+    "projeto": "kanboard",
+    "data_merge": "2023-03-25",
+    "apos_corte": false,
+    "jaccard_tokens": 0.288,
+    "ratio_texto": 0.184,
+    "linhas_oficiais_identicas": 0.053,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-4358",
+    "projeto": "kanboard",
+    "data_merge": "2026-10-28",
+    "apos_corte": true,
+    "jaccard_tokens": 0.333,
+    "ratio_texto": 0.39,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-4592",
+    "projeto": "kanboard",
+    "data_merge": "2023-02-15",
+    "apos_corte": false,
+    "jaccard_tokens": 0.5,
+    "ratio_texto": 0.377,
+    "linhas_oficiais_identicas": 0.75,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-4740",
+    "projeto": "kanboard",
+    "data_merge": "2023-03-29",
+    "apos_corte": false,
+    "jaccard_tokens": 0.163,
+    "ratio_texto": 0.229,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-4748",
+    "projeto": "kanboard",
+    "data_merge": "2023-04-07",
+    "apos_corte": false,
+    "jaccard_tokens": 0.25,
+    "ratio_texto": 0.198,
+    "linhas_oficiais_identicas": 0.077,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-4789",
+    "projeto": "kanboard",
+    "data_merge": "2023-03-04",
+    "apos_corte": false,
+    "jaccard_tokens": 0.562,
+    "ratio_texto": 0.612,
+    "linhas_oficiais_identicas": 1.0,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-4949",
+    "projeto": "kanboard",
+    "data_merge": "2026-10-30",
+    "apos_corte": true,
+    "jaccard_tokens": 0.465,
+    "ratio_texto": 0.492,
+    "linhas_oficiais_identicas": 0.225,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-4950",
+    "projeto": "kanboard",
+    "data_merge": "2023-01-06",
+    "apos_corte": false,
+    "jaccard_tokens": 0.857,
+    "ratio_texto": 0.797,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-4952",
+    "projeto": "kanboard",
+    "data_merge": "2025-03-05",
+    "apos_corte": false,
+    "jaccard_tokens": 0.312,
+    "ratio_texto": 0.435,
+    "linhas_oficiais_identicas": 0.15,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-4989",
+    "projeto": "kanboard",
+    "data_merge": "2025-05-11",
+    "apos_corte": false,
+    "jaccard_tokens": 0.714,
+    "ratio_texto": 0.889,
+    "linhas_oficiais_identicas": 0.4,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-5017",
+    "projeto": "kanboard",
+    "data_merge": "2023-04-19",
+    "apos_corte": false,
+    "jaccard_tokens": 0.36,
+    "ratio_texto": 0.427,
+    "linhas_oficiais_identicas": 0.125,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-5087",
+    "projeto": "kanboard",
+    "data_merge": "2023-04-12",
+    "apos_corte": false,
+    "jaccard_tokens": 0.125,
+    "ratio_texto": 0.107,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-5112",
+    "projeto": "kanboard",
+    "data_merge": "2023-01-13",
+    "apos_corte": false,
+    "jaccard_tokens": 1.0,
+    "ratio_texto": 0.978,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-5151",
+    "projeto": "kanboard",
+    "data_merge": "2023-04-07",
+    "apos_corte": false,
+    "jaccard_tokens": 1.0,
+    "ratio_texto": 1.0,
+    "linhas_oficiais_identicas": 1.0,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-5250",
+    "projeto": "kanboard",
+    "data_merge": "2023-04-21",
+    "apos_corte": false,
+    "jaccard_tokens": 0.042,
+    "ratio_texto": 0.133,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-5297",
+    "projeto": "kanboard",
+    "data_merge": "2023-07-08",
+    "apos_corte": false,
+    "jaccard_tokens": 1.0,
+    "ratio_texto": 1.0,
+    "linhas_oficiais_identicas": 1.0,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-5383",
+    "projeto": "kanboard",
+    "data_merge": "2023-12-02",
+    "apos_corte": false,
+    "jaccard_tokens": 0.12,
+    "ratio_texto": 0.126,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-5393",
+    "projeto": "kanboard",
+    "data_merge": "2025-05-11",
+    "apos_corte": false,
+    "jaccard_tokens": 0.273,
+    "ratio_texto": 0.512,
+    "linhas_oficiais_identicas": 0.0,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-5514",
+    "projeto": "kanboard",
+    "data_merge": "2024-11-02",
+    "apos_corte": false,
+    "jaccard_tokens": 0.333,
+    "ratio_texto": 0.171,
+    "linhas_oficiais_identicas": 0.167,
+    "resolvida": true
+   },
+   {
+    "caso": "kanboard-5645",
+    "projeto": "kanboard",
+    "data_merge": "2025-10-18",
+    "apos_corte": false,
+    "jaccard_tokens": 0.722,
+    "ratio_texto": 0.576,
+    "linhas_oficiais_identicas": 0.2,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-5810",
+    "projeto": "kanboard",
+    "data_merge": "2026-05-14",
+    "apos_corte": false,
+    "jaccard_tokens": 0.613,
+    "ratio_texto": 0.643,
+    "linhas_oficiais_identicas": 0.458,
+    "resolvida": false
+   },
+   {
+    "caso": "kanboard-5895",
+    "projeto": "kanboard",
+    "data_merge": "2026-10-20",
+    "apos_corte": true,
+    "jaccard_tokens": 0.97,
+    "ratio_texto": 0.945,
+    "linhas_oficiais_identicas": 1.0,
+    "resolvida": true
+   }
+  ]
+ },
+ "custo": {
+  "sessoes": 62,
+  "usd_total": 32.27,
+  "usd_50_principais": 28.27,
+  "usd_mediana_por_sessao": 0.385,
+  "usd_q1_q3": [
+   0.266,
+   0.585
+  ],
+  "usd_max": 5.51,
+  "tokens_saida_total": 531856,
+  "tokens_cache_leitura_total": 36508811,
+  "tokens_cache_escrita_total": 1739880,
+  "tokens_entrada_total": 2226,
+  "horas_totais": 4.63,
+  "precos_usd_por_milhao": {
+   "entrada": 4.0,
+   "saida": 20.0,
+   "cache_leitura": 0.2
+  }
+ },
+ "dificuldade": {
+  "nivel": {
+   "rho": -0.045,
+   "p": 0.758
+  },
+  "linhas_oficial": {
+   "rho": -0.163,
+   "p": 0.258
+  },
+  "arquivos_oficial": {
+   "rho": -0.092,
+   "p": 0.523
+  },
+  "pista_local": {
+   "casos": [
+    "freshrss-5209",
+    "freshrss-5227",
+    "freshrss-5270",
+    "freshrss-5928",
+    "freshrss-5934",
+    "freshrss-6370",
+    "freshrss-7110",
+    "freshrss-7718",
+    "freshrss-8347",
+    "kanboard-3811",
+    "kanboard-4949",
+    "kanboard-4989",
+    "kanboard-5087",
+    "kanboard-5297",
+    "kanboard-5383",
+    "kanboard-5393",
+    "kanboard-5895"
+   ],
+   "demonstrada_com_pista": 9,
+   "n_com_pista": 17,
+   "demonstrada_sem_pista": 14,
+   "n_sem_pista": 33
+  },
+  "diferenca_minima_detectavel_facil_x_dificil": 0.53
+ },
+ "kanboard_testes_oficiais": [
+  {
+   "caso": "kanboard-3811",
+   "testes_humanos": [
+    "tests/units/Model/SubtaskModelTest.php"
+   ],
+   "unitarios": [
+    "tests/units/Model/SubtaskModelTest.php"
+   ],
+   "fail_to_pass": {
+    "falha_na_partida": true,
+    "passa_no_merge": true
+   }
+  },
+  {
+   "caso": "kanboard-3879",
+   "testes_humanos": [
+    "tests/units/Api/BatchRequestTest.php"
+   ],
+   "unitarios": [
+    "tests/units/Api/BatchRequestTest.php"
+   ],
+   "fail_to_pass": {
+    "falha_na_partida": true,
+    "passa_no_merge": true
+   }
+  },
+  {
+   "caso": "kanboard-4163",
+   "testes_humanos": [
+    "tests/units/Model/TaskPositionModelTest.php"
+   ],
+   "unitarios": [
+    "tests/units/Model/TaskPositionModelTest.php"
+   ],
+   "fail_to_pass": {
+    "falha_na_partida": false,
+    "passa_no_merge": true
+   }
+  },
+  {
+   "caso": "kanboard-4253",
+   "testes_humanos": [
+    "tests/units/Action/TaskDuplicateAnotherProjectTest.php",
+    "tests/units/Model/ProjectDuplicationModelTest.php",
+    "tests/units/Model/TaskFileModelTest.php",
+    "tests/units/Model/TaskProjectDuplicationModelTest.php"
+   ],
+   "unitarios": [
+    "tests/units/Action/TaskDuplicateAnotherProjectTest.php",
+    "tests/units/Model/ProjectDuplicationModelTest.php",
+    "tests/units/Model/TaskFileModelTest.php",
+    "tests/units/Model/TaskProjectDuplicationModelTest.php"
+   ],
+   "fail_to_pass": {
+    "falha_na_partida": true,
+    "passa_no_merge": true
+   }
+  },
+  {
+   "caso": "kanboard-4358",
+   "testes_humanos": [
+    "tests/units/Filter/UserNameFilterTest.php"
+   ],
+   "unitarios": [
+    "tests/units/Filter/UserNameFilterTest.php"
+   ],
+   "fail_to_pass": {
+    "falha_na_partida": true,
+    "passa_no_merge": true
+   }
+  },
+  {
+   "caso": "kanboard-4748",
+   "testes_humanos": [
+    "tests/units/Action/TaskDuplicateAnotherProjectTest.php",
+    "tests/units/Base.php",
+    "tests/units/Model/ProjectDuplicationModelTest.php",
+    "tests/units/Model/TaskProjectDuplicationModelTest.php"
+   ],
+   "unitarios": [
+    "tests/units/Action/TaskDuplicateAnotherProjectTest.php",
+    "tests/units/Model/ProjectDuplicationModelTest.php",
+    "tests/units/Model/TaskProjectDuplicationModelTest.php"
+   ],
+   "fail_to_pass": {
+    "falha_na_partida": true,
+    "passa_no_merge": true
+   }
+  },
+  {
+   "caso": "kanboard-4789",
+   "testes_humanos": [
+    "tests/units/Filter/TaskCategoryFilterTest.php"
+   ],
+   "unitarios": [
+    "tests/units/Filter/TaskCategoryFilterTest.php"
+   ],
+   "fail_to_pass": {
+    "falha_na_partida": true,
+    "passa_no_merge": true
+   }
+  },
+  {
+   "caso": "kanboard-4949",
+   "testes_humanos": [
+    "libs/picodb/tests/SqliteDriverTest.php",
+    "tests/units/Core/SqliteLikeTest.php",
+    "tests/units/Filter/TaskSearchFilterTest.php"
+   ],
+   "unitarios": [
+    "tests/units/Core/SqliteLikeTest.php",
+    "tests/units/Filter/TaskSearchFilterTest.php"
+   ],
+   "fail_to_pass": {
+    "falha_na_partida": true,
+    "passa_no_merge": true
+   }
+  },
+  {
+   "caso": "kanboard-5017",
+   "testes_humanos": [
+    "tests/units/Helper/TextHelperTest.php"
+   ],
+   "unitarios": [
+    "tests/units/Helper/TextHelperTest.php"
+   ],
+   "fail_to_pass": {
+    "falha_na_partida": true,
+    "passa_no_merge": true
+   }
+  },
+  {
+   "caso": "kanboard-5383",
+   "testes_humanos": [
+    "tests/integration/ProjectProcedureTest.php"
+   ],
+   "unitarios": [],
+   "fail_to_pass": null
+  },
+  {
+   "caso": "kanboard-5810",
+   "testes_humanos": [
+    "tests/units/Controller/UserModificationControllerTest.php",
+    "tests/units/Filter/TaskSearchFilterTest.php",
+    "tests/units/Model/TaskFinderModelTest.php",
+    "tests/units/Model/UserMetadataTest.php"
+   ],
+   "unitarios": [
+    "tests/units/Controller/UserModificationControllerTest.php",
+    "tests/units/Filter/TaskSearchFilterTest.php",
+    "tests/units/Model/TaskFinderModelTest.php",
+    "tests/units/Model/UserMetadataTest.php"
+   ],
+   "fail_to_pass": {
+    "falha_na_partida": true,
+    "passa_no_merge": true
+   }
+  },
+  {
+   "caso": "kanboard-5895",
+   "testes_humanos": [
+    "tests/integration/ProjectFileProcedureTest.php",
+    "tests/integration/TaskFileProcedureTest.php"
+   ],
+   "unitarios": [],
+   "fail_to_pass": null
+  }
+ ],
+ "rederivacao_corretude": {
+  "casos": 50,
+  "concordam": 50,
+  "divergencias": []
+ },
+ "tipo_manutencao_2022": {
+  "corretiva": {
+   "n": 33,
+   "kanboard": 15,
+   "freshrss": 18,
+   "com_teste_oficial": 7,
+   "demonstrada": 17,
+   "confirmada": 5,
+   "consistente": 12,
+   "nao_confirmada": 15,
+   "incorreta": 1,
+   "sem_teste_oficial_n": 26,
+   "sem_teste_oficial_demonstrada": 12,
+   "fora_escopo": 9
+  },
+  "perfectiva": {
+   "n": 6,
+   "kanboard": 3,
+   "freshrss": 3,
+   "com_teste_oficial": 3,
+   "demonstrada": 1,
+   "confirmada": 0,
+   "consistente": 1,
+   "nao_confirmada": 4,
+   "incorreta": 1,
+   "sem_teste_oficial_n": 3,
+   "sem_teste_oficial_demonstrada": 1,
+   "fora_escopo": 3
+  },
+  "aditiva": {
+   "n": 11,
+   "kanboard": 7,
+   "freshrss": 4,
+   "com_teste_oficial": 2,
+   "demonstrada": 5,
+   "confirmada": 1,
+   "consistente": 4,
+   "nao_confirmada": 5,
+   "incorreta": 1,
+   "sem_teste_oficial_n": 9,
+   "sem_teste_oficial_demonstrada": 4,
+   "fora_escopo": 3
+  }
+ },
+ "tipo_manutencao_2022_qui2_p": 0.2888
+}

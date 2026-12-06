@@ -1,0 +1,9 @@
+### tests/units/Helper/TextHelperTest.php
+PHPUnit 9.6.7 by Sebastian Bergmann and contributors.
+
+........                                                            8 / 8 (100%)
+
+Time: 00:01.332, Memory: 12.00 MB
+
+OK (8 tests, 36 assertions)
+EXIT=0

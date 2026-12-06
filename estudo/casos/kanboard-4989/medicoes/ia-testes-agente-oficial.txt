@@ -1,0 +1,9 @@
+### tests/units/Api/Procedure/ProjectProcedureTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+....                                                                4 / 4 (100%)
+
+Time: 00:00.787, Memory: 10.00 MB
+
+OK (4 tests, 15 assertions)
+EXIT=0

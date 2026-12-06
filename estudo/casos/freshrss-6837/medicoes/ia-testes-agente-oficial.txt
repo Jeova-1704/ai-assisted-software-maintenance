@@ -1,0 +1,24 @@
+### tests/app/Models/ShareTest.php
+PHPUnit 10.5.34 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+.F.                                                                 3 / 3 (100%)
+
+Time: 00:00.021, Memory: 8.00 MB
+
+There was 1 failure:
+
+1) ShareTest::test_telegram_url_encodesLinkAndTitle
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'https://t.me/share/url?url=https%3A%2F%2Fexample.net%2Farticle%3Fid%3D1%26lang%3Den&amp;text=Hello%20world%20%26%20friends'
++'https://t.me/share/url?url=https%3A%2F%2Fexample.net%2Farticle%3Fid%3D1%26lang%3Den&text=Hello%20world%20%26%20friends'
+
+/w/oficial-at/tests/app/Models/ShareTest.php:29
+
+FAILURES!
+Tests: 3, Assertions: 11, Failures: 1.
+EXIT=1

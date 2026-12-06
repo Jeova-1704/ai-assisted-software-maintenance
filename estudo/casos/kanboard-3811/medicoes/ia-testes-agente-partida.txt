@@ -1,0 +1,17 @@
+### tests/units/Model/SubtaskModelTest.php
+PHPUnit 9.6.3 by Sebastian Bergmann and contributors.
+
+.....F....                                                        10 / 10 (100%)
+
+Time: 00:01.317, Memory: 12.00 MB
+
+There was 1 failure:
+
+1) SubtaskModelTest::testRemoveUpdatesTaskTimeTracking
+Failed asserting that 6 matches expected 4.
+
+/w/partida-at/tests/units/Model/SubtaskModelTest.php:135
+
+FAILURES!
+Tests: 10, Assertions: 92, Failures: 1.
+EXIT=1

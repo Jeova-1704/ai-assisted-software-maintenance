@@ -1,0 +1,53 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 5432,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/5432",
+ "titulo": "[Feature] Update Linkding sharing to pass title",
+ "issue_criada": "2023-05-30T09:46:48Z",
+ "issue_editada": null,
+ "pr_humano": 5433,
+ "commit_merge": "df865d7900eb1a142a81df857f840b9b261e5e68",
+ "commit_partida": "1c47483da7b787cccb9430c7288863111404d56e",
+ "estrato": "facil",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "app/shares.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 193,
+  "assercoes": 450,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:43:03.230905+00:00",
+   "fim": "2026-11-11T04:44:25.471136+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 22,
+   "custo_usd_informado": 0.40078839999999993,
+   "arquivos_alterados": [
+    "app/shares.php",
+    "tests/app/Models/ShareTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

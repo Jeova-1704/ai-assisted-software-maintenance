@@ -1,0 +1,212 @@
+{
+ "caso": "kanboard-5112",
+ "repeticao": "r0",
+ "projeto": "kanboard",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Core/DateParser.php",
+   "libs/SimpleValidator/Validators/Date.php"
+  ],
+  "arquivos_teste": [
+   "tests/units/Core/DateParserTest.php",
+   "tests/units/Validator/TaskValidatorTest.php"
+  ],
+  "linhas_producao": 6,
+  "linhas_teste": 31,
+  "adicionadas": 35,
+  "removidas": 2
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 1.0,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [],
+  "razao_churn_producao": 1.0,
+  "camadas_agente": [
+   "biblioteca",
+   "nucleo"
+  ],
+  "camadas_oficial": [
+   "biblioteca",
+   "nucleo"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 6,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 1094,
+   "assercoes": 148699,
+   "falhas": 0,
+   "erros": 14,
+   "ignorados": 0,
+   "avisos": 8
+  },
+  "suite_agente": {
+   "testes": 1096,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": -14,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": true,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "Kanboard\\Core\\DateParser": {
+    "branches": {
+     "pct": 97.06,
+     "cobertos": 66,
+     "total": 68
+    },
+    "lines": {
+     "pct": 98.21,
+     "cobertos": 55,
+     "total": 56
+    },
+    "methods": {
+     "pct": 88.89,
+     "cobertos": 16,
+     "total": 18
+    },
+    "paths": {
+     "pct": 52.08,
+     "cobertos": 25,
+     "total": 48
+    }
+   },
+   "SimpleValidator\\Validators\\Date": {
+    "lines": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 14
+    },
+    "methods": {
+     "pct": 0.0,
+     "cobertos": 0,
+     "total": 3
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "consistente",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "Date::isValidDate": {
+     "antes": {
+      "CC": 4,
+      "NPath": 4
+     },
+     "depois": {
+      "CC": 5,
+      "NPath": 5
+     }
+    },
+    "DateParser::getValidDate": {
+     "antes": {
+      "CC": 5,
+      "NPath": 5
+     },
+     "depois": {
+      "CC": 6,
+      "NPath": 6
+     }
+    }
+   },
+   "soma_delta_cc": 2,
+   "max_delta_cc": 1,
+   "soma_delta_npath": 2,
+   "max_npath_depois": 6,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Core\\DateParser": {
+     "antes": 74.03,
+     "depois": 73.89
+    },
+    "SimpleValidator\\Validators\\Date": {
+     "antes": 49.76,
+     "depois": 62.52
+    }
+   },
+   "media_delta_mi": 6.31,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "Date::isValidDate": {
+     "antes": {
+      "CC": 4,
+      "NPath": 4
+     },
+     "depois": {
+      "CC": 5,
+      "NPath": 5
+     }
+    },
+    "DateParser::getValidDate": {
+     "antes": {
+      "CC": 5,
+      "NPath": 5
+     },
+     "depois": {
+      "CC": 6,
+      "NPath": 6
+     }
+    }
+   },
+   "soma_delta_cc": 2,
+   "max_delta_cc": 1,
+   "soma_delta_npath": 2,
+   "max_npath_depois": 6,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Core\\DateParser": {
+     "antes": 74.03,
+     "depois": 73.85
+    },
+    "SimpleValidator\\Validators\\Date": {
+     "antes": 49.76,
+     "depois": 49.39
+    }
+   },
+   "media_delta_mi": -0.28,
+   "alertas_phpmd_novos": [],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 0,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 0,
+   "soma_delta_npath": 0,
+   "media_delta_mi": 6.59,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": 0
+  }
+ }
+}

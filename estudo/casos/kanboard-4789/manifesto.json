@@ -1,0 +1,61 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 4789,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/4789",
+ "titulo": "Filtering by Category does not show results when the category name is a number",
+ "issue_criada": "2021-04-19T11:45:50Z",
+ "issue_editada": "2021-04-19T11:46:23Z",
+ "pr_humano": 5158,
+ "commit_merge": "18ed87cbd3ce7c10e777d727785e0c2ea6791d2f",
+ "commit_partida": "d3694294a0eadca05f7487b2ccb29a34b7555702",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Filter/TaskCategoryFilter.php",
+  "tests/units/Filter/TaskCategoryFilterTest.php"
+ ],
+ "testes_humanos": [
+  "tests/units/Filter/TaskCategoryFilterTest.php"
+ ],
+ "c1_confirmado": true,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1098,
+  "assercoes": 148891,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 8
+ },
+ "testes_humanos_unitarios": [
+  "tests/units/Filter/TaskCategoryFilterTest.php"
+ ],
+ "fail_to_pass": {
+  "falha_na_partida": true,
+  "passa_no_merge": true
+ },
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:17:22.783226+00:00",
+   "fim": "2026-11-11T05:21:50.659015+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 13,
+   "custo_usd_informado": 0.251081,
+   "arquivos_alterados": [
+    "app/Filter/TaskCategoryFilter.php",
+    "tests/units/Filter/TaskCategoryFilterTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

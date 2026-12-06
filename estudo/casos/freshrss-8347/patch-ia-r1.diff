@@ -1,0 +1,91 @@
+diff --git a/app/Models/Category.php b/app/Models/Category.php
+index 4d7740e..5e9abc3 100644
+--- a/app/Models/Category.php
++++ b/app/Models/Category.php
+@@ -39,7 +39,10 @@ class FreshRSS_Category extends Minz_Model {
+ 			foreach ($feeds as $feed) {
+ 				$feed->_category($this);
+ 				$this->nbFeeds++;
+-				$this->nbNotRead += $feed->nbNotRead();
++				if ($feed->priority() >= FreshRSS_Feed::PRIORITY_CATEGORY) {
++					// Only count feeds visible in the category view
++					$this->nbNotRead += $feed->nbNotRead();
++				}
+ 				$this->hasFeedsWithError |= ($feed->inError() && !$feed->mute());
+ 			}
+ 		}
+@@ -117,7 +120,10 @@ class FreshRSS_Category extends Minz_Model {
+ 			$this->nbNotRead = 0;
+ 			foreach ($this->feeds as $feed) {
+ 				$this->nbFeeds++;
+-				$this->nbNotRead += $feed->nbNotRead();
++				if ($feed->priority() >= FreshRSS_Feed::PRIORITY_CATEGORY) {
++					// Only count feeds visible in the category view
++					$this->nbNotRead += $feed->nbNotRead();
++				}
+ 				$this->hasFeedsWithError |= ($feed->inError() && !$feed->mute());
+ 			}
+ 			$this->sortFeeds();
+diff --git a/app/Models/CategoryDAO.php b/app/Models/CategoryDAO.php
+index e03f690..cac848c 100644
+--- a/app/Models/CategoryDAO.php
++++ b/app/Models/CategoryDAO.php
+@@ -411,8 +411,8 @@ SQL;
+ 	}
+ 
+ 	public function countNotRead(int $id): int {
+-		$sql = 'SELECT COUNT(*) AS count FROM `_entry` e INNER JOIN `_feed` f ON e.id_feed=f.id WHERE category=:id AND e.is_read=0';
+-		$res = $this->fetchColumn($sql, 0, [':id' => $id]);
++		$sql = 'SELECT COUNT(*) AS count FROM `_entry` e INNER JOIN `_feed` f ON e.id_feed=f.id WHERE category=:id AND e.is_read=0 AND f.priority >= :priority';
++		$res = $this->fetchColumn($sql, 0, [':id' => $id, ':priority' => FreshRSS_Feed::PRIORITY_CATEGORY]);
+ 		return isset($res[0]) ? (int)$res[0] : -1;
+ 	}
+ 
+diff --git a/p/scripts/main.js b/p/scripts/main.js
+index 3b47beb..767d2f2 100644
+--- a/p/scripts/main.js
++++ b/p/scripts/main.js
+@@ -120,7 +120,7 @@ function incUnreadsFeed(article, feed_id, nb) {
+ 	// Update unread: category
+ 	elem = document.getElementById(feed_id);
+ 	elem = elem ? elem.closest('.category') : null;
+-	if (elem) {
++	if (elem && feed_priority >= 0) {	// Only feeds visible in the category view (priority >= PRIORITY_CATEGORY)
+ 		feed_unreads = str2int(elem.getAttribute('data-unread'));
+ 		elem.setAttribute('data-unread', feed_unreads + nb);
+ 		elem = elem.querySelector('.title');
+diff --git a/tests/app/Models/CategoryTest.php b/tests/app/Models/CategoryTest.php
+index 4804485..66cea81 100644
+--- a/tests/app/Models/CategoryTest.php
++++ b/tests/app/Models/CategoryTest.php
+@@ -92,4 +92,30 @@ final class CategoryTest extends \PHPUnit\Framework\TestCase {
+ 		$feed = next($feeds) ?: FreshRSS_Feed::default();
+ 		self::assertSame('ZZZ', $feed->name());
+ 	}
++
++	private function createFeed(int $id, int $priority, int $nbNotRead): FreshRSS_Feed {
++		$feed = new FreshRSS_Feed('https://example.net/feed' . $id . '.xml', false);
++		$feed->_id($id);
++		$feed->_name('Feed ' . $id);
++		$feed->_priority($priority);
++		$feed->_nbNotRead($nbNotRead);
++		return $feed;
++	}
++
++	/**
++	 * Regression test: unread count of a category must only include feeds visible in the category view,
++	 * i.e. exclude feeds with a priority lower than PRIORITY_CATEGORY (“feed only” and hidden feeds).
++	 */
++	public function test_nbNotRead_excludesFeedsNotShownInCategory(): void {
++		$category = new FreshRSS_Category('test', 2, [
++			$this->createFeed(1, FreshRSS_Feed::PRIORITY_IMPORTANT, 1),
++			$this->createFeed(2, FreshRSS_Feed::PRIORITY_MAIN_STREAM, 2),
++			$this->createFeed(3, FreshRSS_Feed::PRIORITY_CATEGORY, 4),
++			$this->createFeed(4, FreshRSS_Feed::PRIORITY_FEED, 8),
++			$this->createFeed(5, FreshRSS_Feed::PRIORITY_HIDDEN, 16),
++		]);
++
++		self::assertSame(5, $category->nbFeeds());
++		self::assertSame(1 + 2 + 4, $category->nbNotRead());
++	}
+ }

@@ -1,0 +1,56 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 6236,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/6236",
+ "titulo": "[BUG] Setting the filter action breaks the feed source settings",
+ "issue_criada": "2024-03-26T02:49:52Z",
+ "issue_editada": "2024-03-29T08:07:46Z",
+ "pr_humano": 6247,
+ "commit_merge": "1fb0cdfd069c480b0910aba7b95b47c62adae55a",
+ "commit_partida": "9d48121e052183bbb93aca7dead4cb5cf0629428",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Services/ImportService.php",
+  "lib/Minz/Request.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 221,
+  "assercoes": 476,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:45:43.660597+00:00",
+   "fim": "2026-11-11T04:49:58.641610+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 48,
+   "custo_usd_informado": 1.2926242000000001,
+   "arquivos_alterados": [
+    "app/Services/ImportService.php",
+    "lib/Minz/Request.php",
+    "tests/app/Models/TmpExploreTest.php",
+    "tests/lib/Minz/RequestTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

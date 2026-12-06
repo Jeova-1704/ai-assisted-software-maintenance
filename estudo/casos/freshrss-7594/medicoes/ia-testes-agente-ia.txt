@@ -1,0 +1,11 @@
+### tests/lib/Minz/LogTest.php
+PHPUnit 10.5.64 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+....................                                              20 / 20 (100%)
+
+Time: 00:00.014, Memory: 8.00 MB
+
+OK (20 tests, 42 assertions)
+EXIT=0

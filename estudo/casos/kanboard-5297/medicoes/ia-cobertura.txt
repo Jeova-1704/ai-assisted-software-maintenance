@@ -1,0 +1,115 @@
+PHPUnit 9.6.9 by Sebastian Bergmann and contributors.
+
+....                                                                4 / 4 (100%)
+
+Time: 00:01.990, Memory: 180.00 MB
+
+OK (4 tests, 29 assertions)
+
+
+Code Coverage Report:      
+  2026-11-11 05:59:43      
+                           
+ Summary:                  
+  Classes:  0.00% (0/48)   
+  Methods:  4.05% (12/296) 
+  Paths:    4.39% (18/410) 
+  Branches:    9.98% (45/451)
+  Lines:    5.63% (57/1012)
+
+Kanboard\Action\Base
+  Methods:  61.54% ( 8/13)   Paths:  36.11% ( 13/ 36)   Branches:  84.78% ( 39/ 46)   Lines:  85.37% ( 35/ 41)
+Kanboard\Action\CommentCreation
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/ 13)   Branches:   0.00% (  0/ 14)   Lines:   0.00% (  0/ 13)
+Kanboard\Action\CommentCreationMoveTaskColumn
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 21)
+Kanboard\Action\StopSubtaskTimerMoveTaskColumn
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  8)   Branches:   0.00% (  0/  9)   Lines:   0.00% (  0/ 22)
+Kanboard\Action\SubtaskTimerMoveTaskColumn
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 27)
+Kanboard\Action\TaskAssignCategoryColor
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 21)
+Kanboard\Action\TaskAssignCategoryLabel
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 16)
+Kanboard\Action\TaskAssignCategoryLink
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 22)
+Kanboard\Action\TaskAssignCategorySwimlaneChange
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 22)
+Kanboard\Action\TaskAssignColorCategory
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 21)
+Kanboard\Action\TaskAssignColorColumn
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 22)
+Kanboard\Action\TaskAssignColorLink
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 20)
+Kanboard\Action\TaskAssignColorOnDueDate
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/ 15)   Branches:   0.00% (  0/ 15)   Lines:   0.00% (  0/ 18)
+Kanboard\Action\TaskAssignColorOnStartDate
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/ 15)   Branches:   0.00% (  0/ 15)   Lines:   0.00% (  0/ 18)
+Kanboard\Action\TaskAssignColorPriority
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 21)
+Kanboard\Action\TaskAssignColorSwimlane
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 22)
+Kanboard\Action\TaskAssignColorUser
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 22)
+Kanboard\Action\TaskAssignCreator
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 21)
+Kanboard\Action\TaskAssignCurrentUser
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 16)
+Kanboard\Action\TaskAssignCurrentUserColumn
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 22)
+Kanboard\Action\TaskAssignDueDateOnCreation
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 19)
+Kanboard\Action\TaskAssignDueDateOnMoveColumn
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 21)
+Kanboard\Action\TaskAssignPrioritySwimlane
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 22)
+Kanboard\Action\TaskAssignSpecificUser
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 22)
+Kanboard\Action\TaskAssignUser
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 13)
+Kanboard\Action\TaskAssignUserSwimlaneChange
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 22)
+Kanboard\Action\TaskClose
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/  6)
+Kanboard\Action\TaskCloseColumn
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 14)
+Kanboard\Action\TaskCloseNoActivity
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  9)   Branches:   0.00% (  0/ 11)   Lines:   0.00% (  0/ 14)
+Kanboard\Action\TaskCloseNoActivityColumn
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/ 11)   Branches:   0.00% (  0/ 13)   Lines:   0.00% (  0/ 15)
+Kanboard\Action\TaskCloseNotMovedColumn
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/ 11)   Branches:   0.00% (  0/ 13)   Lines:   0.00% (  0/ 15)
+Kanboard\Action\TaskCreation
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  9)   Lines:   0.00% (  0/ 15)
+Kanboard\Action\TaskDuplicateAnotherProject
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 25)
+Kanboard\Action\TaskEmail
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/ 13)   Branches:   0.00% (  0/ 13)   Lines:   0.00% (  0/ 36)
+Kanboard\Action\TaskEmailNoActivity
+  Methods:   0.00% ( 0/ 7)   Paths:   0.00% (  0/ 11)   Branches:   0.00% (  0/ 14)   Lines:   0.00% (  0/ 28)
+Kanboard\Action\TaskMoveAnotherProject
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 18)
+Kanboard\Action\TaskMoveColumnAssigned
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 28)
+Kanboard\Action\TaskMoveColumnCategoryChange
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 29)
+Kanboard\Action\TaskMoveColumnClosed
+  Methods:  66.67% ( 4/ 6)   Paths:  71.43% (  5/  7)   Branches:  75.00% (  6/  8)   Lines:  84.62% ( 22/ 26)
+Kanboard\Action\TaskMoveColumnNotMovedPeriod
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/ 11)   Branches:   0.00% (  0/ 13)   Lines:   0.00% (  0/ 23)
+Kanboard\Action\TaskMoveColumnOnDueDate
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/ 15)   Branches:   0.00% (  0/ 15)   Lines:   0.00% (  0/ 23)
+Kanboard\Action\TaskMoveColumnOnStartDate
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/ 15)   Branches:   0.00% (  0/ 15)   Lines:   0.00% (  0/ 20)
+Kanboard\Action\TaskMoveColumnUnAssigned
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 28)
+Kanboard\Action\TaskMoveSwimlaneAssigned
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 29)
+Kanboard\Action\TaskMoveSwimlaneCategoryChange
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 27)
+Kanboard\Action\TaskOpen
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/  6)
+Kanboard\Action\TaskUpdateStartDate
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  6)   Branches:   0.00% (  0/  6)   Lines:   0.00% (  0/ 20)
+Kanboard\Action\TaskUpdateStartDateOnMoveColumn
+  Methods:   0.00% ( 0/ 6)   Paths:   0.00% (  0/  7)   Branches:   0.00% (  0/  8)   Lines:   0.00% (  0/ 20)

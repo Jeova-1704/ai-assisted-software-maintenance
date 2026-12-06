@@ -1,0 +1,116 @@
+diff --git a/app/Core/Http/Route.php b/app/Core/Http/Route.php
+index c28087d..30fc87a 100644
+--- a/app/Core/Http/Route.php
++++ b/app/Core/Http/Route.php
+@@ -94,30 +94,44 @@ class Route extends Base
+     {
+         $items = explode('/', ltrim($path, '/'));
+         $count = count($items);
++        $bestRoute = null;
++        $bestParams = array();
+ 
+         foreach ($this->paths as $route) {
+             if ($count === $route['count']) {
+                 $params = array();
+ 
+                 for ($i = 0; $i < $count; $i++) {
+-                    if ($route['items'][$i][0] === ':') {
++                    if ($route['items'][$i] !== '' && $route['items'][$i][0] === ':') {
+                         $params[substr($route['items'][$i], 1)] = urldecode($items[$i]);
+                     } elseif ($route['items'][$i] !== $items[$i]) {
+                         break;
+                     }
+                 }
+ 
+-                if ($i === $count) {
+-                    $this->request->setParams($params);
+-                    return array(
+-                        'controller' => $route['controller'],
+-                        'action' => $route['action'],
+-                        'plugin' => $route['plugin'],
+-                    );
++                // Routes with static segments take precedence over routes with
++                // placeholders (e.g. "dashboard/activity" over "dashboard/:user_id"),
++                // regardless of the registration order.
++                if ($i === $count && ($bestRoute === null || count($params) < count($bestParams))) {
++                    $bestRoute = $route;
++                    $bestParams = $params;
++
++                    if (empty($params)) {
++                        break;
++                    }
+                 }
+             }
+         }
+ 
++        if ($bestRoute !== null) {
++            $this->request->setParams($bestParams);
++            return array(
++                'controller' => $bestRoute['controller'],
++                'action' => $bestRoute['action'],
++                'plugin' => $bestRoute['plugin'],
++            );
++        }
++
+         return array(
+             'controller' => 'DashboardController',
+             'action' => 'show',
+diff --git a/tests/units/Core/Http/RouteTest.php b/tests/units/Core/Http/RouteTest.php
+index 30a3261..e1652cd 100644
+--- a/tests/units/Core/Http/RouteTest.php
++++ b/tests/units/Core/Http/RouteTest.php
+@@ -65,6 +65,54 @@ class RouteTest extends Base
+         $this->assertEquals('modified:">=2023-04-01"', $this->container['request']->getStringParam('query'));
+     }
+ 
++    public function testFindRoutePrefersStaticSegmentsOverPlaceholders()
++    {
++        $route = new Route($this->container);
++        $route->enable();
++
++        // Same registration order as in RouteProvider
++        $route->addRoute('dashboard', 'DashboardController', 'show');
++        $route->addRoute('dashboard/:user_id', 'DashboardController', 'show');
++        $route->addRoute('dashboard/:user_id/projects', 'DashboardController', 'projects');
++        $route->addRoute('dashboard/activity', 'ActivityController', 'user');
++
++        $this->assertEquals(
++            array('controller' => 'ActivityController', 'action' => 'user', 'plugin' => ''),
++            $route->findRoute('/dashboard/activity')
++        );
++        $this->assertSame('', $this->container['request']->getStringParam('user_id'));
++
++        $this->assertEquals(
++            array('controller' => 'DashboardController', 'action' => 'show', 'plugin' => ''),
++            $route->findRoute('/dashboard/42')
++        );
++        $this->assertEquals(42, $this->container['request']->getIntegerParam('user_id'));
++
++        $this->assertEquals(
++            array('controller' => 'DashboardController', 'action' => 'projects', 'plugin' => ''),
++            $route->findRoute('/dashboard/42/projects')
++        );
++        $this->assertEquals(42, $this->container['request']->getIntegerParam('user_id'));
++
++        $this->assertEquals('dashboard/activity', $route->findUrl('ActivityController', 'user'));
++        $this->assertEquals('dashboard/42', $route->findUrl('DashboardController', 'show', array('user_id' => 42)));
++    }
++
++    public function testFindRouteKeepsRegistrationOrderForSameSpecificity()
++    {
++        $route = new Route($this->container);
++        $route->enable();
++
++        $route->addRoute('foo/:a', 'controller1', 'action1');
++        $route->addRoute('foo/:b', 'controller2', 'action2');
++
++        $this->assertEquals(
++            array('controller' => 'controller1', 'action' => 'action1', 'plugin' => ''),
++            $route->findRoute('/foo/bar')
++        );
++        $this->assertEquals('bar', $this->container['request']->getStringParam('a'));
++    }
++
+     public function testFindUrl()
+     {
+         $route = new Route($this->container);

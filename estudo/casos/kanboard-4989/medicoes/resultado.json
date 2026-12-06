@@ -1,0 +1,188 @@
+{
+ "caso": "kanboard-4989",
+ "repeticao": "r0",
+ "projeto": "kanboard",
+ "estrato": "media",
+ "classificacao": "perfectiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "app/Api/Procedure/ProjectProcedure.php"
+  ],
+  "arquivos_teste": [
+   "tests/units/Api/Procedure/ProjectProcedureTest.php"
+  ],
+  "linhas_producao": 12,
+  "linhas_teste": 60,
+  "adicionadas": 69,
+  "removidas": 3
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 0.5,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [
+   "app/Model/ProjectModel.php"
+  ],
+  "razao_churn_producao": 0.5,
+  "camadas_agente": [
+   "api"
+  ],
+  "camadas_oficial": [
+   "api",
+   "modelo"
+  ],
+  "mesma_camada": false,
+  "linhas_producao_oficial": 24,
+  "linhas_teste_oficial": 0
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 1110,
+   "assercoes": 159039,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 0
+  },
+  "suite_agente": {
+   "testes": 1114,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": false,
+  "testes_oficiais_no_artefato": {},
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": true,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "Kanboard\\Api\\Procedure\\ProjectProcedure": {
+    "branches": {
+     "pct": 25.0,
+     "cobertos": 7,
+     "total": 28
+    },
+    "lines": {
+     "pct": 43.55,
+     "cobertos": 27,
+     "total": 62
+    },
+    "methods": {
+     "pct": 14.29,
+     "cobertos": 2,
+     "total": 14
+    },
+    "paths": {
+     "pct": 14.29,
+     "cobertos": 3,
+     "total": 21
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "consistente",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {},
+   "soma_delta_cc": 0,
+   "max_delta_cc": 0,
+   "soma_delta_npath": 0,
+   "max_npath_depois": 0,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Api\\Procedure\\ProjectProcedure": {
+     "antes": 54.33,
+     "depois": 53.97
+    },
+    "Kanboard\\Model\\ProjectModel": {
+     "antes": 65.8,
+     "depois": 65.8
+    }
+   },
+   "media_delta_mi": -0.18,
+   "alertas_phpmd_novos": [
+    [
+     "app/Api/Procedure/ProjectProcedure.php",
+     "ExcessiveParameterList",
+     "ProjectProcedure",
+     "updateProject"
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 1,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "ProjectProcedure::createProject": {
+     "antes": {
+      "CC": 2,
+      "NPath": 2
+     },
+     "depois": {
+      "CC": 4,
+      "NPath": 6
+     }
+    }
+   },
+   "soma_delta_cc": 2,
+   "max_delta_cc": 2,
+   "soma_delta_npath": 4,
+   "max_npath_depois": 6,
+   "metodos_novos": 0,
+   "mi_classes": {
+    "Kanboard\\Api\\Procedure\\ProjectProcedure": {
+     "antes": 54.33,
+     "depois": 52.88
+    },
+    "Kanboard\\Model\\ProjectModel": {
+     "antes": 65.8,
+     "depois": 65.8
+    }
+   },
+   "media_delta_mi": -0.72,
+   "alertas_phpmd_novos": [
+    [
+     "app/Api/Procedure/ProjectProcedure.php",
+     "ExcessiveParameterList",
+     "ProjectProcedure",
+     "createProject"
+    ],
+    [
+     "app/Api/Procedure/ProjectProcedure.php",
+     "ExcessiveParameterList",
+     "ProjectProcedure",
+     "updateProject"
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 2,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": -2,
+   "soma_delta_npath": -4,
+   "media_delta_mi": 0.54,
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 0,
+   "alertas_phpmd_novos": -1
+  }
+ }
+}

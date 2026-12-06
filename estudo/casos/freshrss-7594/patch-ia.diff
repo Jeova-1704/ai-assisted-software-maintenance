@@ -1,0 +1,370 @@
+diff --git a/Docker/README.md b/Docker/README.md
+index 8d96dcd..3a97533 100644
+--- a/Docker/README.md
++++ b/Docker/README.md
+@@ -96,6 +96,7 @@ and with newer packages in general (Apache, PHP).
+ * `DATA_PATH`: (default is empty, defined by `./constants.local.php` or `./constants.php`) Defines the path for writable data.
+ * `ENABLE_ACCESS_LOG`: (default is `1`) Set to `0` to disable the Apache access log.
+ * `FRESHRSS_ENV`: (default is `production`) Enables additional development information if set to `development` (increases the level of logging and ensures that errors are displayed) (see below for more development options)
++* `FRESHRSS_LOG_LEVEL`: (default is empty, i.e. defined by `log_level` in `./data/config.php`, or else by `FRESHRSS_ENV`) Minimum importance of the messages to log (in the log files and in syslog), among `error`, `warning`, `notice`, `info`, `debug`. E.g. set to `warning` to hide messages such as `FreshRSS SimplePie GET 200 …` (`info`) or `FreshRSS SimplePie uses cache for …` (`debug`)
+ * `COPY_LOG_TO_SYSLOG`: (default is `On`) Copy all the logs to syslog
+ * `COPY_SYSLOG_TO_STDERR`: (default is `On`) Copy syslog to Standard Error so that it is visible in docker logs
+ * `LISTEN`: (default is `80`) Modifies the internal Apache listening address and port, e.g. `0.0.0.0:8080` (for advanced users; useful for [Docker host networking](https://docs.docker.com/engine/network/drivers/host/))
+diff --git a/app/Models/DatabaseDAO.php b/app/Models/DatabaseDAO.php
+index ec67778..4d0e344 100644
+--- a/app/Models/DatabaseDAO.php
++++ b/app/Models/DatabaseDAO.php
+@@ -32,7 +32,7 @@ class FreshRSS_DatabaseDAO extends Minz_ModelPdo {
+ 			$sql = sprintf($sql, empty($db['base']) ? '' : $db['base']);
+ 			return $this->pdo->exec($sql) === false ? 'Error during CREATE DATABASE' : '';
+ 		} catch (Exception $e) {
+-			syslog(LOG_DEBUG, __METHOD__ . ' notice: ' . $e->getMessage());
++			Minz_Log::syslog(LOG_DEBUG, __METHOD__ . ' notice: ' . $e->getMessage());
+ 			return $e->getMessage();
+ 		}
+ 	}
+@@ -49,7 +49,7 @@ class FreshRSS_DatabaseDAO extends Minz_ModelPdo {
+ 			$res = $stm->fetchAll(PDO::FETCH_COLUMN, 0);
+ 			return $res == false ? 'Error during SQL connection fetch test!' : '';
+ 		} catch (Exception $e) {
+-			syslog(LOG_DEBUG, __METHOD__ . ' warning: ' . $e->getMessage());
++			Minz_Log::syslog(LOG_DEBUG, __METHOD__ . ' warning: ' . $e->getMessage());
+ 			return $e->getMessage();
+ 		}
+ 	}
+diff --git a/app/Models/Feed.php b/app/Models/Feed.php
+index 828e858..c873bf3 100644
+--- a/app/Models/Feed.php
++++ b/app/Models/Feed.php
+@@ -683,7 +683,7 @@ class FreshRSS_Feed extends Minz_Model {
+ 					return $simplePie;
+ 				}
+ 				if (FreshRSS_Context::systemConf()->simplepie_syslog_enabled) {
+-					syslog(LOG_DEBUG, 'FreshRSS SimplePie uses cache for ' . $clean_url);
++					Minz_Log::syslog(LOG_DEBUG, 'FreshRSS SimplePie uses cache for ' . $clean_url);
+ 				}
+ 			}
+ 		}
+diff --git a/app/Models/SimplePieFetch.php b/app/Models/SimplePieFetch.php
+index 1ea5f59..6dfc890 100644
+--- a/app/Models/SimplePieFetch.php
++++ b/app/Models/SimplePieFetch.php
+@@ -60,7 +60,7 @@ final class FreshRSS_SimplePieFetch extends \SimplePie\File
+ 		}
+ 
+ 		if (FreshRSS_Context::systemConf()->simplepie_syslog_enabled) {
+-			syslog(LOG_INFO, 'FreshRSS SimplePie GET ' . $this->get_status_code() . ' ' . \SimplePie\Misc::url_remove_credentials($this->get_final_requested_uri()));
++			Minz_Log::syslog(LOG_INFO, 'FreshRSS SimplePie GET ' . $this->get_status_code() . ' ' . \SimplePie\Misc::url_remove_credentials($this->get_final_requested_uri()));
+ 		}
+ 
+ 		if (in_array($this->get_status_code(), [429, 503], true)) {
+diff --git a/app/Models/SystemConfiguration.php b/app/Models/SystemConfiguration.php
+index a82a0da..5e4522a 100644
+--- a/app/Models/SystemConfiguration.php
++++ b/app/Models/SystemConfiguration.php
+@@ -22,6 +22,7 @@ declare(strict_types=1);
+  * @property string $language
+  * @property string $closed_registration_message
+  * @property array<string,int> $limits
++ * @property-read string $log_level
+  * @property-read string $logo_html
+  * @property-read string $meta_description
+  * @property-read int $nb_parallel_refresh
+diff --git a/app/Utils/httpUtil.php b/app/Utils/httpUtil.php
+index 5efd6db..bafea83 100644
+--- a/app/Utils/httpUtil.php
++++ b/app/Utils/httpUtil.php
+@@ -478,7 +478,7 @@ final class FreshRSS_http_Util {
+ 				$body = @file_get_contents($cachePath);
+ 				if ($body != false) {
+ 					if (FreshRSS_Context::systemConf()->simplepie_syslog_enabled) {
+-						syslog(LOG_DEBUG, 'FreshRSS uses cache for ' . \SimplePie\Misc::url_remove_credentials($url));
++						Minz_Log::syslog(LOG_DEBUG, 'FreshRSS uses cache for ' . \SimplePie\Misc::url_remove_credentials($url));
+ 					}
+ 					return ['body' => $body, 'effective_url' => $url, 'redirect_count' => 0, 'fail' => false, 'status' => -200, 'error' => ''];
+ 				}
+@@ -514,7 +514,7 @@ final class FreshRSS_http_Util {
+ 		}
+ 
+ 		if (FreshRSS_Context::systemConf()->simplepie_syslog_enabled) {
+-			syslog(LOG_INFO, 'FreshRSS GET ' . $type . ' ' . \SimplePie\Misc::url_remove_credentials($url));
++			Minz_Log::syslog(LOG_INFO, 'FreshRSS GET ' . $type . ' ' . \SimplePie\Misc::url_remove_credentials($url));
+ 		}
+ 
+ 		switch ($type) {
+diff --git a/app/actualize_script.php b/app/actualize_script.php
+index c31e362..70d923a 100644
+--- a/app/actualize_script.php
++++ b/app/actualize_script.php
+@@ -29,7 +29,7 @@ define('SIMPLEPIE_SYSLOG_ENABLED', FreshRSS_Context::systemConf()->simplepie_sys
+ function notice(string $message): void {
+ 	Minz_Log::notice($message, ADMIN_LOG);
+ 	if (!COPY_LOG_TO_SYSLOG && SIMPLEPIE_SYSLOG_ENABLED) {
+-		syslog(LOG_NOTICE, $message);
++		Minz_Log::syslog(LOG_NOTICE, $message);
+ 	}
+ 	if (defined('STDOUT') && !COPY_SYSLOG_TO_STDERR) {
+ 		fwrite(STDOUT, $message . "\n");	//Unbuffered
+diff --git a/config.default.php b/config.default.php
+index 2243b55..0169b28 100644
+--- a/config.default.php
++++ b/config.default.php
+@@ -9,6 +9,14 @@ return [
+ 	#	or to `production` to get only the most important messages.
+ 	'environment' => 'production',
+ 
++	# Minimum importance of the messages to log: `error`, `warning`, `notice`, `info`, `debug`.
++	#	Applies to the FreshRSS log files as well as to the messages sent to syslog
++	#	(e.g. `FreshRSS SimplePie GET 200 …` is `info`, `FreshRSS SimplePie uses cache for …` is `debug`).
++	#	Leave empty to use the default of the `environment` (`warning` for `production`, `debug` for `development`),
++	#	in which case all messages are sent to syslog.
++	#	Can be overridden by the `FRESHRSS_LOG_LEVEL` environment variable.
++	'log_level' => '',
++
+ 	# Used to make crypto more unique. Generated during install.
+ 	'salt' => '',
+ 
+diff --git a/lib/Minz/Log.php b/lib/Minz/Log.php
+index 1ff8a42..2d188f5 100644
+--- a/lib/Minz/Log.php
++++ b/lib/Minz/Log.php
+@@ -10,29 +10,97 @@ declare(strict_types=1);
+  * The Minz_Log class is used to log errors and warnings
+  */
+ class Minz_Log {
++	/** Mapping between the textual log levels accepted in configuration and the syslog priorities */
++	public const LEVELS = [
++		'error' => LOG_ERR,
++		'warning' => LOG_WARNING,
++		'notice' => LOG_NOTICE,
++		'info' => LOG_INFO,
++		'debug' => LOG_DEBUG,
++	];
++
+ 	/**
+-	 * Enregistre un message dans un fichier de log spécifique
+-	 * Message non loggué si
+-	 * 	- environment = SILENT
+-	 * 	- level = LOG_WARNING et environment = PRODUCTION
+-	 * 	- level = LOG_NOTICE et environment = PRODUCTION
+-	 * @param string $information message d'erreur / information à enregistrer
+-	 * @param int $level niveau d'erreur https://www.php.net/function.syslog
+-	 * @param string $file_name fichier de log
+-	 * @throws Minz_PermissionDeniedException
++	 * Parse a textual log level such as `warning`.
++	 * @return int|null the corresponding syslog priority, or null if the level is empty or invalid
+ 	 */
+-	public static function record(string $information, int $level, ?string $file_name = null): void {
++	public static function parseLevel(string $level): ?int {
++		$level = strtolower(trim($level));
++		return match ($level) {
++			'err' => LOG_ERR,
++			'warn' => LOG_WARNING,
++			default => self::LEVELS[$level] ?? null,
++		};
++	}
++
++	/**
++	 * The explicitly configured log level, from the environment variable `FRESHRSS_LOG_LEVEL`,
++	 * or else from the system configuration `log_level`.
++	 * @return int|null the least important syslog priority to log, or null if not configured
++	 */
++	public static function configuredLevel(): ?int {
++		$level = getenv('FRESHRSS_LOG_LEVEL');
++		if (!is_string($level) || trim($level) === '') {
++			try {
++				$level = Minz_Configuration::get('system')->param('log_level', '');
++			} catch (Minz_ConfigurationException) {
++				$level = '';
++			}
++		}
++		return is_string($level) ? self::parseLevel($level) : null;
++	}
++
++	private static function environment(): string {
+ 		$env = getenv('FRESHRSS_ENV');
+-		if ($env == '') {
++		if (!is_string($env) || $env === '') {
+ 			try {
+-				$conf = Minz_Configuration::get('system');
+-				$env = $conf->environment;
+-			} catch (Minz_ConfigurationException $e) {
++				$env = Minz_Configuration::get('system')->environment;
++			} catch (Minz_ConfigurationException) {
+ 				$env = 'production';
+ 			}
+ 		}
++		return is_string($env) ? $env : 'production';
++	}
+ 
+-		if (! ($env === 'silent' || ($env === 'production' && ($level >= LOG_NOTICE)))) {
++	/**
++	 * Tells whether a message of the given priority should be written to the FreshRSS logs.
++	 * Not logged if:
++	 * 	- environment = silent
++	 * 	- the priority is less important than the configured log level (`log_level` / `FRESHRSS_LOG_LEVEL`)
++	 * 	- no log level is configured, environment = production, and the priority is less important than warning
++	 * @param int $level syslog priority https://www.php.net/function.syslog
++	 */
++	public static function isLevelEnabled(int $level): bool {
++		$env = self::environment();
++		if ($env === 'silent') {
++			return false;
++		}
++		$maxLevel = self::configuredLevel() ?? ($env === 'production' ? LOG_WARNING : LOG_DEBUG);
++		return $level <= $maxLevel;
++	}
++
++	/**
++	 * Send a message directly to syslog, unless it is less important than the configured log level.
++	 * If no log level is explicitly configured, all messages are sent (backward compatibility).
++	 * @param int $priority syslog priority https://www.php.net/function.syslog
++	 */
++	public static function syslog(int $priority, string $message): bool {
++		$maxLevel = self::configuredLevel();
++		if ($maxLevel !== null && $priority > $maxLevel) {
++			return false;
++		}
++		return syslog($priority, $message);
++	}
++
++	/**
++	 * Enregistre un message dans un fichier de log spécifique
++	 * Message non loggué si non autorisé par isLevelEnabled()
++	 * @param string $information message d'erreur / information à enregistrer
++	 * @param int $level niveau d'erreur https://www.php.net/function.syslog
++	 * @param string $file_name fichier de log
++	 * @throws Minz_PermissionDeniedException
++	 */
++	public static function record(string $information, int $level, ?string $file_name = null): void {
++		if (self::isLevelEnabled($level)) {
+ 			$username = Minz_User::name() ?? Minz_User::INTERNAL_USER;
+ 			if ($file_name == null) {
+ 				$file_name = join_path(USERS_PATH, $username, LOG_FILENAME);
+diff --git a/tests/lib/Minz/LogTest.php b/tests/lib/Minz/LogTest.php
+new file mode 100644
+index 0000000..c70bab3
+--- /dev/null
++++ b/tests/lib/Minz/LogTest.php
+@@ -0,0 +1,121 @@
++<?php
++declare(strict_types=1);
++use PHPUnit\Framework\Attributes\DataProvider;
++use PHPUnit\Framework\TestCase;
++
++class LogTest extends TestCase {
++	private string $logFile = '';
++	private string|false $previousEnv = false;
++	private string|false $previousLogLevel = false;
++
++	#[\Override]
++	protected function setUp(): void {
++		$this->previousEnv = getenv('FRESHRSS_ENV');
++		$this->previousLogLevel = getenv('FRESHRSS_LOG_LEVEL');
++		$this->logFile = tempnam(sys_get_temp_dir(), 'freshrss-log-test-') ?: '';
++		self::assertNotSame('', $this->logFile);
++	}
++
++	#[\Override]
++	protected function tearDown(): void {
++		self::restoreEnv('FRESHRSS_ENV', $this->previousEnv);
++		self::restoreEnv('FRESHRSS_LOG_LEVEL', $this->previousLogLevel);
++		if ($this->logFile !== '' && file_exists($this->logFile)) {
++			unlink($this->logFile);
++		}
++	}
++
++	private static function restoreEnv(string $name, string|false $value): void {
++		putenv($value === false ? $name : $name . '=' . $value);
++	}
++
++	private static function setEnv(string $environment, string $logLevel): void {
++		putenv('FRESHRSS_ENV=' . $environment);
++		putenv($logLevel === '' ? 'FRESHRSS_LOG_LEVEL' : 'FRESHRSS_LOG_LEVEL=' . $logLevel);
++	}
++
++	/** @return list<string> the levels found in the log file */
++	private function loggedLevels(): array {
++		Minz_Log::debug('debug message', $this->logFile);
++		Minz_Log::notice('notice message', $this->logFile);
++		Minz_Log::warning('warning message', $this->logFile);
++		Minz_Log::error('error message', $this->logFile);
++		$content = file_get_contents($this->logFile) ?: '';
++		preg_match_all('/\] \[([a-z]+)\] --- \1 message/', $content, $matches);
++		return $matches[1];
++	}
++
++	public function testProductionDefaultOnlyWarningsAndAbove(): void {
++		self::setEnv('production', '');
++		self::assertSame(['warning', 'error'], $this->loggedLevels());
++	}
++
++	public function testDevelopmentDefaultLogsEverything(): void {
++		self::setEnv('development', '');
++		self::assertSame(['debug', 'notice', 'warning', 'error'], $this->loggedLevels());
++	}
++
++	public function testSilentLogsNothingEvenWithLogLevel(): void {
++		self::setEnv('silent', 'debug');
++		self::assertSame([], $this->loggedLevels());
++	}
++
++	public function testLogLevelWarningInDevelopment(): void {
++		self::setEnv('development', 'warning');
++		self::assertSame(['warning', 'error'], $this->loggedLevels());
++	}
++
++	public function testLogLevelErrorInProduction(): void {
++		self::setEnv('production', 'error');
++		self::assertSame(['error'], $this->loggedLevels());
++	}
++
++	public function testLogLevelDebugInProduction(): void {
++		self::setEnv('production', 'debug');
++		self::assertSame(['debug', 'notice', 'warning', 'error'], $this->loggedLevels());
++	}
++
++	public function testLogLevelNoticeInDevelopment(): void {
++		self::setEnv('development', 'notice');
++		self::assertSame(['notice', 'warning', 'error'], $this->loggedLevels());
++	}
++
++	public function testInvalidLogLevelFallsBackToEnvironment(): void {
++		self::setEnv('production', 'nonsense');
++		self::assertSame(['warning', 'error'], $this->loggedLevels());
++	}
++
++	/** @return list<array{string,int|null}> */
++	public static function provideLevels(): array {
++		return [
++			['error', LOG_ERR],
++			['ERROR', LOG_ERR],
++			['warning', LOG_WARNING],
++			[' Warning ', LOG_WARNING],
++			['warn', LOG_WARNING],
++			['notice', LOG_NOTICE],
++			['info', LOG_INFO],
++			['debug', LOG_DEBUG],
++			['', null],
++			['invalid', null],
++		];
++	}
++
++	#[DataProvider('provideLevels')]
++	public static function testParseLevel(string $input, ?int $expected): void {
++		self::assertSame($expected, Minz_Log::parseLevel($input));
++	}
++
++	public function testSyslogIsFilteredByLogLevel(): void {
++		self::setEnv('production', 'warning');
++		self::assertSame(LOG_WARNING, Minz_Log::configuredLevel());
++		// Messages such as `FreshRSS SimplePie GET 200` (info) or `FreshRSS SimplePie uses cache for` (debug) must be dropped
++		self::assertFalse(Minz_Log::syslog(LOG_INFO, 'FreshRSS test info message'));
++		self::assertFalse(Minz_Log::syslog(LOG_DEBUG, 'FreshRSS test debug message'));
++	}
++
++	public function testSyslogWithoutLogLevelIsNotConfigured(): void {
++		self::setEnv('production', '');
++		self::assertNull(Minz_Log::configuredLevel());
++	}
++}

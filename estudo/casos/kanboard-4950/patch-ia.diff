@@ -1,0 +1,75 @@
+diff --git a/app/Filter/TaskTagFilter.php b/app/Filter/TaskTagFilter.php
+index 793fa69..6339944 100644
+--- a/app/Filter/TaskTagFilter.php
++++ b/app/Filter/TaskTagFilter.php
+@@ -81,7 +81,7 @@ class TaskTagFilter extends BaseFilter implements FilterInterface
+         return $this->db
+             ->table(TagModel::TABLE)
+             ->columns(TaskTagModel::TABLE.'.task_id')
+-            ->ilike(TagModel::TABLE.'.name', $this->value)
++            ->ilike(TagModel::TABLE.'.name', str_replace('*', '%', $this->value))
+             ->join(TaskTagModel::TABLE, 'tag_id', 'id');
+     }
+ }
+diff --git a/tests/units/Filter/TaskTagFilterTest.php b/tests/units/Filter/TaskTagFilterTest.php
+index 2e23522..f384efe 100644
+--- a/tests/units/Filter/TaskTagFilterTest.php
++++ b/tests/units/Filter/TaskTagFilterTest.php
+@@ -120,6 +120,57 @@ class TaskTagFilterTest extends Base
+         $this->assertEquals('test2', $tasks[1]['title']);
+     }
+ 
++    public function testWithWildcard()
++    {
++        $taskFinderModel = new TaskFinderModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $taskTagModel = new TaskTagModel($this->container);
++        $query = $taskFinderModel->getExtendedQuery();
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
++        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2')));
++        $this->assertEquals(3, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test3')));
++
++        $this->assertTrue($taskTagModel->save(1, 1, array('UC: ExampleUseCase')));
++        $this->assertTrue($taskTagModel->save(1, 2, array('UC: AnotherUseCase', 'Other')));
++        $this->assertTrue($taskTagModel->save(1, 3, array('Other')));
++
++        $filter = new TaskTagFilter();
++        $filter->setDatabase($this->container['db']);
++        $filter->withQuery($query);
++        $filter->withValue('UC*');
++        $filter->apply();
++
++        $tasks = $query->asc(TaskModel::TABLE.'.title')->findAll();
++        $this->assertCount(2, $tasks);
++        $this->assertEquals('test1', $tasks[0]['title']);
++        $this->assertEquals('test2', $tasks[1]['title']);
++    }
++
++    public function testWithWildcardThroughLexer()
++    {
++        $projectModel = new ProjectModel($this->container);
++        $taskCreationModel = new TaskCreationModel($this->container);
++        $taskTagModel = new TaskTagModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test1')));
++        $this->assertEquals(2, $taskCreationModel->create(array('project_id' => 1, 'title' => 'test2')));
++
++        $this->assertTrue($taskTagModel->save(1, 1, array('UC: ExampleUseCase')));
++        $this->assertTrue($taskTagModel->save(1, 2, array('Other')));
++
++        $tasks = $this->container['taskLexer']->build('tag:UC*')->toArray();
++        $this->assertCount(1, $tasks);
++        $this->assertEquals('test1', $tasks[0]['title']);
++
++        $tasks = $this->container['taskLexer']->build('tag:*use*')->toArray();
++        $this->assertCount(1, $tasks);
++        $this->assertEquals('test1', $tasks[0]['title']);
++    }
++
+     public function testWithNone()
+     {
+         $taskFinderModel = new TaskFinderModel($this->container);

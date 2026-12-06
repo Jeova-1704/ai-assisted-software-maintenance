@@ -1,0 +1,60 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 7110,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/7110",
+ "titulo": "[Feature] Implement priority for hooks",
+ "issue_criada": "2024-12-16T18:32:05Z",
+ "issue_editada": null,
+ "pr_humano": 8038,
+ "commit_merge": "dac275ce3a3529494af1b86b803f140a1a55424e",
+ "commit_partida": "2bcc090622c0e62dbff94e52bb6892a51b40ba2a",
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "docs/en/developers/03_Backend/05_Extensions.md",
+  "docs/fr/developers/03_Backend/05_Extensions.md",
+  "lib/Minz/Extension.php",
+  "lib/Minz/ExtensionManager.php",
+  "lib/Minz/Hook.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 305,
+  "assercoes": 614,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:56:24.960887+00:00",
+   "fim": "2026-11-11T04:58:37.389039+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 27,
+   "custo_usd_informado": 0.4649086,
+   "arquivos_alterados": [
+    "docs/en/developers/03_Backend/05_Extensions.md",
+    "docs/fr/developers/03_Backend/05_Extensions.md",
+    "lib/Minz/Extension.php",
+    "lib/Minz/ExtensionManager.php",
+    "tests/lib/Minz/ExtensionManagerTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

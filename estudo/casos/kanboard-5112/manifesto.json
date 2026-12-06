@@ -1,0 +1,56 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 5112,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/5112",
+ "titulo": "Getting \"Invalid date\" when running on PHP version 8.2",
+ "issue_criada": "2022-12-27T02:47:05Z",
+ "issue_editada": null,
+ "pr_humano": 5122,
+ "commit_merge": "32667285a8942a5c147ce308a8635fcdc84ce6b9",
+ "commit_partida": "3824e6e9aa29017e96caae10670546db85dd9ed7",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Core/DateParser.php",
+  "libs/SimpleValidator/Validators/Date.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1094,
+  "assercoes": 148699,
+  "falhas": 0,
+  "erros": 14,
+  "ignorados": 0,
+  "avisos": 8
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:36:11.257428+00:00",
+   "fim": "2026-11-11T05:42:57.749026+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 21,
+   "custo_usd_informado": 0.28240859999999995,
+   "arquivos_alterados": [
+    "app/Core/DateParser.php",
+    "libs/SimpleValidator/Validators/Date.php",
+    "tests/units/Core/DateParserTest.php",
+    "tests/units/Validator/TaskValidatorTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

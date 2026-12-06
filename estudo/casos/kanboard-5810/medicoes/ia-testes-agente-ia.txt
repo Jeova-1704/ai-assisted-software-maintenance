@@ -1,0 +1,12 @@
+### tests/units/Filter/TaskTextFilterTest.php
+PHPUnit 12.5.23 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+Configuration: /w/ia-at/tests/units.estudo.xml
+
+......                                                              6 / 6 (100%)
+
+Time: 00:01.694, Memory: 20.00 MB
+
+[30;42mOK (6 tests, 57 assertions)[0m
+EXIT=0

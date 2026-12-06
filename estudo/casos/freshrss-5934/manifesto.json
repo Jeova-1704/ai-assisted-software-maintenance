@@ -1,0 +1,90 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 5934,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/5934",
+ "titulo": "[BUG] Cannot open `archiving settings` page.",
+ "issue_criada": "2023-12-10T09:50:13Z",
+ "issue_editada": null,
+ "pr_humano": 5935,
+ "commit_merge": "b46ea88c3580bea1b303e02602b9ec94d5303776",
+ "commit_partida": "803fa8fdb50c8b98efed2b89a7adf3eb6df189d9",
+ "estrato": "media",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Controllers/configureController.php",
+  "app/Models/UserConfiguration.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 191,
+  "assercoes": 445,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:45:00.024626+00:00",
+   "fim": "2026-11-11T04:46:29.601028+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 16,
+   "custo_usd_informado": 0.2885806,
+   "arquivos_alterados": [
+    "app/Controllers/configureController.php",
+    "tests/app/Controllers/configureControllerTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  },
+  "1": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T06:14:35.028774+00:00",
+   "fim": "2026-11-11T06:16:16.109320+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 11,
+   "custo_usd_informado": 0.2673668,
+   "arquivos_alterados": [
+    "app/Controllers/configureController.php",
+    "tests/app/Controllers/configureControllerTest.php"
+   ],
+   "log": "sessao-r1.jsonl",
+   "patch": "patch-ia-r1.diff"
+  },
+  "2": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T06:14:35.029751+00:00",
+   "fim": "2026-11-11T06:16:51.178706+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 15,
+   "custo_usd_informado": 0.29750360000000003,
+   "arquivos_alterados": [
+    "app/Controllers/configureController.php",
+    "tests/app/Controllers/configureControllerTest.php"
+   ],
+   "log": "sessao-r2.jsonl",
+   "patch": "patch-ia-r2.diff"
+  }
+ }
+}

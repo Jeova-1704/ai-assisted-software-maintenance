@@ -1,0 +1,85 @@
+diff --git a/app/Core/Markdown.php b/app/Core/Markdown.php
+index 2a866cf..94d0791 100644
+--- a/app/Core/Markdown.php
++++ b/app/Core/Markdown.php
+@@ -46,6 +46,25 @@ class Markdown extends Parsedown
+         $this->inlineMarkerList .= '#@';
+     }
+ 
++    /**
++     * Do not treat a task link at the beginning of a line ("#123") as a header
++     *
++     * Parsedown considers any line starting with "#" as a header,
++     * even without a space after the hash, which breaks task links.
++     *
++     * @access protected
++     * @param  array $Line
++     * @return array|null
++     */
++    protected function blockHeader($Line)
++    {
++        if (preg_match('/^#\d+/', $Line['text'])) {
++            return null;
++        }
++
++        return parent::blockHeader($Line);
++    }
++
+     /**
+      * Handle Task Links
+      *
+@@ -57,7 +76,7 @@ class Markdown extends Parsedown
+      */
+     protected function inlineTaskLink(array $Excerpt)
+     {
+-        if (preg_match('!#(\d+)!i', $Excerpt['text'], $matches)) {
++        if (preg_match('!^#(\d+)!i', $Excerpt['text'], $matches)) {
+             $link = $this->buildTaskLink($matches[1]);
+ 
+             if (! empty($link)) {
+diff --git a/tests/units/Helper/TextHelperTest.php b/tests/units/Helper/TextHelperTest.php
+index c010094..cc45782 100644
+--- a/tests/units/Helper/TextHelperTest.php
++++ b/tests/units/Helper/TextHelperTest.php
+@@ -59,6 +59,41 @@ class TextHelperTest extends Base
+         );
+     }
+ 
++    public function testMarkdownTaskLinkAtBeginningOfLine()
++    {
++        $textHelper = new TextHelper($this->container);
++
++        $this->assertEquals(
++            '<p><a href="?controller=TaskViewController&amp;action=show&amp;task_id=123">#123</a></p>',
++            $textHelper->markdown('#123')
++        );
++
++        $this->assertEquals(
++            '<p><a href="?controller=TaskViewController&amp;action=show&amp;task_id=123">#123</a> is related</p>',
++            $textHelper->markdown('#123 is related')
++        );
++
++        $this->assertEquals(
++            "<p>See:<br />\n<a href=\"?controller=TaskViewController&amp;action=show&amp;task_id=4\">#4</a> and <a href=\"?controller=TaskViewController&amp;action=show&amp;task_id=5\">#5</a></p>",
++            $textHelper->markdown("See:\n#4 and #5")
++        );
++
++        $this->assertEquals('<h1>Title</h1>', $textHelper->markdown('# Title'));
++        $this->assertEquals('<h2>Title</h2>', $textHelper->markdown('## Title'));
++        $this->assertEquals('<h1>Title</h1>', $textHelper->markdown('#Title'));
++        $this->assertEquals('<h1>123</h1>', $textHelper->markdown('# 123'));
++    }
++
++    public function testMarkdownTaskLinkDoesNotUseLaterHash()
++    {
++        $textHelper = new TextHelper($this->container);
++
++        $this->assertEquals(
++            '<p>Tag #abc and <a href="?controller=TaskViewController&amp;action=show&amp;task_id=12">#12</a></p>',
++            $textHelper->markdown('Tag #abc and #12')
++        );
++    }
++
+     public function testMarkdownUserLink()
+     {
+         $textHelper = new TextHelper($this->container);

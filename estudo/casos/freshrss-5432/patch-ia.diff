@@ -1,0 +1,48 @@
+diff --git a/app/shares.php b/app/shares.php
+index 6feb138..2c9a984 100644
+--- a/app/shares.php
++++ b/app/shares.php
+@@ -117,7 +117,7 @@ return [
+ 		'method' => 'GET',
+ 	],
+ 	'linkding' => [
+-		'url' => '~URL~/bookmarks/new?url=~LINK~&auto_close',
++		'url' => '~URL~/bookmarks/new?url=~LINK~&title=~TITLE~&auto_close',
+ 		'transform' => ['rawurlencode'],
+ 		'help' => 'https://github.com/sissbruecker/linkding/blob/master/docs/how-to.md',
+ 		'form' => 'advanced',
+diff --git a/tests/app/Models/ShareTest.php b/tests/app/Models/ShareTest.php
+new file mode 100644
+index 0000000..9ce31b1
+--- /dev/null
++++ b/tests/app/Models/ShareTest.php
+@@ -0,0 +1,29 @@
++<?php
++
++class ShareTest extends PHPUnit\Framework\TestCase {
++
++	public static function setUpBeforeClass(): void {
++		Minz_Translate::init('en');
++		FreshRSS_Share::load(APP_PATH . '/shares.php');
++	}
++
++	public function test_linkding_url_contains_link_and_title(): void {
++		$share = FreshRSS_Share::get('linkding');
++		self::assertNotNull($share);
++
++		$share->update([
++			'url' => 'https://linkding.example.net',
++			'id' => '1',
++			'link' => 'https://example.org/article?a=1&b=2',
++			'title' => 'Hello & welcome',
++		]);
++
++		self::assertSame(
++			'https://linkding.example.net/bookmarks/new'
++				. '?url=' . rawurlencode('https://example.org/article?a=1&b=2')
++				. '&title=' . rawurlencode('Hello & welcome')
++				. '&auto_close',
++			$share->url()
++		);
++	}
++}

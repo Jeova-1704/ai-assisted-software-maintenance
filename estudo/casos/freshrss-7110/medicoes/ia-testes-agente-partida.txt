@@ -1,0 +1,59 @@
+### tests/lib/Minz/ExtensionManagerTest.php
+PHPUnit 10.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+.FFFE                                                               5 / 5 (100%)
+
+Time: 00:00.022, Memory: 8.00 MB
+
+There was 1 error:
+
+1) ExtensionManagerTest::testExtensionRegisterHookWithPriority
+TypeError: Minz_Extension::registerHook(): Argument #1 ($hook_name) must be of type string, Minz_HookType given, called in /w/partida-at/tests/lib/Minz/ExtensionManagerTest.php on line 63
+
+/w/partida-at/lib/Minz/Extension.php:262
+/w/partida-at/tests/lib/Minz/ExtensionManagerTest.php:63
+/w/partida-at/tests/lib/Minz/ExtensionManagerTest.php:72
+
+--
+
+There were 3 failures:
+
+1) ExtensionManagerTest::testHooksAreCalledByPriority
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'EarlyDefault1Default2MidLate'
++'LateDefault1EarlyDefault2Mid'
+
+/w/partida-at/tests/lib/Minz/ExtensionManagerTest.php:35
+
+2) ExtensionManagerTest::testOneToOneHooksAreChainedByPriority
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'https://example.net/x/z/y'
++'https://example.net/y/x/z'
+
+/w/partida-at/tests/lib/Minz/ExtensionManagerTest.php:42
+
+3) ExtensionManagerTest::testVoidAndUniqueHooksRespectPriority
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'first',
+-    1 => 'second',
++    0 => 'second',
++    1 => 'first',
+ ]
+
+/w/partida-at/tests/lib/Minz/ExtensionManagerTest.php:51
+
+ERRORS!
+Tests: 5, Assertions: 4, Errors: 1, Failures: 3.
+EXIT=2

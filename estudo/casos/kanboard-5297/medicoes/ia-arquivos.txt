@@ -1,0 +1,4 @@
+testes_ia: tests/units/Action/TaskMoveColumnClosedTest.php 
+prod_ia: app/Action/TaskMoveColumnClosed.php 
+prod_oficial: app/Action/TaskMoveColumnClosed.php 
+testes_oficiais: 

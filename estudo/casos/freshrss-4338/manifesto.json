@@ -1,0 +1,62 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 4338,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/4338",
+ "titulo": "[BUG] Long Feed URLs get truncated ",
+ "issue_criada": "2022-04-28T21:47:53Z",
+ "issue_editada": null,
+ "pr_humano": 5038,
+ "commit_merge": "2f027545226eca238a6a80021cb3ac0e60b51696",
+ "commit_partida": "1c4b328ae14ce94c56171eb28ca4dc0c665051f4",
+ "estrato": "dificil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Models/FeedDAO.php",
+  "app/SQL/install.sql.mysql.php",
+  "app/SQL/install.sql.pgsql.php",
+  "app/SQL/install.sql.sqlite.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 193,
+  "assercoes": 440,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:37:31.711580+00:00",
+   "fim": "2026-11-11T04:41:37.778567+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 52,
+   "custo_usd_informado": 1.1482238,
+   "arquivos_alterados": [
+    "app/Models/DatabaseDAO.php",
+    "app/Models/DatabaseDAOPGSQL.php",
+    "app/Models/Feed.php",
+    "app/Models/FeedDAO.php",
+    "app/SQL/install.sql.mysql.php",
+    "app/SQL/install.sql.pgsql.php",
+    "app/SQL/install.sql.sqlite.php",
+    "tests/app/Models/FeedDAOTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

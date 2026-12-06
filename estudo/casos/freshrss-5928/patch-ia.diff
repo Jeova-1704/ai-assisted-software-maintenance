@@ -1,0 +1,174 @@
+diff --git a/app/Models/Feed.php b/app/Models/Feed.php
+index afd1090..97372b6 100644
+--- a/app/Models/Feed.php
++++ b/app/Models/Feed.php
+@@ -470,6 +470,28 @@ class FreshRSS_Feed extends Minz_Model {
+ 		return $hasUniqueGuids ? $guids : $links;
+ 	}
+ 
++	/**
++	 * Build the `;`-separated list of authors of an entry.
++	 * Always returns a string (never `false`), even when there is no author.
++	 * @param array<SimplePie_Author|null>|null $authors
++	 */
++	public static function authorsToString(?array $authors): string {
++		$authorNames = [];
++		foreach ($authors ?? [] as $author) {
++			if ($author === null) {
++				continue;
++			}
++			$authorName = $author->name != '' ? $author->name : $author->email;
++			if ($authorName != '') {
++				$authorName = escapeToUnicodeAlternative(strip_tags($authorName), true);
++				if ($authorName !== '') {
++					$authorNames[] = $authorName;
++				}
++			}
++		}
++		return implode('; ', $authorNames);
++	}
++
+ 	/** @return Traversable<FreshRSS_Entry> */
+ 	public function loadEntries(SimplePie $simplePie): Traversable {
+ 		$hasBadGuids = $this->attributes('hasBadGuids');
+@@ -571,16 +593,7 @@ class FreshRSS_Feed extends Minz_Model {
+ 			$guid = safe_ascii($item->get_id(false, false));
+ 			unset($item);
+ 
+-			$authorNames = '';
+-			if (is_array($authors)) {
+-				foreach ($authors as $author) {
+-					$authorName = $author->name != '' ? $author->name : $author->email;
+-					if ($authorName != '') {
+-						$authorNames .= escapeToUnicodeAlternative(strip_tags($authorName), true) . '; ';
+-					}
+-				}
+-			}
+-			$authorNames = substr($authorNames, 0, -2);
++			$authorNames = self::authorsToString($authors);
+ 
+ 			$entry = new FreshRSS_Entry(
+ 				$this->id(),
+diff --git a/tests/app/Models/FeedLoadEntriesTest.php b/tests/app/Models/FeedLoadEntriesTest.php
+new file mode 100644
+index 0000000..f7d0257
+--- /dev/null
++++ b/tests/app/Models/FeedLoadEntriesTest.php
+@@ -0,0 +1,117 @@
++<?php
++declare(strict_types=1);
++
++/**
++ * Regression tests for https://github.com/FreshRSS/FreshRSS/issues/5928
++ * (Uncaught TypeError: Argument 4 passed to FreshRSS_Entry::__construct() must be of the type string, bool given)
++ */
++class FeedLoadEntriesTest extends PHPUnit\Framework\TestCase {
++
++	private static function simplePieFromXml(string $xml): SimplePie {
++		$simplePie = new SimplePie();
++		$simplePie->enable_cache(false);
++		$simplePie->set_raw_data($xml);
++		$simplePie->init();
++		return $simplePie;
++	}
++
++	/** @return array<FreshRSS_Entry> */
++	private static function loadEntries(string $xml): array {
++		$feed = new FreshRSS_Feed('http://example.net/feed.xml', false);
++		$entries = [];
++		foreach ($feed->loadEntries(self::simplePieFromXml($xml)) as $entry) {
++			$entries[] = $entry;
++		}
++		return $entries;
++	}
++
++	/**
++	 * @dataProvider provideAuthors
++	 * @param array<SimplePie_Author|null>|null $authors
++	 */
++	public function test_authorsToString_alwaysReturnsString(?array $authors, string $expected): void {
++		self::assertSame($expected, FreshRSS_Feed::authorsToString($authors));
++	}
++
++	/** @return array<string,array{array<SimplePie_Author|null>|null,string}> */
++	public function provideAuthors(): array {
++		return [
++			'null' => [null, ''],
++			'empty array' => [[], ''],
++			'null author' => [[null], ''],
++			'author without name nor email' => [[new SimplePie_Author()], ''],
++			'author with empty name' => [[new SimplePie_Author('', null, '')], ''],
++			'author with only tags' => [[new SimplePie_Author('<b></b>')], ''],
++			'one author' => [[new SimplePie_Author('Alice')], 'Alice'],
++			'email fallback' => [[new SimplePie_Author(null, null, 'bob@example.net')], 'bob@example.net'],
++			'several authors' => [[new SimplePie_Author('Alice'), new SimplePie_Author(''), new SimplePie_Author('Bob')], 'Alice; Bob'],
++		];
++	}
++
++	public function test_loadEntries_whenItemHasNoAuthor_returnsEmptyAuthors(): void {
++		$xml = <<<'XML'
++<?xml version="1.0" encoding="UTF-8"?>
++<rss version="2.0">
++	<channel>
++		<title>Test</title>
++		<link>http://example.net/</link>
++		<item>
++			<title>Item without author</title>
++			<link>http://example.net/1</link>
++			<guid>http://example.net/1</guid>
++			<description>Hello</description>
++		</item>
++	</channel>
++</rss>
++XML;
++		$entries = self::loadEntries($xml);
++		self::assertCount(1, $entries);
++		self::assertSame('', $entries[0]->authors(true));
++		self::assertSame([], $entries[0]->authors());
++	}
++
++	public function test_loadEntries_whenAuthorsHaveEmptyNames_returnsEmptyAuthors(): void {
++		$xml = <<<'XML'
++<?xml version="1.0" encoding="UTF-8"?>
++<feed xmlns="http://www.w3.org/2005/Atom">
++	<title>Test</title>
++	<id>urn:test</id>
++	<updated>2023-12-06T10:00:00Z</updated>
++	<entry>
++		<title>Item with empty author</title>
++		<id>urn:test:1</id>
++		<link href="http://example.net/1"/>
++		<updated>2023-12-06T10:00:00Z</updated>
++		<author><name></name></author>
++		<content>Hello</content>
++	</entry>
++</feed>
++XML;
++		$entries = self::loadEntries($xml);
++		self::assertCount(1, $entries);
++		self::assertSame('', $entries[0]->authors(true));
++	}
++
++	public function test_loadEntries_whenItemHasAuthors_joinsAuthors(): void {
++		$xml = <<<'XML'
++<?xml version="1.0" encoding="UTF-8"?>
++<feed xmlns="http://www.w3.org/2005/Atom">
++	<title>Test</title>
++	<id>urn:test</id>
++	<updated>2023-12-06T10:00:00Z</updated>
++	<entry>
++		<title>Item with authors</title>
++		<id>urn:test:1</id>
++		<link href="http://example.net/1"/>
++		<updated>2023-12-06T10:00:00Z</updated>
++		<author><name>Alice</name></author>
++		<author><email>bob@example.net</email></author>
++		<content>Hello</content>
++	</entry>
++</feed>
++XML;
++		$entries = self::loadEntries($xml);
++		self::assertCount(1, $entries);
++		self::assertSame(['Alice', 'bob@example.net'], $entries[0]->authors());
++	}
++}

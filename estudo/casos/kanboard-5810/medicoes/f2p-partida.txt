@@ -1,0 +1,64 @@
+### tests/units/Controller/UserModificationControllerTest.php
+There was 1 error:
+
+1) KanboardTests\units\Controller\UserModificationControllerTest::testSavePersistsTaskSearchPreference
+PicoDb\SQLException: SQL Error[HY000]: SQLSTATE[HY000]: General error: 1 no such column: task_search_all_fields
+
+/work/src/libs/picodb/lib/PicoDb/StatementHandler.php:353
+/work/src/libs/picodb/lib/PicoDb/StatementHandler.php:245
+/work/src/libs/picodb/lib/PicoDb/Database.php:279
+/work/src/libs/picodb/lib/PicoDb/Table.php:234
+/work/src/app/Model/UserModel.php:308
+/work/src/app/Controller/UserModificationController.php:66
+/work/src/tests/units/Controller/UserModificationControllerTest.php:58
+
+[37;41mERRORS![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 0[0m[37;41m, Errors: 1[0m[37;41m.[0m
+### tests/units/Filter/TaskSearchFilterTest.php
+Configuration: /work/src/tests/units.sqlite.xml
+
+[31;1mE[0m
+
+Time: 00:00.110, Memory: 18.00 MB
+
+There was 1 error:
+
+1) KanboardTests\units\Filter\TaskSearchFilterTest::testMatchTitleDescriptionAndComment
+Error: Class "Kanboard\Filter\TaskSearchFilter" not found
+
+/work/src/tests/units/Filter/TaskSearchFilterTest.php:28
+
+[37;41mERRORS![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 5[0m[37;41m, Errors: 1[0m[37;41m.[0m
+### tests/units/Model/TaskFinderModelTest.php
+Configuration: /work/src/tests/units.sqlite.xml
+
+.......[31;1mE[0m
+
+Time: 00:00.732, Memory: 22.00 MB
+
+There was 1 error:
+
+1) KanboardTests\units\Model\TaskFinderModelTest::testTaskLexerDefaultSearchMatchesTitleDescriptionAndCommentsWhenEnabled
+Error: Undefined constant Kanboard\Model\UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS
+
+/work/src/tests/units/Model/TaskFinderModelTest.php:217
+
+[37;41mERRORS![0m
+[37;41mTests: 8[0m[37;41m, Assertions: 102[0m[37;41m, Errors: 1[0m[37;41m.[0m
+### tests/units/Model/UserMetadataTest.php
+Configuration: /work/src/tests/units.sqlite.xml
+
+.[31;1mE[0m                                                                  2 / 2 (100%)
+
+Time: 00:00.192, Memory: 18.00 MB
+
+There was 1 error:
+
+1) KanboardTests\units\Model\UserMetadataTest::testSaveTaskSearchAllFieldsPreference
+Error: Undefined constant Kanboard\Model\UserMetadataModel::KEY_TASK_SEARCH_ALL_FIELDS
+
+/work/src/tests/units/Model/UserMetadataTest.php:44
+
+[37;41mERRORS![0m
+[37;41mTests: 2[0m[37;41m, Assertions: 16[0m[37;41m, Errors: 1[0m[37;41m.[0m

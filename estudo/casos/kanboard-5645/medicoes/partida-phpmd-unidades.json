@@ -1,0 +1,64 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T06:07:04+00:00",
+    "files": [
+        {
+            "file": "\/w\/partida\/app\/Formatter\/ProjectApiFormatter.php",
+            "violations": [
+                {
+                    "beginLine": 16,
+                    "endLine": 20,
+                    "package": "Kanboard\\Formatter",
+                    "function": null,
+                    "class": "ProjectApiFormatter",
+                    "method": "withProject",
+                    "description": "The method withProject() has a Cyclomatic Complexity of 1. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 16,
+                    "endLine": 20,
+                    "package": "Kanboard\\Formatter",
+                    "function": null,
+                    "class": "ProjectApiFormatter",
+                    "method": "withProject",
+                    "description": "The method withProject() has an NPath complexity of 1. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 28,
+                    "endLine": 38,
+                    "package": "Kanboard\\Formatter",
+                    "function": null,
+                    "class": "ProjectApiFormatter",
+                    "method": "format",
+                    "description": "The method format() has a Cyclomatic Complexity of 2. The configured cyclomatic complexity threshold is 1.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 28,
+                    "endLine": 38,
+                    "package": "Kanboard\\Formatter",
+                    "function": null,
+                    "class": "ProjectApiFormatter",
+                    "method": "format",
+                    "description": "The method format() has an NPath complexity of 2. The configured NPath complexity threshold is 1.",
+                    "rule": "NPathComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#npathcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

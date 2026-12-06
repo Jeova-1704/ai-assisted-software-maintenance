@@ -1,0 +1,110 @@
+diff --git a/app/Filter/TaskCategoryFilter.php b/app/Filter/TaskCategoryFilter.php
+index c8ca54a..b9a9e93 100644
+--- a/app/Filter/TaskCategoryFilter.php
++++ b/app/Filter/TaskCategoryFilter.php
+@@ -33,8 +33,14 @@ class TaskCategoryFilter extends BaseFilter implements FilterInterface
+      */
+     public function apply()
+     {
+-        if (is_int($this->value) || ctype_digit((string) $this->value)) {
++        if (is_int($this->value)) {
+             $this->query->eq(TaskModel::TABLE.'.category_id', $this->value);
++        } elseif (ctype_digit((string) $this->value)) {
++            // A numeric value can be either a category ID or a category name (e.g. "123")
++            $this->query->beginOr();
++            $this->query->eq(TaskModel::TABLE.'.category_id', $this->value);
++            $this->query->eq(CategoryModel::TABLE.'.name', $this->value);
++            $this->query->closeOr();
+         } elseif ($this->value === 'none') {
+             $this->query->eq(TaskModel::TABLE.'.category_id', 0);
+         } else {
+diff --git a/tests/units/Filter/TaskCategoryFilterTest.php b/tests/units/Filter/TaskCategoryFilterTest.php
+new file mode 100644
+index 0000000..e775146
+--- /dev/null
++++ b/tests/units/Filter/TaskCategoryFilterTest.php
+@@ -0,0 +1,84 @@
++<?php
++
++use Kanboard\Filter\TaskCategoryFilter;
++use Kanboard\Model\CategoryModel;
++use Kanboard\Model\ProjectModel;
++use Kanboard\Model\TaskCreationModel;
++use Kanboard\Model\TaskFinderModel;
++
++require_once __DIR__.'/../Base.php';
++
++class TaskCategoryFilterTest extends Base
++{
++    private function createFixtures()
++    {
++        $taskCreation = new TaskCreationModel($this->container);
++        $projectModel = new ProjectModel($this->container);
++        $categoryModel = new CategoryModel($this->container);
++
++        $this->assertEquals(1, $projectModel->create(array('name' => 'Test')));
++        $this->assertEquals(1, $categoryModel->create(array('name' => 'Feature', 'project_id' => 1)));
++        $this->assertEquals(2, $categoryModel->create(array('name' => '123', 'project_id' => 1)));
++
++        $this->assertEquals(1, $taskCreation->create(array('title' => 'Task in Feature', 'project_id' => 1, 'category_id' => 1)));
++        $this->assertEquals(2, $taskCreation->create(array('title' => 'Task in 123', 'project_id' => 1, 'category_id' => 2)));
++        $this->assertEquals(3, $taskCreation->create(array('title' => 'Task without category', 'project_id' => 1)));
++    }
++
++    private function filter($value)
++    {
++        $taskFinder = new TaskFinderModel($this->container);
++        $query = $taskFinder->getExtendedQuery();
++
++        $filter = new TaskCategoryFilter();
++        $filter->withQuery($query);
++        $filter->withValue($value);
++        $filter->apply();
++
++        return $query->findAll();
++    }
++
++    public function testWithCategoryName()
++    {
++        $this->createFixtures();
++
++        $tasks = $this->filter('Feature');
++        $this->assertCount(1, $tasks);
++        $this->assertEquals('Task in Feature', $tasks[0]['title']);
++
++        $this->assertCount(0, $this->filter('Unknown'));
++    }
++
++    public function testWithNumericCategoryName()
++    {
++        $this->createFixtures();
++
++        $tasks = $this->filter('123');
++        $this->assertCount(1, $tasks);
++        $this->assertEquals('Task in 123', $tasks[0]['title']);
++    }
++
++    public function testWithCategoryId()
++    {
++        $this->createFixtures();
++
++        $tasks = $this->filter(1);
++        $this->assertCount(1, $tasks);
++        $this->assertEquals('Task in Feature', $tasks[0]['title']);
++
++        $tasks = $this->filter('2');
++        $this->assertCount(1, $tasks);
++        $this->assertEquals('Task in 123', $tasks[0]['title']);
++
++        $this->assertCount(0, $this->filter(42));
++    }
++
++    public function testWithNoCategory()
++    {
++        $this->createFixtures();
++
++        $tasks = $this->filter('none');
++        $this->assertCount(1, $tasks);
++        $this->assertEquals('Task without category', $tasks[0]['title']);
++    }
++}

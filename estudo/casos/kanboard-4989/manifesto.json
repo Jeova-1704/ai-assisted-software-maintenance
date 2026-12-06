@@ -1,0 +1,54 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 4989,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/4989",
+ "titulo": "Add \"low priority\" and \"high priority\" parameters to the API request \"createProject\"",
+ "issue_criada": "2022-04-05T08:16:01Z",
+ "issue_editada": null,
+ "pr_humano": 5653,
+ "commit_merge": "ee4e59079d5c53acfd817452395e1cc8542d1e33",
+ "commit_partida": "f8c9ebd672efe19aa407793bb5b12965564df31f",
+ "estrato": "media",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "app/Api/Procedure/ProjectProcedure.php",
+  "app/Model/ProjectModel.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1110,
+  "assercoes": 159039,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:26:02.136741+00:00",
+   "fim": "2026-11-11T05:32:25.750999+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 20,
+   "custo_usd_informado": 0.3561705999999999,
+   "arquivos_alterados": [
+    "app/Api/Procedure/ProjectProcedure.php",
+    "tests/units/Api/Procedure/ProjectProcedureTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

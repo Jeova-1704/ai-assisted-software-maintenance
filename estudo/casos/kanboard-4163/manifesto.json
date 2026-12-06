@@ -1,0 +1,61 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 4163,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/4163",
+ "titulo": "AUTO-ACTION \"AssignColor ...\" ignored when moving between column and swim lane at once",
+ "issue_criada": "2019-03-22T07:26:07Z",
+ "issue_editada": null,
+ "pr_humano": 5237,
+ "commit_merge": "d3948e89a9fa6ea65df66672d0b74028193d7d18",
+ "commit_partida": "77a32cb1b5df1d66d0e13df63ec5360a42d0c586",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Model/TaskPositionModel.php",
+  "tests/units/Model/TaskPositionModelTest.php"
+ ],
+ "testes_humanos": [
+  "tests/units/Model/TaskPositionModelTest.php"
+ ],
+ "c1_confirmado": false,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1102,
+  "assercoes": 148981,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 8
+ },
+ "testes_humanos_unitarios": [
+  "tests/units/Model/TaskPositionModelTest.php"
+ ],
+ "fail_to_pass": {
+  "falha_na_partida": false,
+  "passa_no_merge": true
+ },
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:09:20.627862+00:00",
+   "fim": "2026-11-11T05:14:15.532191+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 25,
+   "custo_usd_informado": 0.43825400000000003,
+   "arquivos_alterados": [
+    "app/Model/TaskPositionModel.php",
+    "tests/units/Model/TaskPositionModelTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

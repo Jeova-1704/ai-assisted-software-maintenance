@@ -1,0 +1,16 @@
+### tests/lib/Minz/LogTest.php
+
+There were 2 failures:
+
+1) LogTest::testLogLevelOverridesEnvironmentVerbosity
+Failed asserting that actual size 3 matches expected size 2.
+
+/work/src/tests/lib/Minz/LogTest.php:70
+
+2) LogTest::testLogLevelCanRelaxProductionVerbosity
+Failed asserting that actual size 0 matches expected size 1.
+
+/work/src/tests/lib/Minz/LogTest.php:81
+
+FAILURES!
+Tests: 5, Assertions: 7, Failures: 2.

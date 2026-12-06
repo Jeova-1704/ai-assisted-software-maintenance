@@ -1,0 +1,47 @@
+### tests/app/Controllers/configureControllerTest.php
+PHPUnit 9.6.13 by Sebastian Bergmann and contributors.
+
+EEEEEEE                                                             7 / 7 (100%)
+
+Time: 00:00.003, Memory: 4.00 MB
+
+There were 7 errors:
+
+1) configureControllerTest::testKeepPeriodToVolatile with data set "disabled (false)" (false, array(false, '3', 'P1M'))
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:28
+
+2) configureControllerTest::testKeepPeriodToVolatile with data set "null" (null, array(false, '3', 'P1M'))
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:28
+
+3) configureControllerTest::testKeepPeriodToVolatile with data set "empty string" ('', array(false, '3', 'P1M'))
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:28
+
+4) configureControllerTest::testKeepPeriodToVolatile with data set "invalid string" ('garbage', array(false, '3', 'P1M'))
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:28
+
+5) configureControllerTest::testKeepPeriodToVolatile with data set "months" ('P3M', array(true, '3', 'P1M'))
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:28
+
+6) configureControllerTest::testKeepPeriodToVolatile with data set "years" ('P12Y', array(true, '12', 'P1Y'))
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:28
+
+7) configureControllerTest::testKeepPeriodToVolatile with data set "hours" ('PT48H', array(true, '48', 'PT1H'))
+Error: Call to undefined method FreshRSS_configure_Controller::keepPeriodToVolatile()
+
+/w/oficial-at/tests/app/Controllers/configureControllerTest.php:28
+
+ERRORS!
+Tests: 7, Assertions: 0, Errors: 7.
+EXIT=2

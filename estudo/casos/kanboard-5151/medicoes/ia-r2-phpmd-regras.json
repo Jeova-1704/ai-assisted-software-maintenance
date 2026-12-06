@@ -1,0 +1,51 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T09:49:28+00:00",
+    "files": [
+        {
+            "file": "\/w\/ia\/app\/Api\/Procedure\/TaskProcedure.php",
+            "violations": [
+                {
+                    "beginLine": 92,
+                    "endLine": 136,
+                    "package": "Kanboard\\Api\\Procedure",
+                    "function": null,
+                    "class": "TaskProcedure",
+                    "method": "createTask",
+                    "description": "The method createTask has 22 parameters. Consider reducing the number of parameters to less than 10.",
+                    "rule": "ExcessiveParameterList",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveparameterlist",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 138,
+                    "endLine": 179,
+                    "package": "Kanboard\\Api\\Procedure",
+                    "function": null,
+                    "class": "TaskProcedure",
+                    "method": "updateTask",
+                    "description": "The method updateTask has 19 parameters. Consider reducing the number of parameters to less than 10.",
+                    "rule": "ExcessiveParameterList",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#excessiveparameterlist",
+                    "priority": 3
+                },
+                {
+                    "beginLine": 138,
+                    "endLine": 138,
+                    "package": null,
+                    "function": null,
+                    "class": null,
+                    "method": null,
+                    "description": "Avoid variables with short names like $id. Configured minimum length is 3.",
+                    "rule": "ShortVariable",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/naming.html#shortvariable",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

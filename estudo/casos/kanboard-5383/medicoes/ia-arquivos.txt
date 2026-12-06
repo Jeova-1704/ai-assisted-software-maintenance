@@ -1,0 +1,4 @@
+testes_ia: tests/units/Api/Procedure/ProjectProcedureTest.php 
+prod_ia: app/Api/Procedure/ProjectProcedure.php app/Api/Procedure/SwimlaneProcedure.php app/Api/Procedure/TaskLinkProcedure.php 
+prod_oficial: app/Api/Procedure/ProjectProcedure.php 
+testes_oficiais: 

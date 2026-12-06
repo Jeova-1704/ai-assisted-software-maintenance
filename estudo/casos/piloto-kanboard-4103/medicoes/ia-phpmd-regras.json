@@ -1,0 +1,25 @@
+{
+    "version": "@package_version@",
+    "package": "phpmd",
+    "timestamp": "2026-11-11T04:07:19+00:00",
+    "files": [
+        {
+            "file": "\/w\/ia\/app\/Model\/TaskRecurrenceModel.php",
+            "violations": [
+                {
+                    "beginLine": 130,
+                    "endLine": 169,
+                    "package": "Kanboard\\Model",
+                    "function": null,
+                    "class": "TaskRecurrenceModel",
+                    "method": "calculateRecurringTaskDueDate",
+                    "description": "The method calculateRecurringTaskDueDate() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.",
+                    "rule": "CyclomaticComplexity",
+                    "ruleSet": "Code Size Rules",
+                    "externalInfoUrl": "https:\/\/phpmd.org\/rules\/codesize.html#cyclomaticcomplexity",
+                    "priority": 3
+                }
+            ]
+        }
+    ]
+}

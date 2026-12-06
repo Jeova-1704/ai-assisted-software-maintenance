@@ -1,0 +1,9 @@
+### tests/app/Models/EntryFilterActionsTest.php
+PHPUnit 9.6.19 by Sebastian Bergmann and contributors.
+
+....                                                                4 / 4 (100%)
+
+Time: 00:00.014, Memory: 6.00 MB
+
+OK (4 tests, 4 assertions)
+EXIT=0

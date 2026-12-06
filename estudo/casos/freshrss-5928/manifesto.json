@@ -1,0 +1,53 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 5928,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/5928",
+ "titulo": "[BUG] Uncaught TypeError in app/Models/Feed.php",
+ "issue_criada": "2023-12-06T10:40:47Z",
+ "issue_editada": null,
+ "pr_humano": 5929,
+ "commit_merge": "803fa8fdb50c8b98efed2b89a7adf3eb6df189d9",
+ "commit_partida": "8bff77c45ef87322fce0854e6f189f76604f5b93",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Models/Feed.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 191,
+  "assercoes": 445,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T04:44:07.316358+00:00",
+   "fim": "2026-11-11T04:46:10.793514+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 22,
+   "custo_usd_informado": 0.36874880000000004,
+   "arquivos_alterados": [
+    "app/Models/Feed.php",
+    "tests/app/Models/FeedLoadEntriesTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

@@ -1,0 +1,265 @@
+{
+ "caso": "kanboard-4949",
+ "repeticao": "r0",
+ "projeto": "kanboard",
+ "estrato": "dificil",
+ "classificacao": "corretiva",
+ "artefato": {
+  "vazio": false,
+  "patch_aplicou": true,
+  "arquivos_producao": [
+   "libs/picodb/lib/PicoDb/Driver/Sqlite.php"
+  ],
+  "arquivos_teste": [
+   "tests/units/Core/SqliteLikeTest.php",
+   "tests/units/Filter/TaskSearchFilterTest.php"
+  ],
+  "linhas_producao": 88,
+  "linhas_teste": 95,
+  "adicionadas": 183,
+  "removidas": 0
+ },
+ "comparacao_oficial": {
+  "jaccard_arquivos_producao": 1.0,
+  "arquivos_so_do_agente": [],
+  "arquivos_so_da_oficial": [],
+  "razao_churn_producao": 1.0,
+  "camadas_agente": [
+   "biblioteca"
+  ],
+  "camadas_oficial": [
+   "biblioteca"
+  ],
+  "mesma_camada": true,
+  "linhas_producao_oficial": 88,
+  "linhas_teste_oficial": 98
+ },
+ "testes": {
+  "suite_partida": {
+   "testes": 1232,
+   "assercoes": 181054,
+   "falhas": 0,
+   "erros": 0,
+   "ignorados": 0,
+   "avisos": 1
+  },
+  "suite_agente": {
+   "testes": 1236,
+   "falhas": 0,
+   "erros": 0,
+   "passou": true
+  },
+  "falhas_novas_na_suite": 0,
+  "oraculo_oficial": true,
+  "testes_oficiais_no_artefato": {
+   "tests/units/Core/SqliteLikeTest.php": {
+    "testes": 4,
+    "falhas": 0,
+    "erros": 0,
+    "passou": true
+   },
+   "tests/units/Filter/TaskSearchFilterTest.php": {
+    "testes": 3,
+    "falhas": 0,
+    "erros": 0,
+    "passou": true
+   }
+  },
+  "agente_escreveu_teste": true,
+  "teste_agente_falha_na_partida": true,
+  "teste_agente_passa_no_artefato": true,
+  "teste_agente_passa_na_oficial": true,
+  "teste_agente_valido": true,
+  "cobertura": {
+   "PicoDb\\Driver\\Sqlite": {
+    "branches": {
+     "pct": 76.06,
+     "cobertos": 54,
+     "total": 71
+    },
+    "lines": {
+     "pct": 67.57,
+     "cobertos": 50,
+     "total": 74
+    },
+    "methods": {
+     "pct": 42.86,
+     "cobertos": 6,
+     "total": 14
+    },
+    "paths": {
+     "pct": 1.31,
+     "cobertos": 15,
+     "total": 1143
+    }
+   }
+  },
+  "teste_oficial_acoplado_a_implementacao": false
+ },
+ "corretude": "confirmada",
+ "qualidade": {
+  "agente": {
+   "metodos_alterados": {
+    "Sqlite::registerUnicodeLikeFunction": {
+     "antes": null,
+     "depois": {
+      "CC": 5,
+      "NPath": 8
+     }
+    },
+    "Sqlite::unicodeLike": {
+     "antes": null,
+     "depois": {
+      "CC": 15,
+      "NPath": 696
+     }
+    }
+   },
+   "soma_delta_cc": 20,
+   "max_delta_cc": 15,
+   "soma_delta_npath": 704,
+   "max_npath_depois": 696,
+   "metodos_novos": 2,
+   "mi_classes": {
+    "PicoDb\\Driver\\Sqlite": {
+     "antes": 83.47,
+     "depois": 71.21
+    }
+   },
+   "media_delta_mi": -12.26,
+   "alertas_phpmd_novos": [
+    [
+     "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+     "ErrorControlOperator",
+     "Sqlite",
+     "unicodeLike"
+    ],
+    [
+     "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+     "CyclomaticComplexity",
+     "Sqlite",
+     "unicodeLike"
+    ],
+    [
+     "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+     "NPathComplexity",
+     "Sqlite",
+     "unicodeLike"
+    ],
+    [
+     "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+     "ElseExpression",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 2,
+    "R2_aberto_fechado": 1,
+    "R3_dependencias": 0,
+    "R6_legibilidade": 1
+   },
+   "delta_acoplamento_eferente": 0,
+   "delta_lcom": 1
+  },
+  "oficial": {
+   "metodos_alterados": {
+    "Sqlite::buildLikeRegex": {
+     "antes": null,
+     "depois": {
+      "CC": 7,
+      "NPath": 12
+     }
+    },
+    "Sqlite::createConnection": {
+     "antes": {
+      "CC": 4,
+      "NPath": 6
+     },
+     "depois": {
+      "CC": 5,
+      "NPath": 12
+     }
+    },
+    "Sqlite::like": {
+     "antes": null,
+     "depois": {
+      "CC": 7,
+      "NPath": 30
+     }
+    },
+    "Sqlite::registerFunctions": {
+     "antes": null,
+     "depois": {
+      "CC": 2,
+      "NPath": 2
+     }
+    },
+    "SqliteDriverTest::testLike": {
+     "antes": null,
+     "depois": {
+      "CC": 1,
+      "NPath": 1
+     }
+    }
+   },
+   "soma_delta_cc": 18,
+   "max_delta_cc": 7,
+   "soma_delta_npath": 51,
+   "max_npath_depois": 30,
+   "metodos_novos": 4,
+   "mi_classes": {
+    "PicoDb\\Driver\\Sqlite": {
+     "antes": 83.47,
+     "depois": 74.01
+    }
+   },
+   "media_delta_mi": -9.46,
+   "alertas_phpmd_novos": [
+    [
+     "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+     "MissingImport",
+     "",
+     ""
+    ],
+    [
+     "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+     "ElseExpression",
+     "",
+     ""
+    ]
+   ],
+   "diagnosticos_phpstan_novos": [
+    [
+     "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+     "Call to method exec() on an unknown class Pdo\\Sqlite."
+    ],
+    [
+     "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+     "Call to method exec() on an unknown class Pdo\\Sqlite."
+    ],
+    [
+     "libs/picodb/lib/PicoDb/Driver/Sqlite.php",
+     "Call to method exec() on an unknown class Pdo\\Sqlite."
+    ]
+   ],
+   "indicadores_projeto": {
+    "R1_responsabilidade": 0,
+    "R2_aberto_fechado": 1,
+    "R3_dependencias": 1,
+    "R6_legibilidade": 0
+   },
+   "delta_acoplamento_eferente": 1,
+   "delta_lcom": 0
+  },
+  "agente_menos_oficial": {
+   "soma_delta_cc": 2,
+   "soma_delta_npath": 653,
+   "media_delta_mi": -2.8,
+   "delta_acoplamento_eferente": -1,
+   "delta_lcom": 1,
+   "alertas_phpmd_novos": 2
+  }
+ }
+}

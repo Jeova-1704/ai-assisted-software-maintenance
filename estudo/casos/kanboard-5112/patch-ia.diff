@@ -1,0 +1,79 @@
+diff --git a/app/Core/DateParser.php b/app/Core/DateParser.php
+index 31528a1..3d4f111 100644
+--- a/app/Core/DateParser.php
++++ b/app/Core/DateParser.php
+@@ -203,8 +203,9 @@ class DateParser extends Base
+         $date = DateTime::createFromFormat($format, $value);
+ 
+         if ($date !== false) {
++            // Since PHP 8.2, getLastErrors() returns false when there are no errors
+             $errors = DateTime::getLastErrors();
+-            if ($errors['error_count'] === 0 && $errors['warning_count'] === 0) {
++            if ($errors === false || ($errors['error_count'] === 0 && $errors['warning_count'] === 0)) {
+                 $timestamp = $date->getTimestamp();
+                 return $timestamp > 0 ? $timestamp : 0;
+             }
+diff --git a/libs/SimpleValidator/Validators/Date.php b/libs/SimpleValidator/Validators/Date.php
+index 4ec4b7f..77eea4d 100644
+--- a/libs/SimpleValidator/Validators/Date.php
++++ b/libs/SimpleValidator/Validators/Date.php
+@@ -34,8 +34,9 @@ class Date extends Base
+         $date = DateTime::createFromFormat($format, $value);
+ 
+         if ($date !== false) {
++            // Since PHP 8.2, getLastErrors() returns false when there are no errors
+             $errors = DateTime::getLastErrors();
+-            if ($errors['error_count'] === 0 && $errors['warning_count'] === 0) {
++            if ($errors === false || ($errors['error_count'] === 0 && $errors['warning_count'] === 0)) {
+                 return $date->getTimestamp() > 0;
+             }
+         }
+diff --git a/tests/units/Core/DateParserTest.php b/tests/units/Core/DateParserTest.php
+index e0dfb4c..6df1521 100644
+--- a/tests/units/Core/DateParserTest.php
++++ b/tests/units/Core/DateParserTest.php
+@@ -228,4 +228,17 @@ class DateParserTest extends Base
+             $dateParser->convert($values, array('date_due', 'date_started'), true)
+         );
+     }
++
++    public function testGetTimestampWithCustomDateAndTimeFormat()
++    {
++        // Regression: since PHP 8.2, DateTime::getLastErrors() returns false when there is no error
++        $this->container['configModel']->save(array('application_date_format' => 'Y/m/d', 'application_time_format' => 'H:i'));
++        $this->container['memoryCache']->flush();
++
++        $dateParser = new DateParser($this->container);
++        $this->assertEquals(mktime(18, 42, 0, 12, 26, 2022), $dateParser->getTimestamp('2022/12/26 18:42'));
++        $this->assertEquals(mktime(18, 42, 0, 12, 26, 2022), $dateParser->getTimestamp('2022-12-26 18:42'));
++        $this->assertEquals(0, $dateParser->getTimestamp('2022/13/45 18:42'));
++        $this->assertEquals(0, $dateParser->getTimestamp('foobar'));
++    }
+ }
+diff --git a/tests/units/Validator/TaskValidatorTest.php b/tests/units/Validator/TaskValidatorTest.php
+index e5f8955..0b52acd 100644
+--- a/tests/units/Validator/TaskValidatorTest.php
++++ b/tests/units/Validator/TaskValidatorTest.php
+@@ -124,4 +124,22 @@ class TaskValidatorTest extends Base
+         $result = $taskValidator->validateCreation(array('project_id' => 1, 'title' => 'test', 'date_started' => '02/01/2017 1:15 pm'));
+         $this->assertFalse($result[0]);
+     }
++
++    public function testDateValidationWithCustomDateAndTimeFormat()
++    {
++        // Regression: since PHP 8.2, DateTime::getLastErrors() returns false when there is no error
++        $this->container['configModel']->save(array('application_date_format' => 'Y/m/d', 'application_time_format' => 'H:i'));
++        $this->container['memoryCache']->flush();
++
++        $taskValidator = new TaskValidator($this->container);
++
++        $result = $taskValidator->validateCreation(array('project_id' => 1, 'title' => 'test', 'date_due' => '2022/12/26 18:42', 'date_started' => '2022/12/26 18:40'));
++        $this->assertTrue($result[0]);
++
++        $result = $taskValidator->validateCreation(array('project_id' => 1, 'title' => 'test', 'date_due' => '2022-12-26 18:42', 'date_started' => '2022-12-26'));
++        $this->assertTrue($result[0]);
++
++        $result = $taskValidator->validateCreation(array('project_id' => 1, 'title' => 'test', 'date_due' => '2022/13/45 18:42'));
++        $this->assertFalse($result[0]);
++    }
+ }

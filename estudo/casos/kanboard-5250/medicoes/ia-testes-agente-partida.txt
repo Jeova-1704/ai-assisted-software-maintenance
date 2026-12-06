@@ -1,0 +1,27 @@
+### tests/units/Core/Http/RouteTest.php
+PHPUnit 9.6.7 by Sebastian Bergmann and contributors.
+
+..F..                                                               5 / 5 (100%)
+
+Time: 00:00.738, Memory: 10.00 MB
+
+There was 1 failure:
+
+1) RouteTest::testFindRoutePrefersStaticSegmentsOverPlaceholders
+Failed asserting that two arrays are equal.
+--- Expected
++++ Actual
+@@ @@
+ Array (
+-    'controller' => 'ActivityController'
+-    'action' => 'user'
++    'controller' => 'DashboardController'
++    'action' => 'show'
+     'plugin' => ''
+ )
+
+/w/partida-at/tests/units/Core/Http/RouteTest.php:79
+
+FAILURES!
+Tests: 5, Assertions: 25, Failures: 1.
+EXIT=1

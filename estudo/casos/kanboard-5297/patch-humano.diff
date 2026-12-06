@@ -1,0 +1,13 @@
+diff --git a/app/Action/TaskMoveColumnClosed.php b/app/Action/TaskMoveColumnClosed.php
+index 3f3e21247..da86d8926 100644
+--- a/app/Action/TaskMoveColumnClosed.php
++++ b/app/Action/TaskMoveColumnClosed.php
+@@ -83,7 +83,7 @@ class TaskMoveColumnClosed extends Base
+             $this->getParam('dest_column_id'),
+             1,
+             $data['task']['swimlane_id'],
+-            false,
++            true,
+             false
+         );
+     }

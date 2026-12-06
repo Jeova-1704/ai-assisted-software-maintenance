@@ -1,0 +1,1 @@
+{"totals":{"errors":0,"file_errors":2},"files":{"/w/ia/app/Model/TaskRecurrenceModel.php":{"errors":2,"messages":[{"message":"Variable $day might not be defined.","line":164,"ignorable":true,"identifier":"variable.undefined"},{"message":"Variable $is_last_day might not be defined.","line":164,"ignorable":true,"identifier":"variable.undefined"}]}},"errors":[]}

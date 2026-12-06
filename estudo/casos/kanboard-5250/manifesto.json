@@ -1,0 +1,53 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 5250,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/5250",
+ "titulo": "\"My activity stream\" modal displays contents of Overview instead",
+ "issue_criada": "2023-04-20T15:06:09Z",
+ "issue_editada": "2023-04-20T15:07:23Z",
+ "pr_humano": 5252,
+ "commit_merge": "d8819db5f3df76b9dd31dd9b79a8e58bfb9f09ff",
+ "commit_partida": "463dfbf4fe4286a46c220612debf5f181e98f7b7",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/ServiceProvider/RouteProvider.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 1102,
+  "assercoes": 148986,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 8
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:38:36.431805+00:00",
+   "fim": "2026-11-11T05:44:00.670535+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 16,
+   "custo_usd_informado": 0.267451,
+   "arquivos_alterados": [
+    "app/Core/Http/Route.php",
+    "tests/units/Core/Http/RouteTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

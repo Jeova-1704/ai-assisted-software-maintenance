@@ -1,0 +1,54 @@
+{
+ "projeto": "freshrss",
+ "repositorio": "FreshRSS/FreshRSS",
+ "issue": 6949,
+ "url_issue": "https://github.com/FreshRSS/FreshRSS/issues/6949",
+ "titulo": "[Bug] Some User Query searches in mark-as-read not being marked as read",
+ "issue_criada": "2024-10-27T23:09:20Z",
+ "issue_editada": null,
+ "pr_humano": 6950,
+ "commit_merge": "493b8d5ce202c1276ca0968ea80e41a666add36c",
+ "commit_partida": "af5d8b8b481521c112fed801b1c8aae3b205edf7",
+ "estrato": "facil",
+ "classificacao": "corretiva",
+ "arquivos_alterados_humano": [
+  "app/Models/BooleanSearch.php"
+ ],
+ "testes_humanos": [],
+ "c1_confirmado": null,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 1,
+ "suite_partida": {
+  "testes": 285,
+  "assercoes": 579,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 0
+ },
+ "testes_humanos_unitarios": [],
+ "fail_to_pass": null,
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:54:19.442697+00:00",
+   "fim": "2026-11-11T05:58:57.637071+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 45,
+   "custo_usd_informado": 1.0900882,
+   "arquivos_alterados": [
+    "app/Models/BooleanSearch.php",
+    "tests/app/Models/SearchTest.php",
+    "tests/app/Models/TmpExploreTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

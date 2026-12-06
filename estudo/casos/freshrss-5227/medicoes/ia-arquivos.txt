@@ -1,0 +1,4 @@
+testes_ia: tests/app/Controllers/statsControllerTest.php 
+prod_ia: app/Controllers/statsController.php 
+prod_oficial: app/Controllers/statsController.php app/Models/StatsDAO.php app/Models/StatsDAOPGSQL.php app/Models/StatsDAOSQLite.php 
+testes_oficiais: 

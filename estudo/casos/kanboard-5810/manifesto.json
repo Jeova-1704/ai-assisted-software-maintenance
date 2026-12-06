@@ -1,0 +1,78 @@
+{
+ "projeto": "kanboard",
+ "repositorio": "kanboard/kanboard",
+ "issue": 5810,
+ "url_issue": "https://github.com/kanboard/kanboard/issues/5810",
+ "titulo": "[Feature]: Improve task text search across title, description, and comments",
+ "issue_criada": "2026-04-25T09:03:22Z",
+ "issue_editada": null,
+ "pr_humano": 5814,
+ "commit_merge": "15563982be7ab8d941881530bb2c8ab0ab1187a8",
+ "commit_partida": "a12dbfe2bc2598a3dd03e5c274f41663eda784af",
+ "estrato": "dificil",
+ "classificacao": "perfectiva",
+ "arquivos_alterados_humano": [
+  "app/Controller/UserModificationController.php",
+  "app/Filter/TaskSearchFilter.php",
+  "app/Model/UserMetadataModel.php",
+  "app/ServiceProvider/FilterProvider.php",
+  "app/Template/user_modification/show.php",
+  "tests/units/Controller/UserModificationControllerTest.php",
+  "tests/units/Filter/TaskSearchFilterTest.php",
+  "tests/units/Model/TaskFinderModelTest.php",
+  "tests/units/Model/UserMetadataTest.php"
+ ],
+ "testes_humanos": [
+  "tests/units/Controller/UserModificationControllerTest.php",
+  "tests/units/Filter/TaskSearchFilterTest.php",
+  "tests/units/Model/TaskFinderModelTest.php",
+  "tests/units/Model/UserMetadataTest.php"
+ ],
+ "c1_confirmado": true,
+ "sessao": null,
+ "commit_ia": null,
+ "resultado": null,
+ "recuo_ate_partida": 4,
+ "suite_partida": {
+  "testes": 1147,
+  "assercoes": 176103,
+  "falhas": 0,
+  "erros": 0,
+  "ignorados": 0,
+  "avisos": 1
+ },
+ "testes_humanos_unitarios": [
+  "tests/units/Controller/UserModificationControllerTest.php",
+  "tests/units/Filter/TaskSearchFilterTest.php",
+  "tests/units/Model/TaskFinderModelTest.php",
+  "tests/units/Model/UserMetadataTest.php"
+ ],
+ "fail_to_pass": {
+  "falha_na_partida": true,
+  "passa_no_merge": true
+ },
+ "sessoes": {
+  "0": {
+   "agente": "Claude Code (claude -p)",
+   "versao_cli": "2.1.322 (Claude Code)",
+   "modelo": "claude-opus-5-5",
+   "inicio": "2026-11-11T05:53:53.459731+00:00",
+   "fim": "2026-11-11T06:02:16.298916+00:00",
+   "limite_s": 1800,
+   "estourou_limite": false,
+   "erro": false,
+   "num_turns": 28,
+   "custo_usd_informado": 0.510223,
+   "arquivos_alterados": [
+    "app/Controller/ConfigController.php",
+    "app/Filter/TaskTextFilter.php",
+    "app/ServiceProvider/FilterProvider.php",
+    "app/Template/config/application.php",
+    "app/Template/search/index.php",
+    "tests/units/Filter/TaskTextFilterTest.php"
+   ],
+   "log": "sessao.jsonl",
+   "patch": "patch-ia.diff"
+  }
+ }
+}

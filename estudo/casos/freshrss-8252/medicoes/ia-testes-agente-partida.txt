@@ -1,0 +1,66 @@
+### tests/app/Models/FeedDAOTest.php
+PHPUnit 10.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.14
+
+.FF                                                                 3 / 3 (100%)
+
+Time: 00:00.029, Memory: 8.00 MB
+
+There were 2 failures:
+
+1) FeedDAOTest::test_updateCachedValues_selected_feeds
+Failed asserting that 'WITH entry_counts AS (\n
+	SELECT\n
+		id_feed,\n
+		COUNT(*) AS total_entries,\n
+		SUM(CASE WHEN is_read = 0 THEN 1 ELSE 0 END) AS unread_entries\n
+	FROM `_entry`\n
+	WHERE id_feed IN (?,?)\n
+	GROUP BY id_feed\n
+)\n
+UPDATE `_feed`\n
+SET `cache_nbEntries` = COALESCE((\n
+		SELECT c.total_entries\n
+		FROM entry_counts AS c\n
+		WHERE c.id_feed = `_feed`.id\n
+	), 0),\n
+	`cache_nbUnreads` = COALESCE((\n
+		SELECT c.unread_entries\n
+		FROM entry_counts AS c\n
+		WHERE c.id_feed = `_feed`.id\n
+	), 0)\n
+WHERE id IN (?,?)' matches PCRE pattern "/^\s*UPDATE\b/i".
+
+/w/partida-at/tests/app/Models/FeedDAOTest.php:65
+/w/partida-at/tests/app/Models/FeedDAOTest.php:74
+
+2) FeedDAOTest::test_updateCachedValues_all_feeds
+Failed asserting that 'WITH entry_counts AS (\n
+	SELECT\n
+		id_feed,\n
+		COUNT(*) AS total_entries,\n
+		SUM(CASE WHEN is_read = 0 THEN 1 ELSE 0 END) AS unread_entries\n
+	FROM `_entry`\n
+	WHERE true\n
+	GROUP BY id_feed\n
+)\n
+UPDATE `_feed`\n
+SET `cache_nbEntries` = COALESCE((\n
+		SELECT c.total_entries\n
+		FROM entry_counts AS c\n
+		WHERE c.id_feed = `_feed`.id\n
+	), 0),\n
+	`cache_nbUnreads` = COALESCE((\n
+		SELECT c.unread_entries\n
+		FROM entry_counts AS c\n
+		WHERE c.id_feed = `_feed`.id\n
+	), 0)\n
+WHERE true' matches PCRE pattern "/^\s*UPDATE\b/i".
+
+/w/partida-at/tests/app/Models/FeedDAOTest.php:65
+/w/partida-at/tests/app/Models/FeedDAOTest.php:87
+
+FAILURES!
+Tests: 3, Assertions: 8, Failures: 2.
+EXIT=1
